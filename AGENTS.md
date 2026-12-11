@@ -36,7 +36,7 @@ A theorem from a source becomes a standalone proof problem. Parts of a proof pro
 Quizzes must directly verify that the user solved the problem itself—never ask a random or unrelated side question.
 
 - **Calculation problems:** `quiz_prompt` must ask for the **actual final answer(s)** of the problem (covering all subparts `(a)–(d)` when multi-part), with `quiz_options` giving the candidate answer tuples and `quiz_correct_index` pointing to the exact correct answer.
-- **Proof / theorem problems:** `quiz_prompt` must present a **missing-step (`[ ? ]`) check** from the proof itself, asking the user to supply the key step or justification that confirms they know how the proof arrives at the conclusion.
+- **Proof / theorem problems:** `quiz_prompt` must ask a focused conceptual or key-step question to confirm the user understands how the proof works (e.g., why a hypothesis is needed, what key inequality/property is used, or what an intermediate step establishes). **Never** paste or summarize the proof itself with a `[ ? ]` blank—that spoils the solution before the user solves it.
 
 ## 5. General conventions
 

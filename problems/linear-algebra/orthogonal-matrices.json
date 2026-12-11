@@ -10,14 +10,14 @@
     "statement": "Let $P$ be a real $n \\times n$ matrix, where $\\mathbb{R}^n$ is equipped with the standard (dot) inner product. Prove that the following statements are equivalent:\n\n1. $P$ is orthogonal (i.e., $P$ is invertible and $P^{-1} = P^T$, equivalently $P P^T = P^T P = I_n$).\n2. The rows of $P$ form an orthonormal set in $\\mathbb{R}^n$.\n3. The columns of $P$ form an orthonormal set in $\\mathbb{R}^n$.",
     "hints": "Express the $(i, j)$-entry of $P P^T$ as the dot product of rows $i$ and $j$ of $P$, and the $(i, j)$-entry of $P^T P$ as the dot product of columns $i$ and $j$ of $P$. Recall that for square matrices, $AB = I_n$ implies $BA = I_n$.",
     "solution": "Let $r_1, \\dots, r_n \\in \\mathbb{R}^n$ denote the rows of $P$ and let $c_1, \\dots, c_n \\in \\mathbb{R}^n$ denote the columns of $P$.\n\n### (1) $\\iff$ (2)\n\nBy the definition of matrix multiplication, the $(i, j)$-entry of $P P^T$ is the standard dot product of row $i$ of $P$ with column $j$ of $P^T$ (which is row $j$ of $P$):\n\n$$(P P^T)_{ij} = \\langle r_i, r_j \\rangle.$$\n\nTherefore, $P P^T = I_n$ if and only if\n\n$$\\langle r_i, r_j \\rangle = \\delta_{ij} = \\begin{cases} 1 & \\text{if } i = j, \\\\ 0 & \\text{if } i \\ne j, \\end{cases}$$\n\nwhich is precisely the condition that $\\{r_1, \\dots, r_n\\}$ is an orthonormal set in $\\mathbb{R}^n$. Since $P$ is a square matrix, $P P^T = I_n$ is equivalent to $P$ being invertible with $P^{-1} = P^T$ (and hence also $P^T P = I_n$). Thus (1) $\\iff$ (2).\n\n### (1) $\\iff$ (3)\n\nSimilarly, the $(i, j)$-entry of $P^T P$ is the dot product of row $i$ of $P^T$ (column $i$ of $P$) with column $j$ of $P$:\n\n$$(P^T P)_{ij} = \\langle c_i, c_j \\rangle.$$\n\nHence $P^T P = I_n$ if and only if $\\langle c_i, c_j \\rangle = \\delta_{ij}$ for all $1 \\le i, j \\le n$, i.e., $\\{c_1, \\dots, c_n\\}$ is an orthonormal set in $\\mathbb{R}^n$. Because $P$ is square, $P^T P = I_n$ is equivalent to $P^{-1} = P^T$. Thus (1) $\\iff$ (3).\n\nCombining both equivalences shows that (1), (2), and (3) are all equivalent.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nLet $r_1, \\dots, r_n$ be the rows of $P$. Then\n$$(P P^T)_{ij} = \\textbf{[ ? ]},$$\nso $P P^T = I_n$ if and only if $\\{r_1, \\dots, r_n\\}$ is orthonormal.",
+    "quiz_prompt": "Why is $P P^T = I_n$ equivalent to the rows of $P$ forming an orthonormal set?",
     "quiz_options": [
-      "$\\langle c_i, c_j \\rangle$, the dot product of columns $i$ and $j$",
-      "$\\langle r_i, c_j \\rangle$, the dot product of row $i$ and column $j$",
-      "$\\langle r_i, r_j \\rangle$, the dot product of rows $i$ and $j$",
-      "$p_{ij}\\,p_{ji}$"
+      "Because $(P P^T)_{ij}$ is the standard dot product of row $i$ and row $j$ of $P$",
+      "Because $(P P^T)_{ij}$ is the dot product of column $i$ and column $j$ of $P$",
+      "Because $\\det(P) = 1$",
+      "Because $P$ is symmetric"
     ],
-    "quiz_correct_index": 2,
+    "quiz_correct_index": 0,
     "archived": false
   },
   {
@@ -31,11 +31,11 @@
     "statement": "Let $V$ be a finite-dimensional real inner product space, and suppose $E = \\{e_1, \\dots, e_n\\}$ and $E' = \\{e_1', \\dots, e_n'\\}$ are both orthonormal bases of $V$. Let $P$ be the change-of-basis matrix from $E$ to $E'$ (so $e_j' = \\sum_{k=1}^n p_{kj} e_k$). Prove that $P$ is an orthogonal matrix.",
     "hints": "Compute $\\langle e_i', e_j' \\rangle$ by substituting the expansions of $e_i'$ and $e_j'$ in the orthonormal basis $E$, and compare the result with the $(i, j)$-entry of $P^T P$.",
     "solution": "Let $P = [p_{kj}]$ be the $n \\times n$ change-of-basis matrix from $E$ to $E'$, so that the $j$-th column of $P$ consists of the coordinates of $e_j'$ with respect to $E$:\n\n$$e_j' = \\sum_{k=1}^n p_{kj} e_k, \\qquad j = 1, 2, \\dots, n.$$\n\nSince $E'$ is orthonormal, $\\langle e_i', e_j' \\rangle = \\delta_{ij}$ for all $1 \\le i, j \\le n$. On the other hand, expanding $\\langle e_i', e_j' \\rangle$ by bilinearity and using the orthonormality $\\langle e_k, e_m \\rangle = \\delta_{km}$ of $E$ gives\n\n$$\\begin{aligned}\\delta_{ij} = \\langle e_i', e_j' \\rangle &= \\left\\langle \\sum_{k=1}^n p_{ki} e_k,\\, \\sum_{m=1}^n p_{mj} e_m \\right\\rangle \\\\ &= \\sum_{k=1}^n \\sum_{m=1}^n p_{ki} p_{mj} \\langle e_k, e_m \\rangle \\\\ &= \\sum_{k=1}^n p_{ki} p_{kj} \\\\ &= (P^T P)_{ij}.\\end{aligned}$$\n\nTherefore $P^T P = I_n$. Because $P$ is a square real matrix, $P^{-1} = P^T$, so $P$ is orthogonal.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nWith $e_j' = \\sum_k p_{kj} e_k$ and $\\langle e_k, e_m \\rangle = \\delta_{km}$:\n$$\\delta_{ij} = \\langle e_i', e_j' \\rangle = \\sum_{k}\\sum_{m} p_{ki}\\,p_{mj} \\langle e_k, e_m \\rangle = \\textbf{[ ? ]} = (P^T P)_{ij}.$$",
+    "quiz_prompt": "If $P$ is the change-of-basis matrix between two orthonormal bases $E$ and $E'$ of $V$, what does $(P^T P)_{ij}$ equal?",
     "quiz_options": [
-      "$\\sum_k p_{ik}\\,p_{jk}$",
-      "$\\sum_k p_{ki}\\,p_{kj}$",
-      "$\\sum_k p_{kk}$",
+      "$\\|e_i'\\| + \\|e_j'\\|$",
+      "$\\langle e_i', e_j' \\rangle = \\delta_{ij}$, so $P^T P = I_n$",
+      "$0$ for all $i, j$",
       "$p_{ij}\\,p_{ji}$"
     ],
     "quiz_correct_index": 1,
@@ -52,14 +52,14 @@
     "statement": "Let $\\{e_1, \\dots, e_n\\}$ be an orthonormal basis of a real inner product space $V$, and let $P = [a_{ij}]$ be an $n \\times n$ real orthogonal matrix. Define $n$ vectors in $V$ by\n\n$$e_i' = a_{1i} e_1 + a_{2i} e_2 + \\cdots + a_{ni} e_n, \\qquad i = 1, 2, \\dots, n.$$\n\nProve that $\\{e_1', \\dots, e_n'\\}$ is also an orthonormal basis for $V$.",
     "hints": "Compute $\\langle e_i', e_j' \\rangle$ using the orthonormality of $\\{e_1, \\dots, e_n\\}$ and identify the resulting sum as the dot product of columns $i$ and $j$ of the orthogonal matrix $P$.",
     "solution": "For any indices $i, j \\in \\{1, 2, \\dots, n\\}$, expand $\\langle e_i', e_j' \\rangle$ using bilinearity of the inner product:\n\n$$\\begin{aligned}\\langle e_i', e_j' \\rangle &= \\left\\langle \\sum_{k=1}^n a_{ki} e_k,\\, \\sum_{m=1}^n a_{mj} e_m \\right\\rangle \\\\ &= \\sum_{k=1}^n \\sum_{m=1}^n a_{ki} a_{mj} \\langle e_k, e_m \\rangle.\\end{aligned}$$\n\nSince $\\{e_1, \\dots, e_n\\}$ is an orthonormal basis, $\\langle e_k, e_m \\rangle = \\delta_{km}$, so the double sum collapses to\n\n$$\\langle e_i', e_j' \\rangle = \\sum_{k=1}^n a_{ki} a_{kj} = (P^T P)_{ij}.$$\n\nBecause $P$ is an orthogonal matrix, $P^T P = I_n$, so $(P^T P)_{ij} = \\delta_{ij}$. Thus\n\n$$\\langle e_i', e_j' \\rangle = \\delta_{ij} \\qquad \\text{for all } 1 \\le i, j \\le n,$$\n\nwhich means $\\{e_1', \\dots, e_n'\\}$ is an orthonormal set of $n$ vectors (in particular, all nonzero and linearly independent). Since $\\dim V = n$, any linearly independent set of $n$ vectors in $V$ is a basis of $V$. Therefore, $\\{e_1', \\dots, e_n'\\}$ is an orthonormal basis for $V$.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nWe showed $\\langle e_i', e_j' \\rangle = (P^T P)_{ij} = \\delta_{ij}$, so $\\{e_1', \\dots, e_n'\\}$ is an orthonormal set of $n$ vectors. **[ ? ]** Hence it is an orthonormal basis of $V$.",
+    "quiz_prompt": "Once $\\langle e_i', e_j' \\rangle = \\delta_{ij}$ is shown for $i, j = 1, \\dots, n$, why is $\\{e_1', \\dots, e_n'\\}$ automatically a basis of $V$?",
     "quiz_options": [
-      "Every orthogonal set spans $V$.",
-      "Since $\\det P = 1$, the vectors span $V$.",
-      "Since $P$ is orthogonal, $e_i' = e_i$ for all $i$.",
-      "An orthonormal set is linearly independent, and $n$ linearly independent vectors in the $n$-dimensional space $V$ form a basis."
+      "Every orthogonal set in $V$ spans $V$",
+      "An orthonormal set of $n$ vectors is linearly independent, and $n$ linearly independent vectors in an $n$-dimensional space form a basis",
+      "Because $\\det(P) = 1$ for every orthogonal matrix",
+      "Because $e_i' = e_i$ for all $i$"
     ],
-    "quiz_correct_index": 3,
+    "quiz_correct_index": 1,
     "archived": false
   }
 ]

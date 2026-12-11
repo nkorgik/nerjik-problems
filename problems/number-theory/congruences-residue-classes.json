@@ -10,14 +10,14 @@
     "statement": "Fix an integer $n \\ge 2$. By the division algorithm, every integer $a$ can be written uniquely as $a = qn + r$ with $0 \\le r < n$; the integer $r$ is called the **least nonnegative residue** of $a$ modulo $n$. We say $a \\equiv b \\pmod{n}$ if $n \\mid a - b$.\n\nProve the following:\n\n1. $a \\equiv b \\pmod{n}$ if and only if $a$ and $b$ have the same least nonnegative residue modulo $n$.\n2. Congruence modulo $n$ is an equivalence relation on $\\mathbb{Z}$.\n3. The equivalence class of $a$ is $[a] = \\{a + kn : k \\in \\mathbb{Z}\\}$, and there are exactly $n$ distinct classes, namely $[0], [1], \\dots, [n-1]$. In other words, $|\\mathbb{Z}/n\\mathbb{Z}| = n$.",
     "hints": "For (1), write $a = qn + r$ and $b = sn + t$ and observe that $n \\mid a - b \\iff n \\mid r - t$. What multiples of $n$ lie strictly between $-n$ and $n$? For (2), check reflexivity, symmetry and transitivity using closure properties of the multiples of $n$. For (3), use (1) to show each class contains exactly one element of $\\{0, 1, \\dots, n-1\\}$.",
     "solution": "### 1. Congruence $\\iff$ equal residues\n\nWrite $a = qn + r$ and $b = sn + t$ with $0 \\le r, t < n$. Then\n\n$$a - b = (q - s)n + (r - t),$$\n\nso $n \\mid a - b$ if and only if $n \\mid r - t$. Since $0 \\le r, t \\le n - 1$, we have $-n < r - t < n$, and the only multiple of $n$ in the open interval $(-n, n)$ is $0$. Hence\n\n$$a \\equiv b \\pmod{n} \\iff n \\mid r - t \\iff r = t.$$\n\n### 2. Equivalence relation\n\n- **Reflexive:** $a - a = 0 = 0 \\cdot n$, so $a \\equiv a \\pmod{n}$.\n- **Symmetric:** if $a - b = kn$, then $b - a = (-k)n$, so $b \\equiv a \\pmod{n}$.\n- **Transitive:** if $a - b = kn$ and $b - c = \\ell n$, then $a - c = (a - b) + (b - c) = (k + \\ell)n$, so $a \\equiv c \\pmod{n}$.\n\n(Equivalently, by part 1, congruence is \"having the same residue\", and equality of residues is clearly an equivalence relation.)\n\n### 3. The classes $\\mathbb{Z}/n\\mathbb{Z}$\n\nBy definition, $b \\in [a]$ iff $n \\mid b - a$ iff $b - a = kn$ for some $k \\in \\mathbb{Z}$, i.e. $b = a + kn$. So $[a] = \\{a + kn : k \\in \\mathbb{Z}\\}$.\n\nEvery integer $a = qn + r$ satisfies $a - r = qn$, so $a \\equiv r \\pmod{n}$ and $[a] = [r]$ with $r \\in \\{0, 1, \\dots, n-1\\}$. Hence every class is one of $[0], [1], \\dots, [n-1]$. These $n$ classes are pairwise distinct: if $0 \\le r < t \\le n - 1$, then $r$ and $t$ are their own least nonnegative residues and $r \\ne t$, so by part 1 $r \\not\\equiv t \\pmod{n}$. Therefore $\\mathbb{Z}/n\\mathbb{Z} = \\{[0], [1], \\dots, [n-1]\\}$ has exactly $n$ elements.\n\n*Example:* modulo $12$, $-19$ and $5$ represent the same class since $-19 - 5 = -24 = (-2) \\cdot 12$; indeed $-19 = (-2) \\cdot 12 + 5$, so both have residue $5$.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nWrite $a = qn + r$, $b = sn + t$ with $0 \\le r, t < n$. Then $a - b = (q - s)n + (r - t)$, so $n \\mid a - b \\iff n \\mid r - t$. Since **[ ? ]**, the only multiple of $n$ that $r - t$ can equal is $0$, hence $r = t$.",
+    "quiz_prompt": "Why does $n \\mid (r - t)$ with $0 \\le r, t < n$ force $r = t$?",
     "quiz_options": [
-      "$0 \\le r - t < n$",
-      "$-n < r - t < n$",
-      "$r - t$ is even",
-      "$n$ is prime"
+      "$0$ is the only multiple of $n$ in $(-n, n)$, and $|r - t| < n$",
+      "Because $r$ and $t$ must have the same quotient",
+      "Because $n$ is prime",
+      "Because $r - t$ is always nonnegative"
     ],
-    "quiz_correct_index": 1,
+    "quiz_correct_index": 0,
     "archived": false
   },
   {
@@ -136,14 +136,14 @@
     "statement": "Let $m, n \\ge 2$ be integers. Prove that\n\n$$a \\equiv b \\pmod{n} \\implies a \\equiv b \\pmod{m} \\qquad \\text{for all } a, b \\in \\mathbb{Z}$$\n\nholds if and only if $m \\mid n$.",
     "hints": "For one direction, use transitivity of divisibility. For the other, apply the hypothesis to a cleverly chosen pair $a, b$ that is certainly congruent modulo $n$, such as $a = n$, $b = 0$.",
     "solution": "Recall $a \\equiv b \\pmod{k} \\iff k \\mid a - b$.\n\n### ($\\Leftarrow$)\nSuppose $m \\mid n$, and let $a, b \\in \\mathbb{Z}$ with $a \\equiv b \\pmod{n}$, i.e. $n \\mid a - b$. Since $m \\mid n$ and $n \\mid a - b$, transitivity of divisibility gives $m \\mid a - b$, i.e. $a \\equiv b \\pmod{m}$.\n\n### ($\\Rightarrow$)\nSuppose the implication holds for all $a, b \\in \\mathbb{Z}$. Take $a = n$ and $b = 0$. Since $n \\mid n - 0$, we have $n \\equiv 0 \\pmod{n}$, so by hypothesis $n \\equiv 0 \\pmod{m}$, i.e. $m \\mid n$.\n\nHence the implication holds for all integers $a, b$ exactly when $m \\mid n$.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\n($\\Rightarrow$) Suppose $a \\equiv b \\pmod{n} \\implies a \\equiv b \\pmod{m}$ for all $a, b$. Take $a = n$, $b = 0$. Then **[ ? ]**, so by hypothesis $n \\equiv 0 \\pmod{m}$, i.e. $m \\mid n$.",
+    "quiz_prompt": "In the ($\\Rightarrow$) direction, why must $m$ divide $n$?",
     "quiz_options": [
-      "$m \\equiv 0 \\pmod{n}$",
-      "$1 \\equiv 0 \\pmod{n}$",
-      "$n \\equiv 0 \\pmod{n}$, since $n \\mid n - 0$",
-      "$n \\equiv 0 \\pmod{m}$, since $m \\mid n$"
+      "Because $m \\equiv 0 \\pmod{n}$ holds for every $m$",
+      "Because $n \\equiv 0 \\pmod{n}$ holds trivially, so the hypothesis forces $n \\equiv 0 \\pmod{m}$",
+      "Because $1 \\equiv 0 \\pmod{n}$ forces $1 \\equiv 0 \\pmod{m}$",
+      "Because $m$ and $n$ are coprime"
     ],
-    "quiz_correct_index": 2,
+    "quiz_correct_index": 1,
     "archived": false
   }
 ]

@@ -10,14 +10,14 @@
     "statement": "For $x = (x_1, \\dots, x_n) \\in \\mathbb{R}^n$, define\n\n$$\\|x\\|_1 = \\sum_{i=1}^n |x_i|, \\qquad \\|x\\|_\\infty = \\max_{1 \\le i \\le n} |x_i|.$$\n\nProve that:\n\n1. $\\|\\cdot\\|_1$ is a norm on $\\mathbb{R}^n$.\n2. $\\|\\cdot\\|_\\infty$ is a norm on $\\mathbb{R}^n$.",
     "hints": "Verify the three norm axioms—positive definiteness, absolute homogeneity, and the triangle inequality—using the corresponding properties of the real absolute value $|\\cdot|$ componentwise.",
     "solution": "Let $x = (x_1, \\dots, x_n), y = (y_1, \\dots, y_n) \\in \\mathbb{R}^n$ and $\\alpha \\in \\mathbb{R}$.\n\n### (a) Proof that $\\|\\cdot\\|_1$ is a norm on $\\mathbb{R}^n$\n\n1. **Positive definiteness:** Since $|x_i| \\ge 0$ for each $i$, we have $\\|x\\|_1 = \\sum_{i=1}^n |x_i| \\ge 0$. Moreover, a sum of nonnegative numbers is $0$ if and only if every term is $0$, so $\\|x\\|_1 = 0 \\iff |x_i| = 0$ for all $i \\iff x = 0$.\n2. **Absolute homogeneity:**\n\n$$\\|\\alpha x\\|_1 = \\sum_{i=1}^n |\\alpha x_i| = \\sum_{i=1}^n |\\alpha|\\,|x_i| = |\\alpha|\\sum_{i=1}^n |x_i| = |\\alpha|\\,\\|x\\|_1.$$\n\n3. **Triangle inequality:** By the scalar triangle inequality $|x_i + y_i| \\le |x_i| + |y_i|$ for each $i$,\n\n$$\\|x + y\\|_1 = \\sum_{i=1}^n |x_i + y_i| \\le \\sum_{i=1}^n (|x_i| + |y_i|) = \\|x\\|_1 + \\|y\\|_1.$$\n\n### (b) Proof that $\\|\\cdot\\|_\\infty$ is a norm on $\\mathbb{R}^n$\n\n1. **Positive definiteness:** Since $|x_i| \\ge 0$ for every $i$, $\\|x\\|_\\infty = \\max_{1 \\le i \\le n} |x_i| \\ge 0$. Furthermore, $\\max_{1 \\le i \\le n} |x_i| = 0 \\iff |x_i| = 0$ for all $i \\iff x = 0$.\n2. **Absolute homogeneity:** Because $|\\alpha| \\ge 0$,\n\n$$\\|\\alpha x\\|_\\infty = \\max_{1 \\le i \\le n} |\\alpha x_i| = \\max_{1 \\le i \\le n} (|\\alpha|\\,|x_i|) = |\\alpha|\\max_{1 \\le i \\le n} |x_i| = |\\alpha|\\,\\|x\\|_\\infty.$$\n\n3. **Triangle inequality:** For every index $j \\in \\{1, \\dots, n\\}$,\n\n$$|x_j + y_j| \\le |x_j| + |y_j| \\le \\max_{1 \\le i \\le n} |x_i| + \\max_{1 \\le i \\le n} |y_i| = \\|x\\|_\\infty + \\|y\\|_\\infty.$$\n\nTaking the maximum over $j \\in \\{1, \\dots, n\\}$ gives $\\|x + y\\|_\\infty \\le \\|x\\|_\\infty + \\|y\\|_\\infty$.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nTriangle inequality for $\\|\\cdot\\|_\\infty$: for every index $j$,\n$$|x_j + y_j| \\le \\textbf{[ ? ]} \\le \\|x\\|_\\infty + \\|y\\|_\\infty.$$\nTaking the maximum over $j$ gives $\\|x + y\\|_\\infty \\le \\|x\\|_\\infty + \\|y\\|_\\infty$.",
+    "quiz_prompt": "Why does $\\|x\\|_\\infty = 0$ imply $x = 0$ in $\\mathbb{R}^n$?",
     "quiz_options": [
-      "$|x_j|\\,|y_j|$",
-      "$\\max(|x_j|, |y_j|)$",
-      "$|x_j - y_j|$",
-      "$|x_j| + |y_j|$"
+      "Because $\\max_{1 \\le i \\le n} |x_i| = 0$ forces $|x_i| = 0$ for every coordinate $i$",
+      "Because $\\|x\\|_\\infty \\ge \\|x\\|_1$ for all $x \\in \\mathbb{R}^n$",
+      "Because the triangle inequality fails when $x \\ne 0$",
+      "Because $\\max_{1 \\le i \\le n} |x_i|$ is achieved at $i = 1$"
     ],
-    "quiz_correct_index": 3,
+    "quiz_correct_index": 0,
     "archived": false
   },
   {
@@ -31,12 +31,12 @@
     "statement": "Let $C[a, b]$ denote the real vector space of continuous functions $f : [a, b] \\to \\mathbb{R}$ (with $a < b$), and define\n\n$$\\|f\\|_1 = \\int_a^b |f(t)|\\,dt, \\qquad \\|f\\|_\\infty = \\max_{t \\in [a, b]} |f(t)|.$$\n\nProve that:\n\n1. $\\|\\cdot\\|_1$ is a norm on $C[a, b]$.\n2. $\\|\\cdot\\|_\\infty$ is a norm on $C[a, b]$.",
     "hints": "For $\\|\\cdot\\|_1$, check where continuity of $f$ is required to prove definiteness ($\\int_a^b |f(t)|\\,dt = 0 \\implies f \\equiv 0$). For $\\|\\cdot\\|_\\infty$, recall the Extreme Value Theorem to justify that the maximum exists on $[a, b]$.",
     "solution": "Let $f, g \\in C[a, b]$ and $\\alpha \\in \\mathbb{R}$. Because $f$ is continuous on the compact interval $[a, b]$, $|f|$ is also continuous on $[a, b]$, so both the Riemann integral $\\int_a^b |f(t)|\\,dt$ and the maximum $\\max_{t \\in [a, b]} |f(t)|$ (by the Extreme Value Theorem) are well-defined finite real numbers.\n\n### (a) Proof that $\\|\\cdot\\|_1$ is a norm on $C[a, b]$\n\n1. **Positive definiteness:** Since $|f(t)| \\ge 0$ for all $t \\in [a, b]$, monotonicity of the integral gives $\\|f\\|_1 = \\int_a^b |f(t)|\\,dt \\ge 0$. Clearly $f \\equiv 0 \\implies \\|f\\|_1 = 0$. Conversely, suppose $f \\not\\equiv 0$; then there exists $t_0 \\in [a, b]$ with $c = |f(t_0)| > 0$. By continuity of $|f|$ at $t_0$, there is a $\\delta > 0$ such that $|f(t)| > c/2$ on a subinterval $[p, q] \\subseteq [a, b]$ of positive length $q - p > 0$. Hence\n\n$$\\|f\\|_1 = \\int_a^b |f(t)|\\,dt \\ge \\int_p^q |f(t)|\\,dt \\ge \\frac{c}{2}(q - p) > 0.$$\n\nBy contraposition, $\\|f\\|_1 = 0 \\implies f \\equiv 0$.\n\n2. **Absolute homogeneity:** By linearity of integration,\n\n$$\\|\\alpha f\\|_1 = \\int_a^b |\\alpha f(t)|\\,dt = |\\alpha|\\int_a^b |f(t)|\\,dt = |\\alpha|\\,\\|f\\|_1.$$\n\n3. **Triangle inequality:** Since $|f(t) + g(t)| \\le |f(t)| + |g(t)|$ for all $t \\in [a, b]$,\n\n$$\\|f + g\\|_1 = \\int_a^b |f(t) + g(t)|\\,dt \\le \\int_a^b |f(t)|\\,dt + \\int_a^b |g(t)|\\,dt = \\|f\\|_1 + \\|g\\|_1.$$\n\n### (b) Proof that $\\|\\cdot\\|_\\infty$ is a norm on $C[a, b]$\n\n1. **Positive definiteness:** Clearly $|f(t)| \\ge 0$ for all $t \\in [a, b]$, so $\\|f\\|_\\infty = \\max_{t \\in [a, b]} |f(t)| \\ge 0$. Moreover, $\\max_{t \\in [a, b]} |f(t)| = 0 \\iff |f(t)| = 0$ for every $t \\in [a, b] \\iff f \\equiv 0$.\n2. **Absolute homogeneity:** Since $|\\alpha| \\ge 0$,\n\n$$\\|\\alpha f\\|_\\infty = \\max_{t \\in [a, b]} |\\alpha f(t)| = |\\alpha| \\max_{t \\in [a, b]} |f(t)| = |\\alpha|\\,\\|f\\|_\\infty.$$\n\n3. **Triangle inequality:** For every $t \\in [a, b]$,\n\n$$|f(t) + g(t)| \\le |f(t)| + |g(t)| \\le \\|f\\|_\\infty + \\|g\\|_\\infty.$$\n\nTaking the maximum over $t \\in [a, b]$ yields $\\|f + g\\|_\\infty \\le \\|f\\|_\\infty + \\|g\\|_\\infty$.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nDefiniteness of $\\|\\cdot\\|_1$ on $C[a, b]$: suppose $f \\not\\equiv 0$, so $c = |f(t_0)| > 0$ for some $t_0$. **[ ? ]** Hence\n$$\\|f\\|_1 \\ge \\int_p^q |f(t)|\\,dt \\ge \\frac{c}{2}(q - p) > 0.$$",
+    "quiz_prompt": "Why is continuity of $f \\in C[a, b]$ essential for $\\|f\\|_1 = \\int_a^b |f(t)|\\,dt$ to be a norm?",
     "quiz_options": [
-      "By the Extreme Value Theorem, $|f|$ attains its maximum $c$ on $[a, b]$.",
-      "By continuity of $|f|$ at $t_0$, $|f(t)| > c/2$ on some subinterval $[p, q] \\subseteq [a, b]$ with $q > p$.",
-      "Since $|f| \\ge 0$, monotonicity gives $\\int_a^b |f(t)|\\,dt \\ge 0$.",
-      "Since $f$ is integrable, $\\int_a^b |f(t)|\\,dt \\ge |f(t_0)|$."
+      "Without continuity, homogeneity $\\|\\alpha f\\|_1 = |\\alpha|\\,\\|f\\|_1$ fails",
+      "Without continuity, a nonzero function can have $\\int_a^b |f(t)|\\,dt = 0$, breaking definiteness",
+      "Without continuity, $|f(t) + g(t)| \\le |f(t)| + |g(t)|$ fails pointwise",
+      "Without continuity, $\\int_a^b |f(t)|\\,dt$ can be negative"
     ],
     "quiz_correct_index": 1,
     "archived": false
@@ -52,14 +52,14 @@
     "statement": "Let $V$ be a real inner product space, and define $\\|v\\| = \\sqrt{\\langle v, v \\rangle}$ for $v \\in V$. Prove that $\\|\\cdot\\|$ satisfies the three norm axioms for all $u, v \\in V$ and $k \\in \\mathbb{R}$:\n\n1. $[\\mathrm{N}_1]$ $\\|v\\| \\ge 0$, and $\\|v\\| = 0$ if and only if $v = 0$.\n2. $[\\mathrm{N}_2]$ $\\|kv\\| = |k|\\,\\|v\\|$.\n3. $[\\mathrm{N}_3]$ $\\|u + v\\| \\le \\|u\\| + \\|v\\|$ (triangle inequality).",
     "hints": "Axioms $[\\mathrm{N}_1]$ and $[\\mathrm{N}_2]$ follow directly from the inner product axioms. For $[\\mathrm{N}_3]$, expand $\\|u + v\\|^2 = \\langle u + v, u + v \\rangle$ and apply the Cauchy–Schwarz inequality to bound $\\langle u, v \\rangle$.",
     "solution": "Let $u, v \\in V$ and $k \\in \\mathbb{R}$.\n\n1. **Positive definiteness ($[\\mathrm{N}_1]$):** By the positive definiteness of the inner product, $\\langle v, v \\rangle \\ge 0$ for all $v \\in V$, so $\\|v\\| = \\sqrt{\\langle v, v \\rangle} \\ge 0$. If $v = 0$, then $\\langle 0, 0 \\rangle = 0$ and $\\|0\\| = 0$. Conversely, if $v \\ne 0$, then $\\langle v, v \\rangle > 0$, so $\\|v\\| = \\sqrt{\\langle v, v \\rangle} > 0$. Thus $\\|v\\| = 0 \\iff v = 0$.\n\n2. **Absolute homogeneity ($[\\mathrm{N}_2]$):** By bilinearity of the inner product,\n\n$$\\|kv\\|^2 = \\langle kv, kv \\rangle = k^2 \\langle v, v \\rangle = k^2 \\|v\\|^2.$$\n\nTaking nonnegative square roots of both sides yields $\\|kv\\| = \\sqrt{k^2}\\|v\\| = |k|\\,\\|v\\|$.\n\n3. **Triangle inequality ($[\\mathrm{N}_3]$):** Expanding $\\|u + v\\|^2$ and applying symmetry and the Cauchy–Schwarz inequality $\\langle u, v \\rangle \\le |\\langle u, v \\rangle| \\le \\|u\\|\\,\\|v\\|$ gives\n\n$$\\begin{aligned}\\|u + v\\|^2 &= \\langle u + v, u + v \\rangle \\\\ &= \\langle u, u \\rangle + 2\\langle u, v \\rangle + \\langle v, v \\rangle \\\\ &\\le \\|u\\|^2 + 2\\|u\\|\\,\\|v\\| + \\|v\\|^2 \\\\ &= (\\|u\\| + \\|v\\|)^2.\\end{aligned}$$\n\nSince both $\\|u + v\\|$ and $\\|u\\| + \\|v\\|$ are nonnegative, taking square roots yields $\\|u + v\\| \\le \\|u\\| + \\|v\\|$.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nTriangle inequality:\n$$\\|u + v\\|^2 = \\|u\\|^2 + 2\\langle u, v \\rangle + \\|v\\|^2 \\le \\textbf{[ ? ]} = (\\|u\\| + \\|v\\|)^2.$$",
+    "quiz_prompt": "Which inequality is essential to prove the triangle inequality $\\|u + v\\| \\le \\|u\\| + \\|v\\|$ for an inner-product-induced norm?",
     "quiz_options": [
-      "$\\|u\\|^2 + \\|v\\|^2$, using $\\langle u, v \\rangle = 0$",
-      "$\\|u\\|^2 + 2|\\langle u, v \\rangle|^2 + \\|v\\|^2$",
-      "$\\|u\\|^2 + 2\\|u\\|\\,\\|v\\| + \\|v\\|^2$, using Cauchy–Schwarz $\\langle u, v \\rangle \\le \\|u\\|\\,\\|v\\|$",
-      "$2\\|u\\|\\,\\|v\\|$, using the AM–GM inequality"
+      "The Cauchy–Schwarz inequality $|\\langle u, v \\rangle| \\le \\|u\\|\\,\\|v\\|$",
+      "The Pythagorean theorem $\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2$",
+      "The AM–GM inequality",
+      "Jensen's inequality"
     ],
-    "quiz_correct_index": 2,
+    "quiz_correct_index": 0,
     "archived": false
   },
   {
@@ -73,14 +73,14 @@
     "statement": "Let $(V, \\|\\cdot\\|)$ be a normed vector space. Prove that the distance function $d(u, v) = \\|u - v\\|$ satisfies the three metric space axioms for all $u, v, w \\in V$:\n\n1. $[\\mathrm{M}_1]$ $d(u, v) \\ge 0$, and $d(u, v) = 0$ if and only if $u = v$.\n2. $[\\mathrm{M}_2]$ $d(u, v) = d(v, u)$.\n3. $[\\mathrm{M}_3]$ $d(u, v) \\le d(u, w) + d(w, v)$.",
     "hints": "Apply each of the three norm axioms—positive definiteness, absolute homogeneity with scalar $-1$, and the triangle inequality after writing $u - v = (u - w) + (w - v)$.",
     "solution": "Let $u, v, w \\in V$.\n\n1. **Positive definiteness ($[\\mathrm{M}_1]$):** By positive definiteness of the norm, $d(u, v) = \\|u - v\\| \\ge 0$. Moreover,\n\n$$d(u, v) = 0 \\iff \\|u - v\\| = 0 \\iff u - v = 0 \\iff u = v.$$\n\n2. **Symmetry ($[\\mathrm{M}_2]$):** Using absolute homogeneity of the norm with scalar $-1$,\n\n$$d(u, v) = \\|u - v\\| = \\|(-1)(v - u)\\| = |-1|\\,\\|v - u\\| = \\|v - u\\| = d(v, u).$$\n\n3. **Triangle inequality ($[\\mathrm{M}_3]$):** Writing $u - v = (u - w) + (w - v)$ and applying the triangle inequality of the norm,\n\n$$d(u, v) = \\|u - v\\| = \\|(u - w) + (w - v)\\| \\le \\|u - w\\| + \\|w - v\\| = d(u, w) + d(w, v).$$\n\nThus $(V, d)$ is a metric space.",
-    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nTriangle inequality for $d$:\n$$d(u, v) = \\|u - v\\| = \\textbf{[ ? ]} \\le \\|u - w\\| + \\|w - v\\| = d(u, w) + d(w, v).$$",
+    "quiz_prompt": "Which norm axiom justifies symmetry $d(u, v) = d(v, u)$ for $d(u, v) = \\|u - v\\|$?",
     "quiz_options": [
-      "$\\|(u - w) + (w - v)\\|$",
-      "$\\|u - w\\| - \\|w - v\\|$",
-      "$\\|u\\| - \\|v\\|$",
-      "$\\|u\\| + \\|v\\|$"
+      "Positive definiteness of the norm",
+      "The triangle inequality of the norm",
+      "Absolute homogeneity of the norm applied to the scalar $-1$",
+      "The parallelogram law"
     ],
-    "quiz_correct_index": 0,
+    "quiz_correct_index": 2,
     "archived": false
   }
 ]
