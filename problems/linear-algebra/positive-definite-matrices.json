@@ -1,0 +1,86 @@
+[
+  {
+    "key": "la-ips-pd-2x2-criterion",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Positive Definiteness Criterion for 2×2 Real Symmetric Matrices",
+    "difficulty": "Intermediate",
+    "source": "",
+    "statement": "Let $A = \\begin{bmatrix} a & b \\\\ b & d \\end{bmatrix}$ be a $2 \\times 2$ real symmetric matrix. Prove that $A$ is positive definite (meaning $x^T A x > 0$ for all nonzero $x \\in \\mathbb{R}^2$) if and only if $a > 0$, $d > 0$, and $\\det(A) = ad - b^2 > 0$.",
+    "hints": "Write out the quadratic form $q(x, y) = ax^2 + 2bxy + dy^2$. For the forward direction, evaluate $q$ at $(1, 0)$, $(0, 1)$, and $(-b, a)$. For the converse, complete the square in $x$.",
+    "solution": "For $v = \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\in \\mathbb{R}^2$, the associated quadratic form is\n\n$$q(x, y) = v^T A v = ax^2 + 2bxy + dy^2.$$\n\n### ($\\implies$) Necessity\n\nAssume $A$ is positive definite, so $q(x, y) > 0$ for every $(x, y) \\ne (0, 0)$.\n\n- Choosing $(x, y) = (1, 0)$ gives $q(1, 0) = a > 0$.\n- Choosing $(x, y) = (0, 1)$ gives $q(0, 1) = d > 0$.\n- Since $a > 0$, the vector $(-b, a)$ is nonzero. Evaluating $q$ at $(-b, a)$ yields\n\n$$q(-b, a) = a(-b)^2 + 2b(-b)(a) + d a^2 = a(ad - b^2) > 0.$$\n\nDividing by $a > 0$ gives $\\det(A) = ad - b^2 > 0$.\n\n### ($\\Longleftarrow$) Sufficiency\n\nAssume $a > 0$ and $ad - b^2 > 0$ (which automatically implies $d > b^2/a \\ge 0$, so $d > 0$). Completing the square in $x$ gives\n\n$$q(x, y) = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ad - b^2}{a} y^2.$$\n\nSince $a > 0$ and $\\frac{ad - b^2}{a} > 0$, both terms are nonnegative, so $q(x, y) \\ge 0$ for all $(x, y) \\in \\mathbb{R}^2$. Moreover, $q(x, y) = 0$ forces both squares to vanish:\n\n$$y = 0 \\qquad \\text{and} \\qquad x + \\frac{b}{a}y = 0 \\implies x = 0.$$\n\nHence $q(x, y) > 0$ for all $(x, y) \\ne (0, 0)$, so $A$ is positive definite.",
+    "quiz_prompt": "In proving sufficiency ($a > 0$ and $ad - b^2 > 0 \\implies A$ is positive definite), which algebraic identity directly shows $ax^2 + 2bxy + dy^2 > 0$ for all $(x, y) \\ne (0, 0)$?",
+    "quiz_options": [
+      "$ax^2 + 2bxy + dy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ad - b^2}{a}y^2$",
+      "$ax^2 + 2bxy + dy^2 = (a + d)(x^2 + y^2) - (ad - b^2)xy$",
+      "$ax^2 + 2bxy + dy^2 = (ax + dy)^2 + 2(b - ad)xy$",
+      "$ax^2 + 2bxy + dy^2 = (ad - b^2)(x^2 + y^2)$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-matrix-induces-inner-product",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Inner Product Induced by a Positive Definite Matrix",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $A$ be an $n \\times n$ real symmetric positive definite matrix (so $A^T = A$ and $u^T A u > 0$ for every nonzero $u \\in \\mathbb{R}^n$). Prove that the function\n\n$$\\langle u, v \\rangle = u^T A v$$\n\ndefines an inner product on $\\mathbb{R}^n$.",
+    "hints": "Verify linearity in the first argument, symmetry (remembering that a $1 \\times 1$ matrix equals its own transpose), and positive definiteness.",
+    "solution": "We check the three inner product axioms on $\\mathbb{R}^n$ for all $u, v, w \\in \\mathbb{R}^n$ and $c \\in \\mathbb{R}$.\n\n1. **Linearity in the first argument:** By distributivity and scalar compatibility of matrix multiplication and transposition,\n\n$$\\begin{aligned}\\langle u + w, v \\rangle &= (u + w)^T A v = (u^T + w^T) A v = u^T A v + w^T A v = \\langle u, v \\rangle + \\langle w, v \\rangle, \\\\ \\langle cu, v \\rangle &= (cu)^T A v = c(u^T A v) = c\\langle u, v \\rangle.\\end{aligned}$$\n\n2. **Symmetry:** Since $u^T A v$ is a $1 \\times 1$ matrix (a scalar), it equals its own transpose. Using $A^T = A$,\n\n$$\\langle u, v \\rangle = u^T A v = (u^T A v)^T = v^T A^T (u^T)^T = v^T A u = \\langle v, u \\rangle.$$\n\n3. **Positive definiteness:** For $u = 0$, $\\langle 0, 0 \\rangle = 0^T A 0 = 0$. For any nonzero $u \\in \\mathbb{R}^n$, the positive definiteness of $A$ directly gives\n\n$$\\langle u, u \\rangle = u^T A u > 0.$$\n\nHence $\\langle u, v \\rangle = u^T A v$ is an inner product on $\\mathbb{R}^n$.",
+    "quiz_prompt": "Which property of $A$ is used to prove symmetry $\\langle u, v \\rangle = \\langle v, u \\rangle$ for $\\langle u, v \\rangle = u^T A v$?",
+    "quiz_options": [
+      "$A$ is invertible",
+      "$A^T = A$ (symmetry of $A$), together with $(u^T A v)^T = u^T A v$ for a $1 \\times 1$ matrix",
+      "$\\det(A) > 0$",
+      "$A^2 = I_n$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-matrix-representation-formula",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Matrix Representation of a Real Inner Product",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $V$ be a finite-dimensional real inner product space with basis $S = \\{u_1, u_2, \\dots, u_n\\}$, and let $A = [a_{ij}]$ be the $n \\times n$ matrix representation (Gram matrix) of the inner product relative to $S$, defined by $a_{ij} = \\langle u_i, u_j \\rangle$. Prove that for any vectors $u, v \\in V$,\n\n$$\\langle u, v \\rangle = [u]_S^T A [v]_S,$$\n\nwhere $[u]_S$ and $[v]_S$ denote the column coordinate vectors of $u$ and $v$ relative to $S$.",
+    "hints": "Write $u = \\sum_{i=1}^n x_i u_i$ and $v = \\sum_{j=1}^n y_j u_j$, expand $\\langle u, v \\rangle$ by bilinearity, and compare the double sum with the matrix product $[u]_S^T A [v]_S$.",
+    "solution": "Let $[u]_S = (x_1, \\dots, x_n)^T$ and $[v]_S = (y_1, \\dots, y_n)^T$, so that\n\n$$u = \\sum_{i=1}^n x_i u_i \\qquad \\text{and} \\qquad v = \\sum_{j=1}^n y_j u_j.$$\n\nBy bilinearity of the real inner product,\n\n$$\\begin{aligned}\\langle u, v \\rangle &= \\left\\langle \\sum_{i=1}^n x_i u_i,\\, \\sum_{j=1}^n y_j u_j \\right\\rangle \\\\ &= \\sum_{i=1}^n \\sum_{j=1}^n x_i y_j \\langle u_i, u_j \\rangle \\\\ &= \\sum_{i=1}^n \\sum_{j=1}^n x_i a_{ij} y_j.\\end{aligned}$$\n\nOn the other hand, multiplying the $1 \\times n$ row vector $[u]_S^T$, the $n \\times n$ matrix $A$, and the $n \\times 1$ column vector $[v]_S$ gives\n\n$$[u]_S^T A [v]_S = \\sum_{i=1}^n x_i \\left(\\sum_{j=1}^n a_{ij} y_j\\right) = \\sum_{i=1}^n \\sum_{j=1}^n x_i a_{ij} y_j.$$\n\nTherefore, $\\langle u, v \\rangle = [u]_S^T A [v]_S$ for all $u, v \\in V$.",
+    "quiz_prompt": "What is the matrix representation $A$ of a real inner product relative to an orthonormal basis $S = \\{e_1, \\dots, e_n\\}$?",
+    "quiz_options": [
+      "The zero matrix $0$",
+      "The all-ones matrix $J$",
+      "The identity matrix $I_n$, since $a_{ij} = \\langle e_i, e_j \\rangle = \\delta_{ij}$",
+      "A diagonal matrix with arbitrary positive entries"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-representation-is-positive-definite",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Matrix Representation of a Real Inner Product Is Positive Definite",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $V$ be a finite-dimensional real inner product space, and let $A = [a_{ij}]$ be the matrix representation of the inner product relative to a basis $S = \\{u_1, \\dots, u_n\\}$ of $V$ (so $a_{ij} = \\langle u_i, u_j \\rangle$). Prove that $A$ is a symmetric positive definite matrix.",
+    "hints": "Use symmetry of the inner product for $A^T = A$. For positive definiteness, associate each nonzero $x \\in \\mathbb{R}^n$ with the vector $v = \\sum_{i=1}^n x_i u_i \\in V$ and evaluate $x^T A x = \\langle v, v \\rangle$.",
+    "solution": "We verify both symmetry and positive definiteness of $A$.\n\n### 1. Symmetry\n\nFor all $1 \\le i, j \\le n$, symmetry of the real inner product gives\n\n$$a_{ji} = \\langle u_j, u_i \\rangle = \\langle u_i, u_j \\rangle = a_{ij},$$\n\nso $A^T = A$.\n\n### 2. Positive definiteness\n\nLet $x = (x_1, \\dots, x_n)^T \\in \\mathbb{R}^n$ be any nonzero column vector, and define\n\n$$v = x_1 u_1 + x_2 u_2 + \\cdots + x_n u_n \\in V.$$\n\nSince $S = \\{u_1, \\dots, u_n\\}$ is a basis (in particular, linearly independent) and $x \\ne 0$, we must have $v \\ne 0$. Moreover, $[v]_S = x$. Using the matrix representation formula $\\langle u, w \\rangle = [u]_S^T A [w]_S$ with $u = w = v$ gives\n\n$$x^T A x = [v]_S^T A [v]_S = \\langle v, v \\rangle > 0$$\n\nby positive definiteness of the inner product on $V$. Since $x \\in \\mathbb{R}^n \\setminus \\{0\\}$ was arbitrary, $A$ is symmetric and positive definite.",
+    "quiz_prompt": "Why does $x \\ne 0$ in $\\mathbb{R}^n$ guarantee that $v = \\sum_{i=1}^n x_i u_i \\ne 0$ in $V$?",
+    "quiz_options": [
+      "Because $\\langle u_i, u_j \\rangle = 0$ for $i \\ne j$",
+      "Because $S = \\{u_1, \\dots, u_n\\}$ is linearly independent",
+      "Because $x_i > 0$ for all $i$",
+      "Because $A$ is already assumed to be invertible"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  }
+]

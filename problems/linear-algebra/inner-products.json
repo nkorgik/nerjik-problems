@@ -1,0 +1,23 @@
+[
+  {
+    "key": "la-ips-ip-cauchy-schwarz-real",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "title": "Cauchy–Schwarz Inequality in Real Inner Product Spaces",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $V$ be a real inner product space, and let $u, v \\in V$. Prove the Cauchy–Schwarz inequality:\n\n$$\\langle u, v \\rangle^2 \\le \\langle u, u \\rangle \\langle v, v \\rangle,$$\n\nor equivalently,\n\n$$|\\langle u, v \\rangle| \\le \\|u\\|\\,\\|v\\|.$$",
+    "hints": "Consider the nonnegative quantity $\\|tu + v\\|^2 = \\langle tu + v, tu + v \\rangle \\ge 0$ for every $t \\in \\mathbb{R}$. Expand it as a quadratic polynomial in $t$ and analyze its discriminant (handling the case $u = 0$ separately).",
+    "solution": "Let $u, v \\in V$.\n\n### Case 1: $u = 0$\n\nIf $u = 0$, then $\\langle u, v \\rangle = \\langle 0, v \\rangle = 0$ and $\\langle u, u \\rangle = 0$, so both sides of $\\langle u, v \\rangle^2 \\le \\langle u, u \\rangle \\langle v, v \\rangle$ equal $0$, and the inequality holds.\n\n### Case 2: $u \\ne 0$\n\nFor any real scalar $t \\in \\mathbb{R}$, positive definiteness, bilinearity, and symmetry of the real inner product give\n\n$$0 \\le \\|tu + v\\|^2 = \\langle tu + v, tu + v \\rangle = t^2 \\langle u, u \\rangle + 2t \\langle u, v \\rangle + \\langle v, v \\rangle.$$\n\nSetting $a = \\langle u, u \\rangle = \\|u\\|^2 > 0$, $b = 2\\langle u, v \\rangle$, and $c = \\langle v, v \\rangle = \\|v\\|^2$, the quadratic function\n\n$$q(t) = at^2 + bt + c$$\n\nsatisfies $q(t) \\ge 0$ for all $t \\in \\mathbb{R}$. Since $a > 0$, the parabola opens upward and cannot have two distinct real roots, so its discriminant must be nonpositive:\n\n$$b^2 - 4ac \\le 0 \\implies 4\\langle u, v \\rangle^2 - 4\\langle u, u \\rangle \\langle v, v \\rangle \\le 0.$$\n\nDividing by $4$ yields\n\n$$\\langle u, v \\rangle^2 \\le \\langle u, u \\rangle \\langle v, v \\rangle = \\|u\\|^2 \\|v\\|^2.$$\n\nTaking nonnegative square roots of both sides gives\n\n$$|\\langle u, v \\rangle| \\le \\|u\\|\\,\\|v\\|.$$",
+    "quiz_prompt": "In the quadratic-discriminant proof of Cauchy–Schwarz for $u \\ne 0$ using $q(t) = \\|tu + v\\|^2 = at^2 + bt + c \\ge 0$, why must $b^2 - 4ac \\le 0$?",
+    "quiz_options": [
+      "If $b^2 - 4ac > 0$, then $q(t)$ would have two distinct real roots and take negative values between them, contradicting $\\|tu + v\\|^2 \\ge 0$",
+      "Because $q(t) = 0$ has no real roots for any $u, v \\in V$",
+      "Because $a = \\|u\\|^2$ is always negative when $u \\ne 0$",
+      "Because $\\langle u, v \\rangle$ is always nonnegative in a real inner product space"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  }
+]

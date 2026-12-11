@@ -40,5 +40,47 @@
     ],
     "quiz_correct_index": 0,
     "archived": false
+  },
+  {
+    "key": "la-ips-nvs-induced-norm-axioms",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "normed-vector-spaces",
+    "title": "Norm Induced by an Inner Product",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $V$ be a real inner product space, and define $\\|v\\| = \\sqrt{\\langle v, v \\rangle}$ for $v \\in V$. Prove that $\\|\\cdot\\|$ satisfies the three norm axioms for all $u, v \\in V$ and $k \\in \\mathbb{R}$:\n\n1. $[\\mathrm{N}_1]$ $\\|v\\| \\ge 0$, and $\\|v\\| = 0$ if and only if $v = 0$.\n2. $[\\mathrm{N}_2]$ $\\|kv\\| = |k|\\,\\|v\\|$.\n3. $[\\mathrm{N}_3]$ $\\|u + v\\| \\le \\|u\\| + \\|v\\|$ (triangle inequality).",
+    "hints": "Axioms $[\\mathrm{N}_1]$ and $[\\mathrm{N}_2]$ follow directly from the inner product axioms. For $[\\mathrm{N}_3]$, expand $\\|u + v\\|^2 = \\langle u + v, u + v \\rangle$ and apply the Cauchy–Schwarz inequality to bound $\\langle u, v \\rangle$.",
+    "solution": "Let $u, v \\in V$ and $k \\in \\mathbb{R}$.\n\n1. **Positive definiteness ($[\\mathrm{N}_1]$):** By the positive definiteness of the inner product, $\\langle v, v \\rangle \\ge 0$ for all $v \\in V$, so $\\|v\\| = \\sqrt{\\langle v, v \\rangle} \\ge 0$. If $v = 0$, then $\\langle 0, 0 \\rangle = 0$ and $\\|0\\| = 0$. Conversely, if $v \\ne 0$, then $\\langle v, v \\rangle > 0$, so $\\|v\\| = \\sqrt{\\langle v, v \\rangle} > 0$. Thus $\\|v\\| = 0 \\iff v = 0$.\n\n2. **Absolute homogeneity ($[\\mathrm{N}_2]$):** By bilinearity of the inner product,\n\n$$\\|kv\\|^2 = \\langle kv, kv \\rangle = k^2 \\langle v, v \\rangle = k^2 \\|v\\|^2.$$\n\nTaking nonnegative square roots of both sides yields $\\|kv\\| = \\sqrt{k^2}\\|v\\| = |k|\\,\\|v\\|$.\n\n3. **Triangle inequality ($[\\mathrm{N}_3]$):** Expanding $\\|u + v\\|^2$ and applying symmetry and the Cauchy–Schwarz inequality $\\langle u, v \\rangle \\le |\\langle u, v \\rangle| \\le \\|u\\|\\,\\|v\\|$ gives\n\n$$\\begin{aligned}\\|u + v\\|^2 &= \\langle u + v, u + v \\rangle \\\\ &= \\langle u, u \\rangle + 2\\langle u, v \\rangle + \\langle v, v \\rangle \\\\ &\\le \\|u\\|^2 + 2\\|u\\|\\,\\|v\\| + \\|v\\|^2 \\\\ &= (\\|u\\| + \\|v\\|)^2.\\end{aligned}$$\n\nSince both $\\|u + v\\|$ and $\\|u\\| + \\|v\\|$ are nonnegative, taking square roots yields $\\|u + v\\| \\le \\|u\\| + \\|v\\|$.",
+    "quiz_prompt": "Which key inequality is used to pass from $\\|u + v\\|^2 = \\|u\\|^2 + 2\\langle u, v \\rangle + \\|v\\|^2$ to $\\|u + v\\|^2 \\le (\\|u\\| + \\|v\\|)^2$?",
+    "quiz_options": [
+      "The Pythagorean theorem $\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2$",
+      "The Cauchy–Schwarz inequality $\\langle u, v \\rangle \\le |\\langle u, v \\rangle| \\le \\|u\\|\\,\\|v\\|$",
+      "The reverse triangle inequality $|\\|u\\| - \\|v\\|| \\le \\|u - v\\|$",
+      "Bessel's inequality"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "la-ips-nvs-metric-induced-by-norm",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "normed-vector-spaces",
+    "title": "Metric Induced by a Norm",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $(V, \\|\\cdot\\|)$ be a normed vector space. Prove that the distance function $d(u, v) = \\|u - v\\|$ satisfies the three metric space axioms for all $u, v, w \\in V$:\n\n1. $[\\mathrm{M}_1]$ $d(u, v) \\ge 0$, and $d(u, v) = 0$ if and only if $u = v$.\n2. $[\\mathrm{M}_2]$ $d(u, v) = d(v, u)$.\n3. $[\\mathrm{M}_3]$ $d(u, v) \\le d(u, w) + d(w, v)$.",
+    "hints": "Apply each of the three norm axioms—positive definiteness, absolute homogeneity with scalar $-1$, and the triangle inequality after writing $u - v = (u - w) + (w - v)$.",
+    "solution": "Let $u, v, w \\in V$.\n\n1. **Positive definiteness ($[\\mathrm{M}_1]$):** By positive definiteness of the norm, $d(u, v) = \\|u - v\\| \\ge 0$. Moreover,\n\n$$d(u, v) = 0 \\iff \\|u - v\\| = 0 \\iff u - v = 0 \\iff u = v.$$\n\n2. **Symmetry ($[\\mathrm{M}_2]$):** Using absolute homogeneity of the norm with scalar $-1$,\n\n$$d(u, v) = \\|u - v\\| = \\|(-1)(v - u)\\| = |-1|\\,\\|v - u\\| = \\|v - u\\| = d(v, u).$$\n\n3. **Triangle inequality ($[\\mathrm{M}_3]$):** Writing $u - v = (u - w) + (w - v)$ and applying the triangle inequality of the norm,\n\n$$d(u, v) = \\|u - v\\| = \\|(u - w) + (w - v)\\| \\le \\|u - w\\| + \\|w - v\\| = d(u, w) + d(w, v).$$\n\nThus $(V, d)$ is a metric space.",
+    "quiz_prompt": "Which norm axiom justifies the symmetry property $d(u, v) = d(v, u)$ for the induced metric $d(u, v) = \\|u - v\\|$?",
+    "quiz_options": [
+      "Positive definiteness of the norm",
+      "The triangle inequality of the norm",
+      "Absolute homogeneity of the norm applied to the scalar $-1$",
+      "The parallelogram law"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
   }
 ]

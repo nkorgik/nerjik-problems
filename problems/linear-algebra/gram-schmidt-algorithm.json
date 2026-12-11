@@ -1,0 +1,44 @@
+[
+  {
+    "key": "la-ips-gs-triangular-orthonormal-basis",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "gram-schmidt-algorithm",
+    "title": "Gram–Schmidt Orthonormalization and Triangular Change of Basis",
+    "difficulty": "Intermediate",
+    "source": "",
+    "statement": "Let $\\{v_1, v_2, \\dots, v_n\\}$ be any basis of an inner product space $V$. Prove that there exists an orthonormal basis $\\{u_1, u_2, \\dots, u_n\\}$ of $V$ such that the change-of-basis matrix from $\\{v_i\\}$ to $\\{u_i\\}$ is triangular; that is, for each $k = 1, \\dots, n$,\n\n$$u_k = a_{k1} v_1 + a_{k2} v_2 + \\cdots + a_{kk} v_k$$\n\nfor some scalars $a_{k1}, \\dots, a_{kk}$ (with $a_{kk} \\ne 0$).",
+    "hints": "Construct an orthogonal basis $\\{w_1, \\dots, w_n\\}$ inductively using the Gram–Schmidt process, checking at each step that $w_k \\ne 0$ and $\\operatorname{span}\\{w_1, \\dots, w_k\\} = \\operatorname{span}\\{v_1, \\dots, v_k\\}$, then normalize $u_k = w_k / \\|w_k\\|$.",
+    "solution": "We construct an orthogonal sequence $w_1, w_2, \\dots, w_n$ recursively via the Gram–Schmidt process, maintaining the inductive invariant that for each $k \\in \\{1, \\dots, n\\}$:\n\n1. $\\{w_1, \\dots, w_k\\}$ is an orthogonal set of nonzero vectors, and\n2. $\\operatorname{span}\\{w_1, \\dots, w_k\\} = \\operatorname{span}\\{v_1, \\dots, v_k\\}$.\n\n### Base case ($k = 1$)\n\nSet $w_1 = v_1$. Since $\\{v_1, \\dots, v_n\\}$ is a basis, $v_1 \\ne 0$, and clearly $\\operatorname{span}\\{w_1\\} = \\operatorname{span}\\{v_1\\}$.\n\n### Inductive step\n\nAssume $w_1, \\dots, w_{k-1}$ satisfy (1) and (2) for some $k \\le n$. Define\n\n$$w_k = v_k - \\sum_{j=1}^{k-1} \\frac{\\langle v_k, w_j \\rangle}{\\langle w_j, w_j \\rangle} w_j.$$\n\n- **Nonzero:** If $w_k = 0$, then $v_k \\in \\operatorname{span}\\{w_1, \\dots, w_{k-1}\\} = \\operatorname{span}\\{v_1, \\dots, v_{k-1}\\}$, contradicting the linear independence of $\\{v_1, \\dots, v_n\\}$. Hence $w_k \\ne 0$.\n- **Orthogonality:** For every $i \\in \\{1, \\dots, k-1\\}$,\n\n$$\\langle w_k, w_i \\rangle = \\langle v_k, w_i \\rangle - \\sum_{j=1}^{k-1} \\frac{\\langle v_k, w_j \\rangle}{\\langle w_j, w_j \\rangle}\\langle w_j, w_i \\rangle = \\langle v_k, w_i \\rangle - \\langle v_k, w_i \\rangle = 0.$$\n\nThus $\\{w_1, \\dots, w_k\\}$ is an orthogonal set of nonzero vectors.\n- **Triangular span:** Since each $w_j$ ($j < k$) lies in $\\operatorname{span}\\{v_1, \\dots, v_{k-1}\\}$, the definition of $w_k$ expresses $w_k$ as $v_k$ plus a linear combination of $v_1, \\dots, v_{k-1}$. Conversely, $v_k = w_k + \\sum_{j=1}^{k-1} c_j w_j \\in \\operatorname{span}\\{w_1, \\dots, w_k\\}$. Hence $\\operatorname{span}\\{w_1, \\dots, w_k\\} = \\operatorname{span}\\{v_1, \\dots, v_k\\}$.\n\n### Normalization\n\nFor each $k = 1, \\dots, n$, set $u_k = \\frac{1}{\\|w_k\\|} w_k$. Then $\\{u_1, \\dots, u_n\\}$ is an orthonormal set of $n$ vectors in the $n$-dimensional space $V$, hence an orthonormal basis of $V$. Moreover, since $w_k = v_k + \\sum_{j=1}^{k-1} b_{kj} v_j$, dividing by $\\|w_k\\| > 0$ gives\n\n$$u_k = a_{k1} v_1 + a_{k2} v_2 + \\cdots + a_{kk} v_k$$\n\nwith $a_{kk} = 1/\\|w_k\\| > 0$, so the change-of-basis matrix from $\\{v_i\\}$ to $\\{u_i\\}$ is triangular.",
+    "quiz_prompt": "In the Gram–Schmidt step $w_k = v_k - \\sum_{j=1}^{k-1} \\frac{\\langle v_k, w_j \\rangle}{\\langle w_j, w_j \\rangle} w_j$, why is $w_k$ guaranteed to be nonzero?",
+    "quiz_options": [
+      "Because $\\langle v_k, w_j \\rangle = 0$ for all $j < k$",
+      "Because $w_k = 0$ would imply $v_k \\in \\operatorname{span}\\{w_1, \\dots, w_{k-1}\\} = \\operatorname{span}\\{v_1, \\dots, v_{k-1}\\}$, contradicting linear independence of $\\{v_1, \\dots, v_n\\}$",
+      "Because $\\|v_k\\| = 1$ for every basis vector",
+      "Because $\\sum_{j=1}^{k-1} \\frac{\\langle v_k, w_j \\rangle}{\\langle w_j, w_j \\rangle} w_j$ is always the zero vector"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "la-ips-gs-extend-orthogonal-basis",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "gram-schmidt-algorithm",
+    "title": "Extending an Orthogonal Basis of a Subspace",
+    "difficulty": "Intermediate",
+    "source": "",
+    "statement": "Let $V$ be a finite-dimensional inner product space of dimension $n$, and suppose $S = \\{w_1, w_2, \\dots, w_r\\}$ is an orthogonal basis for a subspace $W$ of $V$. Prove that $S$ can be extended to an orthogonal basis for $V$; that is, there exist vectors $w_{r+1}, \\dots, w_n \\in V$ such that $\\{w_1, w_2, \\dots, w_n\\}$ is an orthogonal basis for $V$.",
+    "hints": "Either extend $S$ to an ordinary basis $\\{w_1, \\dots, w_r, v_{r+1}, \\dots, v_n\\}$ of $V$ and run Gram–Schmidt (observing that the first $r$ vectors are unchanged), or take any orthogonal basis of $W^\\perp$ and combine it with $S$ using $V = W \\oplus W^\\perp$.",
+    "solution": "We give a direct proof using basis extension and the Gram–Schmidt process (and note an equivalent proof via $W^\\perp$).\n\n### Method 1: Basis extension + Gram–Schmidt\n\nSince $S = \\{w_1, \\dots, w_r\\}$ is a basis for $W$, it is linearly independent in $V$. By the basis extension theorem for finite-dimensional vector spaces, there exist vectors $v_{r+1}, \\dots, v_n \\in V$ such that\n\n$$\\{w_1, \\dots, w_r, v_{r+1}, \\dots, v_n\\}$$\n\nis a basis for $V$. Apply the orthogonalization step of the Gram–Schmidt algorithm to this ordered basis:\n\n- Because $w_1, \\dots, w_r$ are already mutually orthogonal and nonzero, for every $k \\in \\{1, \\dots, r\\}$ and $j < k$ we have $\\langle w_k, w_j \\rangle = 0$, so the first $r$ vectors remain unchanged: $w_1, \\dots, w_r$.\n- For $k = r + 1, \\dots, n$, recursively define\n\n$$w_k = v_k - \\sum_{j=1}^{k-1} \\frac{\\langle v_k, w_j \\rangle}{\\langle w_j, w_j \\rangle} w_j.$$\n\nBy the correctness of Gram–Schmidt on a linearly independent set, each $w_k$ is nonzero and orthogonal to $w_1, \\dots, w_{k-1}$. Thus $\\{w_1, \\dots, w_r, w_{r+1}, \\dots, w_n\\}$ is an orthogonal set of $n$ nonzero vectors in the $n$-dimensional space $V$, hence an orthogonal basis for $V$ extending $S$.\n\n### Method 2: Via $V = W \\oplus W^\\perp$\n\nAlternatively, since $V = W \\oplus W^\\perp$, we have $\\dim(W^\\perp) = n - r$. Applying Gram–Schmidt to any basis of $W^\\perp$ produces an orthogonal basis $\\{w_{r+1}, \\dots, w_n\\}$ of $W^\\perp$. Every $w_j$ ($j > r$) is orthogonal to every $w_i$ ($i \\le r$), so $\\{w_1, \\dots, w_r, w_{r+1}, \\dots, w_n\\}$ is an orthogonal basis of $V$.",
+    "quiz_prompt": "If we extend an orthogonal basis $\\{w_1, \\dots, w_r\\}$ of $W$ to a basis $\\{w_1, \\dots, w_r, v_{r+1}, \\dots, v_n\\}$ of $V$ and run Gram–Schmidt without normalization, what happens to the first $r$ vectors?",
+    "quiz_options": [
+      "They are replaced by their projections onto $v_{r+1}, \\dots, v_n$",
+      "They remain completely unchanged because $\\langle w_k, w_j \\rangle = 0$ for all $1 \\le j < k \\le r$",
+      "Only $w_1$ remains unchanged; $w_2, \\dots, w_r$ are modified",
+      "They are scaled by $\\|w_k\\|$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  }
+]
