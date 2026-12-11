@@ -112,9 +112,9 @@
     "title": "Passing Between Moduli",
     "difficulty": "Easy",
     "source": "",
-    "statement": "Let $a, b$ be integers. In each part, prove the implications that hold and give an explicit counterexample for those that fail.\n\n- **(a)** If $a \\equiv b \\pmod{18}$, must $a \\equiv b \\pmod{6}$? Does the converse hold?\n- **(b)** If $a \\equiv b \\pmod{4}$, must $a \\equiv b \\pmod{12}$? Does the converse hold?\n- **(c)** If $a \\equiv b \\pmod{6}$ and $a \\equiv b \\pmod{10}$, must $a \\equiv b \\pmod{60}$? Must $a \\equiv b \\pmod{30}$?\n- **(d)** Let $m, n \\ge 2$. Prove that \"$a \\equiv b \\pmod{n} \\implies a \\equiv b \\pmod{m}$ for all $a, b \\in \\mathbb{Z}$\" holds if and only if $m \\mid n$.",
+    "statement": "Let $a, b$ be integers. In each part, prove the implications that hold and give an explicit counterexample for those that fail.\n\n- **(a)** If $a \\equiv b \\pmod{18}$, must $a \\equiv b \\pmod{6}$? Does the converse hold?\n- **(b)** If $a \\equiv b \\pmod{4}$, must $a \\equiv b \\pmod{12}$? Does the converse hold?\n- **(c)** If $a \\equiv b \\pmod{6}$ and $a \\equiv b \\pmod{10}$, must $a \\equiv b \\pmod{60}$? Must $a \\equiv b \\pmod{30}$?\n- **(d)** If $a \\equiv b \\pmod{35}$, must $a \\equiv b \\pmod{7}$? Does the converse hold?",
     "hints": "Use $a \\equiv b \\pmod{n} \\iff n \\mid a - b$ and transitivity of divisibility. For counterexamples, try $b = 0$ and $a$ equal to the smaller modulus. For (c), recall that if $6 \\mid x$ and $10 \\mid x$ then $\\operatorname{lcm}(6, 10) \\mid x$.",
-    "solution": "Throughout, $a \\equiv b \\pmod{n} \\iff n \\mid a - b$.\n\n### (a)\n**Yes.** If $18 \\mid a - b$, then since $6 \\mid 18$, also $6 \\mid a - b$. So $a \\equiv b \\pmod{18} \\implies a \\equiv b \\pmod{6}$.\n\n**The converse fails:** take $a = 6$, $b = 0$. Then $6 \\mid 6$ but $18 \\nmid 6$.\n\n### (b)\n**No.** Take $a = 4$, $b = 0$: then $4 \\equiv 0 \\pmod{4}$ but $12 \\nmid 4$.\n\n**The converse holds:** if $12 \\mid a - b$, then since $4 \\mid 12$, $4 \\mid a - b$.\n\n### (c)\nSuppose $6 \\mid a - b$ and $10 \\mid a - b$. Then $a - b$ is a common multiple of $6$ and $10$, hence a multiple of $\\operatorname{lcm}(6, 10) = 30$. So **$a \\equiv b \\pmod{30}$ must hold.**\n\nHowever **$a \\equiv b \\pmod{60}$ need not hold:** take $a = 30$, $b = 0$. Then $6 \\mid 30$ and $10 \\mid 30$, but $60 \\nmid 30$.\n\n### (d)\n($\\Leftarrow$) Suppose $m \\mid n$. If $n \\mid a - b$, then by transitivity of divisibility $m \\mid a - b$, i.e. $a \\equiv b \\pmod{m}$.\n\n($\\Rightarrow$) Suppose the implication holds for all $a, b$. Take $a = n$, $b = 0$. Then $n \\mid n - 0$, so $n \\equiv 0 \\pmod{n}$, and hence $n \\equiv 0 \\pmod{m}$, i.e. $m \\mid n$.\n\nThis explains (a) and (b): $6 \\mid 18$ but $18 \\nmid 6$, and $4 \\mid 12$ but $12 \\nmid 4$.",
+    "solution": "Throughout, $a \\equiv b \\pmod{n} \\iff n \\mid a - b$.\n\n### (a)\n**Yes.** If $18 \\mid a - b$, then since $6 \\mid 18$, also $6 \\mid a - b$. So $a \\equiv b \\pmod{18} \\implies a \\equiv b \\pmod{6}$.\n\n**The converse fails:** take $a = 6$, $b = 0$. Then $6 \\mid 6$ but $18 \\nmid 6$.\n\n### (b)\n**No.** Take $a = 4$, $b = 0$: then $4 \\equiv 0 \\pmod{4}$ but $12 \\nmid 4$.\n\n**The converse holds:** if $12 \\mid a - b$, then since $4 \\mid 12$, $4 \\mid a - b$.\n\n### (c)\nSuppose $6 \\mid a - b$ and $10 \\mid a - b$. Then $a - b$ is a common multiple of $6$ and $10$, hence a multiple of $\\operatorname{lcm}(6, 10) = 30$. So **$a \\equiv b \\pmod{30}$ must hold.**\n\nHowever **$a \\equiv b \\pmod{60}$ need not hold:** take $a = 30$, $b = 0$. Then $6 \\mid 30$ and $10 \\mid 30$, but $60 \\nmid 30$.\n\n### (d)\n**Yes.** If $35 \\mid a - b$, then since $7 \\mid 35$, also $7 \\mid a - b$. So $a \\equiv b \\pmod{35} \\implies a \\equiv b \\pmod{7}$.\n\n**The converse fails:** take $a = 7$, $b = 0$. Then $7 \\mid 7$ but $35 \\nmid 7$.",
     "quiz_prompt": "If $a \\equiv b \\pmod{45}$ for some integers $a, b$, which of the following congruences is guaranteed?",
     "quiz_options": [
       "$a \\equiv b \\pmod{90}$",
@@ -123,6 +123,27 @@
       "$a \\equiv b \\pmod{4}$"
     ],
     "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-modulus-implication-iff-divides",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Congruences & Divisibility",
+    "title": "When Congruence Modulo n Implies Congruence Modulo m",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $m, n \\ge 2$ be integers. Prove that\n\n$$a \\equiv b \\pmod{n} \\implies a \\equiv b \\pmod{m} \\qquad \\text{for all } a, b \\in \\mathbb{Z}$$\n\nholds if and only if $m \\mid n$.",
+    "hints": "For one direction, use transitivity of divisibility. For the other, apply the hypothesis to a cleverly chosen pair $a, b$ that is certainly congruent modulo $n$, such as $a = n$, $b = 0$.",
+    "solution": "Recall $a \\equiv b \\pmod{k} \\iff k \\mid a - b$.\n\n### ($\\Leftarrow$)\nSuppose $m \\mid n$, and let $a, b \\in \\mathbb{Z}$ with $a \\equiv b \\pmod{n}$, i.e. $n \\mid a - b$. Since $m \\mid n$ and $n \\mid a - b$, transitivity of divisibility gives $m \\mid a - b$, i.e. $a \\equiv b \\pmod{m}$.\n\n### ($\\Rightarrow$)\nSuppose the implication holds for all $a, b \\in \\mathbb{Z}$. Take $a = n$ and $b = 0$. Since $n \\mid n - 0$, we have $n \\equiv 0 \\pmod{n}$, so by hypothesis $n \\equiv 0 \\pmod{m}$, i.e. $m \\mid n$.\n\nHence the implication holds for all integers $a, b$ exactly when $m \\mid n$.",
+    "quiz_prompt": "In the ($\\Rightarrow$) direction, which choice of $a, b$ immediately yields $m \\mid n$?",
+    "quiz_options": [
+      "$a = m$, $b = 0$",
+      "$a = n$, $b = 0$",
+      "$a = 1$, $b = 0$",
+      "$a = mn$, $b = 0$"
+    ],
+    "quiz_correct_index": 1,
     "archived": false
   }
 ]
