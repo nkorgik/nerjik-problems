@@ -47,5 +47,9 @@ Each `.json` file may contain a JSON array of problem objects (or `{ "problems":
 ```bash
 make validate-problems   # dry-run validate all JSON files
 make sync-problems       # upsert into DB (never deletes missing files)
-cd backend && uv run python -m app.sync_problems --prune  # explicit prune
+cd backend && uv run --no-sync python -m app.sync_problems --prune  # explicit prune
 ```
+
+## License
+
+All problems in `nerjik-problems` (`https://github.com/nkorgik/nerjik-problems`) are licensed under **[CC BY-NC-SA 4.0](../LICENSE)** (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
