@@ -6,6 +6,7 @@
     "subtopic": "projections",
     "title": "Orthogonality of the Projection Residual",
     "difficulty": "Easy",
+    "problem_type": "Proof",
     "source": "",
     "statement": "Suppose $w_1, w_2, \\dots, w_r$ form an orthogonal set of nonzero vectors in an inner product space $V$, and let $v \\in V$ be any vector. Define\n\n$$v' = v - (c_1 w_1 + c_2 w_2 + \\cdots + c_r w_r), \\qquad \\text{where } c_i = \\frac{\\langle v, w_i \\rangle}{\\langle w_i, w_i \\rangle} \\text{ for } i = 1, \\dots, r.$$\n\nProve that $v'$ is orthogonal to $w_1, w_2, \\dots, w_r$ (and hence orthogonal to $\\operatorname{span}\\{w_1, \\dots, w_r\\}$).",
     "hints": "Compute $\\langle v', w_j \\rangle$ directly using linearity in the first argument and the orthogonality relations $\\langle w_i, w_j \\rangle = 0$ for $i \\ne j$.",

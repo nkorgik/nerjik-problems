@@ -17,6 +17,7 @@ Each `.json` file may contain a JSON array of problem objects (or `{ "problems":
     "subtopic": "inner-products",
     "title": "Cauchy–Schwarz Equality Case",
     "difficulty": "Easy",
+    "problem_type": "Proof",
     "source": "Axler, Linear Algebra Done Right, Ch. 6",
     "statement": "Let $V$ be an inner product space over $\\mathbb{R}$ or $\\mathbb{C}$...",
     "hints": "Expand $\\|u - \\lambda v\\|^2 \\ge 0$ for an appropriate scalar $\\lambda$.",
@@ -40,6 +41,7 @@ Each `.json` file may contain a JSON array of problem objects (or `{ "problems":
 - `topic` *(optional)*: Topic slug or title inside that area (e.g. `inner-product-spaces`; auto-created if new).
 - `subtopic` *(optional, requires `topic`)*: Fine-grained subtopic slug or title under `topic` (e.g. `gram-schmidt-algorithm`, `projections`; auto-created if new).
 - `difficulty`: `Easy` | `Intermediate` | `Advanced` | `Epic`.
+- `problem_type` *(optional, default `Proof`)*: `Proof` (theorem, lemma, corollary, or proof-based) | `Calculation` (explicit computation, evaluation, or concrete problem-solving).
 - `archived` *(optional, default `false`)*: Set to `true` to hide a problem from public lists and daily rotation while preserving past user solve history.
 
 ## Commands

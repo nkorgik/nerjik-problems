@@ -6,6 +6,7 @@
     "subtopic": "units-and-modular-inverses",
     "title": "Product of Units Modulo m",
     "difficulty": "Easy",
+    "problem_type": "Proof",
     "source": "",
     "statement": "Let $m \\ge 1$ be an integer, and suppose $a$ and $b$ are units modulo $m$ with multiplicative inverses $u$ and $v$ respectively, meaning\n\n$$au \\equiv 1 \\pmod{m} \\qquad \\text{and} \\qquad bv \\equiv 1 \\pmod{m}.$$\n\nProve that $ab$ is also a unit modulo $m$, and that its unique inverse modulo $m$ is $uv$; that is,\n\n$$(ab)(uv) \\equiv 1 \\pmod{m},$$\n\nand any integer $w$ satisfying $(ab)w \\equiv 1 \\pmod{m}$ must satisfy $w \\equiv uv \\pmod{m}$.",
     "hints": "For existence, rearrange $(ab)(uv)$ using commutativity and associativity of multiplication modulo $m$. For uniqueness, assume $(ab)w \\equiv 1 \\pmod{m}$ and multiply both sides by $uv$.",

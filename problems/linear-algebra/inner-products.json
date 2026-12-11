@@ -6,6 +6,7 @@
     "subtopic": "inner-products",
     "title": "Cauchy–Schwarz Inequality in Real Inner Product Spaces",
     "difficulty": "Easy",
+    "problem_type": "Proof",
     "source": "",
     "statement": "Let $V$ be a real inner product space, and let $u, v \\in V$. Prove the Cauchy–Schwarz inequality:\n\n$$\\langle u, v \\rangle^2 \\le \\langle u, u \\rangle \\langle v, v \\rangle,$$\n\nor equivalently,\n\n$$|\\langle u, v \\rangle| \\le \\|u\\|\\,\\|v\\|.$$",
     "hints": "Consider the nonnegative quantity $\\|tu + v\\|^2 = \\langle tu + v, tu + v \\rangle \\ge 0$ for every $t \\in \\mathbb{R}$. Expand it as a quadratic polynomial in $t$ and analyze its discriminant (handling the case $u = 0$ separately).",
