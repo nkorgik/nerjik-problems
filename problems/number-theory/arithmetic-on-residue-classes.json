@@ -174,5 +174,71 @@
     ],
     "quiz_correct_index": 3,
     "archived": false
+  },
+  {
+    "key": "ma-crc-clock-labelled-one-to-twelve",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Modular Counters & Clocks",
+    "title": "A Clock Labelled 1 to 12",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "An ordinary $12$-hour clock face is labelled $1, 2, \\dots, 12$; there is no label $0$. In each part, give the label the hour hand points to.\n\n- **(a)** It is $7$ o'clock. What does the clock show $77$ hours later?\n- **(b)** It is $5$ o'clock. What did the clock show $250$ hours earlier?",
+    "hints": "The labels $1, \\dots, 12$ are not the residues $0, \\dots, 11$. Shift the label down by $1$ to get a position in $\\{0, \\dots, 11\\}$, do the arithmetic modulo $12$, and then shift back up by $1$. Equivalently, compute modulo $12$ as usual, but read the residue $0$ as the label $12$.",
+    "solution": "Let label $L \\in \\{1, \\dots, 12\\}$ correspond to the position $L - 1 \\in \\{0, \\dots, 11\\}$. Moving $t$ hours (with $t < 0$ for the past) sends position $L - 1$ to $(L - 1 + t) \\bmod 12$, so the new label is\n\n$$L' = \\big((L - 1 + t) \\bmod 12\\big) + 1.$$\n\n### (a)\n$L = 7$, $t = 77$: $(6 + 77) \\bmod 12 = 83 \\bmod 12 = 11$, so $L' = \\boxed{12}$.\n\nThe tempting shortcut $(7 + 77) \\bmod 12 = 84 \\bmod 12 = 0$ gives the residue of the right class, but $0$ is not on the dial: the class $[0]$ is shown as $12$.\n\n### (b)\n$L = 5$, $t = -250$: $(4 - 250) \\bmod 12 = -246 \\bmod 12 = 6$ (since $-246 + 21 \\cdot 12 = 6$), so $L' = \\boxed{7}$.",
+    "quiz_prompt": "Which labels does the clock show in (a) and (b)?",
+    "quiz_options": [
+      "(a) $0$ (b) $7$",
+      "(a) $12$ (b) $7$",
+      "(a) $11$ (b) $6$",
+      "(a) $12$ (b) $6$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-day-number-to-weekday",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Modular Counters & Clocks",
+    "title": "Which Weekday Is Day N?",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "The days of a year are numbered starting from day $1$. In each part, find the weekday of the given day.\n\n- **(a)** Day $1$ is a Wednesday. Which weekday is day $256$?\n- **(b)** Day $1$ is a Monday. Which weekday is day $365$?",
+    "hints": "Day $N$ is not $N$ days after day $1$. How many days after day $1$ is it?",
+    "solution": "Day $N$ comes $N - 1$ days after day $1$, and weekdays repeat with period $7$. So the weekday of day $N$ is the weekday of day $1$ moved forward by $(N - 1) \\bmod 7$ days.\n\n### (a)\n$255 = 36 \\cdot 7 + 3$, so day $256$ is $3$ weekdays after Wednesday: $\\boxed{\\text{Saturday}}$.\n\n### (b)\n$364 = 52 \\cdot 7$, so day $365$ falls on the same weekday as day $1$: $\\boxed{\\text{Monday}}$.\n\nUsing $N$ instead of $N - 1$ shifts every answer by one day (Sunday and Tuesday). This is the same off-by-one error as counting fence posts instead of the gaps between them.",
+    "quiz_prompt": "Which weekdays are day $256$ in (a) and day $365$ in (b)?",
+    "quiz_options": [
+      "(a) Sunday (b) Tuesday",
+      "(a) Saturday (b) Tuesday",
+      "(a) Saturday (b) Monday",
+      "(a) Friday (b) Sunday"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-one-indexed-ring-buffer",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Modular Counters & Clocks",
+    "title": "A 1-Indexed Ring Buffer",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "A ring buffer with $n$ slots has its slots numbered $1, 2, \\dots, n$. Each write goes into the current slot and then advances to the next one, with slot $n$ followed by slot $1$. In each part, find the slot that receives the given write.\n\n- **(a)** $n = 10$. The first write goes into slot $1$. Which slot receives the $1000$th write?\n- **(b)** $n = 7$. The first write goes into slot $3$. Which slot receives the $50$th write?",
+    "hints": "Two shifts are involved: the $k$th write happens $k - 1$ steps after the first, and slot labels start at $1$ rather than $0$. Convert to $0$-based positions, reduce modulo $n$, and convert back.",
+    "solution": "If the first write goes into slot $s$, then the $k$th write is $k - 1$ steps later. In $0$-based positions this is $(s - 1) + (k - 1)$, so the slot is\n\n$$\\big((s - 1) + (k - 1)\\big) \\bmod n + 1.$$\n\n### (a)\n$s = 1$, $k = 1000$, $n = 10$: $(0 + 999) \\bmod 10 = 9$, so the slot is $\\boxed{10}$.\n\nThe naive guess $1000 \\bmod 10 = 0$ names a slot that does not exist.\n\n### (b)\n$s = 3$, $k = 50$, $n = 7$: $(2 + 49) \\bmod 7 = 51 \\bmod 7 = 2$, so the slot is $\\boxed{3}$.\n\nAs a check, $49 = 7 \\cdot 7$ steps is a whole number of laps, so the $50$th write lands back in the starting slot.",
+    "quiz_prompt": "Which slots receive the given writes in (a) and (b)?",
+    "quiz_options": [
+      "(a) $0$ (b) $4$",
+      "(a) $10$ (b) $4$",
+      "(a) $1$ (b) $3$",
+      "(a) $10$ (b) $3$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
   }
 ]
