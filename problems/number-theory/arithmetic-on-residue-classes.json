@@ -1,0 +1,178 @@
+[
+  {
+    "key": "ma-crc-congruence-respects-operations",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Arithmetic on Residue Classes",
+    "title": "Congruence Respects Addition and Multiplication",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Fix an integer $n \\ge 2$ and let $a, a', b, b' \\in \\mathbb{Z}$ with $a \\equiv a' \\pmod{n}$ and $b \\equiv b' \\pmod{n}$. Prove the following:\n\n1. $a + b \\equiv a' + b' \\pmod{n}$.\n2. $ab \\equiv a'b' \\pmod{n}$.\n3. For every polynomial $f(x)$ with integer coefficients, $f(a) \\equiv f(a') \\pmod{n}$.\n\nConclude that the operations $[a] + [b] = [a + b]$ and $[a][b] = [ab]$ on $\\mathbb{Z}/n\\mathbb{Z}$ are well defined, i.e. independent of the chosen representatives.",
+    "hints": "For (1), subtract the two sums. For (2), the difference $ab - a'b'$ can be rewritten by adding and subtracting a mixed term such as $a'b$. For (3), first handle powers $x^k$ by induction on $k$, then combine terms using (1) and (2).",
+    "solution": "Write $a - a' = kn$ and $b - b' = \\ell n$ with $k, \\ell \\in \\mathbb{Z}$.\n\n### 1. Sums\n\n$$(a + b) - (a' + b') = (a - a') + (b - b') = (k + \\ell)n,$$\n\nso $n \\mid (a + b) - (a' + b')$, i.e. $a + b \\equiv a' + b' \\pmod{n}$.\n\n### 2. Products\n\nAdd and subtract $a'b$:\n\n$$ab - a'b' = (a - a')b + a'(b - b') = knb + a'\\ell n = (kb + a'\\ell)n.$$\n\nBoth summands are multiples of $n$, so $ab \\equiv a'b' \\pmod{n}$.\n\n### 3. Polynomials\n\nFirst, $a^k \\equiv (a')^k \\pmod{n}$ for all $k \\ge 0$, by induction: the case $k = 0$ is $1 \\equiv 1$, and if $a^k \\equiv (a')^k$, then applying part 2 to $a^k \\equiv (a')^k$ and $a \\equiv a'$ gives $a^{k+1} \\equiv (a')^{k+1}$.\n\nNow let $f(x) = c_d x^d + \\dots + c_1 x + c_0$ with $c_i \\in \\mathbb{Z}$. Since $c_i \\equiv c_i$, part 2 gives $c_i a^i \\equiv c_i (a')^i \\pmod{n}$ for each $i$, and repeated use of part 1 adds these congruences term by term:\n\n$$f(a) = \\sum_{i=0}^{d} c_i a^i \\equiv \\sum_{i=0}^{d} c_i (a')^i = f(a') \\pmod{n}.$$\n\n### Well-definedness\n\nIf $[a] = [a']$ and $[b] = [b']$, then $a \\equiv a'$ and $b \\equiv b' \\pmod{n}$, so by parts 1 and 2, $[a + b] = [a' + b']$ and $[ab] = [a'b']$. Hence the class of the sum and of the product depends only on the classes $[a]$ and $[b]$, not on the representatives.\n\n*Illustration:* modulo $11$, $98 \\equiv -1$, so by part 3 with $f(x) = x^3 + x$ we get $98^3 + 98 \\equiv (-1)^3 + (-1) = -2 \\equiv 9 \\pmod{11}$.",
+    "quiz_prompt": "In the proof that $ab \\equiv a'b' \\pmod{n}$, what is the key step?",
+    "quiz_options": [
+      "Divide both sides of $a \\equiv a'$ by $b$",
+      "Write $ab - a'b' = (a - a')b + a'(b - b')$, a sum of two multiples of $n$",
+      "Use that $n$ is prime, so $n \\mid ab$ implies $n \\mid a$ or $n \\mid b$",
+      "Note that $ab - a'b' = (a - a')(b - b')$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-last-two-digits",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Arithmetic on Residue Classes",
+    "title": "Last Two Digits via Negative Representatives",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the last two decimal digits of each number.\n\n- **(a)** $99^5 + 3$.\n- **(b)** $97^3 + 97$.",
+    "hints": "The last two digits of $N$ are its least nonnegative residue modulo $100$. Replace the base by a small negative representative modulo $100$.",
+    "solution": "The last two digits of $N$ are given by $N \\bmod 100$.\n\n### (a)\nModulo $100$, $99 \\equiv -1$, so\n\n$$99^5 + 3 \\equiv (-1)^5 + 3 = -1 + 3 = 2 \\pmod{100}.$$\n\nWritten as two digits, the answer is $\\boxed{02}$.\n\n### (b)\nModulo $100$, $97 \\equiv -3$, so\n\n$$97^3 + 97 \\equiv (-3)^3 + (-3) = -27 - 3 = -30 \\equiv 70 \\pmod{100}.$$\n\nThe last two digits are $\\boxed{70}$. (Check: $97^3 = 912673$, and $912673 + 97 = 912770$.)",
+    "quiz_prompt": "What are the last two digits in (a) and (b)?",
+    "quiz_options": [
+      "(a) $04$ (b) $70$",
+      "(a) $02$ (b) $30$",
+      "(a) $02$ (b) $70$",
+      "(a) $98$ (b) $70$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-polynomial-value-mod-13",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Arithmetic on Residue Classes",
+    "title": "Evaluating a Polynomial Modulo 13",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Evaluate $x^2 - 3x + 1$ modulo $13$, giving the least nonnegative residue, for:\n\n- **(a)** $x = 1000$.\n- **(b)** $x = 2026$.",
+    "hints": "Reduce $x$ modulo $13$ first, preferably to a representative of small absolute value, and substitute it into the polynomial.",
+    "solution": "By the substitution rule, $f(x) \\equiv f(x') \\pmod{13}$ whenever $x \\equiv x' \\pmod{13}$, so we may replace $x$ by any convenient representative.\n\n### (a)\n$1000 = 77 \\cdot 13 - 1$, so $1000 \\equiv -1 \\pmod{13}$ and\n\n$$1000^2 - 3 \\cdot 1000 + 1 \\equiv (-1)^2 - 3(-1) + 1 = 1 + 3 + 1 = \\boxed{5} \\pmod{13}.$$\n\n### (b)\n$2026 = 156 \\cdot 13 - 2$, so $2026 \\equiv -2 \\pmod{13}$ and\n\n$$2026^2 - 3 \\cdot 2026 + 1 \\equiv (-2)^2 - 3(-2) + 1 = 4 + 6 + 1 = \\boxed{11} \\pmod{13}.$$",
+    "quiz_prompt": "What is $x^2 - 3x + 1 \\bmod 13$ in (a) and (b)?",
+    "quiz_options": [
+      "(a) $5$ (b) $11$",
+      "(a) $12$ (b) $11$",
+      "(a) $5$ (b) $2$",
+      "(a) $3$ (b) $9$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-circular-buffer-slot",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Modular Counters & Clocks",
+    "title": "Final Slot in a Circular Buffer",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "A circular buffer has $32$ slots, numbered $0, 1, \\dots, 31$. Starting at slot $27$, the write pointer advances $11$ positions on each of $19$ writes, wrapping around past slot $31$ back to slot $0$. Find the final slot.",
+    "hints": "Ignore the wrap-around during the computation: the final slot is the least nonnegative residue of the total displacement modulo $32$.",
+    "solution": "Each full circuit of $32$ slots returns the pointer to where it was, so only the total position modulo $32$ matters. The final index is\n\n$$27 + 19 \\cdot 11 = 27 + 209 = 236 = 7 \\cdot 32 + 12 \\equiv 12 \\pmod{32}.$$\n\nThe pointer ends at slot $\\boxed{12}$.\n\n(Alternatively, $11 \\cdot 19 = 209 \\equiv 17$ and $27 + 17 = 44 \\equiv 12 \\pmod{32}$.)",
+    "quiz_prompt": "In which slot does the write pointer end?",
+    "quiz_options": [
+      "$4$",
+      "$12$",
+      "$20$",
+      "$236$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-digit-sum-mod-9",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Arithmetic on Residue Classes",
+    "title": "A Number and Its Digit Sum Agree Modulo 9",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $N \\ge 0$ be an integer with decimal expansion\n\n$$N = d_k 10^k + d_{k-1} 10^{k-1} + \\dots + d_1 10 + d_0, \\qquad 0 \\le d_i \\le 9.$$\n\nProve that $N \\equiv d_k + d_{k-1} + \\dots + d_0 \\pmod{9}$.",
+    "hints": "What is $10$ modulo $9$? View $N$ as the value of an integer polynomial at $x = 10$ and use the substitution rule.",
+    "solution": "Let $f(x) = d_k x^k + \\dots + d_1 x + d_0$, a polynomial with integer coefficients, so that $N = f(10)$.\n\nSince $10 - 1 = 9$, we have $10 \\equiv 1 \\pmod{9}$. Because congruence respects addition and multiplication, it respects evaluation of integer polynomials, so\n\n$$N = f(10) \\equiv f(1) = d_k + d_{k-1} + \\dots + d_0 \\pmod{9}.$$\n\nEquivalently, each power satisfies $10^i \\equiv 1^i = 1 \\pmod{9}$, and replacing every $10^i$ by $1$ in the decimal expansion leaves exactly the digit sum.\n\n*Illustration:* $123 = 13 \\cdot 9 + 6$ and $1 + 2 + 3 = 6$.",
+    "quiz_prompt": "Which fact is the key to the proof?",
+    "quiz_options": [
+      "$9$ is a perfect square",
+      "Each digit $d_i$ is less than $9$",
+      "$10 \\equiv 1 \\pmod{9}$, so every power $10^i \\equiv 1 \\pmod{9}$",
+      "$10 \\equiv -1 \\pmod{9}$, so the powers alternate in sign"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-residue-mod-9-by-digit-sum",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Arithmetic on Residue Classes",
+    "title": "Residues Modulo 9 via Digit Sums",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Using the fact that an integer is congruent to its decimal digit sum modulo $9$, find the least nonnegative residue modulo $9$ of:\n\n- **(a)** $58{,}724$.\n- **(b)** $3{,}141{,}592$.",
+    "hints": "Add the digits, then reduce. You may repeat the digit sum on the result if it is still larger than $9$.",
+    "solution": "### (a)\n$$5 + 8 + 7 + 2 + 4 = 26 \\equiv 2 + 6 = 8 \\pmod{9},$$\n\nso $58{,}724 \\equiv \\boxed{8} \\pmod{9}$. (Check: $58{,}724 = 6524 \\cdot 9 + 8$.)\n\n### (b)\n$$3 + 1 + 4 + 1 + 5 + 9 + 2 = 25 \\equiv 2 + 5 = 7 \\pmod{9},$$\n\nso $3{,}141{,}592 \\equiv \\boxed{7} \\pmod{9}$. (Check: $3{,}141{,}592 = 349{,}065 \\cdot 9 + 7$.)",
+    "quiz_prompt": "What are the residues modulo $9$ in (a) and (b)?",
+    "quiz_options": [
+      "(a) $26$ (b) $25$",
+      "(a) $8$ (b) $6$",
+      "(a) $7$ (b) $7$",
+      "(a) $8$ (b) $7$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-square-roots-of-one-mod-8",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Arithmetic on Residue Classes",
+    "title": "Square Roots of 1 Modulo 8",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find all residues $x \\in \\{0, 1, \\dots, 7\\}$ with $x^2 \\equiv 1 \\pmod{8}$.",
+    "hints": "There are only eight residues; square each one. Treat even and odd $x$ separately.",
+    "solution": "If $x$ is even, $x = 2y$ and $x^2 = 4y^2 \\equiv 0$ or $4 \\pmod{8}$, never $1$. Squaring the odd residues:\n\n$$1^2 = 1, \\quad 3^2 = 9 \\equiv 1, \\quad 5^2 = 25 \\equiv 1, \\quad 7^2 = 49 \\equiv 1 \\pmod{8}.$$\n\nSo the solutions are $\\boxed{x \\equiv 1, 3, 5, 7 \\pmod{8}}$.\n\n*Remark:* over $\\mathbb{Z}$, $x^2 = 1$ has only the two roots $\\pm 1$, but modulo $8$ the same output $1$ comes from four inputs. Squaring is not injective, so from $x^2 \\equiv 1$ one cannot recover $x$: taking a square root modulo $n$ loses information.",
+    "quiz_prompt": "Which residues $x$ modulo $8$ satisfy $x^2 \\equiv 1 \\pmod{8}$?",
+    "quiz_options": [
+      "Only $1$ and $7$",
+      "$1, 3, 5, 7$",
+      "Only $1$",
+      "$1, 3, 5, 7$ and $4$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-nonzero-class-squaring-to-zero",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Arithmetic on Residue Classes",
+    "title": "A Nonzero Class Whose Square Is Zero",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find a modulus $n \\ge 2$ and a class $[a] \\ne [0]$ in $\\mathbb{Z}/n\\mathbb{Z}$ with $[a]^2 = [0]$. Explain why this does not contradict $a^2 = 0 \\Rightarrow a = 0$ in $\\mathbb{Z}$.",
+    "hints": "You need $n \\mid a^2$ but $n \\nmid a$. Try a modulus that is the square of a small prime.",
+    "solution": "Take $\\boxed{n = 4,\\ a = 2}$. Then $[2] \\ne [0]$ since $4 \\nmid 2$, but\n\n$$[2]^2 = [4] = [0] \\quad \\text{in } \\mathbb{Z}/4\\mathbb{Z}.$$\n\nThe condition $[a]^2 = [0]$ means only $n \\mid a^2$, not $a^2 = 0$. A divisor of $a^2$ need not divide $a$: here $4 \\mid 2^2$ although $4 \\nmid 2$. The factors of $n$ can be split between the two copies of $a$.\n\nThe same idea works for other moduli: for example, modulo $9$ the class $[3]$ is nonzero but $[3]^2 = [9] = [0]$, and modulo $8$ the class $[4]$ satisfies $[4]^2 = [16] = [0]$.",
+    "quiz_prompt": "Which pair $(n, a)$ satisfies $[a] \\ne [0]$ and $[a]^2 = [0]$ in $\\mathbb{Z}/n\\mathbb{Z}$?",
+    "quiz_options": [
+      "$n = 6$, $a = 3$",
+      "$n = 10$, $a = 5$",
+      "$n = 8$, $a = 2$",
+      "$n = 4$, $a = 2$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
+  }
+]
