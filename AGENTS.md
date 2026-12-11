@@ -31,7 +31,14 @@ Good:
 
 A theorem from a source becomes a standalone proof problem. Parts of a proof problem must all be proofs. Do not add numerical exercises to it. Put worked numerical examples only in the solution, as illustrations.
 
-## 4. General conventions
+## 4. Quiz requirements
+
+Quizzes must directly verify that the user solved the problem itself—never ask a random or unrelated side question.
+
+- **Calculation problems:** `quiz_prompt` must ask for the **actual final answer(s)** of the problem (covering all subparts `(a)–(d)` when multi-part), with `quiz_options` giving the candidate answer tuples and `quiz_correct_index` pointing to the exact correct answer.
+- **Proof / theorem problems:** `quiz_prompt` must present a **missing-step (`[ ? ]`) check** from the proof itself, asking the user to supply the key step or justification that confirms they know how the proof arrives at the conclusion.
+
+## 5. General conventions
 
 - Leave `source` as `""` unless the user explicitly asks for a source.
 - Follow the JSON format and fields in `problems/README.md`, and use subtopic slugs or titles from the catalog where they exist.

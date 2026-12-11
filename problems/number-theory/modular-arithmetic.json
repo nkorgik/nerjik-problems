@@ -10,12 +10,12 @@
     "statement": "Let $m \\ge 1$ be an integer, and suppose $a$ and $b$ are units modulo $m$ with multiplicative inverses $u$ and $v$ respectively, meaning\n\n$$au \\equiv 1 \\pmod{m} \\qquad \\text{and} \\qquad bv \\equiv 1 \\pmod{m}.$$\n\nProve that $ab$ is also a unit modulo $m$, and that its unique inverse modulo $m$ is $uv$; that is,\n\n$$(ab)(uv) \\equiv 1 \\pmod{m},$$\n\nand any integer $w$ satisfying $(ab)w \\equiv 1 \\pmod{m}$ must satisfy $w \\equiv uv \\pmod{m}$.",
     "hints": "For existence, rearrange $(ab)(uv)$ using commutativity and associativity of multiplication modulo $m$. For uniqueness, assume $(ab)w \\equiv 1 \\pmod{m}$ and multiply both sides by $uv$.",
     "solution": "### 1. Existence of the inverse\n\nBy hypothesis, $au \\equiv 1 \\pmod{m}$ and $bv \\equiv 1 \\pmod{m}$. Using associativity and commutativity of integer multiplication together with the compatibility of congruences with multiplication,\n\n$$(ab)(uv) = (au)(bv) \\equiv 1 \\cdot 1 = 1 \\pmod{m}.$$\n\nHence $ab$ is a unit modulo $m$, and $uv$ is a multiplicative inverse of $ab$ modulo $m$.\n\n### 2. Uniqueness modulo $m$\n\nSuppose $w \\in \\mathbb{Z}$ is any inverse of $ab$ modulo $m$, so that $(ab)w \\equiv 1 \\pmod{m}$. Multiplying both sides on the left by $uv$ yields\n\n$$(uv)(ab)w \\equiv uv \\cdot 1 \\pmod{m}.$$\n\nSince $(uv)(ab) = (au)(bv) \\equiv 1 \\pmod{m}$, the left-hand side simplifies to\n\n$$1 \\cdot w \\equiv uv \\pmod{m},$$\n\nand therefore $w \\equiv uv \\pmod{m}$. Thus $uv$ is the unique multiplicative inverse of $ab$ modulo $m$.",
-    "quiz_prompt": "Suppose $(ab)w \\equiv 1 \\pmod{m}$, where $au \\equiv 1 \\pmod{m}$ and $bv \\equiv 1 \\pmod{m}$. Which step directly proves that $w \\equiv uv \\pmod{m}$?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nSuppose $(ab)w \\equiv 1 \\pmod{m}$. Multiplying by $uv$ gives $(uv)(ab)w \\equiv uv \\pmod{m}$. Since **[ ? ]**, the left side is congruent to $w$, so $w \\equiv uv \\pmod{m}$.",
     "quiz_options": [
-      "Multiply both sides of $(ab)w \\equiv 1 \\pmod{m}$ by $uv$ and substitute $(uv)(ab) = (au)(bv) \\equiv 1 \\pmod{m}$",
-      "Divide both sides of $(ab)w \\equiv 1 \\pmod{m}$ by $a$ and $b$ over $\\mathbb{Z}$",
-      "Assume $m$ is prime so every nonzero residue has a unique inverse by Fermat's Little Theorem",
-      "Subtract $au \\equiv 1 \\pmod{m}$ from $(ab)w \\equiv 1 \\pmod{m}$ to obtain $w = uv$ in $\\mathbb{Z}$"
+      "$(uv)(ab) = (au)(bv) \\equiv 1 \\cdot 1 = 1 \\pmod{m}$",
+      "$uv \\equiv ab \\pmod{m}$",
+      "$m$ is prime, so $ab$ can be cancelled",
+      "$(uv)(ab) \\equiv 0 \\pmod{m}$"
     ],
     "quiz_correct_index": 0,
     "archived": false

@@ -10,14 +10,14 @@
     "statement": "Let $V$ be a finite-dimensional complex inner product space (with inner product linear in the first argument and conjugate-linear in the second), and let $S = \\{u_1, u_2, \\dots, u_n\\}$ be a basis for $V$. Define the $n \\times n$ complex matrix $A = [a_{ij}]$ by $a_{ij} = \\langle u_i, u_j \\rangle$. Prove that for any $u, v \\in V$,\n\n$$\\langle u, v \\rangle = [u]_S^T A \\overline{[v]_S},$$\n\nwhere $[u]_S$ and $[v]_S$ are the column coordinate vectors of $u$ and $v$ relative to $S$, and $\\overline{[v]_S}$ denotes entrywise complex conjugation.",
     "hints": "Write $u = \\sum_{i=1}^n x_i u_i$ and $v = \\sum_{j=1}^n y_j u_j$, then expand $\\langle u, v \\rangle$ using linearity in the first slot and conjugate-linearity in the second slot.",
     "solution": "Let $[u]_S = (x_1, \\dots, x_n)^T \\in \\mathbb{C}^n$ and $[v]_S = (y_1, \\dots, y_n)^T \\in \\mathbb{C}^n$, so that\n\n$$u = \\sum_{i=1}^n x_i u_i \\qquad \\text{and} \\qquad v = \\sum_{j=1}^n y_j u_j.$$\n\nUsing linearity in the first argument and conjugate-linearity in the second argument of the complex inner product,\n\n$$\\begin{aligned}\\langle u, v \\rangle &= \\left\\langle \\sum_{i=1}^n x_i u_i,\\, \\sum_{j=1}^n y_j u_j \\right\\rangle \\\\ &= \\sum_{i=1}^n x_i \\left\\langle u_i,\\, \\sum_{j=1}^n y_j u_j \\right\\rangle \\\\ &= \\sum_{i=1}^n \\sum_{j=1}^n x_i \\overline{y_j} \\langle u_i, u_j \\rangle \\\\ &= \\sum_{i=1}^n \\sum_{j=1}^n x_i a_{ij} \\overline{y_j}.\\end{aligned}$$\n\nOn the other hand, evaluating the matrix product $[u]_S^T A \\overline{[v]_S}$ yields\n\n$$[u]_S^T A \\overline{[v]_S} = \\sum_{i=1}^n x_i \\left(\\sum_{j=1}^n a_{ij} \\overline{y_j}\\right) = \\sum_{i=1}^n \\sum_{j=1}^n x_i a_{ij} \\overline{y_j}.$$\n\nThus $\\langle u, v \\rangle = [u]_S^T A \\overline{[v]_S}$ for all $u, v \\in V$.",
-    "quiz_prompt": "Why does complex conjugation appear on $[v]_S$ in $\\langle u, v \\rangle = [u]_S^T A \\overline{[v]_S}$?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nWith $u = \\sum_i x_i u_i$, $v = \\sum_j y_j u_j$, using linearity in the first slot and conjugate-linearity in the second:\n$$\\langle u, v \\rangle = \\textbf{[ ? ]} = \\sum_i \\sum_j x_i a_{ij} \\overline{y_j} = [u]_S^T A \\overline{[v]_S}.$$",
     "quiz_options": [
-      "Because the inner product is linear in the first argument and conjugate-linear in the second argument",
-      "Because $A$ is always a real matrix",
-      "Because $[u]_S$ is conjugated when taking its transpose",
-      "Because complex inner products are symmetric rather than conjugate-symmetric"
+      "$\\sum_i \\sum_j x_i y_j \\langle u_i, u_j \\rangle$",
+      "$\\sum_i \\sum_j \\overline{x_i}\\, y_j \\langle u_i, u_j \\rangle$",
+      "$\\sum_i \\sum_j x_i \\overline{y_j} \\langle u_i, u_j \\rangle$",
+      "$\\sum_i \\sum_j \\overline{x_i}\\,\\overline{y_j} \\langle u_i, u_j \\rangle$"
     ],
-    "quiz_correct_index": 0,
+    "quiz_correct_index": 2,
     "archived": false
   },
   {
@@ -31,12 +31,12 @@
     "statement": "Let $A$ be an $n \\times n$ Hermitian matrix (i.e., $A^H = \\overline{A}^T = A$) such that $X^T A \\overline{X}$ is real and strictly positive for every nonzero vector $X \\in \\mathbb{C}^n$. Prove that\n\n$$\\langle u, v \\rangle = u^T A \\overline{v}$$\n\ndefines a complex inner product on $\\mathbb{C}^n$ (linear in the first argument and conjugate-symmetric).",
     "hints": "Verify linearity in the first argument, conjugate symmetry $\\langle v, u \\rangle = \\overline{\\langle u, v \\rangle}$ by taking the conjugate transpose of the $1 \\times 1$ matrix $u^T A \\overline{v}$, and positive definiteness directly from the hypothesis.",
     "solution": "We verify the three axioms of a complex inner product on $\\mathbb{C}^n$ for all $u, v, w \\in \\mathbb{C}^n$ and $c \\in \\mathbb{C}$.\n\n1. **Linearity in the first argument:** By properties of matrix transposition and multiplication,\n\n$$\\begin{aligned}\\langle u + w, v \\rangle &= (u + w)^T A \\overline{v} = u^T A \\overline{v} + w^T A \\overline{v} = \\langle u, v \\rangle + \\langle w, v \\rangle, \\\\ \\langle cu, v \\rangle &= (cu)^T A \\overline{v} = c(u^T A \\overline{v}) = c\\langle u, v \\rangle.\\end{aligned}$$\n\n2. **Conjugate symmetry:** Since $\\langle u, v \\rangle = u^T A \\overline{v}$ is a $1 \\times 1$ matrix, its transpose equals itself. Taking the conjugate transpose (or equivalently, conjugating and transposing) and using $A^H = \\overline{A}^T = A$ (so $\\overline{A}^T = A$, i.e., $A^T = \\overline{A}$) gives\n\n$$\\overline{\\langle u, v \\rangle} = \\overline{(u^T A \\overline{v})}^T = (\\overline{u^T} \\overline{A} v)^T = v^T \\overline{A}^T \\overline{u} = v^T A^H \\overline{u} = v^T A \\overline{u} = \\langle v, u \\rangle.$$\n\n(Note that linearity in the first argument combined with conjugate symmetry automatically implies conjugate-linearity in the second argument.)\n\n3. **Positive definiteness:** Clearly $\\langle 0, 0 \\rangle = 0^T A \\overline{0} = 0$. For every nonzero $u \\in \\mathbb{C}^n$, the hypothesis directly gives that $\\langle u, u \\rangle = u^T A \\overline{u}$ is real and strictly positive.\n\nTherefore, $\\langle u, v \\rangle = u^T A \\overline{v}$ is a complex inner product on $\\mathbb{C}^n$.",
-    "quiz_prompt": "In proving conjugate symmetry $\\overline{\\langle u, v \\rangle} = \\langle v, u \\rangle$ for $\\langle u, v \\rangle = u^T A \\overline{v}$, which matrix identity is used?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nConjugate symmetry:\n$$\\overline{\\langle u, v \\rangle} = \\big(\\overline{u^T A \\overline{v}}\\big)^T = \\big(\\overline{u}^T \\overline{A} v\\big)^T = v^T \\overline{A}^T \\overline{u} = \\textbf{[ ? ]} = \\langle v, u \\rangle.$$",
     "quiz_options": [
-      "$A^T = A$ (complex symmetry)",
-      "$A^H = \\overline{A}^T = A$ (Hermitian property)",
-      "$A^H A = I_n$ (unitary property)",
-      "$\\overline{A} = -A$ (purely imaginary entries)"
+      "$v^T A^T \\overline{u}$, using $A^T = A$",
+      "$v^T A \\overline{u}$, using $\\overline{A}^T = A^H = A$",
+      "$\\overline{v}^T A u$, using $A^H = A$",
+      "$v^T \\overline{A} \\overline{u}$, using $A$ is real"
     ],
     "quiz_correct_index": 1,
     "archived": false
@@ -52,14 +52,14 @@
     "statement": "Let $V$ be a finite-dimensional complex inner product space (linear in the first argument, conjugate-linear in the second), and let $A = [a_{ij}]$ be the matrix representing the inner product relative to a basis $S = \\{u_1, \\dots, u_n\\}$ of $V$ (so $a_{ij} = \\langle u_i, u_j \\rangle$). Prove that $A$ is Hermitian ($A^H = \\overline{A}^T = A$) and that $X^T A \\overline{X}$ is real and strictly positive for every nonzero vector $X \\in \\mathbb{C}^n$.",
     "hints": "Use conjugate symmetry of the inner product to compare $(A^H)_{ij} = \\overline{a_{ji}}$ with $a_{ij}$. For positivity, map any nonzero $X \\in \\mathbb{C}^n$ to $v = \\sum_{i=1}^n x_i u_i \\in V$ and evaluate $X^T A \\overline{X} = \\langle v, v \\rangle$.",
     "solution": "We verify both properties of $A$.\n\n### 1. $A$ is Hermitian\n\nThe $(i, j)$-entry of $A^H = \\overline{A}^T$ is $\\overline{a_{ji}}$. By conjugate symmetry of the complex inner product,\n\n$$(A^H)_{ij} = \\overline{a_{ji}} = \\overline{\\langle u_j, u_i \\rangle} = \\langle u_i, u_j \\rangle = a_{ij}$$\n\nfor all $1 \\le i, j \\le n$. Hence $A^H = A$, so $A$ is Hermitian.\n\n### 2. Positivity of $X^T A \\overline{X}$\n\nLet $X = (x_1, \\dots, x_n)^T \\in \\mathbb{C}^n$ be any nonzero vector, and form the vector\n\n$$v = x_1 u_1 + x_2 u_2 + \\cdots + x_n u_n \\in V.$$\n\nBecause $S = \\{u_1, \\dots, u_n\\}$ is a basis of $V$, its vectors are linearly independent; since $X \\ne 0$, it follows that $v \\ne 0$. Moreover, $[v]_S = X$, so by the matrix representation formula $\\langle u, w \\rangle = [u]_S^T A \\overline{[w]_S}$ applied to $u = w = v$,\n\n$$X^T A \\overline{X} = [v]_S^T A \\overline{[v]_S} = \\langle v, v \\rangle.$$\n\nBy positive definiteness of the complex inner product on $V$, $\\langle v, v \\rangle$ is real and strictly positive. Thus $X^T A \\overline{X} > 0$ for every nonzero $X \\in \\mathbb{C}^n$.",
-    "quiz_prompt": "For $a_{ij} = \\langle u_i, u_j \\rangle$ in a complex inner product space, what must be true of the diagonal entries $a_{ii}$ of $A$?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nHermitian property:\n$$(A^H)_{ij} = \\overline{a_{ji}} = \\overline{\\langle u_j, u_i \\rangle} = \\textbf{[ ? ]} = a_{ij}.$$",
     "quiz_options": [
-      "They are purely imaginary",
-      "They are real and strictly positive, since $a_{ii} = \\langle u_i, u_i \\rangle > 0$ for basis vectors $u_i \\ne 0$",
-      "They all equal $1$ for every basis $S$",
-      "They can be any complex numbers as long as $a_{ij} = \\overline{a_{ji}}$ for $i \\ne j$"
+      "$\\langle u_i, u_j \\rangle$, by conjugate symmetry",
+      "$-\\langle u_i, u_j \\rangle$, by antisymmetry",
+      "$\\langle u_j, u_i \\rangle$, since inner products are real",
+      "$\\overline{\\langle u_i, u_j \\rangle}$, by linearity"
     ],
-    "quiz_correct_index": 1,
+    "quiz_correct_index": 0,
     "archived": false
   }
 ]

@@ -10,14 +10,14 @@
     "statement": "Let $S$ be any subset of an inner product space $V$, and define its orthogonal complement by\n\n$$S^\\perp = \\{v \\in V : \\langle v, s \\rangle = 0 \\text{ for all } s \\in S\\}.$$\n\nProve that $S^\\perp$ is a subspace of $V$.",
     "hints": "Verify the three subspace criteria: $0 \\in S^\\perp$, closure under vector addition, and closure under scalar multiplication, using linearity of the inner product in its first argument.",
     "solution": "We check the three subspace axioms for $S^\\perp$.\n\n1. **Contains the zero vector:** For every $s \\in S$, $\\langle 0, s \\rangle = 0$, so $0 \\in S^\\perp$.\n2. **Closed under addition:** Let $u, v \\in S^\\perp$. For every $s \\in S$, linearity in the first argument gives\n\n$$\\langle u + v, s \\rangle = \\langle u, s \\rangle + \\langle v, s \\rangle = 0 + 0 = 0,$$\n\nso $u + v \\in S^\\perp$.\n3. **Closed under scalar multiplication:** Let $u \\in S^\\perp$ and let $c$ be any scalar. For every $s \\in S$,\n\n$$\\langle cu, s \\rangle = c\\langle u, s \\rangle = c \\cdot 0 = 0,$$\n\nso $cu \\in S^\\perp$.\n\nTherefore, $S^\\perp$ is a subspace of $V$ (even when $S$ itself is not a subspace).",
-    "quiz_prompt": "Does $S$ need to be a subspace of $V$ in order for $S^\\perp$ to be a subspace of $V$?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nClosure under addition: let $u, v \\in S^\\perp$. For every $s \\in S$,\n$$\\langle u + v, s \\rangle = \\textbf{[ ? ]} = 0 + 0 = 0.$$",
     "quiz_options": [
-      "Yes, $S$ must be closed under addition and scalar multiplication",
-      "Yes, $S$ must at least contain the zero vector",
-      "No, $S^\\perp$ is always a subspace for any subset $S \\subseteq V$ (including $S = \\emptyset$, where $\\emptyset^\\perp = V$)",
-      "Only when $V$ is finite-dimensional"
+      "$\\langle u, s \\rangle\\,\\langle v, s \\rangle$",
+      "$\\langle u, s \\rangle + \\langle v, s \\rangle$",
+      "$\\langle u, v \\rangle + \\langle s, s \\rangle$",
+      "$\\|u\\| + \\|v\\|$"
     ],
-    "quiz_correct_index": 2,
+    "quiz_correct_index": 1,
     "archived": false
   },
   {
@@ -31,12 +31,12 @@
     "statement": "Let $V$ be a finite-dimensional inner product space and let $W$ be a subspace of $V$. Prove that $V$ is the direct sum of $W$ and $W^\\perp$; that is,\n\n$$V = W \\oplus W^\\perp.$$",
     "hints": "To prove $V = W \\oplus W^\\perp$, show both $W \\cap W^\\perp = \\{0\\}$ and $V = W + W^\\perp$. For the latter, choose an orthogonal (or orthonormal) basis $\\{w_1, \\dots, w_r\\}$ of $W$ and decompose any $v \\in V$ into its projection onto $W$ plus the residual.",
     "solution": "We must show that (1) $W \\cap W^\\perp = \\{0\\}$ and (2) $V = W + W^\\perp$.\n\n### 1. Trivial intersection\n\nLet $v \\in W \\cap W^\\perp$. Since $v \\in W$ and $v \\in W^\\perp$, $v$ is orthogonal to every vector in $W$, including itself:\n\n$$\\langle v, v \\rangle = 0.$$\n\nBy positive definiteness of the inner product, $v = 0$. Hence $W \\cap W^\\perp = \\{0\\}$.\n\n### 2. Spanning sum $V = W + W^\\perp$\n\nIf $W = \\{0\\}$, then $W^\\perp = V$ and $V = \\{0\\} + V$ trivially. Otherwise, since $W$ is finite-dimensional, let $\\{w_1, \\dots, w_r\\}$ be an orthogonal basis of $W$ (obtained, for instance, via Gram–Schmidt). Given any $v \\in V$, define\n\n$$w = \\sum_{i=1}^r \\frac{\\langle v, w_i \\rangle}{\\langle w_i, w_i \\rangle} w_i \\in W, \\qquad u = v - w.$$\n\nClearly $v = w + u$ with $w \\in W$. To see that $u \\in W^\\perp$, compute for each $j \\in \\{1, \\dots, r\\}$:\n\n$$\\langle u, w_j \\rangle = \\langle v, w_j \\rangle - \\sum_{i=1}^r \\frac{\\langle v, w_i \\rangle}{\\langle w_i, w_i \\rangle} \\langle w_i, w_j \\rangle = \\langle v, w_j \\rangle - \\frac{\\langle v, w_j \\rangle}{\\langle w_j, w_j \\rangle}\\langle w_j, w_j \\rangle = 0,$$\n\nusing $\\langle w_i, w_j \\rangle = 0$ for $i \\ne j$. Since $u$ is orthogonal to every basis vector of $W$, by linearity $u$ is orthogonal to every linear combination of them, so $u \\in W^\\perp$.\n\nThus $V = W + W^\\perp$ and $W \\cap W^\\perp = \\{0\\}$, which means $V = W \\oplus W^\\perp$.",
-    "quiz_prompt": "Which property of the inner product guarantees that $W \\cap W^\\perp = \\{0\\}$?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nTrivial intersection: let $v \\in W \\cap W^\\perp$. Since $v \\in W^\\perp$ is orthogonal to every vector of $W$, and $v$ itself lies in $W$, we get **[ ? ]**. By positive definiteness, $v = 0$.",
     "quiz_options": [
-      "Positive definiteness: $\\langle v, v \\rangle = 0 \\implies v = 0$",
-      "Symmetry: $\\langle u, v \\rangle = \\langle v, u \\rangle$",
-      "The triangle inequality for the induced norm",
-      "Existence of an orthogonal basis for $W$"
+      "$\\langle v, v \\rangle = 0$",
+      "$\\langle v, w \\rangle = 1$ for all $w \\in W$",
+      "$\\|v\\| = 1$",
+      "$v \\in W + W^\\perp$"
     ],
     "quiz_correct_index": 0,
     "archived": false
@@ -52,14 +52,14 @@
     "statement": "Let $S$ be an orthogonal set of nonzero vectors in an inner product space $V$ (so $\\langle u, v \\rangle = 0$ for all distinct $u, v \\in S$, and $0 \\notin S$). Prove that $S$ is linearly independent.",
     "hints": "Take any finite linear combination $c_1 u_1 + \\dots + c_k u_k = 0$ of distinct vectors in $S$, and take the inner product of both sides with $u_j$.",
     "solution": "Suppose $u_1, u_2, \\dots, u_k$ are distinct vectors in $S$ and $c_1, c_2, \\dots, c_k$ are scalars such that\n\n$$c_1 u_1 + c_2 u_2 + \\cdots + c_k u_k = 0.$$\n\nFix an index $j \\in \\{1, \\dots, k\\}$ and take the inner product of both sides with $u_j$:\n\n$$0 = \\langle 0, u_j \\rangle = \\left\\langle \\sum_{i=1}^k c_i u_i,\\, u_j \\right\\rangle = \\sum_{i=1}^k c_i \\langle u_i, u_j \\rangle.$$\n\nBecause $S$ is orthogonal, $\\langle u_i, u_j \\rangle = 0$ for every $i \\ne j$, so the sum collapses to a single term:\n\n$$c_j \\langle u_j, u_j \\rangle = 0.$$\n\nSince $u_j \\ne 0$, positive definiteness of the inner product implies $\\langle u_j, u_j \\rangle > 0$, whence $c_j = 0$. As $j$ was arbitrary, $c_1 = c_2 = \\cdots = c_k = 0$, proving that $S$ is linearly independent.",
-    "quiz_prompt": "Why is the hypothesis that every vector in $S$ is nonzero required to conclude that an orthogonal set $S$ is linearly independent?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nSuppose $\\sum_{i=1}^k c_i u_i = 0$. Taking the inner product with $u_j$:\n$$0 = \\sum_{i=1}^k c_i \\langle u_i, u_j \\rangle = \\textbf{[ ? ]}.$$\nSince $u_j \\ne 0$, $\\langle u_j, u_j \\rangle > 0$, so $c_j = 0$.",
     "quiz_options": [
-      "The zero vector is orthogonal to every vector, yet any set containing $0$ is linearly dependent",
-      "The inner product is undefined for the zero vector",
-      "Without nonzero vectors, $\\langle u_i, u_j \\rangle = 0$ can fail for $i \\ne j$",
-      "Because an orthogonal set of nonzero vectors must span $V$"
+      "$\\sum_{i=1}^k c_i$",
+      "$c_j \\|u_j\\|$",
+      "$c_j \\langle u_j, u_j \\rangle$",
+      "$\\sum_{i \\ne j} c_i \\langle u_i, u_j \\rangle$"
     ],
-    "quiz_correct_index": 0,
+    "quiz_correct_index": 2,
     "archived": false
   },
   {
@@ -73,14 +73,14 @@
     "statement": "Suppose $\\{u_1, u_2, \\dots, u_r\\}$ is an orthogonal set of vectors in an inner product space $V$. Prove the generalized Pythagorean theorem:\n\n$$\\|u_1 + u_2 + \\cdots + u_r\\|^2 = \\|u_1\\|^2 + \\|u_2\\|^2 + \\cdots + \\|u_r\\|^2.$$",
     "hints": "Expand $\\|u_1 + \\dots + u_r\\|^2 = \\langle \\sum_{i=1}^r u_i, \\sum_{j=1}^r u_j \\rangle$ using bilinearity (or sesquilinearity) and drop all cross terms $\\langle u_i, u_j \\rangle$ with $i \\ne j$.",
     "solution": "By definition of the induced norm and linearity of the inner product in each argument (or sesquilinearity over $\\mathbb{C}$),\n\n$$\\begin{aligned}\\|u_1 + u_2 + \\cdots + u_r\\|^2 &= \\left\\langle \\sum_{i=1}^r u_i,\\, \\sum_{j=1}^r u_j \\right\\rangle \\\\ &= \\sum_{i=1}^r \\sum_{j=1}^r \\langle u_i, u_j \\rangle.\\end{aligned}$$\n\nSince $\\{u_1, u_2, \\dots, u_r\\}$ is orthogonal, $\\langle u_i, u_j \\rangle = 0$ whenever $i \\ne j$. Only the diagonal terms $i = j$ remain:\n\n$$\\|u_1 + u_2 + \\cdots + u_r\\|^2 = \\sum_{i=1}^r \\langle u_i, u_i \\rangle = \\|u_1\\|^2 + \\|u_2\\|^2 + \\cdots + \\|u_r\\|^2.$$",
-    "quiz_prompt": "In expanding $\\|\\sum_{i=1}^r u_i\\|^2 = \\sum_{i=1}^r \\sum_{j=1}^r \\langle u_i, u_j \\rangle$, why do all off-diagonal terms vanish?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\n$$\\Big\\|\\sum_{i=1}^r u_i\\Big\\|^2 = \\sum_{i=1}^r \\sum_{j=1}^r \\langle u_i, u_j \\rangle = \\textbf{[ ? ]} = \\sum_{i=1}^r \\|u_i\\|^2.$$",
     "quiz_options": [
-      "Because the vectors $u_i$ all have unit norm",
-      "Because the inner product is antisymmetric, so $\\langle u_i, u_j \\rangle + \\langle u_j, u_i \\rangle = 0$",
-      "Because orthogonality gives $\\langle u_i, u_j \\rangle = 0$ for every $i \\ne j$",
-      "Because $\\{u_1, \\dots, u_r\\}$ is linearly independent"
+      "$\\sum_{i=1}^r \\sum_{j=1}^r \\|u_i\\|\\,\\|u_j\\|$",
+      "$\\big(\\sum_{i=1}^r \\|u_i\\|\\big)^2$",
+      "$\\sum_{i=1}^r \\langle u_i, u_i \\rangle + 2\\sum_{i<j} \\|u_i\\|\\,\\|u_j\\|$",
+      "$\\sum_{i=1}^r \\langle u_i, u_i \\rangle$, since $\\langle u_i, u_j \\rangle = 0$ for $i \\ne j$"
     ],
-    "quiz_correct_index": 2,
+    "quiz_correct_index": 3,
     "archived": false
   },
   {
@@ -94,12 +94,12 @@
     "statement": "Let $\\{u_1, u_2, \\dots, u_n\\}$ be an orthogonal basis of an inner product space $V$. Prove that for every $v \\in V$,\n\n$$v = \\frac{\\langle v, u_1 \\rangle}{\\langle u_1, u_1 \\rangle} u_1 + \\frac{\\langle v, u_2 \\rangle}{\\langle u_2, u_2 \\rangle} u_2 + \\cdots + \\frac{\\langle v, u_n \\rangle}{\\langle u_n, u_n \\rangle} u_n.$$",
     "hints": "Write $v = k_1 u_1 + \\dots + k_n u_n$ for scalars $k_1, \\dots, k_n$, then take the inner product of both sides with $u_j$ to solve for $k_j$.",
     "solution": "Since $\\{u_1, u_2, \\dots, u_n\\}$ is a basis of $V$, every vector $v \\in V$ can be written uniquely as a linear combination\n\n$$v = k_1 u_1 + k_2 u_2 + \\cdots + k_n u_n$$\n\nfor some scalars $k_1, k_2, \\dots, k_n$. Fix any $j \\in \\{1, \\dots, n\\}$ and take the inner product of both sides with $u_j$:\n\n$$\\langle v, u_j \\rangle = \\left\\langle \\sum_{i=1}^n k_i u_i,\\, u_j \\right\\rangle = \\sum_{i=1}^n k_i \\langle u_i, u_j \\rangle.$$\n\nBecause the basis is orthogonal, $\\langle u_i, u_j \\rangle = 0$ for all $i \\ne j$, leaving\n\n$$\\langle v, u_j \\rangle = k_j \\langle u_j, u_j \\rangle.$$\n\nSince $u_j$ is a basis vector, $u_j \\ne 0$, so $\\langle u_j, u_j \\rangle > 0$. Dividing by $\\langle u_j, u_j \\rangle$ yields the Fourier coefficient\n\n$$k_j = \\frac{\\langle v, u_j \\rangle}{\\langle u_j, u_j \\rangle}$$\n\nfor each $j = 1, \\dots, n$, which gives the stated expansion.",
-    "quiz_prompt": "How does the expansion formula simplify when $\\{u_1, \\dots, u_n\\}$ is an orthonormal basis of $V$?",
+    "quiz_prompt": "Fill in the missing step **[ ? ]** in the proof below.\n\nWrite $v = \\sum_{i=1}^n k_i u_i$ and take the inner product with $u_j$:\n$$\\langle v, u_j \\rangle = \\sum_{i=1}^n k_i \\langle u_i, u_j \\rangle = \\textbf{[ ? ]},$$\nso $k_j = \\dfrac{\\langle v, u_j \\rangle}{\\langle u_j, u_j \\rangle}$.",
     "quiz_options": [
-      "The denominators $\\langle u_i, u_i \\rangle$ all equal $1$, so $v = \\sum_{i=1}^n \\langle v, u_i \\rangle u_i$",
-      "All Fourier coefficients $k_i$ become equal to $1$",
-      "The formula becomes $v = \\sum_{i=1}^n \\frac{\\langle u_i, u_i \\rangle}{\\langle v, u_i \\rangle} u_i$",
-      "The expansion only holds when $\\|v\\| = 1$"
+      "$k_j \\langle u_j, u_j \\rangle$",
+      "$k_j$",
+      "$\\sum_{i=1}^n k_i$",
+      "$k_j \\|u_j\\|$"
     ],
     "quiz_correct_index": 0,
     "archived": false
