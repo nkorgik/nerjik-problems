@@ -1,0 +1,128 @@
+[
+  {
+    "key": "ma-crc-congruence-residue-equivalence",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Congruence Relation",
+    "title": "Congruence Means Equal Least Nonnegative Residues",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Fix an integer $n \\ge 2$. By the division algorithm, every integer $a$ can be written uniquely as $a = qn + r$ with $0 \\le r < n$; the integer $r$ is called the **least nonnegative residue** of $a$ modulo $n$. We say $a \\equiv b \\pmod{n}$ if $n \\mid a - b$.\n\nProve the following:\n\n1. $a \\equiv b \\pmod{n}$ if and only if $a$ and $b$ have the same least nonnegative residue modulo $n$.\n2. Congruence modulo $n$ is an equivalence relation on $\\mathbb{Z}$.\n3. The equivalence class of $a$ is $[a] = \\{a + kn : k \\in \\mathbb{Z}\\}$, and there are exactly $n$ distinct classes, namely $[0], [1], \\dots, [n-1]$. In other words, $|\\mathbb{Z}/n\\mathbb{Z}| = n$.",
+    "hints": "For (1), write $a = qn + r$ and $b = sn + t$ and observe that $n \\mid a - b \\iff n \\mid r - t$. What multiples of $n$ lie strictly between $-n$ and $n$? For (2), check reflexivity, symmetry and transitivity using closure properties of the multiples of $n$. For (3), use (1) to show each class contains exactly one element of $\\{0, 1, \\dots, n-1\\}$.",
+    "solution": "### 1. Congruence $\\iff$ equal residues\n\nWrite $a = qn + r$ and $b = sn + t$ with $0 \\le r, t < n$. Then\n\n$$a - b = (q - s)n + (r - t),$$\n\nso $n \\mid a - b$ if and only if $n \\mid r - t$. Since $0 \\le r, t \\le n - 1$, we have $-n < r - t < n$, and the only multiple of $n$ in the open interval $(-n, n)$ is $0$. Hence\n\n$$a \\equiv b \\pmod{n} \\iff n \\mid r - t \\iff r = t.$$\n\n### 2. Equivalence relation\n\n- **Reflexive:** $a - a = 0 = 0 \\cdot n$, so $a \\equiv a \\pmod{n}$.\n- **Symmetric:** if $a - b = kn$, then $b - a = (-k)n$, so $b \\equiv a \\pmod{n}$.\n- **Transitive:** if $a - b = kn$ and $b - c = \\ell n$, then $a - c = (a - b) + (b - c) = (k + \\ell)n$, so $a \\equiv c \\pmod{n}$.\n\n(Equivalently, by part 1, congruence is \"having the same residue\", and equality of residues is clearly an equivalence relation.)\n\n### 3. The classes $\\mathbb{Z}/n\\mathbb{Z}$\n\nBy definition, $b \\in [a]$ iff $n \\mid b - a$ iff $b - a = kn$ for some $k \\in \\mathbb{Z}$, i.e. $b = a + kn$. So $[a] = \\{a + kn : k \\in \\mathbb{Z}\\}$.\n\nEvery integer $a = qn + r$ satisfies $a - r = qn$, so $a \\equiv r \\pmod{n}$ and $[a] = [r]$ with $r \\in \\{0, 1, \\dots, n-1\\}$. Hence every class is one of $[0], [1], \\dots, [n-1]$. These $n$ classes are pairwise distinct: if $0 \\le r < t \\le n - 1$, then $r$ and $t$ are their own least nonnegative residues and $r \\ne t$, so by part 1 $r \\not\\equiv t \\pmod{n}$. Therefore $\\mathbb{Z}/n\\mathbb{Z} = \\{[0], [1], \\dots, [n-1]\\}$ has exactly $n$ elements.\n\n*Example:* modulo $12$, $-19$ and $5$ represent the same class since $-19 - 5 = -24 = (-2) \\cdot 12$; indeed $-19 = (-2) \\cdot 12 + 5$, so both have residue $5$.",
+    "quiz_prompt": "In the proof that $a \\equiv b \\pmod{n}$ forces equal residues $r = t$, which fact is decisive?",
+    "quiz_options": [
+      "Since $0 \\le r, t < n$, we have $|r - t| < n$, and the only multiple of $n$ with absolute value less than $n$ is $0$",
+      "The quotients satisfy $q = s$ whenever $a \\equiv b \\pmod{n}$",
+      "$n$ must be prime for residues to be unique",
+      "$r - t$ is always nonnegative"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-least-nonnegative-residues",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Least Nonnegative Residues",
+    "title": "Computing Least Nonnegative Residues",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Compute the least nonnegative residues of the given integers modulo the given $n$. In each case, exhibit the division-algorithm decomposition $a = qn + r$ with $0 \\le r < n$.\n\n- **(a)** $-37$, $37$ and $101$ modulo $12$.\n- **(b)** $-50$, $50$ and $200$ modulo $7$.\n- **(c)** $-1$, $-100$ and $1000$ modulo $9$.\n- **(d)** $-2026$, $2026$ and $12345$ modulo $13$.",
+    "hints": "For a negative integer $a$, choose the quotient $q = \\lfloor a/n \\rfloor$ (rounding *down*, towards $-\\infty$) so the remainder is nonnegative. Equivalently, if $|a| = q'n + r'$ with $0 < r' < n$, then $-|a| = -(q' + 1)n + (n - r')$.",
+    "solution": "### (a) Modulo $12$\n\n$$-37 = (-4) \\cdot 12 + 11, \\qquad 37 = 3 \\cdot 12 + 1, \\qquad 101 = 8 \\cdot 12 + 5.$$\n\nThe residues are $\\boxed{11,\\ 1,\\ 5}$.\n\n### (b) Modulo $7$\n\n$$-50 = (-8) \\cdot 7 + 6, \\qquad 50 = 7 \\cdot 7 + 1, \\qquad 200 = 28 \\cdot 7 + 4.$$\n\nThe residues are $\\boxed{6,\\ 1,\\ 4}$. (Note $6 = 7 - 1$, consistent with $50$ having residue $1$.)\n\n### (c) Modulo $9$\n\n$$-1 = (-1) \\cdot 9 + 8, \\qquad -100 = (-12) \\cdot 9 + 8, \\qquad 1000 = 111 \\cdot 9 + 1.$$\n\nThe residues are $\\boxed{8,\\ 8,\\ 1}$. (Since $100 = 11 \\cdot 9 + 1$, we get $-100 \\equiv -1 \\equiv 8$.)\n\n### (d) Modulo $13$\n\nSince $13 \\cdot 155 = 2015$, we have $2026 = 155 \\cdot 13 + 11$. Then\n\n$$-2026 = (-156) \\cdot 13 + 2, \\qquad 2026 = 155 \\cdot 13 + 11, \\qquad 12345 = 949 \\cdot 13 + 8,$$\n\nwhere $13 \\cdot 949 = 12337$. The residues are $\\boxed{2,\\ 11,\\ 8}$.",
+    "quiz_prompt": "What is the least nonnegative residue of $-23$ modulo $5$?",
+    "quiz_options": [
+      "$3$",
+      "$-3$",
+      "$2$",
+      "$4$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-listing-class-members",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Residue Classes",
+    "title": "Listing Members of a Residue Class in an Interval",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "In each part, list every integer in the given interval that lies in the given residue class.\n\n- **(a)** All $x \\in [-20, 20]$ with $x \\equiv 4 \\pmod{7}$.\n- **(b)** All $x \\in [-30, 30]$ with $x \\equiv 5 \\pmod{9}$.\n- **(c)** All $x \\in [-25, 25]$ with $x \\equiv -3 \\pmod{8}$.\n- **(d)** All $x \\in [0, 100]$ with $x \\equiv 17 \\pmod{15}$.",
+    "hints": "Write $x = c + kn$ with $k \\in \\mathbb{Z}$, then translate the interval condition into bounds on $k$. A representative $c$ need not lie in $[0, n)$, but reducing it first can make the bookkeeping easier.",
+    "solution": "In each case write $x = c + kn$, $k \\in \\mathbb{Z}$, and solve the interval inequality for $k$.\n\n### (a)\n$x = 4 + 7k$ with $-20 \\le 4 + 7k \\le 20$, i.e. $-24/7 \\le k \\le 16/7$, so $k \\in \\{-3, \\dots, 2\\}$:\n\n$$\\boxed{-17,\\ -10,\\ -3,\\ 4,\\ 11,\\ 18}.$$\n\n### (b)\n$x = 5 + 9k$ with $-30 \\le 5 + 9k \\le 30$, i.e. $-35/9 \\le k \\le 25/9$, so $k \\in \\{-3, \\dots, 2\\}$:\n\n$$\\boxed{-22,\\ -13,\\ -4,\\ 5,\\ 14,\\ 23}.$$\n\n### (c)\n$x = -3 + 8k$ with $-25 \\le -3 + 8k \\le 25$, i.e. $-22/8 \\le k \\le 28/8$, so $k \\in \\{-2, \\dots, 3\\}$:\n\n$$\\boxed{-19,\\ -11,\\ -3,\\ 5,\\ 13,\\ 21}.$$\n\n(Equivalently, $-3 \\equiv 5 \\pmod{8}$.)\n\n### (d)\nSince $17 \\equiv 2 \\pmod{15}$, write $x = 2 + 15k$ with $0 \\le 2 + 15k \\le 100$, i.e. $-2/15 \\le k \\le 98/15$, so $k \\in \\{0, \\dots, 6\\}$:\n\n$$\\boxed{2,\\ 17,\\ 32,\\ 47,\\ 62,\\ 77,\\ 92}.$$",
+    "quiz_prompt": "How many integers in $[1, 100]$ are congruent to $3$ modulo $10$?",
+    "quiz_options": [
+      "$9$",
+      "$10$",
+      "$11$",
+      "$3$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-moduli-for-given-congruence",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Congruences & Divisibility",
+    "title": "Finding All Moduli for a Given Congruence",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "In each part, determine all integers $n \\ge 2$ for which the congruence holds.\n\n- **(a)** $74 \\equiv 14 \\pmod{n}$.\n- **(b)** $100 \\equiv 16 \\pmod{n}$.\n- **(c)** $-13 \\equiv 22 \\pmod{n}$.\n- **(d)** $2^{10} \\equiv 1 \\pmod{n}$.",
+    "hints": "$a \\equiv b \\pmod{n}$ means exactly $n \\mid a - b$. So the answer is the set of divisors $n \\ge 2$ of $|a - b|$; factor $|a - b|$ into primes to list them all.",
+    "solution": "In each case $a \\equiv b \\pmod{n} \\iff n \\mid a - b$, so we list the divisors $n \\ge 2$ of $|a - b|$.\n\n### (a)\n$74 - 14 = 60 = 2^2 \\cdot 3 \\cdot 5$, which has $(2+1)(1+1)(1+1) = 12$ divisors. Excluding $1$:\n\n$$n \\in \\{2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\\}.$$\n\n### (b)\n$100 - 16 = 84 = 2^2 \\cdot 3 \\cdot 7$, again with $12$ divisors. Excluding $1$:\n\n$$n \\in \\{2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84\\}.$$\n\n### (c)\n$-13 - 22 = -35$, and $n \\mid -35 \\iff n \\mid 35 = 5 \\cdot 7$:\n\n$$n \\in \\{5, 7, 35\\}.$$\n\n### (d)\n$2^{10} - 1 = 1023 = 3 \\cdot 11 \\cdot 31$, with $2^3 = 8$ divisors. Excluding $1$:\n\n$$n \\in \\{3, 11, 31, 33, 93, 341, 1023\\}.$$\n\n(Note $n = 2$ fails, as $1023$ is odd.)",
+    "quiz_prompt": "How many integers $n \\ge 2$ satisfy $50 \\equiv 8 \\pmod{n}$?",
+    "quiz_options": [
+      "$6$",
+      "$8$",
+      "$7$",
+      "$42$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-wraparound-counters",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Modular Counters & Clocks",
+    "title": "Elapsed Time on Wrap-Around Counters",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "A counter that \"wraps around\" modulo $m$ only records the elapsed time modulo $m$. In each part, give **all** possible nonnegative elapsed times $t$ (in ticks or hours), and state what extra information would make the answer unique.\n\n- **(a)** A counter stores time modulo $256$. It goes from $248$ to $11$.\n- **(b)** A $12$-hour clock (with $12$ read as $0$) goes from $9$ to $4$.\n- **(c)** A $16$-bit counter stores time modulo $65536$. It goes from $65500$ to $100$.\n- **(d)** A counter stores time modulo $1000$. It reads $987$, and later it reads $987$ again.",
+    "hints": "If the counter moves from reading $x$ to reading $y$, the elapsed time satisfies $t \\equiv y - x \\pmod{m}$. Reduce $y - x$ to its least nonnegative residue $r$; then $t = r + km$ with $k \\ge 0$.",
+    "solution": "If a counter modulo $m$ moves from reading $x$ to reading $y$, then $x + t \\equiv y \\pmod{m}$, so $t \\equiv y - x \\pmod{m}$. If $r$ is the least nonnegative residue of $y - x$, the nonnegative solutions are $t = r + km$, $k \\ge 0$; knowing that $t < m$ pins down $t = r$.\n\n### (a)\n$t \\equiv 11 - 248 = -237 \\equiv 19 \\pmod{256}$, so\n\n$$t = 19 + 256k, \\quad k \\ge 0.$$\n\nAn upper bound $t < 256$ forces $t = 19$.\n\n### (b)\n$t \\equiv 4 - 9 = -5 \\equiv 7 \\pmod{12}$, so\n\n$$t = 7 + 12k, \\quad k \\ge 0.$$\n\nKnowing that less than $12$ hours passed forces $t = 7$.\n\n### (c)\n$t \\equiv 100 - 65500 = -65400 \\equiv 136 \\pmod{65536}$, so\n\n$$t = 136 + 65536k, \\quad k \\ge 0.$$\n\nAn upper bound $t < 65536$ forces $t = 136$.\n\n### (d)\n$t \\equiv 987 - 987 = 0 \\pmod{1000}$, so\n\n$$t = 1000k, \\quad k \\ge 0.$$\n\nHere $t = 0$ is allowed a priori. If we know the counter actually advanced but did so fewer than $2000$ ticks, then $t = 1000$; in general, knowing $t$ lies in some window of length $1000$ determines it uniquely.",
+    "quiz_prompt": "A counter modulo $100$ goes from $95$ to $3$. What is the smallest possible nonnegative elapsed time?",
+    "quiz_options": [
+      "$92$",
+      "$8$",
+      "$-92$",
+      "$108$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-crc-changing-the-modulus",
+    "area": "modular-arithmetic",
+    "topic": "Congruences & Residue Classes",
+    "subtopic": "Congruences & Divisibility",
+    "title": "Passing Between Moduli",
+    "difficulty": "Easy",
+    "source": "",
+    "statement": "Let $a, b$ be integers. In each part, prove the implications that hold and give an explicit counterexample for those that fail.\n\n- **(a)** If $a \\equiv b \\pmod{18}$, must $a \\equiv b \\pmod{6}$? Does the converse hold?\n- **(b)** If $a \\equiv b \\pmod{4}$, must $a \\equiv b \\pmod{12}$? Does the converse hold?\n- **(c)** If $a \\equiv b \\pmod{6}$ and $a \\equiv b \\pmod{10}$, must $a \\equiv b \\pmod{60}$? Must $a \\equiv b \\pmod{30}$?\n- **(d)** Let $m, n \\ge 2$. Prove that \"$a \\equiv b \\pmod{n} \\implies a \\equiv b \\pmod{m}$ for all $a, b \\in \\mathbb{Z}$\" holds if and only if $m \\mid n$.",
+    "hints": "Use $a \\equiv b \\pmod{n} \\iff n \\mid a - b$ and transitivity of divisibility. For counterexamples, try $b = 0$ and $a$ equal to the smaller modulus. For (c), recall that if $6 \\mid x$ and $10 \\mid x$ then $\\operatorname{lcm}(6, 10) \\mid x$.",
+    "solution": "Throughout, $a \\equiv b \\pmod{n} \\iff n \\mid a - b$.\n\n### (a)\n**Yes.** If $18 \\mid a - b$, then since $6 \\mid 18$, also $6 \\mid a - b$. So $a \\equiv b \\pmod{18} \\implies a \\equiv b \\pmod{6}$.\n\n**The converse fails:** take $a = 6$, $b = 0$. Then $6 \\mid 6$ but $18 \\nmid 6$.\n\n### (b)\n**No.** Take $a = 4$, $b = 0$: then $4 \\equiv 0 \\pmod{4}$ but $12 \\nmid 4$.\n\n**The converse holds:** if $12 \\mid a - b$, then since $4 \\mid 12$, $4 \\mid a - b$.\n\n### (c)\nSuppose $6 \\mid a - b$ and $10 \\mid a - b$. Then $a - b$ is a common multiple of $6$ and $10$, hence a multiple of $\\operatorname{lcm}(6, 10) = 30$. So **$a \\equiv b \\pmod{30}$ must hold.**\n\nHowever **$a \\equiv b \\pmod{60}$ need not hold:** take $a = 30$, $b = 0$. Then $6 \\mid 30$ and $10 \\mid 30$, but $60 \\nmid 30$.\n\n### (d)\n($\\Leftarrow$) Suppose $m \\mid n$. If $n \\mid a - b$, then by transitivity of divisibility $m \\mid a - b$, i.e. $a \\equiv b \\pmod{m}$.\n\n($\\Rightarrow$) Suppose the implication holds for all $a, b$. Take $a = n$, $b = 0$. Then $n \\mid n - 0$, so $n \\equiv 0 \\pmod{n}$, and hence $n \\equiv 0 \\pmod{m}$, i.e. $m \\mid n$.\n\nThis explains (a) and (b): $6 \\mid 18$ but $18 \\nmid 6$, and $4 \\mid 12$ but $12 \\nmid 4$.",
+    "quiz_prompt": "If $a \\equiv b \\pmod{45}$ for some integers $a, b$, which of the following congruences is guaranteed?",
+    "quiz_options": [
+      "$a \\equiv b \\pmod{90}$",
+      "$a \\equiv b \\pmod{6}$",
+      "$a \\equiv b \\pmod{15}$",
+      "$a \\equiv b \\pmod{4}$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  }
+]
