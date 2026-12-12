@@ -108,5 +108,203 @@
       "$M = I_n$, because $E$ is the usual basis"
     ],
     "quiz_correct_index": 2
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-change-of-coordinates-formula",
+    "title": "The Change-of-Coordinates Formula",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with bases $S = \\{u_1, \\dots, u_n\\}$ and $S' = \\{u_1', \\dots, u_n'\\}$.\n\n**Coordinates.** If $S = \\{u_1, \\dots, u_n\\}$ is a basis of $V$, every $v \\in V$ can be written uniquely as $v = x_1 u_1 + \\dots + x_n u_n$; its coordinate vector is the column $[v]_S = (x_1, \\dots, x_n)^T$.\n\nLet $P = [p_{ij}]$ be the matrix whose $j$-th column is $[u_j]_{S'}$, the old basis vector $u_j$ written in the new basis $S'$:\n$$u_j = \\sum_{k=1}^n p_{kj}\\, u_k', \\quad j = 1, \\dots, n, \\qquad P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [u_1]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S'} \\Big).$$\n\nProve that for every $v \\in V$,\n$$[v]_{S'} = P\\,[v]_S,$$\nso that $P$ is the change-of-coordinates matrix from $S$ to $S'$. Prove also that $P$ is invertible and that $[v]_S = P^{-1}[v]_{S'}$.",
+    "hints": "Write $v = \\sum_j x_j u_j$, substitute $u_j = \\sum_k p_{kj} u_k'$, and collect the coefficient of each $u_k'$. For invertibility, show that $Px = 0$ forces $x = 0$.",
+    "solution": "### The formula $[v]_{S'} = P[v]_S$\n\nLet $[v]_S = (x_1, \\dots, x_n)^T$, so $v = \\sum_{j=1}^n x_j u_j$. Substituting the expansion of each $u_j$,\n$$v = \\sum_{j=1}^n x_j \\sum_{k=1}^n p_{kj}\\, u_k' = \\sum_{k=1}^n \\Big(\\sum_{j=1}^n p_{kj} x_j\\Big) u_k'.$$\nBy uniqueness of coordinates, the $k$-th coordinate of $v$ in $S'$ is $\\sum_j p_{kj} x_j$, which is the $k$-th entry of $P[v]_S$. Hence $[v]_{S'} = P[v]_S$.\n\n### $P$ is invertible\n\nSuppose $Px = 0$ for some $x = (x_1, \\dots, x_n)^T \\in K^n$. Put $v = \\sum_j x_j u_j$, so $[v]_S = x$. Then $[v]_{S'} = Px = 0$, so $v = 0$, and since $S$ is a basis, $x = [0]_S = 0$. Thus the square matrix $P$ has trivial kernel and is invertible.\n\n### The inverse formula\n\nMultiplying $[v]_{S'} = P[v]_S$ on the left by $P^{-1}$ gives $[v]_S = P^{-1}[v]_{S'}$, so $P^{-1}$ is the change-of-coordinates matrix from $S'$ to $S$.\n\n*Illustration:* in $\\mathbb{R}^2$ with $S = \\{(1, 0), (0, 1)\\}$ and $S' = \\{(1, 1), (1, 2)\\}$, we have $(1, 0) = 2(1, 1) - (1, 2)$ and $(0, 1) = -(1, 1) + (1, 2)$, so\n$$P = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix}.$$\nFor $v = (3, 5)$: $P(3, 5)^T = (1, 2)^T$, and indeed $1 \\cdot (1, 1) + 2 \\cdot (1, 2) = (3, 5)$.",
+    "quiz_prompt": "Why must $P$ be invertible?",
+    "quiz_options": [
+      "Because every square matrix with nonzero entries is invertible",
+      "Because $P$ is symmetric",
+      "Because $Px = 0$ means the vector $v = \\sum_j x_j u_j$ has $[v]_{S'} = 0$, so $v = 0$ and hence $x = 0$",
+      "Because $\\det P = 1$ for any change of coordinates"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-operator-matrix-under-change-of-basis",
+    "title": "How the Matrix of an Operator Changes with the Basis",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$.\n\n**Coordinates.** If $S = \\{u_1, \\dots, u_n\\}$ is a basis of $V$, every $v \\in V$ can be written uniquely as $v = x_1 u_1 + \\dots + x_n u_n$; its coordinate vector is the column $[v]_S = (x_1, \\dots, x_n)^T$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$ and a basis $S = \\{u_1, \\dots, u_n\\}$, write $T(u_j) = \\sum_{i=1}^n a_{ij} u_i$. Then\n$$[T]_{S} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{n1} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_{S} \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_{S} \\Big),$$\nso the $j$-th column of $[T]_{S}$ is $[T(u_j)]_{S}$.\n\n**Change of coordinates.** Let $S = \\{u_1, \\dots, u_n\\}$ and $S' = \\{u_1', \\dots, u_n'\\}$ be bases of $V$. The change-of-coordinates matrix from $S$ to $S'$ is the matrix $P = [p_{ij}]$ with\n$$[v]_{S'} = P\\,[v]_S \\quad \\text{for every } v \\in V, \\qquad \\text{equivalently} \\qquad u_j = \\sum_{k=1}^n p_{kj}\\, u_k', \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[u_j]_{S'}$, the old basis vector $u_j$ written in the new basis $S'$:\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [u_1]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S'} \\Big).$$\n$P$ is invertible, and $P^{-1}$ is the change-of-coordinates matrix from $S'$ to $S$: $[v]_S = P^{-1}[v]_{S'}$.\n\nProve that for every linear operator $T: V \\to V$,\n$$[T]_{S'} = P\\,[T]_S\\,P^{-1}.$$\nThat is, if $A = [T]_S$ and $B = [T]_{S'}$, then $B = PAP^{-1}$.",
+    "hints": "Use $[T]_S[v]_S = [T(v)]_S$ (and the same with $S'$). Start from $[T]_{S'}[v]_{S'}$, convert to $S$-coordinates, apply $[T]_S$, and convert back. Then use that $[v]_{S'}$ ranges over all of $K^n$.",
+    "solution": "We use the identity $[T]_S [v]_S = [T(v)]_S$, which holds for any basis: writing $v = \\sum_j x_j u_j$, linearity gives $T(v) = \\sum_j x_j T(u_j) = \\sum_i \\big(\\sum_j a_{ij} x_j\\big) u_i$.\n\n### Following a vector through both routes\n\nFor every $v \\in V$,\n$$[T]_{S'}\\,[v]_{S'} = [T(v)]_{S'} = P\\,[T(v)]_S = P\\,[T]_S\\,[v]_S = P\\,[T]_S\\,P^{-1}\\,[v]_{S'}.$$\nIn words: convert $S'$-coordinates to $S$-coordinates ($P^{-1}$), apply $T$ in $S$-coordinates ($[T]_S$), and convert back ($P$).\n\n### Comparing matrices\n\nEvery $x \\in K^n$ is $[v]_{S'}$ for $v = \\sum_i x_i u_i'$. So $[T]_{S'}\\,x = P[T]_S P^{-1}\\,x$ for all $x \\in K^n$; taking $x$ to be the standard unit vectors shows the matrices have the same columns. Hence\n$$[T]_{S'} = P\\,[T]_S\\,P^{-1}.$$\n\n*Illustration:* in $\\mathbb{R}^2$ let $T(x, y) = (x + y, 2y)$, $S$ the standard basis and $S' = \\{(1, 1), (1, 2)\\}$. Then\n$$A = [T]_S = \\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}, \\qquad P = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix}, \\qquad P^{-1} = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix},$$\nand $PAP^{-1} = \\begin{pmatrix} 2 & 2 \\\\ 0 & 1 \\end{pmatrix}$. Directly: $T(1, 1) = (2, 2) = 2(1, 1) + 0(1, 2)$ and $T(1, 2) = (3, 4) = 2(1, 1) + 1(1, 2)$, which gives the same columns.",
+    "quiz_prompt": "With $[v]_{S'} = P[v]_S$, which formula is correct?",
+    "quiz_options": [
+      "$[T]_{S'} = P^{-1}[T]_S P$",
+      "$[T]_{S'} = P[T]_S P^{-1}$",
+      "$[T]_{S'} = P^T [T]_S P$",
+      "$[T]_{S'} = [T]_S$, since the operator does not change"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-same-operator-iff-similar",
+    "title": "Matrices Represent the Same Operator Iff They Are Similar",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $K$ be a field and $A, B$ be $n \\times n$ matrices over $K$. Recall that $A$ and $B$ are **similar** if $B = R^{-1}AR$ for some invertible $n \\times n$ matrix $R$.\n\n**Coordinates.** If $S = \\{u_1, \\dots, u_n\\}$ is a basis of $V$, every $v \\in V$ can be written uniquely as $v = x_1 u_1 + \\dots + x_n u_n$; its coordinate vector is the column $[v]_S = (x_1, \\dots, x_n)^T$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$ and a basis $S = \\{u_1, \\dots, u_n\\}$, write $T(u_j) = \\sum_{i=1}^n a_{ij} u_i$. Then\n$$[T]_{S} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{n1} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_{S} \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_{S} \\Big),$$\nso the $j$-th column of $[T]_{S}$ is $[T(u_j)]_{S}$.\n\n**Change of coordinates.** Let $S = \\{u_1, \\dots, u_n\\}$ and $S' = \\{u_1', \\dots, u_n'\\}$ be bases of $V$. The change-of-coordinates matrix from $S$ to $S'$ is the matrix $P = [p_{ij}]$ with\n$$[v]_{S'} = P\\,[v]_S \\quad \\text{for every } v \\in V, \\qquad \\text{equivalently} \\qquad u_j = \\sum_{k=1}^n p_{kj}\\, u_k', \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[u_j]_{S'}$, the old basis vector $u_j$ written in the new basis $S'$:\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [u_1]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S'} \\Big).$$\n$P$ is invertible, and $P^{-1}$ is the change-of-coordinates matrix from $S'$ to $S$: $[v]_S = P^{-1}[v]_{S'}$.\n\nSay that $A$ and $B$ **represent the same operator** if there exist an $n$-dimensional vector space $V$ over $K$, a linear operator $T: V \\to V$ and bases $S, S'$ of $V$ with $A = [T]_S$ and $B = [T]_{S'}$.\n\nProve that $A$ and $B$ represent the same operator if and only if they are similar.",
+    "hints": "($\\Rightarrow$) Use the change-of-basis formula $[T]_{S'} = P[T]_S P^{-1}$ and take $R = P^{-1}$. ($\\Leftarrow$) Take $V = K^n$, $T(x) = Ax$ and $S$ the usual basis, so $[T]_S = A$. Choose $S'$ to be the columns of $R$, and find the change-of-coordinates matrix from $S$ to $S'$.",
+    "solution": "We use the formula $[T]_{S'} = P\\,[T]_S\\,P^{-1}$, where $P$ is the change-of-coordinates matrix from $S$ to $S'$. It follows from $[T]_{S'}[v]_{S'} = [T(v)]_{S'} = P[T(v)]_S = P[T]_S[v]_S = P[T]_S P^{-1}[v]_{S'}$ for all $v$.\n\n### ($\\Rightarrow$)\n\nSuppose $A = [T]_S$ and $B = [T]_{S'}$. With $P$ the change-of-coordinates matrix from $S$ to $S'$,\n$$B = PAP^{-1} = R^{-1}AR \\qquad \\text{with } R = P^{-1},$$\nso $A$ and $B$ are similar.\n\n### ($\\Leftarrow$)\n\nSuppose $B = R^{-1}AR$ with $R$ invertible. Let $V = K^n$, $T(x) = Ax$, and $S = \\{\\mathbf{e}_1, \\dots, \\mathbf{e}_n\\}$ the usual basis. Since $T(\\mathbf{e}_j) = A\\mathbf{e}_j$ is the $j$-th column of $A$, we get $[T]_S = A$.\n\nLet $S' = \\{r_1, \\dots, r_n\\}$ be the columns of $R$; they form a basis of $K^n$ because $R$ is invertible. For $v \\in K^n$ with $[v]_{S'} = x$, we have $v = \\sum_j x_j r_j = Rx$, and $[v]_S = v$. So $[v]_S = R[v]_{S'}$: $R$ is the change-of-coordinates matrix from $S'$ to $S$, and the one from $S$ to $S'$ is $P = R^{-1}$. Therefore\n$$[T]_{S'} = PAP^{-1} = R^{-1}AR = B.$$\nSo $A = [T]_S$ and $B = [T]_{S'}$ represent the same operator $T$.",
+    "quiz_prompt": "In the ($\\Leftarrow$) direction, with $S$ the usual basis of $K^n$ and $S'$ the columns of $R$, what is the change-of-coordinates matrix $P$ from $S$ to $S'$?",
+    "quiz_options": [
+      "$P = R$",
+      "$P = R^T$",
+      "$P = A$",
+      "$P = R^{-1}$, because $R$ converts $S'$-coordinates to $S$-coordinates"
+    ],
+    "quiz_correct_index": 3
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "eigenvalues-eigenvectors",
+    "subtopic": "diagonalization",
+    "source": "",
+    "archived": false,
+    "key": "la-ev-diag-diagonalizable-iff-similar-to-diagonal",
+    "title": "Diagonalizable Operators and Similarity to a Diagonal Matrix",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$, let $T: V \\to V$ be a linear operator, and let $S = \\{u_1, \\dots, u_n\\}$ be a basis of $V$.\n\n**Coordinates.** If $S = \\{u_1, \\dots, u_n\\}$ is a basis of $V$, every $v \\in V$ can be written uniquely as $v = x_1 u_1 + \\dots + x_n u_n$; its coordinate vector is the column $[v]_S = (x_1, \\dots, x_n)^T$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$ and a basis $S = \\{u_1, \\dots, u_n\\}$, write $T(u_j) = \\sum_{i=1}^n a_{ij} u_i$. Then\n$$[T]_{S} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{n1} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_{S} \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_{S} \\Big),$$\nso the $j$-th column of $[T]_{S}$ is $[T(u_j)]_{S}$.\n\n**Change of coordinates.** Let $S = \\{u_1, \\dots, u_n\\}$ and $S' = \\{u_1', \\dots, u_n'\\}$ be bases of $V$. The change-of-coordinates matrix from $S$ to $S'$ is the matrix $P = [p_{ij}]$ with\n$$[v]_{S'} = P\\,[v]_S \\quad \\text{for every } v \\in V, \\qquad \\text{equivalently} \\qquad u_j = \\sum_{k=1}^n p_{kj}\\, u_k', \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[u_j]_{S'}$, the old basis vector $u_j$ written in the new basis $S'$:\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [u_1]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S'} \\Big).$$\n$P$ is invertible, and $P^{-1}$ is the change-of-coordinates matrix from $S'$ to $S$: $[v]_S = P^{-1}[v]_{S'}$.\n\nCall $T$ **diagonalizable** if there is a basis $S'$ of $V$ for which $[T]_{S'}$ is diagonal. Let $A = [T]_S$.\n\nProve that $T$ is diagonalizable if and only if there is an invertible $n \\times n$ matrix $R$ such that $R^{-1}AR$ is diagonal.",
+    "hints": "Use $[T]_{S'} = P[T]_S P^{-1}$, where $P$ is the change-of-coordinates matrix from $S$ to $S'$. For ($\\Leftarrow$), build the new basis from $R$: let $u_j' = \\sum_k r_{kj} u_k$, so the $j$-th column of $R$ is $[u_j']_S$. Which change of coordinates is $R$?",
+    "solution": "We use the formula $[T]_{S'} = P\\,[T]_S\\,P^{-1}$ for the change-of-coordinates matrix $P$ from $S$ to $S'$. It follows from $[T]_{S'}[v]_{S'} = [T(v)]_{S'} = P[T]_S[v]_S = P[T]_S P^{-1}[v]_{S'}$ for all $v$.\n\n### ($\\Rightarrow$)\n\nIf $[T]_{S'} = D$ is diagonal and $P$ is the change-of-coordinates matrix from $S$ to $S'$, then $D = PAP^{-1}$. With $R = P^{-1}$, this reads $R^{-1}AR = D$.\n\n### ($\\Leftarrow$)\n\nLet $R = [r_{ij}]$ be invertible with $R^{-1}AR = D$ diagonal. Define\n$$u_j' = \\sum_{k=1}^n r_{kj}\\, u_k, \\qquad j = 1, \\dots, n,$$\nso that $[u_j']_S$ is the $j$-th column of $R$. These $n$ vectors are linearly independent: if $\\sum_j c_j u_j' = 0$, then $R c = [0]_S = 0$, so $c = 0$. Hence $S' = \\{u_1', \\dots, u_n'\\}$ is a basis.\n\nFor $v = \\sum_j y_j u_j'$, we get $v = \\sum_k \\big(\\sum_j r_{kj} y_j\\big) u_k$, so $[v]_S = R[v]_{S'}$. Thus $R$ is the change-of-coordinates matrix from $S'$ to $S$, and the one from $S$ to $S'$ is $P = R^{-1}$. Therefore\n$$[T]_{S'} = PAP^{-1} = R^{-1}AR = D,$$\nwhich is diagonal, so $T$ is diagonalizable.\n\n*Remark:* if $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, then $T(u_j') = \\lambda_j u_j'$. So the columns of $R$ are the $S$-coordinates of a basis of eigenvectors of $T$.",
+    "quiz_prompt": "In the ($\\Leftarrow$) direction, the new basis vectors satisfy $[u_j']_S = $ column $j$ of $R$. Which change of coordinates is $R$?",
+    "quiz_options": [
+      "$R$ converts coordinates from $S'$ to $S$, i.e. $[v]_S = R[v]_{S'}$, so $P = R^{-1}$",
+      "$R$ converts coordinates from $S$ to $S'$, i.e. $[v]_{S'} = R[v]_S$",
+      "$R$ is the matrix of $T$ relative to $S'$",
+      "$R$ is the identity, because $S'$ is a basis of eigenvectors"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-linear-map-matrix-times-coordinates",
+    "title": "The Matrix of a Linear Map Acts on Coordinates",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$.\n\n**Coordinates.** For a basis $S = \\{s_1, \\dots, s_n\\}$ of $V$, write $[v]_S = (x_1, \\dots, x_n)^T$ when $v = \\sum_j x_j s_j$; similarly $[u]_{S'} \\in K^m$ for a basis $S' = \\{t_1, \\dots, t_m\\}$ of $U$.\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$, expand the image of each basis vector of $V$ in the basis of $U$:\n$$F(s_j) = \\sum_{i=1}^m a_{ij}\\, t_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $F$ relative to $S$ and $S'$ is the $m \\times n$ matrix\n$$[F]_{S,S'} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{m1} & \\cdots & a_{mn} \\end{pmatrix} = \\Big( [F(s_1)]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [F(s_n)]_{S'} \\Big),$$\nso its $j$-th column is $[F(s_j)]_{S'}$.\n\nProve that for every linear map $F: V \\to U$ and every $v \\in V$,\n$$[F]_{S,S'}\\,[v]_S = [F(v)]_{S'}.$$",
+    "hints": "Write $v = \\sum_j x_j s_j$, apply linearity of $F$, substitute $F(s_j) = \\sum_i a_{ij} t_i$, and read off the coefficient of each $t_i$.",
+    "solution": "Let $[v]_S = (x_1, \\dots, x_n)^T$, so $v = \\sum_{j=1}^n x_j s_j$. By linearity of $F$,\n$$F(v) = \\sum_{j=1}^n x_j F(s_j) = \\sum_{j=1}^n x_j \\sum_{i=1}^m a_{ij} t_i = \\sum_{i=1}^m \\Big(\\sum_{j=1}^n a_{ij} x_j\\Big) t_i.$$\nBy uniqueness of coordinates in the basis $S'$ of $U$, the $i$-th coordinate of $F(v)$ is $\\sum_j a_{ij} x_j$, which is the $i$-th entry of the product of the $m \\times n$ matrix $[F]_{S,S'}$ with the $n \\times 1$ column $[v]_S$. Hence\n$$[F]_{S,S'}\\,[v]_S = [F(v)]_{S'}.$$\n\n*Illustration:* let $F: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $F(x, y, z) = (x + 2z, y - z)$, with the usual bases. Then $F(\\mathbf{e}_1) = (1, 0)$, $F(\\mathbf{e}_2) = (0, 1)$, $F(\\mathbf{e}_3) = (2, -1)$, so\n$$[F] = \\begin{pmatrix} 1 & 0 & 2 \\\\ 0 & 1 & -1 \\end{pmatrix}, \\qquad [F](1, 2, 3)^T = (7, -1)^T = F(1, 2, 3).$$",
+    "quiz_prompt": "What is the size of $[F]_{S,S'}$, and what is its $j$-th column?",
+    "quiz_options": [
+      "$n \\times m$; its $j$-th column is $[s_j]_S$",
+      "$m \\times n$; its $j$-th column is $[F(s_j)]_{S'}$",
+      "$m \\times n$; its $j$-th column is $[t_j]_{S'}$",
+      "$n \\times n$; its $j$-th column is $[F(s_j)]_S$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-hom-isomorphic-to-matrices",
+    "title": "Hom(V, U) Is Isomorphic to m×n Matrices",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$.\n\n**Coordinates.** For a basis $S = \\{s_1, \\dots, s_n\\}$ of $V$, write $[v]_S = (x_1, \\dots, x_n)^T$ when $v = \\sum_j x_j s_j$; similarly $[u]_{S'} \\in K^m$ for a basis $S' = \\{t_1, \\dots, t_m\\}$ of $U$.\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$, expand the image of each basis vector of $V$ in the basis of $U$:\n$$F(s_j) = \\sum_{i=1}^m a_{ij}\\, t_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $F$ relative to $S$ and $S'$ is the $m \\times n$ matrix\n$$[F]_{S,S'} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{m1} & \\cdots & a_{mn} \\end{pmatrix} = \\Big( [F(s_1)]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [F(s_n)]_{S'} \\Big),$$\nso its $j$-th column is $[F(s_j)]_{S'}$.\n\nLet $\\operatorname{Hom}(V, U)$ be the vector space of linear maps $V \\to U$ (with $(F + G)(v) = F(v) + G(v)$ and $(kF)(v) = kF(v)$), and let $\\mathbf{M}$ be the vector space of $m \\times n$ matrices over $K$. Fix bases $S$ of $V$ and $S'$ of $U$, and define\n$$m: \\operatorname{Hom}(V, U) \\to \\mathbf{M}, \\qquad m(F) = [F]_{S,S'}.$$\n\nProve that $m$ is a vector space isomorphism; that is, for all $F, G \\in \\operatorname{Hom}(V, U)$ and $k \\in K$:\n\n1. $[F + G]_{S,S'} = [F]_{S,S'} + [G]_{S,S'}$;\n2. $[kF]_{S,S'} = k[F]_{S,S'}$;\n3. $m$ is bijective.",
+    "hints": "The coordinate map $u \\mapsto [u]_{S'}$ is linear. Compare $j$-th columns for (1) and (2). For (3), use that a linear map is determined by its values on a basis, and that these values can be prescribed arbitrarily.",
+    "solution": "### The coordinate map is linear\n\nIf $u = \\sum_i y_i t_i$ and $w = \\sum_i z_i t_i$, then $u + w = \\sum_i (y_i + z_i) t_i$ and $ku = \\sum_i k y_i t_i$, so by uniqueness of coordinates $[u + w]_{S'} = [u]_{S'} + [w]_{S'}$ and $[ku]_{S'} = k[u]_{S'}$.\n\n### 1. Additivity\n\nThe $j$-th column of $[F + G]_{S,S'}$ is\n$$[(F + G)(s_j)]_{S'} = [F(s_j) + G(s_j)]_{S'} = [F(s_j)]_{S'} + [G(s_j)]_{S'},$$\nthe sum of the $j$-th columns of $[F]_{S,S'}$ and $[G]_{S,S'}$.\n\n### 2. Homogeneity\n\nThe $j$-th column of $[kF]_{S,S'}$ is $[kF(s_j)]_{S'} = k[F(s_j)]_{S'}$, which is $k$ times the $j$-th column of $[F]_{S,S'}$.\n\n### 3. Bijectivity\n\n**Injective.** If $[F]_{S,S'} = [G]_{S,S'}$, then $[F(s_j)]_{S'} = [G(s_j)]_{S'}$, so $F(s_j) = G(s_j)$ for every $j$. For $v = \\sum_j x_j s_j$, linearity gives $F(v) = \\sum_j x_j F(s_j) = \\sum_j x_j G(s_j) = G(v)$, so $F = G$.\n\n**Surjective.** Given $A = [a_{ij}] \\in \\mathbf{M}$, define $F: V \\to U$ by\n$$F\\Big(\\sum_{j=1}^n x_j s_j\\Big) = \\sum_{j=1}^n x_j \\Big(\\sum_{i=1}^m a_{ij} t_i\\Big).$$\nIt is well defined by uniqueness of coordinates and linear because the coordinate map is linear. Since $F(s_j) = \\sum_i a_{ij} t_i$, the $j$-th column of $[F]_{S,S'}$ is the $j$-th column of $A$, so $m(F) = A$.\n\nHence $m$ is a linear bijection, i.e. an isomorphism.\n\n*Remark:* in particular $\\dim \\operatorname{Hom}(V, U) = mn$.",
+    "quiz_prompt": "Which consequence of this isomorphism is correct?",
+    "quiz_options": [
+      "$\\dim \\operatorname{Hom}(V, U) = m + n$",
+      "$\\dim \\operatorname{Hom}(V, U) = \\max(m, n)$",
+      "$\\dim \\operatorname{Hom}(V, U) = n^2$",
+      "$\\dim \\operatorname{Hom}(V, U) = mn$"
+    ],
+    "quiz_correct_index": 3
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-composition-of-maps-matrix-product",
+    "title": "Composition of Linear Maps Is Matrix Multiplication",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V, U, W$ be finite-dimensional vector spaces over a field $K$ with bases\n$$S = \\{s_1, \\dots, s_n\\} \\text{ of } V, \\qquad S' = \\{t_1, \\dots, t_m\\} \\text{ of } U, \\qquad S'' = \\{w_1, \\dots, w_p\\} \\text{ of } W.$$\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$ with $F(s_j) = \\sum_{k=1}^m f_{kj}\\, t_k$, the $m \\times n$ matrix $[F]_{S,S'} = [f_{kj}]$ has $j$-th column $[F(s_j)]_{S'}$. Likewise, for $G: U \\to W$ with $G(t_k) = \\sum_{i=1}^p g_{ik}\\, w_i$, the $p \\times m$ matrix $[G]_{S',S''} = [g_{ik}]$ has $k$-th column $[G(t_k)]_{S''}$.\n\nProve that for linear maps $F: V \\to U$ and $G: U \\to W$,\n$$[G \\circ F]_{S,S''} = [G]_{S',S''}\\,[F]_{S,S'}.$$",
+    "hints": "Compute $(G \\circ F)(s_j) = G\\big(\\sum_k f_{kj} t_k\\big)$, expand each $G(t_k)$ in $S''$, and identify the coefficient of $w_i$ with an entry of the product.",
+    "solution": "Using linearity of $G$,\n$$(G \\circ F)(s_j) = G\\Big(\\sum_{k=1}^m f_{kj}\\, t_k\\Big) = \\sum_{k=1}^m f_{kj}\\, G(t_k) = \\sum_{k=1}^m f_{kj} \\sum_{i=1}^p g_{ik}\\, w_i = \\sum_{i=1}^p \\Big(\\sum_{k=1}^m g_{ik} f_{kj}\\Big) w_i.$$\n\nBy uniqueness of coordinates in $S''$, the $(i, j)$-entry of the $p \\times n$ matrix $[G \\circ F]_{S,S''}$ is $\\sum_{k=1}^m g_{ik} f_{kj}$, which is the $(i, j)$-entry of the product of the $p \\times m$ matrix $[G]_{S',S''}$ and the $m \\times n$ matrix $[F]_{S,S'}$. Hence\n$$[G \\circ F]_{S,S''} = [G]_{S',S''}\\,[F]_{S,S'}.$$\n\n*Alternative:* using $[F]_{S,S'}[v]_S = [F(v)]_{S'}$ twice, $[G]_{S',S''}[F]_{S,S'}[v]_S = [G(F(v))]_{S''} = [G \\circ F]_{S,S''}[v]_S$ for every $v$. Taking $v = s_j$ compares $j$-th columns.",
+    "quiz_prompt": "Why must the middle basis $S'$ of $U$ be the same in $[G]_{S',S''}$ and $[F]_{S,S'}$?",
+    "quiz_options": [
+      "Because $[F]_{S,S'}$ outputs $S'$-coordinates of $F(v)$, which $[G]_{S',S''}$ must take as input",
+      "Because matrix multiplication is commutative only when the bases agree",
+      "Because $U$ must equal $V$",
+      "Because otherwise $G \\circ F$ would not be linear"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-linear-map-matrix-under-change-of-bases",
+    "title": "How the Matrix of a Linear Map Changes with Both Bases",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$. Let\n$$E = \\{e_1, \\dots, e_n\\},\\ E' = \\{e_1', \\dots, e_n'\\} \\text{ be bases of } V, \\qquad C = \\{c_1, \\dots, c_m\\},\\ C' = \\{c_1', \\dots, c_m'\\} \\text{ be bases of } U.$$\n\n**Matrix of a linear map.** For $F: V \\to U$, $[F]_{E,C}$ is the $m \\times n$ matrix whose $j$-th column is $[F(e_j)]_C$; similarly $[F]_{E',C'}$ has $j$-th column $[F(e_j')]_{C'}$. It satisfies $[F]_{E,C}[v]_E = [F(v)]_C$.\n\n**The matrix $P$ (from $E$ to $E'$, in $V$).** $P = [p_{ij}]$ is the $n \\times n$ change-of-coordinates matrix from $E$ to $E'$:\n$$[v]_{E'} = P\\,[v]_E \\ \\text{ for all } v \\in V, \\qquad e_j = \\sum_{k=1}^n p_{kj}\\, e_k', \\qquad P = \\Big( [e_1]_{E'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [e_n]_{E'} \\Big).$$\n\n**The matrix $Q$ (from $C$ to $C'$, in $U$).** $Q = [q_{ij}]$ is the $m \\times m$ change-of-coordinates matrix from $C$ to $C'$:\n$$[u]_{C'} = Q\\,[u]_C \\ \\text{ for all } u \\in U, \\qquad c_j = \\sum_{k=1}^m q_{kj}\\, c_k', \\qquad Q = \\Big( [c_1]_{C'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [c_m]_{C'} \\Big).$$\n\nProve that for every linear map $F: V \\to U$,\n$$[F]_{E',C'} = Q\\,[F]_{E,C}\\,P^{-1}.$$",
+    "hints": "Start from $[F]_{E',C'}[v]_{E'} = [F(v)]_{C'}$. Convert $[F(v)]_{C'}$ to $C$-coordinates with $Q$, use $[F]_{E,C}$, then express $[v]_E$ through $[v]_{E'}$ using $P^{-1}$.",
+    "solution": "Recall that $P^{-1}$ is the change-of-coordinates matrix from $E'$ to $E$: $[v]_E = P^{-1}[v]_{E'}$.\n\n### Following a vector through both routes\n\nFor every $v \\in V$,\n$$[F]_{E',C'}\\,[v]_{E'} = [F(v)]_{C'} = Q\\,[F(v)]_C = Q\\,[F]_{E,C}\\,[v]_E = Q\\,[F]_{E,C}\\,P^{-1}\\,[v]_{E'}.$$\nIn words: convert input coordinates from $E'$ to $E$ ($P^{-1}$), apply $F$ in the old bases ($[F]_{E,C}$), then convert output coordinates from $C$ to $C'$ ($Q$).\n\n### Comparing matrices\n\nEvery $x \\in K^n$ is $[v]_{E'}$ for $v = \\sum_j x_j e_j'$, so the two $m \\times n$ matrices agree on every column vector, in particular on the standard unit vectors. Hence\n$$[F]_{E',C'} = Q\\,[F]_{E,C}\\,P^{-1}.$$\n\n*Remark:* when $U = V$, $C = E$ and $C' = E'$, we get $Q = P$ and recover $[T]_{E'} = P[T]_E P^{-1}$ for operators.",
+    "quiz_prompt": "With $[v]_{E'} = P[v]_E$ in $V$ and $[u]_{C'} = Q[u]_C$ in $U$, which formula is correct?",
+    "quiz_options": [
+      "$[F]_{E',C'} = Q^{-1}[F]_{E,C}P$",
+      "$[F]_{E',C'} = P[F]_{E,C}Q^{-1}$",
+      "$[F]_{E',C'} = Q[F]_{E,C}P^{-1}$",
+      "$[F]_{E',C'} = Q[F]_{E,C}P$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-rank-normal-form",
+    "title": "Normal Form of a Linear Map of Rank r",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$.\n\n**Coordinates.** For a basis $S = \\{s_1, \\dots, s_n\\}$ of $V$, write $[v]_S = (x_1, \\dots, x_n)^T$ when $v = \\sum_j x_j s_j$; similarly $[u]_{S'} \\in K^m$ for a basis $S' = \\{t_1, \\dots, t_m\\}$ of $U$.\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$, expand the image of each basis vector of $V$ in the basis of $U$:\n$$F(s_j) = \\sum_{i=1}^m a_{ij}\\, t_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $F$ relative to $S$ and $S'$ is the $m \\times n$ matrix\n$$[F]_{S,S'} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{m1} & \\cdots & a_{mn} \\end{pmatrix} = \\Big( [F(s_1)]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [F(s_n)]_{S'} \\Big),$$\nso its $j$-th column is $[F(s_j)]_{S'}$.\n\nLet $F: V \\to U$ be linear with $\\operatorname{rank}(F) = \\dim F(V) = r$. Prove that there exist bases $S$ of $V$ and $S'$ of $U$ such that\n$$[F]_{S,S'} = \\begin{pmatrix} I_r & 0 \\\\ 0 & 0 \\end{pmatrix},$$\nwhere $I_r$ is the $r \\times r$ identity matrix and the zeros are blocks of the appropriate sizes (the matrix is $m \\times n$). This matrix is called the **normal** (or **canonical**) form of $F$.",
+    "hints": "By rank–nullity, $\\dim \\ker F = n - r$. Choose a basis $w_1, \\dots, w_{n-r}$ of $\\ker F$ and extend it to a basis $v_1, \\dots, v_r, w_1, \\dots, w_{n-r}$ of $V$. Show that $F(v_1), \\dots, F(v_r)$ is a basis of $F(V)$, and extend it to a basis of $U$.",
+    "solution": "### Choosing the basis of $V$\n\nBy the rank–nullity theorem, $\\dim \\ker F = n - r$. Let $w_1, \\dots, w_{n-r}$ be a basis of $\\ker F$ and extend it to a basis of $V$:\n$$S = \\{v_1, \\dots, v_r, w_1, \\dots, w_{n-r}\\}.$$\n\n### The images $F(v_1), \\dots, F(v_r)$ form a basis of $F(V)$\n\n**Spanning.** Every $v \\in V$ is $v = \\sum_i a_i v_i + \\sum_j b_j w_j$, and $F(w_j) = 0$, so $F(v) = \\sum_i a_i F(v_i)$.\n\n**Independence.** If $\\sum_i a_i F(v_i) = 0$, then $F\\big(\\sum_i a_i v_i\\big) = 0$, so $\\sum_i a_i v_i \\in \\ker F$ and $\\sum_i a_i v_i = \\sum_j b_j w_j$ for some scalars $b_j$. Since $S$ is linearly independent, all $a_i$ (and $b_j$) are $0$.\n\n### Choosing the basis of $U$\n\nPut $u_i = F(v_i)$ for $i = 1, \\dots, r$. These are linearly independent in $U$, so extend them to a basis\n$$S' = \\{u_1, \\dots, u_r, u_{r+1}, \\dots, u_m\\}.$$\n\n### Reading off the matrix\n\nThe columns of $[F]_{S,S'}$ are the $S'$-coordinates of the images of the vectors of $S$:\n- for $i \\le r$: $F(v_i) = u_i$, so the $i$-th column is the $i$-th standard unit vector of $K^m$;\n- for the last $n - r$ vectors: $F(w_j) = 0$, so those columns are zero.\n\nTherefore\n$$[F]_{S,S'} = \\begin{pmatrix} I_r & 0 \\\\ 0 & 0 \\end{pmatrix}.$$",
+    "quiz_prompt": "Why are $F(v_1), \\dots, F(v_r)$ linearly independent?",
+    "quiz_options": [
+      "Because $F$ is injective on all of $V$",
+      "Because a relation $\\sum a_i F(v_i) = 0$ puts $\\sum a_i v_i$ in $\\ker F = \\operatorname{span}\\{w_j\\}$, and $S$ is linearly independent",
+      "Because $r \\le m$",
+      "Because the $v_i$ are orthonormal"
+    ],
+    "quiz_correct_index": 1
   }
 ]
