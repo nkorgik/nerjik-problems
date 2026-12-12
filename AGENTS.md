@@ -38,7 +38,24 @@ Quizzes must directly verify that the user solved the problem itself—never ask
 - **Calculation problems:** `quiz_prompt` must ask for the **actual final answer(s)** of the problem (covering all subparts `(a)–(d)` when multi-part), with `quiz_options` giving the candidate answer tuples and `quiz_correct_index` pointing to the exact correct answer.
 - **Proof / theorem problems:** `quiz_prompt` must ask a focused conceptual or key-step question to confirm the user understands how the proof works (e.g., why a hypothesis is needed, what key inequality/property is used, or what an intermediate step establishes). **Never** paste or summarize the proof itself with a `[ ? ]` blank—that spoils the solution before the user solves it.
 
-## 5. General conventions
+## 5. Change-of-basis convention (mandatory)
+
+"Change of basis from $S$ to $S'$" always means **converting coordinates of a vector from $S$ to $S'$**. Many textbooks use the opposite convention (columns of the matrix are the new basis vectors written in the old basis). **Never use the textbook convention**, even if the source exercise does.
+
+For bases $E = \{e_1, \dots, e_n\}$ and $E' = \{e'_1, \dots, e'_n\}$, every problem that involves a change of basis must:
+
+1. **Define $P$ as the change-of-coordinates matrix from $E$ to $E'$** by
+   $$[v]_{E'} = P\,[v]_E \quad \text{for every vector } v,$$
+   and **explicitly state the corresponding basis relation**
+   $$e_j = \sum_{k=1}^n p_{kj}\, e'_k, \qquad j = 1, \dots, n,$$
+   i.e. the $j$-th column of $P$ is $[e_j]_{E'}$, the old basis vector $e_j$ written in the new basis $E'$.
+2. **Write out the explicit matrix $P$** with its entries $p_{ij}$ in the statement, before any proof or solution starts, and say what each column represents:
+   $$P = \begin{pmatrix} p_{11} & \cdots & p_{1n} \\ \vdots & & \vdots \\ p_{n1} & \cdots & p_{nn} \end{pmatrix} = \Big( [e_1]_{E'} \;\Big|\; \cdots \;\Big|\; [e_n]_{E'} \Big).$$
+3. **Keep the notation consistent** across the statement, hints, solution and quiz. Do not switch to the inverse matrix, and do not write "the matrix from $E$ to $E'$" for the inverse. If the inverse is needed, call it $P^{-1}$ and say it is the change-of-coordinates matrix from $E'$ to $E$.
+
+If a statement is easier to phrase in terms of the new basis vectors (e.g. "$u_k$ is a combination of $v_1, \dots, v_k$"), state the result for $P$ as defined above and give the other form only as an equivalent remark in the solution.
+
+## 6. General conventions
 
 - Leave `source` as `""` unless the user explicitly asks for a source.
 - Follow the JSON format and fields in `problems/README.md`, and use subtopic slugs or titles from the catalog where they exist.
