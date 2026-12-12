@@ -1,0 +1,112 @@
+[
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-matrix-times-coordinates",
+    "title": "The Matrix of an Operator Acts on Coordinates",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with basis $S = \\{u_1, u_2, \\dots, u_n\\}$.\n\n**Coordinates.** Every $v \\in V$ can be written uniquely as $v = x_1 u_1 + \\dots + x_n u_n$; its coordinate vector is the column $[v]_S = (x_1, \\dots, x_n)^T \\in K^n$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$, expand the image of each basis vector in the basis $S$:\n$$T(u_j) = a_{1j} u_1 + a_{2j} u_2 + \\dots + a_{nj} u_n = \\sum_{i=1}^n a_{ij} u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $T$ relative to $S$ is\n$$[T]_S = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} & a_{n2} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_S \\;\\Big|\\; [T(u_2)]_S \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_S \\Big),$$\nso the $j$-th **column** of $[T]_S$ is the coordinate vector of $T(u_j)$.\n\nProve that for every vector $v \\in V$,\n$$[T]_S\\,[v]_S = [T(v)]_S.$$",
+    "hints": "Write $v = \\sum_j x_j u_j$ and use linearity of $T$ to get $T(v) = \\sum_j x_j T(u_j)$. Substitute the expansion of each $T(u_j)$, collect the coefficient of each $u_i$, and compare it with the $i$-th entry of the product $[T]_S [v]_S$. Coordinates are unique.",
+    "solution": "Let $[v]_S = (x_1, \\dots, x_n)^T$, so $v = \\sum_{j=1}^n x_j u_j$, and let $[T]_S = [a_{ij}]$ as defined, so $T(u_j) = \\sum_{i=1}^n a_{ij} u_i$.\n\n### Expanding $T(v)$\n\nBy linearity of $T$,\n$$T(v) = T\\Big(\\sum_{j=1}^n x_j u_j\\Big) = \\sum_{j=1}^n x_j\\, T(u_j) = \\sum_{j=1}^n x_j \\sum_{i=1}^n a_{ij} u_i = \\sum_{i=1}^n \\Big(\\sum_{j=1}^n a_{ij} x_j\\Big) u_i.$$\n\n### Reading off coordinates\n\nSince coordinates relative to a basis are unique, the $i$-th coordinate of $T(v)$ is\n$$\\big([T(v)]_S\\big)_i = \\sum_{j=1}^n a_{ij} x_j.$$\nThis is exactly the $i$-th entry of the matrix product $[T]_S\\,[v]_S$ (row $i$ of $[T]_S$ times the column $[v]_S$). As this holds for every $i = 1, \\dots, n$,\n$$[T]_S\\,[v]_S = [T(v)]_S.$$\n\n*Illustration:* let $V$ be the polynomials of degree at most $2$, $S = \\{1, t, t^2\\}$ and $D$ the derivative. Then $D(1) = 0$, $D(t) = 1$, $D(t^2) = 2t$, so\n$$[D]_S = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}.$$\nFor $v = 3 + 5t + 4t^2$, $[D]_S [v]_S = [D]_S (3, 5, 4)^T = (5, 8, 0)^T$, and indeed $D(v) = 5 + 8t$.",
+    "quiz_prompt": "After writing $T(v) = \\sum_j x_j T(u_j) = \\sum_i \\big(\\sum_j a_{ij} x_j\\big) u_i$, why is $\\sum_j a_{ij} x_j$ the $i$-th coordinate of $T(v)$?",
+    "quiz_options": [
+      "Because $T$ is injective",
+      "Because coordinates relative to the basis $S$ are unique",
+      "Because $[T]_S$ is symmetric, so rows and columns can be swapped",
+      "Because $S$ is an orthonormal basis"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-operators-isomorphic-to-matrices",
+    "title": "Operators on V Are Isomorphic to n×n Matrices",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with basis $S = \\{u_1, u_2, \\dots, u_n\\}$.\n\n**Coordinates.** Every $v \\in V$ can be written uniquely as $v = x_1 u_1 + \\dots + x_n u_n$; its coordinate vector is the column $[v]_S = (x_1, \\dots, x_n)^T \\in K^n$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$, expand the image of each basis vector in the basis $S$:\n$$T(u_j) = a_{1j} u_1 + a_{2j} u_2 + \\dots + a_{nj} u_n = \\sum_{i=1}^n a_{ij} u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $T$ relative to $S$ is\n$$[T]_S = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} & a_{n2} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_S \\;\\Big|\\; [T(u_2)]_S \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_S \\Big),$$\nso the $j$-th **column** of $[T]_S$ is the coordinate vector of $T(u_j)$.\n\nLet $A(V)$ be the vector space of all linear operators on $V$ (with $(F + G)(v) = F(v) + G(v)$ and $(kF)(v) = kF(v)$), and let $\\mathbf{M}$ be the vector space of $n \\times n$ matrices over $K$. Define\n$$m: A(V) \\to \\mathbf{M}, \\qquad m(T) = [T]_S.$$\n\nProve that $m$ is a vector space isomorphism; that is, for all $F, G \\in A(V)$ and $k \\in K$:\n\n1. $m(F + G) = m(F) + m(G)$, i.e. $[F + G]_S = [F]_S + [G]_S$;\n2. $m(kF) = k\\,m(F)$, i.e. $[kF]_S = k[F]_S$;\n3. $m$ is bijective.",
+    "hints": "First check that the coordinate map $v \\mapsto [v]_S$ is linear. For (1) and (2), compare the $j$-th columns $[(F+G)(u_j)]_S$ and $[(kF)(u_j)]_S$. For injectivity, recall that a linear map is determined by its values on a basis. For surjectivity, given a matrix $A = [a_{ij}]$, define an operator by prescribing its values on the basis.",
+    "solution": "### The coordinate map is linear\n\nIf $v = \\sum_i x_i u_i$ and $w = \\sum_i y_i u_i$, then $v + w = \\sum_i (x_i + y_i) u_i$ and $kv = \\sum_i k x_i u_i$. By uniqueness of coordinates, $[v + w]_S = [v]_S + [w]_S$ and $[kv]_S = k[v]_S$.\n\n### 1. Additivity\n\nThe $j$-th column of $[F + G]_S$ is\n$$[(F + G)(u_j)]_S = [F(u_j) + G(u_j)]_S = [F(u_j)]_S + [G(u_j)]_S,$$\nwhich is the sum of the $j$-th columns of $[F]_S$ and $[G]_S$. As this holds for every $j$, $[F + G]_S = [F]_S + [G]_S$.\n\n### 2. Homogeneity\n\nSimilarly, the $j$-th column of $[kF]_S$ is\n$$[(kF)(u_j)]_S = [k\\,F(u_j)]_S = k\\,[F(u_j)]_S,$$\nwhich is $k$ times the $j$-th column of $[F]_S$. Hence $[kF]_S = k[F]_S$.\n\n### 3. Bijectivity\n\n**Injective.** Suppose $[F]_S = [G]_S$. Then their $j$-th columns agree, so $[F(u_j)]_S = [G(u_j)]_S$ and hence $F(u_j) = G(u_j)$ for every $j$. Two linear maps that agree on a basis agree everywhere: for $v = \\sum_j x_j u_j$,\n$$F(v) = \\sum_j x_j F(u_j) = \\sum_j x_j G(u_j) = G(v).$$\nSo $F = G$.\n\n**Surjective.** Let $A = [a_{ij}] \\in \\mathbf{M}$. Define $T: V \\to V$ by\n$$T\\Big(\\sum_{j=1}^n x_j u_j\\Big) = \\sum_{j=1}^n x_j \\Big(\\sum_{i=1}^n a_{ij} u_i\\Big).$$\nThis is well defined because coordinates are unique, and it is linear because the coordinate map is linear. By construction $T(u_j) = \\sum_i a_{ij} u_i$, so the $j$-th column of $[T]_S$ is $(a_{1j}, \\dots, a_{nj})^T$, the $j$-th column of $A$. Hence $m(T) = A$.\n\nTherefore $m$ is a linear bijection, i.e. an isomorphism $A(V) \\cong \\mathbf{M}$.\n\n*Remark:* in particular $\\dim A(V) = \\dim \\mathbf{M} = n^2$.",
+    "quiz_prompt": "Which fact is the key to proving that $m$ is surjective?",
+    "quiz_options": [
+      "Every square matrix is invertible",
+      "A linear operator can be defined by assigning arbitrary values to the basis vectors $u_1, \\dots, u_n$ and extending linearly",
+      "$\\dim V = n$ implies every operator on $V$ is injective",
+      "$[T]_S$ is always diagonal for a suitable basis $S$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-composition-is-matrix-product",
+    "title": "Composition of Operators Is Matrix Multiplication",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with basis $S = \\{u_1, u_2, \\dots, u_n\\}$.\n\n**Coordinates.** Every $v \\in V$ can be written uniquely as $v = x_1 u_1 + \\dots + x_n u_n$; its coordinate vector is the column $[v]_S = (x_1, \\dots, x_n)^T \\in K^n$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$, expand the image of each basis vector in the basis $S$:\n$$T(u_j) = a_{1j} u_1 + a_{2j} u_2 + \\dots + a_{nj} u_n = \\sum_{i=1}^n a_{ij} u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $T$ relative to $S$ is\n$$[T]_S = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} & a_{n2} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_S \\;\\Big|\\; [T(u_2)]_S \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_S \\Big),$$\nso the $j$-th **column** of $[T]_S$ is the coordinate vector of $T(u_j)$.\n\nProve that for any linear operators $F, G: V \\to V$,\n$$[G \\circ F]_S = [G]_S\\,[F]_S,$$\nwhere $G \\circ F$ denotes the composition $v \\mapsto G(F(v))$.",
+    "hints": "Write $[F]_S = [f_{ij}]$ and $[G]_S = [g_{ij}]$. Compute $(G \\circ F)(u_j) = G\\big(\\sum_k f_{kj} u_k\\big)$, expand each $G(u_k)$, and identify the coefficient of $u_i$ with the $(i, j)$-entry of $[G]_S [F]_S$.",
+    "solution": "Write $[F]_S = [f_{ij}]$ and $[G]_S = [g_{ij}]$, so that\n$$F(u_j) = \\sum_{k=1}^n f_{kj} u_k, \\qquad G(u_k) = \\sum_{i=1}^n g_{ik} u_i.$$\n\n### The $j$-th column of $[G \\circ F]_S$\n\nUsing linearity of $G$,\n$$(G \\circ F)(u_j) = G\\Big(\\sum_{k=1}^n f_{kj} u_k\\Big) = \\sum_{k=1}^n f_{kj}\\, G(u_k) = \\sum_{k=1}^n f_{kj} \\sum_{i=1}^n g_{ik} u_i = \\sum_{i=1}^n \\Big(\\sum_{k=1}^n g_{ik} f_{kj}\\Big) u_i.$$\n\nBy uniqueness of coordinates, the $(i, j)$-entry of $[G \\circ F]_S$ is $\\sum_{k=1}^n g_{ik} f_{kj}$, which is exactly the $(i, j)$-entry of the product $[G]_S [F]_S$. Hence\n$$[G \\circ F]_S = [G]_S\\,[F]_S.$$\n\n*Alternative:* using $[T]_S [v]_S = [T(v)]_S$ twice, for every $v$,\n$$[G]_S [F]_S [v]_S = [G]_S [F(v)]_S = [G(F(v))]_S = [G \\circ F]_S [v]_S.$$\nTaking $v = u_j$, where $[u_j]_S$ is the $j$-th standard unit vector, shows the two matrices have the same $j$-th column for every $j$.",
+    "quiz_prompt": "In the expansion of $(G \\circ F)(u_j)$, what is the coefficient of $u_i$?",
+    "quiz_options": [
+      "$\\sum_k f_{ik}\\, g_{kj}$",
+      "$g_{ij}\\, f_{ij}$",
+      "$\\sum_k g_{ik}\\, f_{kj}$",
+      "$\\sum_k g_{ki}\\, f_{jk}$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-change-of-coordinates-inverse",
+    "title": "Changing Coordinates Back Is the Inverse Matrix",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with two bases\n$$S = \\{u_1, \\dots, u_n\\} \\qquad \\text{and} \\qquad S' = \\{u_1', \\dots, u_n'\\}.$$\nFor $v = x_1 u_1 + \\dots + x_n u_n$, write $[v]_S = (x_1, \\dots, x_n)^T$, and similarly for $[v]_{S'}$.\n\n**The matrix $P$ (from $S$ to $S'$).** Let $P = [p_{ij}]$ be the change-of-coordinates matrix from $S$ to $S'$:\n$$[v]_{S'} = P\\,[v]_S \\quad \\text{for every } v \\in V, \\qquad \\text{equivalently} \\qquad u_j = \\sum_{k=1}^n p_{kj}\\, u_k', \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[u_j]_{S'}$, the old basis vector $u_j$ written in the new basis $S'$:\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [u_1]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S'} \\Big).$$\n\n**The matrix $Q$ (from $S'$ to $S$).** Let $Q = [q_{ij}]$ be the change-of-coordinates matrix from $S'$ to $S$:\n$$[v]_{S} = Q\\,[v]_{S'} \\quad \\text{for every } v \\in V, \\qquad \\text{equivalently} \\qquad u_j' = \\sum_{k=1}^n q_{kj}\\, u_k, \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[u_j']_S$:\n$$Q = \\begin{pmatrix} q_{11} & \\cdots & q_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ q_{n1} & \\cdots & q_{nn} \\end{pmatrix} = \\Big( [u_1']_{S} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n']_{S} \\Big).$$\n\nProve that $P$ is invertible and $Q = P^{-1}$, i.e. $QP = PQ = I_n$.",
+    "hints": "Convert coordinates from $S$ to $S'$ and then back to $S$: what does $QP$ do to $[v]_S$? Then use that every column vector in $K^n$ is $[v]_S$ for some $v \\in V$.",
+    "solution": "### Why the two descriptions of $P$ agree\n\nIf $[v]_{S'} = P[v]_S$ for all $v$, take $v = u_j$: since $[u_j]_S$ is the $j$-th standard unit vector $\\mathbf{e}_j$, we get $[u_j]_{S'} = P\\mathbf{e}_j$, the $j$-th column of $P$, i.e. $u_j = \\sum_k p_{kj} u_k'$. Conversely, if $u_j = \\sum_k p_{kj} u_k'$ for all $j$ and $v = \\sum_j x_j u_j$, then $v = \\sum_k \\big(\\sum_j p_{kj} x_j\\big) u_k'$, so $[v]_{S'} = P[v]_S$. The same argument applies to $Q$.\n\n### $QP = I_n$\n\nFor every $v \\in V$,\n$$QP\\,[v]_S = Q\\,[v]_{S'} = [v]_S.$$\nEvery $x = (x_1, \\dots, x_n)^T \\in K^n$ is the coordinate vector of $v = \\sum_i x_i u_i$, so $QPx = x$ for all $x \\in K^n$. Applying this to $x = \\mathbf{e}_j$ shows the $j$-th column of $QP$ is $\\mathbf{e}_j$; hence $QP = I_n$.\n\n### $PQ = I_n$\n\nSymmetrically, for every $v \\in V$,\n$$PQ\\,[v]_{S'} = P\\,[v]_S = [v]_{S'},$$\nand every $x \\in K^n$ is $[v]_{S'}$ for $v = \\sum_i x_i u_i'$, so $PQ = I_n$.\n\nTherefore $P$ is invertible and $Q = P^{-1}$: changing coordinates from $S'$ back to $S$ undoes changing them from $S$ to $S'$.\n\n*Illustration:* in $\\mathbb{R}^2$ let $S = \\{(1, 0), (0, 1)\\}$ and $S' = \\{(1, 1), (1, 2)\\}$. Then $(1, 0) = 2(1, 1) - (1, 2)$ and $(0, 1) = -(1, 1) + (1, 2)$, while $(1, 1) = 1 \\cdot (1, 0) + 1 \\cdot (0, 1)$ and $(1, 2) = 1 \\cdot (1, 0) + 2 \\cdot (0, 1)$, so\n$$P = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix}, \\qquad Q = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}, \\qquad QP = I_2.$$",
+    "quiz_prompt": "Why does $QP\\,x = x$ hold for **every** $x \\in K^n$, and not only for some vectors?",
+    "quiz_options": [
+      "Because $P$ and $Q$ are both symmetric",
+      "Because every $x \\in K^n$ is the coordinate vector $[v]_S$ of some $v \\in V$, and $QP[v]_S = Q[v]_{S'} = [v]_S$",
+      "Because $S$ and $S'$ have the same number of vectors, so $P = Q$",
+      "Because $\\det P = \\det Q = 1$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-usual-basis-change-of-coordinates",
+    "title": "Change of Coordinates Between the Usual Basis and Another Basis",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $E = \\{\\mathbf{e}_1, \\dots, \\mathbf{e}_n\\}$ be the usual basis of $K^n$, and let $S = \\{s_1, \\dots, s_n\\}$ be any basis of $K^n$. For $v \\in K^n$, $[v]_E = v$ itself, and $[v]_S = (x_1, \\dots, x_n)^T$ where $v = x_1 s_1 + \\dots + x_n s_n$.\n\n**The matrix $P$ (from $E$ to $S$).** Let $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$:\n$$[v]_S = P\\,[v]_E \\quad \\text{for every } v \\in K^n, \\qquad \\text{equivalently} \\qquad \\mathbf{e}_j = \\sum_{k=1}^n p_{kj}\\, s_k, \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[\\mathbf{e}_j]_S$, the usual basis vector $\\mathbf{e}_j$ written in the basis $S$:\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [\\mathbf{e}_1]_S \\;\\Big|\\; \\cdots \\;\\Big|\\; [\\mathbf{e}_n]_S \\Big).$$\n\n**The matrix $M$.** Let $M = \\big( s_1 \\;\\big|\\; s_2 \\;\\big|\\; \\cdots \\;\\big|\\; s_n \\big)$ be the $n \\times n$ matrix whose columns are the vectors of $S$.\n\nProve that $M$ is the change-of-coordinates matrix from $S$ to $E$, i.e.\n$$[v]_E = M\\,[v]_S \\quad \\text{for every } v \\in K^n,$$\nand conclude that $P = M^{-1}$.",
+    "hints": "If $[v]_S = (x_1, \\dots, x_n)^T$, then $v = \\sum_j x_j s_j$. How do you write a linear combination of the columns of $M$ as a matrix product? For the conclusion, compose the two changes of coordinates.",
+    "solution": "### $M$ converts $S$-coordinates to $E$-coordinates\n\nLet $v \\in K^n$ with $[v]_S = x = (x_1, \\dots, x_n)^T$, so $v = x_1 s_1 + \\dots + x_n s_n$. A linear combination of the columns of $M$ with coefficients $x_1, \\dots, x_n$ is exactly the product $Mx$. Since the coordinate vector of $v$ in the usual basis is $v$ itself,\n$$[v]_E = v = \\sum_{j=1}^n x_j s_j = Mx = M\\,[v]_S.$$\nSo $M$ is the change-of-coordinates matrix from $S$ to $E$. Equivalently, its $j$-th column is $[s_j]_E = s_j$.\n\n### $P = M^{-1}$\n\nFor every $v \\in K^n$,\n$$PM\\,[v]_S = P\\,[v]_E = [v]_S.$$\nEvery $x \\in K^n$ equals $[v]_S$ for $v = \\sum_j x_j s_j$, so $PMx = x$ for all $x$, i.e. $PM = I_n$. Since $P$ and $M$ are square, this gives $MP = I_n$ as well, so $P = M^{-1}$. (Alternatively, this is the general fact that the change-of-coordinates matrix from $S$ to $E$ is the inverse of the one from $E$ to $S$.)\n\n### Summary\n\n- The matrix with the basis vectors of $S$ as columns converts **from $S$ to $E$**: $[v]_E = M[v]_S$.\n- To convert **from $E$ to $S$** one must invert it: $[v]_S = M^{-1}[v]_E$, so $P = M^{-1}$.\n\n*Illustration:* in $\\mathbb{R}^2$ with $S = \\{(1, 1), (1, 2)\\}$,\n$$M = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}, \\qquad P = M^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix}.$$\nCheck the columns of $P$: $\\mathbf{e}_1 = 2(1, 1) - (1, 2)$ and $\\mathbf{e}_2 = -(1, 1) + (1, 2)$, so $[\\mathbf{e}_1]_S = (2, -1)^T$ and $[\\mathbf{e}_2]_S = (-1, 1)^T$.",
+    "quiz_prompt": "With the convention $[v]_S = P[v]_E$, which statement about the matrix $M$ whose columns are $s_1, \\dots, s_n$ is correct?",
+    "quiz_options": [
+      "$M = P$: it converts coordinates from $E$ to $S$",
+      "$M = P^T$, because the columns of $M$ are the rows of $P$",
+      "$M = P^{-1}$: it converts coordinates from $S$ to $E$, since $[v]_E = \\sum_j x_j s_j = M[v]_S$",
+      "$M = I_n$, because $E$ is the usual basis"
+    ],
+    "quiz_correct_index": 2
+  }
+]
