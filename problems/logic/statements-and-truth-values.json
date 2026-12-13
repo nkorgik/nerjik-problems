@@ -31,9 +31,9 @@
     "subtopic": "Statements & Truth Values",
     "title": "Truth Values of Simple Statements",
     "problem_type": "Calculation",
-    "statement": "Give the truth value of each statement. Here $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$ (so $0 \\notin \\mathbb{N}$), and $\\sqrt{a}$ denotes the nonnegative square root of $a \\ge 0$.\n\n- **(a)** $2^5 = 32$.\n- **(b)** $\\sqrt{9} = -3$.\n- **(c)** \"$0$ is a natural number.\"\n- **(d)** $\\frac{1}{3} = 0.333$.",
+    "statement": "Give the truth value of each statement. Here $\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$ (so $0 \\in \\mathbb{N}$), and $\\sqrt{a}$ denotes the nonnegative square root of $a \\ge 0$.\n\n- **(a)** $2^5 = 32$.\n- **(b)** $\\sqrt{9} = -3$.\n- **(c)** \"$0$ is a natural number.\"\n- **(d)** $\\frac{1}{3} = 0.333$.",
     "hints": "Check each claim exactly, using the stated conventions. A finite decimal is a fraction with a power of $10$ in the denominator.",
-    "solution": "- **(a)** $2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$: **true**.\n- **(b)** **False.** $\\sqrt{9}$ denotes the nonnegative root, which is $3$. (It is true that $(-3)^2 = 9$, but that does not make $-3$ equal to $\\sqrt{9}$.)\n- **(c)** **False** with the convention $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$. (Under the other common convention $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ it would be true. The truth value depends on the definitions in force.)\n- **(d)** **False.** $0.333 = \\frac{333}{1000}$, and $\\frac{333}{1000} \\ne \\frac{1}{3}$ because $3 \\cdot 333 = 999 \\ne 1000$. The equality holds only for the infinite decimal $0.333\\ldots$.",
+    "solution": "- **(a)** $2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$: **true**.\n- **(b)** **False.** $\\sqrt{9}$ denotes the nonnegative root, which is $3$. (It is true that $(-3)^2 = 9$, but that does not make $-3$ equal to $\\sqrt{9}$.)\n- **(c)** **True** with the convention $\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$. (Some books start $\\mathbb{N}$ at $1$, and then it would be false: the truth value depends on the definitions in force.)\n- **(d)** **False.** $0.333 = \\frac{333}{1000}$, and $\\frac{333}{1000} \\ne \\frac{1}{3}$ because $3 \\cdot 333 = 999 \\ne 1000$. The equality holds only for the infinite decimal $0.333\\ldots$.",
     "quiz_prompt": "Which option gives the truth values of (a)–(d)?",
     "quiz_options": [
       "(a) True (b) True (c) False (d) False",
@@ -41,7 +41,7 @@
       "(a) True (b) False (c) False (d) True",
       "(a) True (b) False (c) False (d) False"
     ],
-    "quiz_correct_index": 3
+    "quiz_correct_index": 1
   },
   {
     "area": "logic",
@@ -75,9 +75,9 @@
     "subtopic": "Predicates & Free Variables",
     "title": "Making a Predicate True and False by Substitution",
     "problem_type": "Calculation",
-    "statement": "A **statement** is a declarative sentence that is either true or false (but not both), even if we do not know which. A sentence containing a free variable, such as \"$x > 2$\", is a **predicate** (or open sentence): it becomes a statement only once the variable is given a value or is quantified.\n\nFor each predicate in the natural-number variable $n$ (with $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$), find one $n$ that makes it a **true** statement and one that makes it a **false** statement.\n\n- **(a)** \"$n$ is prime.\"\n- **(b)** \"$n^2 < 2n$.\"\n- **(c)** \"$n$ divides $12$.\" ",
+    "statement": "A **statement** is a declarative sentence that is either true or false (but not both), even if we do not know which. A sentence containing a free variable, such as \"$x > 2$\", is a **predicate** (or open sentence): it becomes a statement only once the variable is given a value or is quantified.\n\nFor each predicate in the natural-number variable $n$ (with $\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$), find one $n$ that makes it a **true** statement and one that makes it a **false** statement.\n\n- **(a)** \"$n$ is prime.\"\n- **(b)** \"$n^2 < 2n$.\"\n- **(c)** \"$n$ divides $12$.\" ",
     "hints": "Try small values of $n$. For (b), rewrite $n^2 < 2n$ as $n(n - 2) < 0$ and ask which natural numbers satisfy it.",
-    "solution": "Many answers are possible. One choice:\n\n- **(a)** $n = 7$ gives \"$7$ is prime\", **true**; $n = 8 = 2 \\cdot 4$ gives a **false** statement.\n- **(b)** $n^2 < 2n \\iff n(n - 2) < 0 \\iff 0 < n < 2$, so among natural numbers **only** $n = 1$ makes it true ($1 < 2$). Any $n \\ge 2$ makes it false; e.g. $n = 2$ gives $4 < 4$, **false**.\n- **(c)** $n = 3$ gives \"$3 \\mid 12$\", **true**; $n = 5$ gives \"$5 \\mid 12$\", **false**. (The true cases are exactly $n \\in \\{1, 2, 3, 4, 6, 12\\}$.)",
+    "solution": "Many answers are possible. One choice:\n\n- **(a)** $n = 7$ gives \"$7$ is prime\", **true**; $n = 8 = 2 \\cdot 4$ gives a **false** statement (so would $n = 0$ or $n = 1$, which are not prime).\n- **(b)** $n^2 < 2n \\iff n(n - 2) < 0 \\iff 0 < n < 2$, so among natural numbers **only** $n = 1$ makes it true ($1 < 2$). Every other $n$ makes it false: $n = 0$ gives $0 < 0$, and $n = 2$ gives $4 < 4$, both **false**.\n- **(c)** $n = 3$ gives \"$3 \\mid 12$\", **true**; $n = 5$ gives \"$5 \\mid 12$\", **false**. (The true cases are exactly $n \\in \\{1, 2, 3, 4, 6, 12\\}$; $n = 0$ gives a false statement, since $0 \\nmid 12$.)",
     "quiz_prompt": "Which option lists a valid (true, false) pair of values for all three predicates?",
     "quiz_options": [
       "(a) $(9, 7)$ (b) $(1, 2)$ (c) $(3, 5)$",

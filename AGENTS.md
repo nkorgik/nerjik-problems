@@ -67,6 +67,7 @@ Use conventional letters so a reader can tell vectors from scalars at a glance.
 
 ## 7. General conventions
 
+- **Natural numbers include $0$:** $\mathbb{N} = \{0, 1, 2, 3, \dots\}$. Write $\mathbb{N}_{>0}$ or "positive integers" when $0$ must be excluded. Never follow a source that starts $\mathbb{N}$ at $1$; restate its problems (and recheck their answers) for $0 \in \mathbb{N}$.
 - Leave `source` as `""` unless the user explicitly asks for a source.
 - Follow the JSON format and fields in `problems/README.md`, and use subtopic slugs or titles from the catalog where they exist.
 - Verify every numerical answer (e.g. with a script) before writing it.
