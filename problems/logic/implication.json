@@ -152,5 +152,71 @@
       "All assignments with $\\chi = \\mathsf{F}$"
     ],
     "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-vacuous-truth-values",
+    "title": "Vacuously True or False?",
+    "problem_type": "Calculation",
+    "statement": "A universal statement \"for every $x$ with property $P$, $Q(x)$\" means $\\forall x\\, (P(x) \\to Q(x))$. If **no** object has property $P$, every instance of the implication has a false antecedent, so the statement is true. Such a statement is called **vacuously true**. By contrast, \"there is an $x$ with $P(x)$ and $Q(x)$\" is false when nothing has property $P$.\n\nThroughout, $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$.\n\nGive the truth value of each statement.\n\n- **(a)** \"Every element of $\\varnothing$ is an even number.\"\n- **(b)** \"For every $x \\in \\mathbb{R}$ with $x^2 < 0$, we have $x = 17$.\"\n- **(c)** \"Some element of $\\varnothing$ is an even number.\"\n- **(d)** \"Every natural number $n$ with $n < 0$ is prime.\"\n- **(e)** \"Every natural number $n$ with $n < 1$ is positive.\" ",
+    "hints": "For each universal statement, first ask which objects satisfy the condition. If there are none, the statement is vacuously true; if there are some, check each of them.",
+    "solution": "- **(a)** Written out: $\\forall x\\, (x \\in \\varnothing \\to x \\text{ is even})$. The antecedent $x \\in \\varnothing$ is false for every $x$, so every instance is true: **true** (vacuously).\n- **(b)** No real number has $x^2 < 0$, so the condition is never met: **true** (vacuously). The conclusion \"$x = 17$\" is irrelevant.\n- **(c)** This is an existential statement, $\\exists x\\, (x \\in \\varnothing \\wedge x \\text{ is even})$. It needs a witness in $\\varnothing$, and there is none: **false**.\n- **(d)** No natural number is negative, so the statement is **true** (vacuously).\n- **(e)** The condition is **not** empty: $n = 0$ is a natural number with $0 < 1$. But $0$ is not positive, so $n = 0$ is a counterexample: **false**.\n\nSummary: $\\boxed{\\text{(a) T, (b) T, (c) F, (d) T, (e) F}}$.\n\nPart (e) is a reminder to check whether the condition really has no instances before calling a statement vacuously true. With $\\mathbb{N}$ starting at $1$, the condition would be empty and the statement would be vacuously true.",
+    "quiz_prompt": "Which option gives the truth values of (a)–(e)?",
+    "quiz_options": [
+      "(a) F (b) F (c) F (d) F (e) F",
+      "(a) T (b) T (c) T (d) T (e) T",
+      "(a) T (b) T (c) F (d) T (e) F",
+      "(a) T (b) T (c) F (d) T (e) T"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-empty-set-is-subset-of-every-set",
+    "title": "The Empty Set Is a Subset of Every Set",
+    "problem_type": "Proof",
+    "statement": "Recall that $A \\subseteq B$ means: for every $x$, if $x \\in A$, then $x \\in B$; in symbols, $\\forall x\\, (x \\in A \\to x \\in B)$.\n\nProve that $\\varnothing \\subseteq A$ for every set $A$. Deduce that there is only one empty set: if $E_1$ and $E_2$ are sets with no elements, then $E_1 = E_2$. (Two sets are equal when each is a subset of the other.)",
+    "hints": "Fix an arbitrary $x$ and look at the antecedent of $x \\in \\varnothing \\to x \\in A$. Can it ever be true? For the second part, apply the first part to $E_1$ and $E_2$ in both directions.",
+    "solution": "**$\\varnothing \\subseteq A$.** Let $A$ be any set and let $x$ be arbitrary. We must show that the implication $x \\in \\varnothing \\to x \\in A$ is true. Since $\\varnothing$ has no elements, the antecedent $x \\in \\varnothing$ is false. An implication with a false antecedent is true, so $x \\in \\varnothing \\to x \\in A$ holds. As $x$ was arbitrary, $\\forall x\\, (x \\in \\varnothing \\to x \\in A)$, i.e. $\\varnothing \\subseteq A$. $\\square$\n\nNote that nothing about $A$ was used: the statement is vacuously true. Equivalently, a failure of $\\varnothing \\subseteq A$ would need some $x \\in \\varnothing$ with $x \\notin A$, and no such $x$ exists.\n\n**Uniqueness.** Let $E_1$ and $E_2$ have no elements. The argument above used only that $\\varnothing$ has no elements, so it applies to $E_1$ and gives $E_1 \\subseteq E_2$; likewise it applies to $E_2$ and gives $E_2 \\subseteq E_1$. Hence $E_1 = E_2$. $\\square$\n\nThis is why we may speak of **the** empty set $\\varnothing$.",
+    "quiz_prompt": "What is the key reason that $x \\in \\varnothing \\to x \\in A$ is true for every $x$?",
+    "quiz_options": [
+      "Every element of $A$ is also an element of $\\varnothing$",
+      "The antecedent $x \\in \\varnothing$ is always false",
+      "The consequent $x \\in A$ is always true",
+      "$A$ must be non-empty"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Intermediate",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-when-is-it-vacuous",
+    "title": "For Which n Is It (Vacuously) True?",
+    "problem_type": "Calculation",
+    "statement": "A universal statement \"for every $x$ with property $P$, $Q(x)$\" means $\\forall x\\, (P(x) \\to Q(x))$. If **no** object has property $P$, every instance of the implication has a false antecedent, so the statement is true. Such a statement is called **vacuously true**. By contrast, \"there is an $x$ with $P(x)$ and $Q(x)$\" is false when nothing has property $P$.\n\nThroughout, $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$.\n\nEach statement below depends on a parameter $n \\in \\mathbb{N}$. Find **all** $n \\in \\mathbb{N}$ for which it is true.\n\n- **(a)** \"Every prime $p$ with $p < n$ is odd.\"\n- **(b)** \"Every real number $x$ with $x^2 + n < 1$ satisfies $x = 0$.\"\n- **(c)** \"Every natural number $k$ with $k^2 < n$ is even.\" ",
+    "hints": "For each $n$, describe the set of objects satisfying the condition. The statement is true when that set is empty (vacuously) or when all its members satisfy the conclusion. Look for the smallest $n$ at which a counterexample appears, and check whether larger $n$ keep that counterexample.",
+    "solution": "**(a)** The primes below $n$ form the set $\\{p \\text{ prime} : p < n\\}$.\n- For $n \\in \\{0, 1, 2\\}$ there are no primes below $n$, so the statement is vacuously true.\n- For $n \\ge 3$ the prime $2$ satisfies $2 < n$ and is not odd, so the statement is false.\n\nAnswer: $\\boxed{n \\in \\{0, 1, 2\\}}$.\n\n**(b)** The condition is $x^2 < 1 - n$.\n- For $n = 0$ it reads $x^2 < 1$, which $x = \\tfrac12$ satisfies; since $\\tfrac12 \\ne 0$, the statement is false.\n- For $n \\ge 1$ we have $1 - n \\le 0 \\le x^2$, so no real $x$ satisfies the condition, and the statement is vacuously true. (Even $x = 0$ fails the condition, since $0 < 1 - n$ is false.)\n\nAnswer: $\\boxed{n \\ge 1}$.\n\n**(c)** The condition is $k^2 < n$ with $k \\in \\mathbb{N}$.\n- $n = 0$: no $k$ satisfies $k^2 < 0$, so the statement is vacuously true.\n- $n = 1$: only $k = 0$ satisfies $k^2 < 1$, and $0$ is even, so the statement is true (not vacuously).\n- $n \\ge 2$: $k = 1$ satisfies $1 < n$ and is odd, so the statement is false.\n\nAnswer: $\\boxed{n \\in \\{0, 1\\}}$.\n\nIn (c), $n = 0$ and $n = 1$ give true statements for different reasons: one vacuously, one because the single instance checks out.",
+    "quiz_prompt": "Which option lists the answers to (a), (b), (c)?",
+    "quiz_options": [
+      "(a) $n \\in \\{0, 1, 2\\}$; (b) $n \\ge 1$; (c) $n \\in \\{0, 1\\}$",
+      "(a) no $n$; (b) $n \\ge 1$; (c) $n = 0$",
+      "(a) $n \\in \\{0, 1, 2\\}$; (b) no $n$; (c) $n = 0$",
+      "(a) $n \\le 3$; (b) $n \\ge 0$; (c) $n \\in \\{0, 1\\}$"
+    ],
+    "quiz_correct_index": 0
   }
 ]
