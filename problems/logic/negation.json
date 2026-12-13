@@ -86,5 +86,27 @@
       "Some statements have an unknown truth value"
     ],
     "quiz_correct_index": 0
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Intermediate",
+    "source": "",
+    "archived": false,
+    "key": "lg-neg-nested-quantifiers",
+    "subtopic": "Negation",
+    "title": "Negating Statements with Nested Quantifiers",
+    "problem_type": "Calculation",
+    "statement": "You may use the following negation rules (here $P, Q$ are statements or predicates):\n$$\\neg\\,\\forall x\\, P(x) \\equiv \\exists x\\, \\neg P(x), \\qquad \\neg\\,\\exists x\\, P(x) \\equiv \\forall x\\, \\neg P(x), \\qquad \\neg(P \\Rightarrow Q) \\equiv P \\wedge \\neg Q.$$\nRestricted quantifiers keep their restriction: $\\neg\\,(\\forall \\varepsilon > 0\\; P(\\varepsilon)) \\equiv \\exists \\varepsilon > 0\\; \\neg P(\\varepsilon)$.\n\nWrite the negation of each statement so that the symbol $\\neg$ does **not** appear (push it all the way inside). Here $(a_n)_{n \\in \\mathbb{N}}$ is a real sequence, $f: \\mathbb{R} \\to \\mathbb{R}$ a function, and $L, a \\in \\mathbb{R}$.\n\n- **(a)** \"$(a_n)$ is bounded\": $\\exists M \\in \\mathbb{R}\\ \\forall n \\in \\mathbb{N}:\\ |a_n| \\le M$.\n- **(b)** \"$f$ is strictly increasing\": $\\forall x, y \\in \\mathbb{R}:\\ (x < y \\Rightarrow f(x) < f(y))$.\n- **(c)** \"$a_n \\to L$\": $\\forall \\varepsilon > 0\\ \\exists N \\in \\mathbb{N}\\ \\forall n \\ge N:\\ |a_n - L| < \\varepsilon$.\n- **(d)** \"$f$ is continuous at $a$\": $\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x \\in \\mathbb{R}:\\ (|x - a| < \\delta \\Rightarrow |f(x) - f(a)| < \\varepsilon)$.",
+    "hints": "Move $\\neg$ inward one quantifier at a time: each $\\forall$ becomes $\\exists$ and vice versa, and the order of the quantifiers does not change. The conditions $\\varepsilon > 0$, $\\delta > 0$, $n \\ge N$ are restrictions on the variable and are **not** negated. At the end, negate the inner formula, using $\\neg(P \\Rightarrow Q) \\equiv P \\wedge \\neg Q$.",
+    "solution": "Each time $\\neg$ passes a quantifier, the quantifier flips. The restrictions ($M \\in \\mathbb{R}$, $\\varepsilon > 0$, $n \\ge N$, …) and the order stay the same, and finally the innermost formula is negated.\n\n### (a) Unbounded\n$$\\neg\\,\\exists M\\ \\forall n:\\ |a_n| \\le M \\;\\equiv\\; \\forall M\\ \\neg\\,\\forall n:\\ |a_n| \\le M \\;\\equiv\\; \\boxed{\\forall M \\in \\mathbb{R}\\ \\exists n \\in \\mathbb{N}:\\ |a_n| > M.}$$\nEvery proposed bound is exceeded by some term.\n\n### (b) Not strictly increasing\n$$\\neg\\,\\forall x, y:\\ (x < y \\Rightarrow f(x) < f(y)) \\;\\equiv\\; \\boxed{\\exists x, y \\in \\mathbb{R}:\\ x < y \\ \\wedge\\ f(x) \\ge f(y).}$$\nThe negated implication is a **conjunction**, not another implication.\n\n### (c) Not convergent to $L$\n$$\\boxed{\\exists \\varepsilon > 0\\ \\forall N \\in \\mathbb{N}\\ \\exists n \\ge N:\\ |a_n - L| \\ge \\varepsilon.}$$\nSome fixed tolerance $\\varepsilon$ is violated by terms arbitrarily far out in the sequence.\n\n### (d) Not continuous at $a$\n$$\\boxed{\\exists \\varepsilon > 0\\ \\forall \\delta > 0\\ \\exists x \\in \\mathbb{R}:\\ |x - a| < \\delta \\ \\wedge\\ |f(x) - f(a)| \\ge \\varepsilon.}$$\n\n*Common mistakes:* writing $\\varepsilon \\le 0$ (negating the restriction), keeping an implication inside, e.g. $|x - a| < \\delta \\Rightarrow |f(x) - f(a)| \\ge \\varepsilon$, or changing the order of the quantifiers.",
+    "quiz_prompt": "Which option correctly negates (b), (c) and (d)?",
+    "quiz_options": [
+      "(b) $\\exists x, y:\\ x < y \\Rightarrow f(x) \\ge f(y)$ (c) $\\exists \\varepsilon > 0\\ \\forall N\\ \\exists n \\ge N:\\ |a_n - L| \\ge \\varepsilon$ (d) $\\exists \\varepsilon > 0\\ \\forall \\delta > 0\\ \\exists x:\\ |x - a| < \\delta \\Rightarrow |f(x) - f(a)| \\ge \\varepsilon$",
+      "(b) $\\exists x, y:\\ x < y \\wedge f(x) \\ge f(y)$ (c) $\\exists \\varepsilon \\le 0\\ \\forall N\\ \\exists n \\ge N:\\ |a_n - L| \\ge \\varepsilon$ (d) $\\exists \\varepsilon \\le 0\\ \\forall \\delta \\le 0\\ \\exists x:\\ |x - a| < \\delta \\wedge |f(x) - f(a)| \\ge \\varepsilon$",
+      "(b) $\\exists x, y:\\ x < y \\wedge f(x) \\ge f(y)$ (c) $\\exists \\varepsilon > 0\\ \\forall N\\ \\exists n \\ge N:\\ |a_n - L| \\ge \\varepsilon$ (d) $\\exists \\varepsilon > 0\\ \\forall \\delta > 0\\ \\exists x:\\ |x - a| < \\delta \\wedge |f(x) - f(a)| \\ge \\varepsilon$",
+      "(b) $\\exists x, y:\\ x < y \\wedge f(x) \\ge f(y)$ (c) $\\forall N\\ \\exists \\varepsilon > 0\\ \\exists n \\ge N:\\ |a_n - L| \\ge \\varepsilon$ (d) $\\forall \\delta > 0\\ \\exists \\varepsilon > 0\\ \\exists x:\\ |x - a| < \\delta \\wedge |f(x) - f(a)| \\ge \\varepsilon$"
+    ],
+    "quiz_correct_index": 2
   }
 ]

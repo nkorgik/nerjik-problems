@@ -130,5 +130,49 @@
       "Because the definition requires the sentence to have a truth value, not that we know it"
     ],
     "quiz_correct_index": 3
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Intermediate",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-quantifier-order-truth-values",
+    "subtopic": "Statements & Truth Values",
+    "title": "Truth Values Depend on the Order of Quantifiers",
+    "problem_type": "Calculation",
+    "statement": "Here $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$. Determine the truth value of each statement. Justify your answer: if it is true, exhibit the required witnesses; if it is false, prove its negation.\n\n- **(a)** $\\forall x \\in \\mathbb{R}\\ \\exists y \\in \\mathbb{R}:\\ y > x$.\n- **(b)** $\\exists y \\in \\mathbb{R}\\ \\forall x \\in \\mathbb{R}:\\ y > x$.\n- **(c)** $\\forall n \\in \\mathbb{N}\\ \\exists m \\in \\mathbb{N}:\\ m < n$.\n- **(d)** $\\exists n \\in \\mathbb{N}\\ \\forall m \\in \\mathbb{N}:\\ n \\le m$.\n- **(e)** $\\forall x \\in \\mathbb{R}\\ \\exists y \\in \\mathbb{R}:\\ xy = 1$.\n- **(f)** $\\exists x \\in \\mathbb{R}\\ \\forall y \\in \\mathbb{R}:\\ xy = 0$.",
+    "hints": "In $\\forall x\\ \\exists y$, the witness $y$ may depend on $x$. In $\\exists y\\ \\forall x$, one single $y$ must work for every $x$. To show a statement is false, write its negation (flip every quantifier and negate the inner formula) and prove that instead.",
+    "solution": "### (a) True\nGiven $x$, take $y = x + 1$; then $y > x$. The witness depends on $x$, which is allowed.\n\n### (b) False\nNegation: $\\forall y \\in \\mathbb{R}\\ \\exists x \\in \\mathbb{R}:\\ x \\ge y$. Given $y$, take $x = y$. So no single real number exceeds every real number.\n\n### (c) False\nNegation: $\\exists n \\in \\mathbb{N}\\ \\forall m \\in \\mathbb{N}:\\ m \\ge n$. Take $n = 0$: every $m \\in \\mathbb{N}$ satisfies $m \\ge 0$. (For $n = 0$ there is no natural number $m < 0$.)\n\n### (d) True\nTake $n = 0$: then $0 \\le m$ for every $m \\in \\mathbb{N}$.\n\n### (e) False\nNegation: $\\exists x \\in \\mathbb{R}\\ \\forall y \\in \\mathbb{R}:\\ xy \\ne 1$. Take $x = 0$: $0 \\cdot y = 0 \\ne 1$ for every $y$.\n\n### (f) True\nTake $x = 0$: then $0 \\cdot y = 0$ for every $y \\in \\mathbb{R}$.\n\nSummary: $\\boxed{\\text{(a) T, (b) F, (c) F, (d) T, (e) F, (f) T}}$. Compare (a) with (b): the same predicate gives opposite truth values depending on whether \"$\\forall$\" or \"$\\exists$\" comes first.",
+    "quiz_prompt": "Which option gives the truth values of (a)–(f)?",
+    "quiz_options": [
+      "(a) T (b) T (c) F (d) T (e) F (f) T",
+      "(a) T (b) F (c) T (d) T (e) F (f) T",
+      "(a) T (b) F (c) F (d) T (e) T (f) T",
+      "(a) T (b) F (c) F (d) T (e) F (f) T"
+    ],
+    "quiz_correct_index": 3
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Intermediate",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-knights-and-knaves",
+    "subtopic": "Statements & Truth Values",
+    "title": "Knights, Knaves and Self-Referential Claims",
+    "problem_type": "Proof",
+    "statement": "On an island every inhabitant is either a **knight**, who only makes true statements, or a **knave**, who only makes false statements, but not both. For statements $\\varphi, \\psi$, the statement \"$\\varphi$ or $\\psi$\" is true exactly when at least one of $\\varphi, \\psi$ is true.\n\nProve the following.\n\n1. No inhabitant can say \"I am a knave.\"\n2. If an inhabitant says \"I am a knight\", this gives no information: both a knight and a knave could say it.\n3. If an inhabitant says \"I am a knave or $\\varphi$\", where $\\varphi$ is some statement, then the speaker is a knight and $\\varphi$ is true.",
+    "hints": "For each claim, consider the two cases (the speaker is a knight or a knave) and check whether the claim's truth value matches what that type of speaker is allowed to say. For (3), first rule out the knave case.",
+    "solution": "A knight can say a statement only if it is true, and a knave only if it is false.\n\n### 1. Nobody says \"I am a knave\"\n- If a **knight** said it, it would be true, so the speaker would be a knave: contradiction.\n- If a **knave** said it, it would be false, so the speaker would not be a knave, i.e. a knight: contradiction.\n\nEither way we reach a contradiction, so no inhabitant can make this claim. (It is the liar sentence in disguise.)\n\n### 2. \"I am a knight\" is uninformative\n- A **knight** saying it says something true: allowed.\n- A **knave** saying it says something false (they are not a knight): also allowed.\n\nBoth cases are consistent, so the claim does not reveal the speaker's type.\n\n### 3. \"I am a knave or $\\varphi$\"\nSuppose the speaker were a **knave**. Then \"I am a knave\" is true, so the disjunction \"I am a knave or $\\varphi$\" is true. But a knave cannot make a true statement: contradiction. Hence the speaker is a **knight**.\n\nSo the statement is true, i.e. at least one of \"I am a knave\" and $\\varphi$ is true. The speaker is a knight, so \"I am a knave\" is false. Therefore $\\varphi$ is **true**.\n\n*Remark:* this means that if $\\varphi$ is false, then nobody can say \"I am a knave or $\\varphi$\". This generalizes part 1, which is the case where $\\varphi$ is a false statement.",
+    "quiz_prompt": "In part 3, why can the speaker not be a knave?",
+    "quiz_options": [
+      "Because knaves never talk about themselves",
+      "Because $\\varphi$ must be false",
+      "Because for a knave the first part \"I am a knave\" is true, making the whole \"or\" statement true, which a knave cannot say",
+      "Because a knave saying \"I am a knave\" would be telling the truth only if $\\varphi$ is true"
+    ],
+    "quiz_correct_index": 2
   }
 ]
