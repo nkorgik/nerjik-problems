@@ -1,0 +1,134 @@
+[
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-which-sentences-are-statements",
+    "subtopic": "Statements & Truth Values",
+    "title": "Which Sentences Are Statements?",
+    "problem_type": "Calculation",
+    "statement": "A **statement** is a declarative sentence that is either true or false (but not both), even if we do not know which. A sentence containing a free variable, such as \"$x > 2$\", is a **predicate** (or open sentence): it becomes a statement only once the variable is given a value or is quantified.\n\nFor each sentence, decide whether it is a statement. If it is, give its truth value (true, false, or unknown at present).\n\n- **(a)** \"$17$ is a prime number.\"\n- **(b)** \"$x^2 - 1 = 0$.\"\n- **(c)** \"Is $2^{10}$ greater than $1000$?\"\n- **(d)** \"The square of every real number is nonnegative.\"\n- **(e)** \"Let $n$ be an even number.\"\n- **(f)** \"There are infinitely many primes $p$ such that $p + 2$ is also prime.\" ",
+    "hints": "Ask two questions of each sentence: is it declarative (not a question or a command)? Does it contain a free variable? A statement only has to *have* a truth value; we need not know it.",
+    "solution": "- **(a)** A statement. $17$ has no divisors other than $1$ and $17$, so it is **true**.\n- **(b)** **Not a statement.** It contains the free variable $x$, so it is a predicate: it is true for $x = \\pm 1$ and false otherwise.\n- **(c)** **Not a statement.** It is a question. (The corresponding declarative sentence \"$2^{10} > 1000$\" is a true statement, since $2^{10} = 1024$.)\n- **(d)** A statement, and **true**: $x^2 \\ge 0$ for every real $x$. The variable here is bound by \"every\", so it is not free.\n- **(e)** **Not a statement.** It is an instruction (it introduces a variable) and asserts nothing.\n- **(f)** A statement: this is the **twin prime conjecture**. It is either true or false, but its truth value is **unknown** at present.\n\nSummary: statements are (a) true, (d) true, (f) unknown; (b), (c), (e) are not statements.",
+    "quiz_prompt": "Which option classifies all six sentences correctly? (T = true statement, U = statement with unknown truth value, N = not a statement)",
+    "quiz_options": [
+      "(a) T (b) N (c) T (d) T (e) N (f) U",
+      "(a) T (b) N (c) N (d) T (e) N (f) U",
+      "(a) T (b) N (c) N (d) T (e) N (f) N",
+      "(a) T (b) U (c) N (d) T (e) N (f) U"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-truth-values-of-statements",
+    "subtopic": "Statements & Truth Values",
+    "title": "Truth Values of Simple Statements",
+    "problem_type": "Calculation",
+    "statement": "Give the truth value of each statement. Here $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$ (so $0 \\notin \\mathbb{N}$), and $\\sqrt{a}$ denotes the nonnegative square root of $a \\ge 0$.\n\n- **(a)** $2^5 = 32$.\n- **(b)** $\\sqrt{9} = -3$.\n- **(c)** \"$0$ is a natural number.\"\n- **(d)** $\\frac{1}{3} = 0.333$.",
+    "hints": "Check each claim exactly, using the stated conventions. A finite decimal is a fraction with a power of $10$ in the denominator.",
+    "solution": "- **(a)** $2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$: **true**.\n- **(b)** **False.** $\\sqrt{9}$ denotes the nonnegative root, which is $3$. (It is true that $(-3)^2 = 9$, but that does not make $-3$ equal to $\\sqrt{9}$.)\n- **(c)** **False** with the convention $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$. (Under the other common convention $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ it would be true. The truth value depends on the definitions in force.)\n- **(d)** **False.** $0.333 = \\frac{333}{1000}$, and $\\frac{333}{1000} \\ne \\frac{1}{3}$ because $3 \\cdot 333 = 999 \\ne 1000$. The equality holds only for the infinite decimal $0.333\\ldots$.",
+    "quiz_prompt": "Which option gives the truth values of (a)–(d)?",
+    "quiz_options": [
+      "(a) True (b) True (c) False (d) False",
+      "(a) True (b) False (c) True (d) False",
+      "(a) True (b) False (c) False (d) True",
+      "(a) True (b) False (c) False (d) False"
+    ],
+    "quiz_correct_index": 3
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-quantifying-predicates",
+    "subtopic": "Predicates & Free Variables",
+    "title": "Turning Predicates into Statements by Quantifying",
+    "problem_type": "Calculation",
+    "statement": "A **statement** is a declarative sentence that is either true or false (but not both), even if we do not know which. A sentence containing a free variable, such as \"$x > 2$\", is a **predicate** (or open sentence): it becomes a statement only once the variable is given a value or is quantified.\n\nEach sentence below is a predicate in the real variable $x$. Turn it into a statement by prefixing \"for every real number $x$\", and give the truth value of the resulting statement. If it is false, give a counterexample.\n\n- **(a)** $x + 1 > x$.\n- **(b)** $x^2 \\ge x$.\n- **(c)** $x^2 - 1 = 0$.\n- **(d)** $x^2 + 1 > 0$.",
+    "hints": "A universal statement is true only if the predicate holds for **every** value. To show it is false, one value of $x$ for which the predicate fails is enough.",
+    "solution": "- **(a)** \"For every real $x$, $x + 1 > x$.\" Subtracting $x$ gives $1 > 0$, which always holds: **true**.\n- **(b)** \"For every real $x$, $x^2 \\ge x$.\" **False**: for $x = \\frac{1}{2}$, $x^2 = \\frac{1}{4} < \\frac{1}{2}$. (Indeed $x^2 \\ge x$ fails exactly for $0 < x < 1$.)\n- **(c)** \"For every real $x$, $x^2 - 1 = 0$.\" **False**: for $x = 0$, $x^2 - 1 = -1 \\ne 0$. (It holds only for $x = \\pm 1$.)\n- **(d)** \"For every real $x$, $x^2 + 1 > 0$.\" Since $x^2 \\ge 0$, we get $x^2 + 1 \\ge 1 > 0$: **true**.\n\nWithout the quantifier none of (a)–(d) is a statement. Substituting a single value (e.g. $5 + 1 > 5$) also produces a statement, but only one about that particular number.",
+    "quiz_prompt": "Which option gives the truth values of the four quantified statements?",
+    "quiz_options": [
+      "(a) True (b) True (c) False (d) True",
+      "(a) True (b) False (c) False (d) True",
+      "(a) True (b) False (c) True (d) True",
+      "(a) False (b) False (c) False (d) True"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-substituting-into-predicates",
+    "subtopic": "Predicates & Free Variables",
+    "title": "Making a Predicate True and False by Substitution",
+    "problem_type": "Calculation",
+    "statement": "A **statement** is a declarative sentence that is either true or false (but not both), even if we do not know which. A sentence containing a free variable, such as \"$x > 2$\", is a **predicate** (or open sentence): it becomes a statement only once the variable is given a value or is quantified.\n\nFor each predicate in the natural-number variable $n$ (with $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$), find one $n$ that makes it a **true** statement and one that makes it a **false** statement.\n\n- **(a)** \"$n$ is prime.\"\n- **(b)** \"$n^2 < 2n$.\"\n- **(c)** \"$n$ divides $12$.\" ",
+    "hints": "Try small values of $n$. For (b), rewrite $n^2 < 2n$ as $n(n - 2) < 0$ and ask which natural numbers satisfy it.",
+    "solution": "Many answers are possible. One choice:\n\n- **(a)** $n = 7$ gives \"$7$ is prime\", **true**; $n = 8 = 2 \\cdot 4$ gives a **false** statement.\n- **(b)** $n^2 < 2n \\iff n(n - 2) < 0 \\iff 0 < n < 2$, so among natural numbers **only** $n = 1$ makes it true ($1 < 2$). Any $n \\ge 2$ makes it false; e.g. $n = 2$ gives $4 < 4$, **false**.\n- **(c)** $n = 3$ gives \"$3 \\mid 12$\", **true**; $n = 5$ gives \"$5 \\mid 12$\", **false**. (The true cases are exactly $n \\in \\{1, 2, 3, 4, 6, 12\\}$.)",
+    "quiz_prompt": "Which option lists a valid (true, false) pair of values for all three predicates?",
+    "quiz_options": [
+      "(a) $(9, 7)$ (b) $(1, 2)$ (c) $(3, 5)$",
+      "(a) $(7, 8)$ (b) $(2, 3)$ (c) $(3, 5)$",
+      "(a) $(7, 8)$ (b) $(1, 2)$ (c) $(3, 5)$",
+      "(a) $(7, 8)$ (b) $(1, 2)$ (c) $(5, 3)$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-liar-sentence-not-a-statement",
+    "subtopic": "Paradoxes & Bivalence",
+    "title": "The Liar Sentence Is Not a Statement",
+    "problem_type": "Proof",
+    "statement": "A **statement** is a declarative sentence that has exactly one of the truth values *true* or *false* (the **principle of bivalence**).\n\nProve that the sentence\n$$L: \\quad \\text{\"This sentence is false.\"}$$\ncannot be a statement.",
+    "hints": "Argue by contradiction: assume $L$ is a statement, so it is either true or false. Examine each case using what $L$ says about itself.",
+    "solution": "Suppose, for contradiction, that $L$ is a statement. By bivalence it is either true or false, and not both.\n\n- **Case 1: $L$ is true.** Then what $L$ says holds. But $L$ says that $L$ is false. So $L$ is false, contradicting the assumption that it is true.\n- **Case 2: $L$ is false.** Then what $L$ says fails, i.e. it is not the case that $L$ is false. So $L$ is true, contradicting the assumption that it is false.\n\nEach truth value forces the other, so $L$ cannot have exactly one truth value. Hence $L$ is not a statement.\n\n*Remark:* the trouble comes from self-reference, since $L$ talks about its own truth value. Formal languages avoid this by not allowing a sentence to refer to its own truth in this way.",
+    "quiz_prompt": "What exactly goes wrong if we assume the liar sentence $L$ is a statement?",
+    "quiz_options": [
+      "Its truth value is unknown, like that of an open conjecture",
+      "It contains a free variable",
+      "Assuming it is true forces it to be false, and assuming it is false forces it to be true, so it cannot have exactly one truth value",
+      "It is a question rather than a declarative sentence"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-fls-unproved-conjecture-is-a-statement",
+    "subtopic": "Statements & Truth Values",
+    "title": "An Unproved Conjecture Is Still a Statement",
+    "problem_type": "Proof",
+    "statement": "A **statement** is a declarative sentence that is either true or false (but not both), whether or not we know which.\n\n**Goldbach's conjecture** says: \"Every even integer greater than $2$ is the sum of two primes.\" It has been checked for enormous ranges of numbers but has never been proved or disproved.\n\nExplain why Goldbach's conjecture is nevertheless a statement.",
+    "hints": "Does the definition require that we *know* the truth value, or only that there *is* one? Consider each even integer $n > 2$ separately: is \"$n$ is a sum of two primes\" definitely true or definitely false?",
+    "solution": "The definition asks only that the sentence **have** a truth value, not that anyone know it.\n\nThe sentence is declarative and contains no free variable: \"every even integer greater than $2$\" quantifies the variable. For each fixed even $n > 2$, the sentence \"$n$ is a sum of two primes\" is either true or false. It can even be decided by checking the finitely many pairs $p + (n - p)$ with $p \\le n/2$.\n\nSo either every even $n > 2$ is such a sum, and the conjecture is true, or some even $n > 2$ is not, and the conjecture is false. Exactly one of these holds, so the conjecture has a definite truth value and is a statement, even though that value is currently unknown.\n\n*Contrast:* \"$x^2 - 1 = 0$\" is not a statement because of its free variable, and \"This sentence is false\" is not a statement because it cannot consistently have either truth value. Goldbach's conjecture has neither defect.",
+    "quiz_prompt": "What is the key reason an unproved conjecture can still be a statement?",
+    "quiz_options": [
+      "Because most mathematicians believe it is true",
+      "Because it has been verified for all numbers up to a very large bound",
+      "Because every conjecture will eventually be proved or disproved",
+      "Because the definition requires the sentence to have a truth value, not that we know it"
+    ],
+    "quiz_correct_index": 3
+  }
+]
