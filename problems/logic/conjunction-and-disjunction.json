@@ -1,0 +1,134 @@
+[
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Conjunction & Disjunction",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cd-truth-values-of-compound-statements",
+    "title": "Truth Values of Conjunctions and Disjunctions",
+    "problem_type": "Calculation",
+    "statement": "The **conjunction** $\\varphi \\wedge \\psi$ (\"$\\varphi$ and $\\psi$\") is true exactly when both parts are true. The **disjunction** $\\varphi \\vee \\psi$ (\"$\\varphi$ or $\\psi$\") is true exactly when at least one part is true; \"or\" is **inclusive**.\n$$\\begin{array}{cc|cc} \\varphi & \\psi & \\varphi \\wedge \\psi & \\varphi \\vee \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\end{array}$$\n\nGive the truth value of each statement.\n\n- **(a)** \"$2$ is even and $2$ is prime.\"\n- **(b)** \"$3 > 5$ or $3 < 5$.\"\n- **(c)** \"$\\pi > 3$ and $\\pi < 3.14$.\"\n- **(d)** \"$6$ is divisible by $2$ or by $3$.\"\n- **(e)** \"$1 = 2$ or $2 = 2$.\" ",
+    "hints": "Find the truth value of each part separately, then use the table: an \"and\" needs both parts true, and an \"or\" needs at least one.",
+    "solution": "- **(a)** Both parts are true, so the conjunction is **true**.\n- **(b)** \"$3 > 5$\" is false, but \"$3 < 5$\" is true, so the disjunction is **true**.\n- **(c)** \"$\\pi > 3$\" is true, but $\\pi = 3.14159\\ldots > 3.14$, so \"$\\pi < 3.14$\" is false. The conjunction is **false**.\n- **(d)** Both parts are true ($6 = 2 \\cdot 3$). Since \"or\" is inclusive, the disjunction is **true**.\n- **(e)** \"$1 = 2$\" is false and \"$2 = 2$\" is true, so the disjunction is **true**.\n\nSummary: $\\boxed{\\text{(a) T, (b) T, (c) F, (d) T, (e) T}}$.",
+    "quiz_prompt": "Which option gives the truth values of (a)–(e)?",
+    "quiz_options": [
+      "(a) T (b) T (c) F (d) F (e) T",
+      "(a) T (b) T (c) F (d) T (e) T",
+      "(a) T (b) F (c) F (d) T (e) F",
+      "(a) T (b) T (c) T (d) T (e) T"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Conjunction & Disjunction",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cd-less-or-equal-as-disjunction",
+    "title": "Reading ≤ as a Disjunction",
+    "problem_type": "Calculation",
+    "statement": "The **conjunction** $\\varphi \\wedge \\psi$ (\"$\\varphi$ and $\\psi$\") is true exactly when both parts are true. The **disjunction** $\\varphi \\vee \\psi$ (\"$\\varphi$ or $\\psi$\") is true exactly when at least one part is true; \"or\" is **inclusive**.\n$$\\begin{array}{cc|cc} \\varphi & \\psi & \\varphi \\wedge \\psi & \\varphi \\vee \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\end{array}$$\n\nFor real numbers, \"$a \\le b$\" is an abbreviation for the disjunction \"$a < b$ or $a = b$\". For each statement, write it as this disjunction, say which part (if any) is true, and give the truth value.\n\n- **(a)** $2 \\le 3$.\n- **(b)** $2 \\le 2$.\n- **(c)** $3 \\le 2$.\n- **(d)** $\\pi \\le \\dfrac{22}{7}$.",
+    "hints": "A disjunction is true as soon as one of its parts is true. For (d), compare decimal expansions: $\\frac{22}{7} = 3.142857\\ldots$",
+    "solution": "- **(a)** \"$2 < 3$ or $2 = 3$\": the first part is true, so it is **true**.\n- **(b)** \"$2 < 2$ or $2 = 2$\": the second part is true, so it is **true**. Some people find \"$2 \\le 2$\" odd because one would normally say \"$2 = 2$\". It is nevertheless true, because a disjunction only needs one true part.\n- **(c)** \"$3 < 2$ or $3 = 2$\": both parts are false, so it is **false**.\n- **(d)** \"$\\pi < \\frac{22}{7}$ or $\\pi = \\frac{22}{7}$\": since $\\pi = 3.14159\\ldots < 3.142857\\ldots = \\frac{22}{7}$, the first part is true, so it is **true**.\n\nSummary: $\\boxed{\\text{(a) T (first part), (b) T (second part), (c) F (neither), (d) T (first part)}}$.",
+    "quiz_prompt": "Which option gives the truth values and the true part ($<$ or $=$) for (a)–(d)?",
+    "quiz_options": [
+      "(a) T, via $<$ (b) F (c) F (d) T, via $<$",
+      "(a) T, via $<$ (b) T, via $=$ (c) F (d) F",
+      "(a) T, via $<$ (b) T, via $=$ (c) F (d) T, via $<$",
+      "(a) T, via $<$ (b) T, via $=$ (c) T, via $=$ (d) T, via $<$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Conjunction & Disjunction",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cd-sets-as-inequalities",
+    "title": "Writing Conditions as Conjunctions and Disjunctions of Inequalities",
+    "problem_type": "Calculation",
+    "statement": "The **conjunction** $\\varphi \\wedge \\psi$ (\"$\\varphi$ and $\\psi$\") is true exactly when both parts are true. The **disjunction** $\\varphi \\vee \\psi$ (\"$\\varphi$ or $\\psi$\") is true exactly when at least one part is true; \"or\" is **inclusive**.\n$$\\begin{array}{cc|cc} \\varphi & \\psi & \\varphi \\wedge \\psi & \\varphi \\vee \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\end{array}$$\n\nFor a real number $x$, write each condition as a conjunction ($\\wedge$) or a disjunction ($\\vee$) of two simple inequalities of the form $x < c$, $x \\le c$, $x > c$ or $x \\ge c$.\n\n- **(a)** $x \\in [0, 1]$.\n- **(b)** $|x| \\ge 1$.\n- **(c)** $x \\notin (0, 1)$.\n- **(d)** $|x - 2| < 3$.",
+    "hints": "An interval is described by two bounds that must **both** hold. A condition saying $x$ lies on one side **or** the other is a disjunction. For (c), negate the conjunction describing $(0, 1)$. For (d), $|y| < r$ means $-r < y < r$.",
+    "solution": "- **(a)** $x \\in [0, 1]$ means both bounds hold: $\\boxed{0 \\le x \\ \\wedge\\ x \\le 1}$.\n- **(b)** $|x| \\ge 1$ means $x$ is at distance at least $1$ from $0$, on either side: $\\boxed{x \\le -1 \\ \\vee\\ x \\ge 1}$.\n- **(c)** $x \\in (0, 1)$ is $0 < x \\wedge x < 1$. Its negation is true when at least one bound fails: $\\boxed{x \\le 0 \\ \\vee\\ x \\ge 1}$.\n- **(d)** $|x - 2| < 3 \\iff -3 < x - 2 < 3 \\iff \\boxed{x > -1 \\ \\wedge\\ x < 5}$.\n\nNote the pattern: bounded intervals are conjunctions, and their complements are disjunctions.",
+    "quiz_prompt": "Which option is correct for all four conditions?",
+    "quiz_options": [
+      "(a) $0 \\le x \\wedge x \\le 1$ (b) $x \\le -1 \\vee x \\ge 1$ (c) $x \\le 0 \\vee x \\ge 1$ (d) $x > -1 \\wedge x < 5$",
+      "(a) $0 \\le x \\wedge x \\le 1$ (b) $x \\le -1 \\wedge x \\ge 1$ (c) $x \\le 0 \\vee x \\ge 1$ (d) $x > -1 \\wedge x < 5$",
+      "(a) $0 \\le x \\vee x \\le 1$ (b) $x \\le -1 \\vee x \\ge 1$ (c) $x < 0 \\vee x > 1$ (d) $x > -1 \\wedge x < 5$",
+      "(a) $0 \\le x \\wedge x \\le 1$ (b) $x \\le -1 \\vee x \\ge 1$ (c) $x \\le 0 \\wedge x \\ge 1$ (d) $x > -5 \\wedge x < 1$"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Conjunction & Disjunction",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cd-infer-truth-value-of-psi",
+    "title": "Recovering a Truth Value from a Compound Statement",
+    "problem_type": "Calculation",
+    "statement": "The **conjunction** $\\varphi \\wedge \\psi$ (\"$\\varphi$ and $\\psi$\") is true exactly when both parts are true. The **disjunction** $\\varphi \\vee \\psi$ (\"$\\varphi$ or $\\psi$\") is true exactly when at least one part is true; \"or\" is **inclusive**.\n$$\\begin{array}{cc|cc} \\varphi & \\psi & \\varphi \\wedge \\psi & \\varphi \\vee \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\end{array}$$\n\nIn each part, determine the truth value of $\\psi$ from the given information, or explain why it cannot be determined.\n\n- **(a)** $\\varphi \\wedge \\psi$ is false and $\\varphi$ is true.\n- **(b)** $\\varphi \\vee \\psi$ is false.\n- **(c)** $\\varphi \\vee \\psi$ is true and $\\varphi$ is false.\n- **(d)** $\\varphi \\vee \\psi$ is true and $\\varphi$ is true.",
+    "hints": "Look at the rows of the truth table that are consistent with the given information. If $\\psi$ has the same value in all of them, it is determined.",
+    "solution": "- **(a)** The rows with $\\varphi = \\mathsf{T}$ are TT (where $\\varphi \\wedge \\psi = \\mathsf{T}$) and TF (where $\\varphi \\wedge \\psi = \\mathsf{F}$). Only TF fits, so $\\psi$ is **false**.\n- **(b)** A disjunction is false only in the row FF, so $\\psi$ is **false** (and $\\varphi$ is false too).\n- **(c)** The rows with $\\varphi = \\mathsf{F}$ are FT (where $\\varphi \\vee \\psi = \\mathsf{T}$) and FF (where $\\varphi \\vee \\psi = \\mathsf{F}$). Only FT fits, so $\\psi$ is **true**.\n- **(d)** Both rows TT and TF have $\\varphi = \\mathsf{T}$ and $\\varphi \\vee \\psi = \\mathsf{T}$, so $\\psi$ **cannot be determined**.\n\nSummary: $\\boxed{\\text{(a) F, (b) F, (c) T, (d) undetermined}}$.",
+    "quiz_prompt": "Which option gives the truth value of $\\psi$ in (a)–(d)?",
+    "quiz_options": [
+      "(a) F (b) F (c) T (d) T",
+      "(a) undetermined (b) F (c) T (d) undetermined",
+      "(a) F (b) undetermined (c) T (d) undetermined",
+      "(a) F (b) F (c) T (d) undetermined"
+    ],
+    "quiz_correct_index": 3
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Conjunction & Disjunction",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cd-exclusive-or-formula",
+    "title": "Expressing Exclusive Or with ¬, ∧, ∨",
+    "problem_type": "Calculation",
+    "statement": "The **conjunction** $\\varphi \\wedge \\psi$ (\"$\\varphi$ and $\\psi$\") is true exactly when both parts are true. The **disjunction** $\\varphi \\vee \\psi$ (\"$\\varphi$ or $\\psi$\") is true exactly when at least one part is true; \"or\" is **inclusive**.\n$$\\begin{array}{cc|cc} \\varphi & \\psi & \\varphi \\wedge \\psi & \\varphi \\vee \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\end{array}$$\n\nThe **exclusive or** of $\\varphi$ and $\\psi$ is true exactly when **exactly one** of $\\varphi, \\psi$ is true. Write a formula for it using only $\\neg$, $\\wedge$ and $\\vee$ (and $\\varphi, \\psi$), and check it with a truth table.",
+    "hints": "Translate the words directly: \"at least one is true, and not both are true\". Alternatively, list the two rows where the answer should be true and describe each of them by a conjunction.",
+    "solution": "One formula is\n$$\\boxed{(\\varphi \\vee \\psi) \\wedge \\neg(\\varphi \\wedge \\psi)}$$\n(\"at least one, but not both\"). The truth table:\n$$\\begin{array}{cc|cccc} \\varphi & \\psi & \\varphi \\vee \\psi & \\varphi \\wedge \\psi & \\neg(\\varphi \\wedge \\psi) & (\\varphi \\vee \\psi) \\wedge \\neg(\\varphi \\wedge \\psi) \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\end{array}$$\nThe last column is $\\mathsf{F}, \\mathsf{T}, \\mathsf{T}, \\mathsf{F}$: true exactly in the rows where exactly one of $\\varphi, \\psi$ is true.\n\nAn equivalent formula lists the two true rows: $(\\varphi \\wedge \\neg\\psi) \\vee (\\neg\\varphi \\wedge \\psi)$. Its column is also $\\mathsf{F}, \\mathsf{T}, \\mathsf{T}, \\mathsf{F}$.",
+    "quiz_prompt": "Which formula is true exactly when exactly one of $\\varphi, \\psi$ is true?",
+    "quiz_options": [
+      "$(\\varphi \\vee \\psi) \\wedge (\\varphi \\wedge \\psi)$",
+      "$(\\varphi \\wedge \\psi) \\vee (\\neg\\varphi \\wedge \\neg\\psi)$",
+      "$(\\varphi \\vee \\psi) \\wedge \\neg(\\varphi \\wedge \\psi)$",
+      "$\\neg\\varphi \\vee \\neg\\psi$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Conjunction & Disjunction",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cd-translate-into-symbols",
+    "title": "Translating Sentences into Symbols",
+    "problem_type": "Calculation",
+    "statement": "The **conjunction** $\\varphi \\wedge \\psi$ (\"$\\varphi$ and $\\psi$\") is true exactly when both parts are true. The **disjunction** $\\varphi \\vee \\psi$ (\"$\\varphi$ or $\\psi$\") is true exactly when at least one part is true; \"or\" is **inclusive**.\n$$\\begin{array}{cc|cc} \\varphi & \\psi & \\varphi \\wedge \\psi & \\varphi \\vee \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\end{array}$$\n\nLet $\\varphi$ be \"$x$ is positive\" and $\\psi$ be \"$x$ is greater than $1$\". Translate each sentence into a formula built from $\\varphi$, $\\psi$, $\\neg$, $\\wedge$, $\\vee$.\n\n- **(a)** \"$x$ is positive but not greater than $1$.\"\n- **(b)** \"$x$ is neither positive nor greater than $1$.\"\n- **(c)** \"$x$ is positive or not greater than $1$.\" ",
+    "hints": "In logic, \"but\" means \"and\". \"Neither $A$ nor $B$\" means \"not $A$ and not $B$\".",
+    "solution": "- **(a)** \"But\" is a conjunction with a contrast in tone: $\\boxed{\\varphi \\wedge \\neg\\psi}$. (This describes $0 < x \\le 1$.)\n- **(b)** \"Neither … nor …\" means both parts fail: $\\boxed{\\neg\\varphi \\wedge \\neg\\psi}$. (This describes $x \\le 0$.) It is **not** $\\neg\\varphi \\vee \\neg\\psi$, which would only say that at least one part fails.\n- **(c)** $\\boxed{\\varphi \\vee \\neg\\psi}$. (This holds for every real $x$: if $x$ is not positive, then $x \\le 0 \\le 1$, so $x$ is not greater than $1$.)",
+    "quiz_prompt": "Which option translates (a)–(c) correctly?",
+    "quiz_options": [
+      "(a) $\\varphi \\wedge \\neg\\psi$ (b) $\\neg\\varphi \\vee \\neg\\psi$ (c) $\\varphi \\vee \\neg\\psi$",
+      "(a) $\\varphi \\wedge \\neg\\psi$ (b) $\\neg\\varphi \\wedge \\neg\\psi$ (c) $\\varphi \\vee \\neg\\psi$",
+      "(a) $\\varphi \\vee \\neg\\psi$ (b) $\\neg\\varphi \\wedge \\neg\\psi$ (c) $\\varphi \\wedge \\neg\\psi$",
+      "(a) $\\varphi \\wedge \\psi$ (b) $\\neg(\\varphi \\wedge \\psi)$ (c) $\\neg\\varphi \\vee \\psi$"
+    ],
+    "quiz_correct_index": 1
+  }
+]
