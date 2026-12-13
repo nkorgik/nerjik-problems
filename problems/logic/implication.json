@@ -1,0 +1,156 @@
+[
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-truth-values-of-implications",
+    "title": "Truth Values of Implications",
+    "problem_type": "Calculation",
+    "statement": "The **implication** $\\varphi \\to \\psi$ (\"if $\\varphi$, then $\\psi$\") is false only when the **antecedent** $\\varphi$ is true and the **consequent** $\\psi$ is false:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\to \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nGive the truth value of each statement.\n\n- **(a)** \"If $2 + 2 = 5$, then $2 + 2 = 4$.\"\n- **(b)** \"If $2 + 2 = 4$, then $2 + 2 = 5$.\"\n- **(c)** \"If $1 > 2$, then $1 > 3$.\"\n- **(d)** \"If $7$ is prime, then $7$ is odd.\"\n- **(e)** \"If $9$ is prime, then $9$ is even.\" ",
+    "hints": "Determine the truth values of the antecedent and the consequent, then read off the table. An implication with a false antecedent is true, whatever the consequent.",
+    "solution": "- **(a)** Antecedent false, so the implication is **true** (it does not matter that the consequent is true).\n- **(b)** Antecedent true, consequent false: this is the only false row, so the implication is **false**.\n- **(c)** Antecedent \"$1 > 2$\" false, so the implication is **true**, even though the consequent is false too.\n- **(d)** Both parts true, so the implication is **true**.\n- **(e)** \"$9$ is prime\" is false ($9 = 3 \\cdot 3$), so the implication is **true**.\n\nSummary: $\\boxed{\\text{(a) T, (b) F, (c) T, (d) T, (e) T}}$.\n\nAn implication with a false antecedent is called **vacuously true**. It makes no claim about what happens, because the \"if\" situation never occurs.",
+    "quiz_prompt": "Which option gives the truth values of (a)–(e)?",
+    "quiz_options": [
+      "(a) F (b) F (c) F (d) T (e) F",
+      "(a) T (b) F (c) T (d) T (e) T",
+      "(a) T (b) T (c) T (d) T (e) T",
+      "(a) T (b) F (c) F (d) T (e) F"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-infer-truth-values",
+    "title": "What an Implication Tells You About Its Parts",
+    "problem_type": "Calculation",
+    "statement": "The **implication** $\\varphi \\to \\psi$ (\"if $\\varphi$, then $\\psi$\") is false only when the **antecedent** $\\varphi$ is true and the **consequent** $\\psi$ is false:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\to \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nIn each part, determine the truth values of $\\varphi$ and $\\psi$ as far as possible from the given information. If a value cannot be determined, say so.\n\n- **(a)** $\\varphi \\to \\psi$ is false.\n- **(b)** $\\varphi \\to \\psi$ is true and $\\psi$ is false.\n- **(c)** $\\varphi \\to \\psi$ is true and $\\varphi$ is true.\n- **(d)** $\\varphi \\to \\psi$ is true and $\\psi$ is true.",
+    "hints": "Keep only the rows of the table that agree with the given information. A value is determined if it is the same in all remaining rows.",
+    "solution": "- **(a)** The implication is false only in row TF, so $\\boxed{\\varphi = \\mathsf{T},\\ \\psi = \\mathsf{F}}$.\n- **(b)** The rows with $\\psi = \\mathsf{F}$ are TF (implication false) and FF (implication true). Only FF fits, so $\\boxed{\\varphi = \\mathsf{F}}$. This is the reasoning behind **modus tollens**: from $\\varphi \\to \\psi$ and $\\neg\\psi$ conclude $\\neg\\varphi$.\n- **(c)** The rows with $\\varphi = \\mathsf{T}$ are TT (implication true) and TF (implication false). Only TT fits, so $\\boxed{\\psi = \\mathsf{T}}$. This is **modus ponens**.\n- **(d)** Both rows TT and FT have $\\psi = \\mathsf{T}$ and a true implication, so $\\boxed{\\varphi \\text{ cannot be determined}}$. Concluding $\\varphi$ from $\\varphi \\to \\psi$ and $\\psi$ is the classic fallacy of **affirming the consequent**.",
+    "quiz_prompt": "Which option is correct for (a)–(d)?",
+    "quiz_options": [
+      "(a) $\\varphi = \\mathsf{T}, \\psi = \\mathsf{F}$ (b) $\\varphi = \\mathsf{F}$ (c) $\\psi = \\mathsf{T}$ (d) $\\varphi$ undetermined",
+      "(a) $\\varphi = \\mathsf{T}, \\psi = \\mathsf{F}$ (b) $\\varphi$ undetermined (c) $\\psi = \\mathsf{T}$ (d) $\\varphi = \\mathsf{T}$",
+      "(a) $\\varphi = \\mathsf{F}, \\psi = \\mathsf{T}$ (b) $\\varphi = \\mathsf{F}$ (c) $\\psi = \\mathsf{T}$ (d) $\\varphi$ undetermined",
+      "(a) $\\varphi = \\mathsf{T}, \\psi = \\mathsf{F}$ (b) $\\varphi = \\mathsf{F}$ (c) $\\psi$ undetermined (d) $\\varphi = \\mathsf{T}$"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-rewrite-as-if-then",
+    "title": "Rewriting \"Only If\", \"If\", \"Sufficient\" and \"Necessary\"",
+    "problem_type": "Calculation",
+    "statement": "The following phrasings all mean $\\varphi \\to \\psi$: \"if $\\varphi$, then $\\psi$\"; \"$\\varphi$ only if $\\psi$\"; \"$\\psi$ if $\\varphi$\"; \"$\\varphi$ is **sufficient** for $\\psi$\"; \"$\\psi$ is **necessary** for $\\varphi$\".\n\nRewrite each sentence in the form \"if …, then …\".\n\n- **(a)** \"$n$ is even only if $n^2$ is even.\"\n- **(b)** \"$n^2$ is even if $n$ is even.\"\n- **(c)** \"$x > 0$ is sufficient for $x^2 > 0$.\"\n- **(d)** \"$x \\ne 0$ is necessary for $x^2 > 0$.\" ",
+    "hints": "In \"$\\varphi$ only if $\\psi$\", the condition after \"only if\" is the **consequent**. In \"$\\psi$ if $\\varphi$\", the condition after \"if\" is the **antecedent**. A sufficient condition is an antecedent and a necessary condition is a consequent.",
+    "solution": "- **(a)** $\\boxed{\\text{If } n \\text{ is even, then } n^2 \\text{ is even.}}$ \"Only if\" introduces the consequent.\n- **(b)** $\\boxed{\\text{If } n \\text{ is even, then } n^2 \\text{ is even.}}$ The same statement as (a): \"if\" introduces the antecedent, wherever it stands in the sentence.\n- **(c)** $\\boxed{\\text{If } x > 0, \\text{ then } x^2 > 0.}$ The sufficient condition is the antecedent.\n- **(d)** $\\boxed{\\text{If } x^2 > 0, \\text{ then } x \\ne 0.}$ The necessary condition is the consequent: $x^2 > 0$ cannot hold without $x \\ne 0$.\n\nA common mistake in (a) is to write \"if $n^2$ is even, then $n$ is even\". That is the **converse**, a different statement (although here it happens to be true as well).",
+    "quiz_prompt": "Which option rewrites (a)–(d) correctly?",
+    "quiz_options": [
+      "(a) if $n^2$ even then $n$ even (b) if $n$ even then $n^2$ even (c) if $x > 0$ then $x^2 > 0$ (d) if $x \\ne 0$ then $x^2 > 0$",
+      "(a) if $n$ even then $n^2$ even (b) if $n^2$ even then $n$ even (c) if $x^2 > 0$ then $x > 0$ (d) if $x^2 > 0$ then $x \\ne 0$",
+      "(a) if $n$ even then $n^2$ even (b) if $n$ even then $n^2$ even (c) if $x > 0$ then $x^2 > 0$ (d) if $x \\ne 0$ then $x^2 > 0$",
+      "(a) if $n$ even then $n^2$ even (b) if $n$ even then $n^2$ even (c) if $x > 0$ then $x^2 > 0$ (d) if $x^2 > 0$ then $x \\ne 0$"
+    ],
+    "quiz_correct_index": 3
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-necessary-or-sufficient",
+    "title": "Necessary, Sufficient, Both or Neither?",
+    "problem_type": "Calculation",
+    "statement": "The following phrasings all mean $\\varphi \\to \\psi$: \"if $\\varphi$, then $\\psi$\"; \"$\\varphi$ only if $\\psi$\"; \"$\\psi$ if $\\varphi$\"; \"$\\varphi$ is **sufficient** for $\\psi$\"; \"$\\psi$ is **necessary** for $\\varphi$\".\n\nSo \"$A$ is sufficient for $B$\" means $A \\to B$, and \"$A$ is necessary for $B$\" means $B \\to A$. In each part, the variables range over all integers $n$ or all real numbers $x$. Decide whether the first condition is **necessary**, **sufficient**, **necessary and sufficient**, or **neither** for the second, and justify with a proof or a counterexample.\n\n- **(a)** \"$n$ is divisible by $6$\" for \"$n$ is divisible by $3$\".\n- **(b)** $x > 2$ for $x^2 > 4$.\n- **(c)** $x^2 > 4$ for $x > 2$.\n- **(d)** $x^2 = x$ for $x = 1$.\n- **(e)** $x > 1$ for \"$x > 0$ and $x^2 > x$\".",
+    "hints": "For each part, check the two implications $A \\to B$ (sufficiency) and $B \\to A$ (necessity) separately. One counterexample is enough to refute an implication.",
+    "solution": "Write $A$ for the first condition and $B$ for the second.\n\n### (a) Sufficient, not necessary\n$A \\to B$: if $n = 6k$, then $n = 3 \\cdot (2k)$. $B \\to A$ fails: $n = 3$ is divisible by $3$ but not by $6$.\n\n### (b) Sufficient, not necessary\n$A \\to B$: if $x > 2$, then $x^2 > 2x > 4$. $B \\to A$ fails: $x = -3$ gives $x^2 = 9 > 4$ but $x < 2$.\n\n### (c) Necessary, not sufficient\nThis is (b) with the roles swapped: $B \\to A$ ($x > 2 \\Rightarrow x^2 > 4$) holds, and $A \\to B$ fails for $x = -3$.\n\n### (d) Necessary, not sufficient\n$B \\to A$: if $x = 1$, then $x^2 = 1 = x$. $A \\to B$ fails: $x = 0$ gives $x^2 = 0 = x$ but $x \\ne 1$.\n\n### (e) Necessary and sufficient\n$A \\to B$: if $x > 1$, then $x > 0$, and $x^2 = x \\cdot x > x \\cdot 1 = x$. $B \\to A$: if $x > 0$ and $x^2 > x$, then $x(x - 1) > 0$ with $x > 0$, so $x - 1 > 0$, i.e. $x > 1$.\n\nSummary: $\\boxed{\\text{(a) suff., (b) suff., (c) nec., (d) nec., (e) both}}$.",
+    "quiz_prompt": "Which option is correct for (a)–(e)?",
+    "quiz_options": [
+      "(a) necessary (b) sufficient (c) necessary (d) sufficient (e) both",
+      "(a) sufficient (b) sufficient (c) necessary (d) necessary (e) both",
+      "(a) sufficient (b) both (c) both (d) necessary (e) both",
+      "(a) sufficient (b) sufficient (c) necessary (d) necessary (e) sufficient"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-translate-unless",
+    "title": "Translating \"Unless\"",
+    "problem_type": "Calculation",
+    "statement": "The **implication** $\\varphi \\to \\psi$ (\"if $\\varphi$, then $\\psi$\") is false only when the **antecedent** $\\varphi$ is true and the **consequent** $\\psi$ is false:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\to \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nThe sentence \"$\\varphi$ unless $\\psi$\" means \"if not $\\psi$, then $\\varphi$\", i.e. $\\neg\\psi \\to \\varphi$. Translate each sentence into the form \"if …, then …\", simplifying any double negation.\n\n- **(a)** \"The series converges unless its terms do not tend to $0$.\"\n- **(b)** \"I will go for a walk unless it rains.\"\n- **(c)** \"The integer $n$ is odd unless $n$ is divisible by $2$.\" ",
+    "hints": "Identify $\\varphi$ (the main clause) and $\\psi$ (the clause after \"unless\"), form $\\neg\\psi \\to \\varphi$, and remove double negations: $\\neg\\neg\\chi$ has the same truth value as $\\chi$.",
+    "solution": "In each case, $\\varphi$ is the main clause and $\\psi$ follows \"unless\"; the translation is $\\neg\\psi \\to \\varphi$.\n\n- **(a)** $\\psi$ = \"the terms do not tend to $0$\", so $\\neg\\psi$ = \"the terms tend to $0$\":\n$$\\boxed{\\text{If the terms tend to } 0, \\text{ then the series converges.}}$$\n- **(b)** $\\boxed{\\text{If it does not rain, then I will go for a walk.}}$\n- **(c)** $\\boxed{\\text{If } n \\text{ is not divisible by } 2, \\text{ then } n \\text{ is odd.}}$\n\n*Remark:* translating is a matter of logic alone, but the truth of the result is a separate question. The statement in (a) is **false** in general: the terms of the harmonic series $1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots$ tend to $0$, yet the series diverges. Statement (c) is true for every integer $n$. Note also that (b) says nothing about what happens if it does rain.",
+    "quiz_prompt": "Which option translates (a)–(c) correctly?",
+    "quiz_options": [
+      "(a) if the terms tend to $0$, the series converges (b) if it does not rain, I walk (c) if $n$ is not divisible by $2$, $n$ is odd",
+      "(a) if the series converges, the terms tend to $0$ (b) if I walk, it does not rain (c) if $n$ is odd, $n$ is not divisible by $2$",
+      "(a) if the terms do not tend to $0$, the series converges (b) if it rains, I walk (c) if $n$ is divisible by $2$, $n$ is odd",
+      "(a) if the terms tend to $0$, the series diverges (b) if it does not rain, I do not walk (c) if $n$ is not divisible by $2$, $n$ is even"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-equivalent-forms-of-implication",
+    "title": "Implication Expressed with ¬, ∧, ∨",
+    "problem_type": "Proof",
+    "statement": "The **implication** $\\varphi \\to \\psi$ (\"if $\\varphi$, then $\\psi$\") is false only when the **antecedent** $\\varphi$ is true and the **consequent** $\\psi$ is false:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\to \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nRecall that $\\neg\\varphi$ is true exactly when $\\varphi$ is false, $\\varphi \\wedge \\psi$ is true exactly when both parts are true, and $\\varphi \\vee \\psi$ is true exactly when at least one part is true.\n\nProve, using a truth table, that $\\varphi \\to \\psi$ always has the same truth value as $\\neg\\varphi \\vee \\psi$ and as $\\neg(\\varphi \\wedge \\neg\\psi)$.",
+    "hints": "Make a table with the four rows TT, TF, FT, FF for $(\\varphi, \\psi)$ and compute the columns $\\neg\\varphi$, $\\neg\\psi$, $\\neg\\varphi \\vee \\psi$, $\\varphi \\wedge \\neg\\psi$ and $\\neg(\\varphi \\wedge \\neg\\psi)$.",
+    "solution": "Since $\\varphi$ and $\\psi$ each take two values, four rows cover all cases:\n$$\\begin{array}{cc|cc|c|c|cc} \\varphi & \\psi & \\neg\\varphi & \\neg\\psi & \\varphi \\to \\psi & \\neg\\varphi \\vee \\psi & \\varphi \\wedge \\neg\\psi & \\neg(\\varphi \\wedge \\neg\\psi) \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nThe columns $\\varphi \\to \\psi$, $\\neg\\varphi \\vee \\psi$ and $\\neg(\\varphi \\wedge \\neg\\psi)$ are all $\\mathsf{T}, \\mathsf{F}, \\mathsf{T}, \\mathsf{T}$, so the three formulas always have the same truth value.\n\n*Interpretation:* $\\neg(\\varphi \\wedge \\neg\\psi)$ says exactly that the one bad case, \"$\\varphi$ true and $\\psi$ false\", does not occur. Negating it gives $\\neg(\\varphi \\to \\psi) \\equiv \\varphi \\wedge \\neg\\psi$, the rule used to negate implications.",
+    "quiz_prompt": "Why does $\\neg(\\varphi \\wedge \\neg\\psi)$ match $\\varphi \\to \\psi$?",
+    "quiz_options": [
+      "Both are false exactly in the row where $\\varphi$ is true and $\\psi$ is false",
+      "Both are true exactly when $\\varphi$ and $\\psi$ have the same truth value",
+      "Both are false whenever $\\varphi$ is false",
+      "Because $\\neg$ distributes over $\\wedge$ without changing it to $\\vee$"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Implication",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-imp-implication-not-associative",
+    "title": "Implication Is Not Associative",
+    "problem_type": "Calculation",
+    "statement": "The **implication** $\\varphi \\to \\psi$ (\"if $\\varphi$, then $\\psi$\") is false only when the **antecedent** $\\varphi$ is true and the **consequent** $\\psi$ is false:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\to \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nFind **all** assignments of truth values to $\\varphi, \\psi, \\chi$ for which\n$$\\varphi \\to (\\psi \\to \\chi) \\qquad \\text{and} \\qquad (\\varphi \\to \\psi) \\to \\chi$$\nhave different truth values.",
+    "hints": "$(\\varphi \\to \\psi) \\to \\chi$ is false only when $\\varphi \\to \\psi$ is true and $\\chi$ is false. $\\varphi \\to (\\psi \\to \\chi)$ is false only when $\\varphi$ is true, $\\psi$ is true and $\\chi$ is false. Compare the two \"false\" conditions.",
+    "solution": "**When is each formula false?**\n- $\\varphi \\to (\\psi \\to \\chi)$ is false iff $\\varphi = \\mathsf{T}$ and $\\psi \\to \\chi$ is false, i.e. iff $\\varphi = \\psi = \\mathsf{T}$, $\\chi = \\mathsf{F}$.\n- $(\\varphi \\to \\psi) \\to \\chi$ is false iff $\\varphi \\to \\psi$ is true and $\\chi = \\mathsf{F}$, i.e. iff $\\chi = \\mathsf{F}$ and $(\\varphi, \\psi) \\in \\{\\mathsf{TT}, \\mathsf{FT}, \\mathsf{FF}\\}$.\n\nThe two formulas differ exactly where one is false and the other true. The first is false only at $\\mathsf{TTF}$, where the second is false as well. The second is false at $\\mathsf{TTF}$, $\\mathsf{FTF}$ and $\\mathsf{FFF}$; at the last two the first is true, because its antecedent $\\varphi$ is false. Hence they differ exactly for\n$$\\boxed{(\\varphi, \\psi, \\chi) = (\\mathsf{F}, \\mathsf{T}, \\mathsf{F}) \\ \\text{ or } \\ (\\mathsf{F}, \\mathsf{F}, \\mathsf{F})},$$\ni.e. $\\varphi = \\chi = \\mathsf{F}$ with $\\psi$ arbitrary. So \"$\\to$\" is **not associative**, and an expression like $\\varphi \\to \\psi \\to \\chi$ needs brackets. (By convention it is read as $\\varphi \\to (\\psi \\to \\chi)$.)",
+    "quiz_prompt": "For which assignments $(\\varphi, \\psi, \\chi)$ do the two formulas differ?",
+    "quiz_options": [
+      "Only $(\\mathsf{T}, \\mathsf{T}, \\mathsf{F})$",
+      "$(\\mathsf{F}, \\mathsf{T}, \\mathsf{F})$ and $(\\mathsf{F}, \\mathsf{F}, \\mathsf{F})$",
+      "$(\\mathsf{F}, \\mathsf{F}, \\mathsf{F})$ only",
+      "All assignments with $\\chi = \\mathsf{F}$"
+    ],
+    "quiz_correct_index": 1
+  }
+]
