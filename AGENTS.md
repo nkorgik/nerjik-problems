@@ -55,7 +55,17 @@ For bases $E = \{e_1, \dots, e_n\}$ and $E' = \{e'_1, \dots, e'_n\}$, every prob
 
 If a statement is easier to phrase in terms of the new basis vectors (e.g. "$u_k$ is a combination of $v_1, \dots, v_k$"), state the result for $P$ as defined above and give the other form only as an equivalent remark in the solution.
 
-## 6. General conventions
+## 6. Variable naming in linear algebra
+
+Use conventional letters so a reader can tell vectors from scalars at a glance.
+
+- **Vectors:** $u, v, w, x, y, z$ (with subscripts or primes), and $e_j$ for standard or orthonormal basis vectors. Bases of $V$ and $U$ are typically $\{v_1, \dots, v_n\}$ and $\{u_1, \dots, u_m\}$. **Never** name vectors $s, t, r, a, b, c, k, \lambda$ or other letters conventionally reserved for scalars, ranks or indices.
+- **Scalars in linear combinations and coordinates:** use Greek letters, e.g. $v = \alpha_1 u_1 + \dots + \alpha_n u_n$, $[v]_S = (\alpha_1, \dots, \alpha_n)^T$, $\sum_i \lambda_i w_i = 0$, $\mu$ for a second family. Do not use $x_i, y_i$ for coordinates of an abstract vector.
+- **Matrix entries** stay Latin: $A = [a_{ij}]$, $P = [p_{ij}]$, $Q = [q_{ij}]$.
+- **Components of a column vector in $K^n$ or $\mathbb{R}^n$** may be written $x = (x_1, \dots, x_n)$ when the problem is about $K^n$ itself (e.g. norms on $\mathbb{R}^n$). When the same column is used as coordinates of an abstract vector, name its entries with Greek letters.
+- Keep the same letters across the statement, hints, solution and quiz.
+
+## 7. General conventions
 
 - Leave `source` as `""` unless the user explicitly asks for a source.
 - Follow the JSON format and fields in `problems/README.md`, and use subtopic slugs or titles from the catalog where they exist.
