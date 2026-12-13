@@ -1,0 +1,90 @@
+[
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Negation",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-neg-negate-in-words",
+    "title": "Writing Negations Without \"It Is Not True That\"",
+    "problem_type": "Calculation",
+    "statement": "The **negation** $\\neg\\varphi$ of a statement $\\varphi$ is the statement that is true exactly when $\\varphi$ is false:\n$$\\begin{array}{c|c} \\varphi & \\neg\\varphi \\\\ \\hline \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nWrite the negation of each statement in words or symbols, **without** beginning with \"it is not true that\".\n\n- **(a)** \"$7 < 10$.\"\n- **(b)** \"Every student passed the exam.\"\n- **(c)** \"Some prime number is even.\"\n- **(d)** \"$f(x) = 0$ for every real $x$\" (for a given function $f: \\mathbb{R} \\to \\mathbb{R}$).\n- **(e)** \"$|x| < 1$\" (for a given real number $x$).",
+    "hints": "The negation of $a < b$ is $a \\ge b$, not $a > b$. The negation of \"every … has property $P$\" is \"some … does not have $P$\", and the negation of \"some … has $P$\" is \"no … has $P$\", i.e. \"every … lacks $P$\".",
+    "solution": "- **(a)** $\\boxed{7 \\ge 10}$. (This is false, as it must be, since $7 < 10$ is true.)\n- **(b)** $\\boxed{\\text{Some student did not pass the exam.}}$ \"Every\" turns into \"some\", and the property is negated.\n- **(c)** \"No prime number is even\", i.e. $\\boxed{\\text{every prime number is odd.}}$ (This is false, since $2$ is an even prime.)\n- **(d)** $\\boxed{\\text{There is a real } x \\text{ with } f(x) \\ne 0.}$\n- **(e)** $\\boxed{|x| \\ge 1.}$\n\nIn each quantified case, the quantifier flips (every $\\leftrightarrow$ some) and the inner property is negated. A common mistake in (b) is \"no student passed the exam\". That is too strong: it is false when some but not all students passed, whereas the true negation is then true.",
+    "quiz_prompt": "Which option gives correct negations of (a)–(e)?",
+    "quiz_options": [
+      "(a) $7 > 10$ (b) some student did not pass (c) every prime is odd (d) some real $x$ has $f(x) \\ne 0$ (e) $|x| \\ge 1$",
+      "(a) $7 \\ge 10$ (b) no student passed (c) every prime is odd (d) some real $x$ has $f(x) \\ne 0$ (e) $|x| > 1$",
+      "(a) $7 \\ge 10$ (b) some student did not pass (c) some prime is odd (d) $f(x) \\ne 0$ for every real $x$ (e) $|x| \\ge 1$",
+      "(a) $7 \\ge 10$ (b) some student did not pass (c) every prime is odd (d) some real $x$ has $f(x) \\ne 0$ (e) $|x| \\ge 1$"
+    ],
+    "quiz_correct_index": 3
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Negation",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-neg-check-proposed-negations",
+    "title": "Checking a Student's Negations",
+    "problem_type": "Calculation",
+    "statement": "The **negation** $\\neg\\varphi$ of a statement $\\varphi$ is the statement that is true exactly when $\\varphi$ is false:\n$$\\begin{array}{c|c} \\varphi & \\neg\\varphi \\\\ \\hline \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nIn each part, a student proposes a negation. Decide whether it is correct. If it is not, explain what goes wrong (for example, find a case where the statement and the proposal have the **same** truth value) and give the correct negation.\n\n- **(a)** Statement \"$a < b$\" (for given reals $a, b$); proposed negation \"$a > b$\".\n- **(b)** Statement \"every real number $x$ satisfies $x^2 > 0$\"; proposed negation \"every real number $x$ satisfies $x^2 \\le 0$\".\n- **(c)** Statement \"some integer is divisible by $4$\"; proposed negation \"some integer is not divisible by $4$\".\n- **(d)** Statement \"$x \\le 3$\" (for a given real $x$); proposed negation \"$x > 3$\".",
+    "hints": "A statement and its negation always have **opposite** truth values. So a proposal is wrong as soon as you find one situation in which both are true or both are false.",
+    "solution": "A proposal $\\psi$ is a correct negation of $\\varphi$ exactly when $\\varphi$ and $\\psi$ always have opposite truth values.\n\n### (a) Not correct\nIf $a = b$, then \"$a < b$\" and \"$a > b$\" are **both false**. The correct negation is $\\boxed{a \\ge b}$, i.e. \"$a > b$ or $a = b$\".\n\n### (b) Not correct\nThe statement is false (take $x = 0$). The proposal is **also false** (take $x = 1$: $1 \\le 0$ fails), so it cannot be the negation. The quantifier must change, not stay \"every\". The correct negation is $\\boxed{\\text{some real number } x \\text{ satisfies } x^2 \\le 0}$, which is true ($x = 0$).\n\n### (c) Not correct\nBoth the statement and the proposal are **true** ($4$ is divisible by $4$, and $1$ is not). The correct negation is $\\boxed{\\text{no integer is divisible by } 4}$, i.e. \"every integer is not divisible by $4$\", which is false.\n\n### (d) Correct\nFor every real $x$, exactly one of $x \\le 3$ and $x > 3$ holds, so they always have opposite truth values: $\\boxed{x > 3}$ is the negation.",
+    "quiz_prompt": "Which option correctly says which proposals are valid negations?",
+    "quiz_options": [
+      "(a) correct (b) wrong (c) wrong (d) correct",
+      "(a) wrong (b) wrong (c) correct (d) correct",
+      "(a) wrong (b) wrong (c) wrong (d) correct",
+      "(a) wrong (b) correct (c) wrong (d) wrong"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Negation",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-neg-double-negation",
+    "title": "Double Negation",
+    "problem_type": "Proof",
+    "statement": "The **negation** $\\neg\\varphi$ of a statement $\\varphi$ is the statement that is true exactly when $\\varphi$ is false:\n$$\\begin{array}{c|c} \\varphi & \\neg\\varphi \\\\ \\hline \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nProve, using a truth table, that $\\neg\\neg\\varphi$ always has the same truth value as $\\varphi$.",
+    "hints": "A statement $\\varphi$ has only two possible truth values. Make one row for each, and apply the table of $\\neg$ twice.",
+    "solution": "Since $\\varphi$ is either true or false, a truth table with two rows covers every case. Apply the definition of $\\neg$ to get the column $\\neg\\varphi$, then apply it again to that column:\n$$\\begin{array}{c|c|c} \\varphi & \\neg\\varphi & \\neg\\neg\\varphi \\\\ \\hline \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\end{array}$$\n\n- If $\\varphi$ is true, then $\\neg\\varphi$ is false, so $\\neg\\neg\\varphi$ is true.\n- If $\\varphi$ is false, then $\\neg\\varphi$ is true, so $\\neg\\neg\\varphi$ is false.\n\nIn both rows the columns for $\\varphi$ and $\\neg\\neg\\varphi$ agree. Hence $\\neg\\neg\\varphi$ and $\\varphi$ always have the same truth value, i.e. they are logically equivalent.\n\n*Illustration:* \"it is not the case that $7 \\ge 10$\" means the same as \"$7 < 10$\".",
+    "quiz_prompt": "Why are two rows enough for this truth table?",
+    "quiz_options": [
+      "Because $\\neg\\neg\\varphi$ always has two symbols $\\neg$",
+      "Because every statement $\\varphi$ is either true or false, so those two cases cover everything",
+      "Because $\\varphi$ and $\\neg\\varphi$ are both true in one row",
+      "Because truth tables always have two rows"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Negation",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-neg-exactly-one-of-phi-and-not-phi",
+    "title": "A Statement and Its Negation Cannot Agree",
+    "problem_type": "Proof",
+    "statement": "The **negation** $\\neg\\varphi$ of a statement $\\varphi$ is the statement that is true exactly when $\\varphi$ is false:\n$$\\begin{array}{c|c} \\varphi & \\neg\\varphi \\\\ \\hline \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nProve that for every statement $\\varphi$, **exactly one** of $\\varphi$ and $\\neg\\varphi$ is true. In particular, $\\varphi$ and $\\neg\\varphi$ can never be both false, and never both true.",
+    "hints": "Go through the two possible truth values of $\\varphi$ and read off $\\neg\\varphi$ from its table each time.",
+    "solution": "A statement $\\varphi$ is either true or false, but not both, so there are exactly two cases.\n\n- **$\\varphi$ true.** By the table of $\\neg$, $\\neg\\varphi$ is false. So exactly one of them, $\\varphi$, is true.\n- **$\\varphi$ false.** By the table of $\\neg$, $\\neg\\varphi$ is true. So exactly one of them, $\\neg\\varphi$, is true.\n\nIn neither case are both false, and in neither case are both true. Hence exactly one of $\\varphi$, $\\neg\\varphi$ is true.\n\n*Remark:* \"not both true\" is the **law of non-contradiction**, and \"not both false\" (i.e. $\\varphi \\lor \\neg\\varphi$ is true) is the **law of the excluded middle**.",
+    "quiz_prompt": "Which fact is the proof based on?",
+    "quiz_options": [
+      "The table of $\\neg$: in each of the two cases for $\\varphi$, it gives $\\neg\\varphi$ the opposite truth value",
+      "Double negation $\\neg\\neg\\varphi = \\varphi$",
+      "Every statement is true",
+      "Some statements have an unknown truth value"
+    ],
+    "quiz_correct_index": 0
+  }
+]
