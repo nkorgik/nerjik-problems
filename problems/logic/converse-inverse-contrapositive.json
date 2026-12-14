@@ -1,0 +1,134 @@
+[
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Converse, Inverse & Contrapositive",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cic-converse-inverse-contrapositive-truth",
+    "title": "Converse, Inverse and Contrapositive: Which Are True?",
+    "problem_type": "Calculation",
+    "statement": "For an implication $\\varphi \\to \\psi$:\n- its **converse** is $\\psi \\to \\varphi$;\n- its **inverse** is $\\neg\\varphi \\to \\neg\\psi$;\n- its **contrapositive** is $\\neg\\psi \\to \\neg\\varphi$.\n\nRecall that $\\varphi \\to \\psi$ is false only when $\\varphi$ is true and $\\psi$ is false.\n\nFor each statement, write its converse, inverse and contrapositive, and decide which of the three are true.\n\n- **(a)** \"If a quadrilateral is a square, then it is a rectangle.\"\n- **(b)** \"For every real number $x$: if $x > 2$, then $x^2 > 4$.\" ",
+    "hints": "Identify $\\varphi$ and $\\psi$ first. A statement about all quadrilaterals or all real numbers is false as soon as one counterexample exists. The contrapositive always has the same truth value as the original statement.",
+    "solution": "**(a)** $\\varphi$: \"the quadrilateral is a square\", $\\psi$: \"it is a rectangle\". The original statement is true.\n- Converse: \"if a quadrilateral is a rectangle, then it is a square.\" **False**: a $1 \\times 2$ rectangle is not a square.\n- Inverse: \"if a quadrilateral is not a square, then it is not a rectangle.\" **False**: the same $1 \\times 2$ rectangle is a counterexample.\n- Contrapositive: \"if a quadrilateral is not a rectangle, then it is not a square.\" **True**, since it is equivalent to the original.\n\n**(b)** $\\varphi$: \"$x > 2$\", $\\psi$: \"$x^2 > 4$\". The original statement is true: $x > 2 > 0$ gives $x^2 > 2x > 4$.\n- Converse: \"if $x^2 > 4$, then $x > 2$.\" **False**: $x = -3$ has $x^2 = 9 > 4$ but $x < 2$.\n- Inverse: \"if $x \\le 2$, then $x^2 \\le 4$.\" **False**: again $x = -3$.\n- Contrapositive: \"if $x^2 \\le 4$, then $x \\le 2$.\" **True**.\n\nIn both parts: $\\boxed{\\text{converse F, inverse F, contrapositive T}}$.\n\nNote that the converse and the inverse fail for the **same** counterexample. This is no accident: the inverse is the contrapositive of the converse, so the two always have the same truth value.",
+    "quiz_prompt": "Which of the converse, inverse and contrapositive are true, in both (a) and (b)?",
+    "quiz_options": [
+      "All three",
+      "Only the converse",
+      "Only the contrapositive",
+      "The converse and the contrapositive"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Converse, Inverse & Contrapositive",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cic-write-the-contrapositive",
+    "title": "Write the Contrapositive",
+    "problem_type": "Calculation",
+    "statement": "For an implication $\\varphi \\to \\psi$:\n- its **converse** is $\\psi \\to \\varphi$;\n- its **inverse** is $\\neg\\varphi \\to \\neg\\psi$;\n- its **contrapositive** is $\\neg\\psi \\to \\neg\\varphi$.\n\nRecall that $\\varphi \\to \\psi$ is false only when $\\varphi$ is true and $\\psi$ is false.\n\nWrite the contrapositive of each statement, simplifying the negations.\n\n- **(a)** \"If $x^2 \\ne 1$, then $x \\ne 1$.\"\n- **(b)** \"If $f$ is differentiable at $a$, then $f$ is continuous at $a$.\"\n- **(c)** \"If $n$ is prime and $n > 2$, then $n$ is odd.\" (Here $n$ is an integer.)",
+    "hints": "Swap the two parts **and** negate both. In (c) the antecedent is a conjunction: by De Morgan, $\\neg(\\alpha \\wedge \\beta) \\equiv \\neg\\alpha \\vee \\neg\\beta$. For an integer, \"not odd\" means \"even\".",
+    "solution": "- **(a)** $\\neg\\psi$ is \"$x = 1$\" and $\\neg\\varphi$ is \"$x^2 = 1$\": $\\boxed{\\text{if } x = 1, \\text{ then } x^2 = 1.}$\n- **(b)** $\\boxed{\\text{If } f \\text{ is not continuous at } a, \\text{ then } f \\text{ is not differentiable at } a.}$\n- **(c)** $\\neg\\psi$ is \"$n$ is even\". $\\neg\\varphi$ is $\\neg(n \\text{ prime} \\wedge n > 2)$, which by De Morgan is \"$n$ is not prime or $n \\le 2$\". So: $\\boxed{\\text{if } n \\text{ is even, then } n \\text{ is not prime or } n \\le 2.}$\n\nA common error in (c) is \"if $n$ is even, then $n$ is not prime **and** $n \\le 2$\". This is false for $n = 4$, while the original statement is true, so it cannot be the contrapositive.",
+    "quiz_prompt": "Which is the contrapositive of (c)?",
+    "quiz_options": [
+      "If $n$ is odd, then $n$ is prime and $n > 2$.",
+      "If $n$ is even, then $n$ is not prime and $n \\le 2$.",
+      "If $n$ is even, then $n$ is not prime or $n \\le 2$.",
+      "If $n$ is not prime or $n \\le 2$, then $n$ is even."
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Converse, Inverse & Contrapositive",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cic-converse-equivalent-to-inverse",
+    "title": "The Converse and the Inverse Always Agree",
+    "problem_type": "Proof",
+    "statement": "For an implication $\\varphi \\to \\psi$:\n- its **converse** is $\\psi \\to \\varphi$;\n- its **inverse** is $\\neg\\varphi \\to \\neg\\psi$;\n- its **contrapositive** is $\\neg\\psi \\to \\neg\\varphi$.\n\nRecall that $\\varphi \\to \\psi$ is false only when $\\varphi$ is true and $\\psi$ is false.\n\nProve that for all statements $\\varphi, \\psi$:\n1. $\\varphi \\to \\psi$ and its contrapositive $\\neg\\psi \\to \\neg\\varphi$ always have the same truth value;\n2. the converse $\\psi \\to \\varphi$ and the inverse $\\neg\\varphi \\to \\neg\\psi$ always have the same truth value.",
+    "hints": "For 1, determine exactly when each side is false. For 2, notice how the inverse is related to the converse, and apply part 1.",
+    "solution": "**1.** $\\varphi \\to \\psi$ is false exactly when $\\varphi = \\mathsf{T}$ and $\\psi = \\mathsf{F}$. The implication $\\neg\\psi \\to \\neg\\varphi$ is false exactly when $\\neg\\psi = \\mathsf{T}$ and $\\neg\\varphi = \\mathsf{F}$, i.e. when $\\psi = \\mathsf{F}$ and $\\varphi = \\mathsf{T}$. The two are false in exactly the same case, so they are true in exactly the same cases. $\\square$\n\n**2.** The contrapositive of the converse $\\psi \\to \\varphi$ is $\\neg\\varphi \\to \\neg\\psi$, which is the inverse. By part 1 (applied with the roles of $\\varphi$ and $\\psi$ exchanged), the converse and the inverse have the same truth value. $\\square$\n\nThe same can be read off the truth table:\n$$\\begin{array}{cc|cccc} \\varphi & \\psi & \\varphi \\to \\psi & \\neg\\psi \\to \\neg\\varphi & \\psi \\to \\varphi & \\neg\\varphi \\to \\neg\\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\end{array}$$\nThe third and fourth columns agree, as do the fifth and sixth; the third and fifth do not.",
+    "quiz_prompt": "What is the key observation behind part 2?",
+    "quiz_options": [
+      "The inverse is the negation of the converse",
+      "The inverse is the contrapositive of the converse",
+      "The converse is the contrapositive of the original implication",
+      "The converse always has the same truth value as the original implication"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Converse, Inverse & Contrapositive",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cic-true-or-false-claims",
+    "title": "True or False: Claims About Converses",
+    "problem_type": "Calculation",
+    "statement": "For an implication $\\varphi \\to \\psi$:\n- its **converse** is $\\psi \\to \\varphi$;\n- its **inverse** is $\\neg\\varphi \\to \\neg\\psi$;\n- its **contrapositive** is $\\neg\\psi \\to \\neg\\varphi$.\n\nRecall that $\\varphi \\to \\psi$ is false only when $\\varphi$ is true and $\\psi$ is false.\n\nEach claim below is about **every** implication $\\varphi \\to \\psi$. Decide whether it is true or false. Justify a true claim from the truth table, and refute a false one with an example.\n\n- **(a)** \"If an implication is true, its converse is false.\"\n- **(b)** \"If an implication is true, its contrapositive is true.\"\n- **(c)** \"If an implication is false, its converse is true.\"\n- **(d)** \"If an implication is false, its inverse is false.\" ",
+    "hints": "A false implication pins down both parts: $\\varphi = \\mathsf{T}$, $\\psi = \\mathsf{F}$. A true implication allows three rows, so a claim about it must hold in each of them.",
+    "solution": "- **(a) False.** Take \"if $n$ is even, then $n + 1$ is odd\" for integers $n$. It is true, and so is its converse \"if $n + 1$ is odd, then $n$ is even\". In truth-table terms: at $\\varphi = \\psi = \\mathsf{T}$ both $\\varphi \\to \\psi$ and $\\psi \\to \\varphi$ are true.\n- **(b) True.** An implication and its contrapositive always have the same truth value: both are false only when $\\varphi = \\mathsf{T}$, $\\psi = \\mathsf{F}$.\n- **(c) True.** If $\\varphi \\to \\psi$ is false, then $\\varphi = \\mathsf{T}$ and $\\psi = \\mathsf{F}$. The converse $\\psi \\to \\varphi$ then has a false antecedent, so it is true.\n- **(d) False.** In the same situation the inverse $\\neg\\varphi \\to \\neg\\psi$ has antecedent $\\neg\\varphi = \\mathsf{F}$, so it is **true**. Example: \"if $4$ is even, then $4$ is odd\" is false, while its inverse \"if $4$ is not even, then $4$ is not odd\" is (vacuously) true.\n\nSummary: $\\boxed{\\text{(a) F, (b) T, (c) T, (d) F}}$.\n\nParts (c) and (d) agree with the fact that the converse and the inverse always share a truth value.",
+    "quiz_prompt": "Which option gives the answers to (a)–(d)?",
+    "quiz_options": [
+      "(a) T (b) T (c) F (d) F",
+      "(a) F (b) T (c) F (d) T",
+      "(a) F (b) T (c) T (d) F",
+      "(a) T (b) T (c) T (d) T"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Converse, Inverse & Contrapositive",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cic-classify-related-statements",
+    "title": "Converse, Inverse, Contrapositive, or None?",
+    "problem_type": "Calculation",
+    "statement": "For an implication $\\varphi \\to \\psi$:\n- its **converse** is $\\psi \\to \\varphi$;\n- its **inverse** is $\\neg\\varphi \\to \\neg\\psi$;\n- its **contrapositive** is $\\neg\\psi \\to \\neg\\varphi$.\n\nRecall that $\\varphi \\to \\psi$ is false only when $\\varphi$ is true and $\\psi$ is false.\n\nThe statement \"for every integer $n$: if $n^2$ is even, then $n$ is even\" is true. A student writes down the four statements below (each meant for every integer $n$). For each, say whether it is the **converse**, the **inverse**, the **contrapositive**, or **none** of these, and decide whether it is true.\n\n- **(a)** \"If $n$ is even, then $n^2$ is even.\"\n- **(b)** \"If $n^2$ is odd, then $n$ is odd.\"\n- **(c)** \"If $n$ is odd, then $n^2$ is odd.\"\n- **(d)** \"If $n$ is odd, then $n^2$ is even.\" ",
+    "hints": "Set $\\varphi$: \"$n^2$ is even\" and $\\psi$: \"$n$ is even\". For an integer, \"not even\" is \"odd\". Then match each statement with $\\psi \\to \\varphi$, $\\neg\\varphi \\to \\neg\\psi$ or $\\neg\\psi \\to \\neg\\varphi$.",
+    "solution": "With $\\varphi$: \"$n^2$ is even\" and $\\psi$: \"$n$ is even\", we have $\\neg\\varphi$: \"$n^2$ is odd\" and $\\neg\\psi$: \"$n$ is odd\".\n\n- **(a)** $\\psi \\to \\varphi$: the **converse**. **True**: $n = 2k$ gives $n^2 = 2(2k^2)$.\n- **(b)** $\\neg\\varphi \\to \\neg\\psi$: the **inverse**, not the contrapositive. It is **true**, because the inverse has the same truth value as the converse (a).\n- **(c)** $\\neg\\psi \\to \\neg\\varphi$: the **contrapositive**. **True**, being equivalent to the given true statement. (Directly: $n = 2k + 1$ gives $n^2 = 2(2k^2 + 2k) + 1$.)\n- **(d)** $\\neg\\psi \\to \\varphi$: **none** of the three. **False**: $n = 1$ is odd and $n^2 = 1$ is odd.\n\nSummary: $\\boxed{\\text{(a) converse, T; (b) inverse, T; (c) contrapositive, T; (d) none, F}}$.\n\nAll of (a)–(c) happen to be true here, because $n$ is even **if and only if** $n^2$ is even. That makes (b) true, but it does not make it the contrapositive: the contrapositive swaps the two parts as well as negating them.",
+    "quiz_prompt": "Which option correctly classifies (a)–(d)?",
+    "quiz_options": [
+      "(a) converse (b) contrapositive (c) inverse (d) none",
+      "(a) converse (b) inverse (c) contrapositive (d) none",
+      "(a) inverse (b) contrapositive (c) converse (d) none",
+      "(a) converse (b) inverse (c) none (d) contrapositive"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Converse, Inverse & Contrapositive",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-cic-divisible-by-4-iff-square-by-16",
+    "title": "A Statement and Its True Converse",
+    "problem_type": "Proof",
+    "statement": "Let $n$ be an integer. Consider the statement \"if $n$ is divisible by $4$, then $n^2$ is divisible by $16$\".\n\nWrite its converse, and prove that both the statement and its converse are true; that is, prove\n$$4 \\mid n \\iff 16 \\mid n^2.$$\nYou may use that if $m^2$ is even, then $m$ is even, for every integer $m$.",
+    "hints": "The forward direction is a one-line computation. For the converse, first deduce from $16 \\mid n^2$ that $n$ is even, write $n = 2k$, and see what $16 \\mid 4k^2$ says about $k$.",
+    "solution": "The **converse** is \"if $n^2$ is divisible by $16$, then $n$ is divisible by $4$\".\n\n**Statement.** If $4 \\mid n$, write $n = 4k$ with $k \\in \\mathbb{Z}$. Then $n^2 = 16k^2$, so $16 \\mid n^2$. $\\square$\n\n**Converse.** Suppose $16 \\mid n^2$. In particular $n^2$ is even, so $n$ is even: $n = 2k$ for some integer $k$. Then $n^2 = 4k^2$, and $16 \\mid 4k^2$ means $4k^2 = 16m$ for some integer $m$, i.e. $k^2 = 4m$. So $k^2$ is even, hence $k$ is even: $k = 2j$. Then $n = 2k = 4j$, so $4 \\mid n$. $\\square$\n\nBoth directions hold, so $4 \\mid n \\iff 16 \\mid n^2$. The converse always needs its own proof. For instance, \"if $4 \\mid n$, then $4 \\mid n^2$\" is also true, but its converse fails for $n = 2$: $4 \\mid 4$ while $4 \\nmid 2$.",
+    "quiz_prompt": "In the proof of the converse, what does $16 \\mid 4k^2$ (where $n = 2k$) give?",
+    "quiz_options": [
+      "$4 \\mid k$",
+      "$4 \\mid k^2$, so $k$ is even",
+      "$16 \\mid k^2$, so $4 \\mid k$",
+      "$2 \\mid k^2$ only, which is not enough"
+    ],
+    "quiz_correct_index": 1
+  }
+]
