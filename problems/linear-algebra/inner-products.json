@@ -86,5 +86,93 @@
       "$\\kappa > 2$"
     ],
     "quiz_correct_index": 2
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-unit-vectors-orthogonal-nonstandard",
+    "title": "Unit Vectors Orthogonal to e₁ in a Non-Standard Inner Product",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "statement": "On $\\mathbb{R}^2$ consider the inner product\n$$\\langle x, y \\rangle = x_1 y_1 + x_1 y_2 + x_2 y_1 + 3x_2 y_2, \\qquad x = (x_1, x_2),\\ y = (y_1, y_2),$$\nwith norm $\\|x\\| = \\sqrt{\\langle x, x \\rangle}$.\n\nFind all vectors $x \\in \\mathbb{R}^2$ that are orthogonal to $e_1 = (1, 0)$ **and** have norm $\\|x\\| = 1$, both with respect to this inner product. Compare with the answer for the usual dot product.",
+    "hints": "First write out $\\langle x, e_1 \\rangle$ using the formula; it is not simply $x_1$. Setting it to $0$ gives a line through the origin. Then compute $\\langle x, x \\rangle$ for a vector on that line.",
+    "solution": "**Orthogonality.** With $y = e_1 = (1, 0)$:\n$$\\langle x, e_1 \\rangle = x_1 \\cdot 1 + x_1 \\cdot 0 + x_2 \\cdot 1 + 3x_2 \\cdot 0 = x_1 + x_2.$$\nSo $x \\perp e_1$ iff $x_2 = -x_1$, i.e. $x = (\\alpha, -\\alpha)$ for some $\\alpha \\in \\mathbb{R}$.\n\n**Norm.** For $x = (\\alpha, -\\alpha)$:\n$$\\|x\\|^2 = \\alpha^2 + \\alpha(-\\alpha) + (-\\alpha)\\alpha + 3\\alpha^2 = \\alpha^2 - 2\\alpha^2 + 3\\alpha^2 = 2\\alpha^2.$$\nSo $\\|x\\| = 1$ iff $\\alpha^2 = \\tfrac12$, i.e. $\\alpha = \\pm \\tfrac{1}{\\sqrt2}$.\n\n$$\\boxed{x = \\pm\\left(\\tfrac{1}{\\sqrt2},\\ -\\tfrac{1}{\\sqrt2}\\right)}$$\n\n**Comparison.** For the dot product, the unit vectors orthogonal to $e_1$ are $(0, \\pm 1)$. Both \"orthogonal\" and \"unit length\" depend on the inner product. In the dot product, $(1, -1)/\\sqrt2$ makes a $45^\\circ$ angle with $e_1$ and still has length $1$, but in $\\langle \\cdot, \\cdot \\rangle$ it is orthogonal to $e_1$. Meanwhile $(0, 1)$ is not orthogonal to $e_1$ here ($\\langle (0,1), e_1 \\rangle = 1$) and has norm $\\sqrt3$.",
+    "quiz_prompt": "Which vectors are orthogonal to $e_1$ and have norm $1$ in the given inner product?",
+    "quiz_options": [
+      "$(0, \\pm 1)$",
+      "$\\pm\\left(\\tfrac{1}{\\sqrt2}, -\\tfrac{1}{\\sqrt2}\\right)$",
+      "$\\pm\\left(\\tfrac{1}{\\sqrt3}, -\\tfrac{1}{\\sqrt3}\\right)$",
+      "$\\left(0, \\pm\\tfrac{1}{\\sqrt3}\\right)$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-polynomial-orthogonal-to-1-and-t",
+    "title": "A Unit Quadratic Orthogonal to 1 and t",
+    "difficulty": "Intermediate",
+    "problem_type": "Calculation",
+    "statement": "On the space of real polynomials, use the inner product\n$$\\langle f, g \\rangle = \\int_0^1 f(t)\\, g(t)\\, dt.$$\nFind the monic quadratic $p(t) = t^2 + \\alpha t + \\beta$ that is orthogonal to both $1$ and $t$. Then compute $\\|p\\|$ and normalize $p$.",
+    "hints": "You only need the moments $\\int_0^1 t^k\\, dt = \\frac{1}{k+1}$. The conditions $\\langle p, 1 \\rangle = 0$ and $\\langle p, t \\rangle = 0$ give two linear equations in $\\alpha, \\beta$. For the norm, expanding $\\langle p, p \\rangle$ is easier if you use $p \\perp 1$ and $p \\perp t$.",
+    "solution": "Write $m_k = \\int_0^1 t^k\\, dt = \\frac{1}{k+1}$.\n\n**Orthogonality conditions.**\n$$\\langle p, 1 \\rangle = m_2 + \\alpha m_1 + \\beta m_0 = \\tfrac13 + \\tfrac{\\alpha}{2} + \\beta = 0,$$\n$$\\langle p, t \\rangle = m_3 + \\alpha m_2 + \\beta m_1 = \\tfrac14 + \\tfrac{\\alpha}{3} + \\tfrac{\\beta}{2} = 0.$$\nMultiply the first by $6$ and the second by $12$: $3\\alpha + 6\\beta = -2$ and $4\\alpha + 6\\beta = -3$. Subtracting gives $\\alpha = -1$, then $\\beta = \\tfrac16$. So\n$$p(t) = t^2 - t + \\tfrac16.$$\n\n**Norm.** By linearity, $\\langle p, p \\rangle = \\langle p, t^2 \\rangle + \\alpha \\langle p, t \\rangle + \\beta \\langle p, 1 \\rangle = \\langle p, t^2 \\rangle$, since the last two terms vanish. Hence\n$$\\|p\\|^2 = \\langle p, t^2 \\rangle = m_4 - m_3 + \\tfrac16 m_2 = \\tfrac15 - \\tfrac14 + \\tfrac1{18} = \\tfrac{36 - 45 + 10}{180} = \\tfrac{1}{180},$$\nso $\\|p\\| = \\frac{1}{\\sqrt{180}} = \\frac{1}{6\\sqrt5}$.\n\n**Normalization.**\n$$\\boxed{\\hat p(t) = \\frac{p}{\\|p\\|} = 6\\sqrt5\\left(t^2 - t + \\tfrac16\\right) = \\sqrt5\\,(6t^2 - 6t + 1)}$$\n\nThis is the degree-$2$ member of the orthonormal family obtained by Gram–Schmidt from $1, t, t^2$ on $[0, 1]$ (the shifted Legendre polynomials).",
+    "quiz_prompt": "What are $p$ and $\\|p\\|$?",
+    "quiz_options": [
+      "$p = t^2 - t + \\tfrac16$, $\\|p\\| = \\tfrac{1}{6\\sqrt5}$",
+      "$p = t^2 - \\tfrac13$, $\\|p\\| = \\tfrac{2}{3\\sqrt5}$",
+      "$p = t^2 - t + \\tfrac16$, $\\|p\\| = \\tfrac{1}{180}$",
+      "$p = t^2 - t - \\tfrac16$, $\\|p\\| = \\tfrac{1}{6\\sqrt5}$"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-angle-between-matrix-and-transpose",
+    "title": "The Angle Between a Matrix and Its Transpose",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "statement": "On the space of real $2 \\times 2$ matrices, use the inner product\n$$\\langle X, Y \\rangle = \\operatorname{tr}(Y^T X).$$\nLet\n$$A = \\begin{bmatrix} 2 & 2 \\\\ -1 & 3 \\end{bmatrix}.$$\nFind the angle $\\theta \\in [0, \\pi]$ between $A$ and its transpose $A^T$, where $\\cos\\theta = \\dfrac{\\langle A, A^T \\rangle}{\\|A\\|\\,\\|A^T\\|}$.",
+    "hints": "First show that $\\operatorname{tr}(Y^T X) = \\sum_{i,j} x_{ij} y_{ij}$, the sum of products of corresponding entries. Then $\\|A^T\\| = \\|A\\|$, and $\\langle A, A^T \\rangle$ pairs each entry $a_{ij}$ with $a_{ji}$.",
+    "solution": "**The inner product entrywise.** The $(j, j)$ entry of $Y^T X$ is $\\sum_i y_{ij} x_{ij}$, so\n$$\\langle X, Y \\rangle = \\operatorname{tr}(Y^T X) = \\sum_{i,j} x_{ij}\\, y_{ij}.$$\nIn particular $\\|X\\|^2 = \\sum_{i,j} x_{ij}^2$, and transposing does not change the norm.\n\n**Norms.** $\\|A\\|^2 = \\|A^T\\|^2 = 2^2 + 2^2 + (-1)^2 + 3^2 = 18$.\n\n**Inner product.** The entry $(i, j)$ of $A^T$ is $a_{ji}$, so\n$$\\langle A, A^T \\rangle = \\sum_{i,j} a_{ij}\\, a_{ji} = a_{11}^2 + a_{22}^2 + 2a_{12}a_{21} = 4 + 9 + 2 \\cdot 2 \\cdot (-1) = 9.$$\n(Check: $\\langle A, A^T \\rangle = \\operatorname{tr}(A A)$, and $A^2 = \\begin{bmatrix} 2 & 10 \\\\ -5 & 7 \\end{bmatrix}$ has trace $9$.)\n\n**Angle.**\n$$\\cos\\theta = \\frac{9}{\\sqrt{18}\\,\\sqrt{18}} = \\frac12, \\qquad \\boxed{\\theta = \\frac{\\pi}{3}}.$$\n\nIn general $\\theta = 0$ exactly when $A$ is symmetric, and $\\theta = \\pi$ exactly when $A$ is skew-symmetric and nonzero.",
+    "quiz_prompt": "What is the angle between $A$ and $A^T$?",
+    "quiz_options": [
+      "$\\pi/6$",
+      "$\\pi/3$",
+      "$\\pi/2$",
+      "$2\\pi/3$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-polarization-norm-preserving-map",
+    "title": "Norm-Preserving Linear Maps Preserve Inner Products",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be a real inner product space. Prove the **polarization identity**\n$$\\langle u, v \\rangle = \\tfrac14\\left(\\|u + v\\|^2 - \\|u - v\\|^2\\right) \\qquad \\text{for all } u, v \\in V.$$\nUse it to show: if $T \\colon V \\to V$ is a linear map with $\\|Tv\\| = \\|v\\|$ for every $v \\in V$, then\n$$\\langle Tu, Tv \\rangle = \\langle u, v \\rangle \\qquad \\text{for all } u, v \\in V.$$\nIn particular, $T$ maps orthogonal vectors to orthogonal vectors.",
+    "hints": "Expand $\\|u + v\\|^2 = \\langle u + v, u + v \\rangle$ and $\\|u - v\\|^2$ by linearity in both positions and symmetry, then subtract. For the second part, write $\\langle Tu, Tv \\rangle$ by the polarization identity and use linearity of $T$: $Tu \\pm Tv = T(u \\pm v)$.",
+    "solution": "**Polarization identity.** By linearity in each position and symmetry,\n$$\\|u + v\\|^2 = \\langle u, u \\rangle + \\langle u, v \\rangle + \\langle v, u \\rangle + \\langle v, v \\rangle = \\|u\\|^2 + 2\\langle u, v \\rangle + \\|v\\|^2,$$\n$$\\|u - v\\|^2 = \\langle u, u \\rangle - \\langle u, v \\rangle - \\langle v, u \\rangle + \\langle v, v \\rangle = \\|u\\|^2 - 2\\langle u, v \\rangle + \\|v\\|^2.$$\nSubtracting, $\\|u + v\\|^2 - \\|u - v\\|^2 = 4\\langle u, v \\rangle$, which is the identity. $\\square$\n\n(Adding instead gives the parallelogram law $\\|u + v\\|^2 + \\|u - v\\|^2 = 2\\|u\\|^2 + 2\\|v\\|^2$.)\n\n**Norm-preserving maps.** Let $u, v \\in V$. Since $T$ is linear, $Tu + Tv = T(u + v)$ and $Tu - Tv = T(u - v)$. Applying the polarization identity to $Tu, Tv$ and then the hypothesis $\\|Tw\\| = \\|w\\|$ with $w = u \\pm v$:\n$$\\langle Tu, Tv \\rangle = \\tfrac14\\left(\\|T(u + v)\\|^2 - \\|T(u - v)\\|^2\\right) = \\tfrac14\\left(\\|u + v\\|^2 - \\|u - v\\|^2\\right) = \\langle u, v \\rangle. \\ \\square$$\n\nIf $\\langle u, v \\rangle = 0$, then $\\langle Tu, Tv \\rangle = 0$, so $T$ preserves orthogonality. More generally it preserves angles, since $\\cos\\theta$ is built from inner products and norms.\n\nThe identity says the inner product is determined by the norm. That is why preserving lengths alone forces a linear map to preserve the whole geometry.",
+    "quiz_prompt": "Which step uses the linearity of $T$?",
+    "quiz_options": [
+      "$\\|Tu\\| = \\|u\\|$",
+      "$Tu + Tv = T(u + v)$ and $Tu - Tv = T(u - v)$",
+      "$\\langle u, v \\rangle = \\langle v, u \\rangle$",
+      "$\\|u + v\\|^2 = \\|u\\|^2 + 2\\langle u, v \\rangle + \\|v\\|^2$"
+    ],
+    "quiz_correct_index": 1
   }
 ]
