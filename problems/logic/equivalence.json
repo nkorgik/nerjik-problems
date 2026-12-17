@@ -1,0 +1,134 @@
+[
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Equivalence",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-eq-truth-values-of-equivalences",
+    "title": "Truth Values of Equivalences",
+    "problem_type": "Calculation",
+    "statement": "The **equivalence** (biconditional) $\\varphi \\leftrightarrow \\psi$ (\"$\\varphi$ if and only if $\\psi$\") is true exactly when $\\varphi$ and $\\psi$ have the same truth value:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\leftrightarrow \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nGive the truth value of each statement.\n\n- **(a)** \"$2 < 3$ if and only if $3 < 4$.\"\n- **(b)** \"$1 = 2$ if and only if $2 = 3$.\"\n- **(c)** \"$4$ is even if and only if $\\pi$ is rational.\"\n- **(d)** \"$2$ is prime if and only if $9$ is prime.\"\n- **(e)** \"$\\sqrt{2}$ is rational if and only if $0 > 1$.\" ",
+    "hints": "Find the truth value of each side separately. The equivalence is true when the two sides agree, whether both are true or both are false. The two sides need not be related in meaning.",
+    "solution": "- **(a)** Both sides true: **true**.\n- **(b)** Both sides false: **true**.\n- **(c)** \"$4$ is even\" is true, \"$\\pi$ is rational\" is false: **false**.\n- **(d)** \"$2$ is prime\" is true, \"$9$ is prime\" is false ($9 = 3 \\cdot 3$): **false**.\n- **(e)** Both sides false ($\\sqrt{2}$ is irrational): **true**.\n\nSummary: $\\boxed{\\text{(a) T, (b) T, (c) F, (d) F, (e) T}}$.\n\nAs with implication, the truth value of $\\varphi \\leftrightarrow \\psi$ depends only on the truth values of $\\varphi$ and $\\psi$, not on any connection between their meanings.",
+    "quiz_prompt": "Which option gives the truth values of (a)–(e)?",
+    "quiz_options": [
+      "(a) T (b) F (c) F (d) F (e) F",
+      "(a) T (b) T (c) F (d) F (e) T",
+      "(a) T (b) T (c) T (d) F (e) T",
+      "(a) T (b) F (c) F (d) T (e) F"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Equivalence",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-eq-equivalence-as-two-implications",
+    "title": "Equivalence as Two Implications",
+    "problem_type": "Proof",
+    "statement": "The **equivalence** (biconditional) $\\varphi \\leftrightarrow \\psi$ (\"$\\varphi$ if and only if $\\psi$\") is true exactly when $\\varphi$ and $\\psi$ have the same truth value:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\leftrightarrow \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nProve, using truth tables:\n1. $\\varphi \\leftrightarrow \\psi$ has the same truth value as $(\\varphi \\to \\psi) \\wedge (\\psi \\to \\varphi)$, for all truth values of $\\varphi, \\psi$;\n2. $\\neg(\\varphi \\leftrightarrow \\psi)$ is true exactly when exactly one of $\\varphi, \\psi$ is true.",
+    "hints": "Build the columns $\\varphi \\to \\psi$ and $\\psi \\to \\varphi$ first, then combine them with $\\wedge$. For part 2, negate the column of $\\varphi \\leftrightarrow \\psi$ and compare with the rows where exactly one of $\\varphi, \\psi$ is $\\mathsf{T}$.",
+    "solution": "**1.**\n$$\\begin{array}{cc|ccc|c} \\varphi & \\psi & \\varphi \\to \\psi & \\psi \\to \\varphi & (\\varphi \\to \\psi) \\wedge (\\psi \\to \\varphi) & \\varphi \\leftrightarrow \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\end{array}$$\nThe last two columns are both $\\mathsf{T}, \\mathsf{F}, \\mathsf{F}, \\mathsf{T}$, so the formulas agree in every row. $\\square$\n\nThis is why an \"if and only if\" theorem is proved in two directions: \"if\" ($\\psi \\to \\varphi$) and \"only if\" ($\\varphi \\to \\psi$).\n\n**2.** Negating the column $\\mathsf{T}, \\mathsf{F}, \\mathsf{F}, \\mathsf{T}$ of $\\varphi \\leftrightarrow \\psi$ gives $\\mathsf{F}, \\mathsf{T}, \\mathsf{T}, \\mathsf{F}$. The $\\mathsf{T}$ entries are in rows $\\mathsf{TF}$ and $\\mathsf{FT}$, which are exactly the rows where exactly one of $\\varphi, \\psi$ is true. $\\square$\n\nSo $\\neg(\\varphi \\leftrightarrow \\psi)$ is the **exclusive or** of $\\varphi$ and $\\psi$.",
+    "quiz_prompt": "What is the column of $(\\varphi \\to \\psi) \\wedge (\\psi \\to \\varphi)$ in the row order $\\mathsf{TT}, \\mathsf{TF}, \\mathsf{FT}, \\mathsf{FF}$?",
+    "quiz_options": [
+      "$\\mathsf{T}, \\mathsf{F}, \\mathsf{T}, \\mathsf{T}$",
+      "$\\mathsf{T}, \\mathsf{F}, \\mathsf{F}, \\mathsf{F}$",
+      "$\\mathsf{T}, \\mathsf{F}, \\mathsf{F}, \\mathsf{T}$",
+      "$\\mathsf{F}, \\mathsf{T}, \\mathsf{T}, \\mathsf{F}$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Equivalence",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-eq-check-and-correct-iff-statements",
+    "title": "Check and Correct an \"If and Only If\"",
+    "problem_type": "Calculation",
+    "statement": "A statement \"for every real $x$: $A(x)$ if and only if $B(x)$\" is true exactly when the equation or condition $A(x)$ has **precisely** the solutions described by $B(x)$.\n\nDecide whether each statement is true. If it is false, give a counterexample and correct the right-hand side so that the statement becomes true.\n\n- **(a)** \"For every real $x$: $x^2 = x$ if and only if $x = 1$.\"\n- **(b)** \"For every real $x$: $x^2 = 4$ if and only if $x = 2$.\"\n- **(c)** \"For every real $x$: $x^3 = x$ if and only if $x = 1$.\"\n- **(d)** \"For every real $x$: $x^3 = 8$ if and only if $x = 2$.\" ",
+    "hints": "Solve the equation on the left completely, for example by factoring. The \"if\" direction ($B \\Rightarrow A$) is usually easy; it is the \"only if\" direction ($A \\Rightarrow B$) that can fail.",
+    "solution": "- **(a) False.** $x^2 = x \\iff x(x - 1) = 0 \\iff x \\in \\{0, 1\\}$. Counterexample: $x = 0$ satisfies $x^2 = x$ but $x \\ne 1$. Correct: $\\boxed{x^2 = x \\iff x = 0 \\text{ or } x = 1}$.\n- **(b) False.** $x^2 = 4 \\iff (x - 2)(x + 2) = 0$. Counterexample: $x = -2$. Correct: $\\boxed{x^2 = 4 \\iff x = 2 \\text{ or } x = -2}$.\n- **(c) False.** $x^3 = x \\iff x(x - 1)(x + 1) = 0$. Counterexamples: $x = 0$ and $x = -1$. Correct: $\\boxed{x^3 = x \\iff x \\in \\{-1, 0, 1\\}}$.\n- **(d) True.** $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$, and $x^2 + 2x + 4 = (x + 1)^2 + 3 > 0$, so $x^3 = 8 \\iff x = 2$.\n\nIn (a)–(c) the \"if\" direction holds and the \"only if\" direction fails: the right-hand side is sufficient but not necessary.",
+    "quiz_prompt": "Which statements are true as written?",
+    "quiz_options": [
+      "None of them",
+      "Only (d)",
+      "(a) and (d)",
+      "All of them"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Equivalence",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-eq-n-even-iff-n-squared-even",
+    "title": "n Is Even If and Only If n² Is Even",
+    "problem_type": "Proof",
+    "statement": "Prove that for every integer $n$:\n$$n \\text{ is even} \\iff n^2 \\text{ is even}.$$",
+    "hints": "Prove the two directions separately. \"Only if\" ($\\Rightarrow$) is a direct computation. For \"if\" ($\\Leftarrow$), prove the contrapositive: if $n$ is odd, then $n^2$ is odd.",
+    "solution": "**\"Only if\" ($\\Rightarrow$).** If $n$ is even, write $n = 2k$ with $k \\in \\mathbb{Z}$. Then $n^2 = 4k^2 = 2(2k^2)$ is even.\n\n**\"If\" ($\\Leftarrow$).** We prove the contrapositive: if $n$ is not even, then $n^2$ is not even. An integer that is not even is odd, so $n = 2k + 1$ for some $k \\in \\mathbb{Z}$. Then\n$$n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1,$$\nwhich is odd. Hence if $n^2$ is even, $n$ is even.\n\nBoth directions hold, so $n$ is even if and only if $n^2$ is even. $\\square$",
+    "quiz_prompt": "How is the \"if\" direction ($n^2$ even $\\Rightarrow$ $n$ even) proved most easily?",
+    "quiz_options": [
+      "Write $n^2 = 2m$ and take the square root: $n = \\sqrt{2m}$",
+      "Prove the converse: if $n$ is even, then $n^2$ is even",
+      "Prove the contrapositive: if $n$ is odd, then $n^2$ is odd",
+      "Check the statement for $n = 0, 1, 2, 3$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Equivalence",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-eq-necessary-and-sufficient-conditions",
+    "title": "Necessary and Sufficient Conditions",
+    "problem_type": "Calculation",
+    "statement": "A condition $B$ is **necessary and sufficient** for $A$ when $A \\iff B$.\n\nFor a real number $x$, state a simple necessary and sufficient condition on $x$ for each equation or inequality.\n\n- **(a)** $|x| = x$\n- **(b)** $|x| = -x$\n- **(c)** $|x - 1| = x - 1$\n- **(d)** $x^2 < x$",
+    "hints": "Recall $|y| = y$ for $y \\ge 0$ and $|y| = -y$ for $y < 0$. In (d), move everything to one side and factor.",
+    "solution": "- **(a)** If $x \\ge 0$, then $|x| = x$. If $x < 0$, then $|x| = -x > 0 > x$. So $\\boxed{|x| = x \\iff x \\ge 0}$.\n- **(b)** If $x \\le 0$, then $|x| = -x$. If $x > 0$, then $|x| = x > 0 > -x$. So $\\boxed{|x| = -x \\iff x \\le 0}$. Note that $x = 0$ satisfies both (a) and (b).\n- **(c)** By (a) applied to $y = x - 1$: $|x - 1| = x - 1 \\iff x - 1 \\ge 0$, i.e. $\\boxed{x \\ge 1}$.\n- **(d)** $x^2 < x \\iff x(x - 1) < 0$. A product of two reals is negative exactly when the factors have opposite signs; since $x - 1 < x$, this means $x - 1 < 0 < x$. So $\\boxed{x^2 < x \\iff 0 < x < 1}$.",
+    "quiz_prompt": "Which option gives the conditions for (a)–(d)?",
+    "quiz_options": [
+      "(a) $x > 0$ (b) $x < 0$ (c) $x > 1$ (d) $x < 1$",
+      "(a) $x \\ge 0$ (b) $x \\le 0$ (c) $x \\ge 1$ (d) $0 < x < 1$",
+      "(a) $x \\ge 0$ (b) $x \\le 0$ (c) $x \\ge 0$ (d) $x < 1$",
+      "(a) $x \\ge 0$ (b) $x < 0$ (c) $x \\ge 1$ (d) $x > 1$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Equivalence",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "lg-eq-equivalence-is-associative",
+    "title": "Is Equivalence Associative?",
+    "problem_type": "Calculation",
+    "statement": "The **equivalence** (biconditional) $\\varphi \\leftrightarrow \\psi$ (\"$\\varphi$ if and only if $\\psi$\") is true exactly when $\\varphi$ and $\\psi$ have the same truth value:\n$$\\begin{array}{cc|c} \\varphi & \\psi & \\varphi \\leftrightarrow \\psi \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nCompute the truth tables of\n$$\\varphi \\leftrightarrow (\\psi \\leftrightarrow \\chi) \\qquad \\text{and} \\qquad (\\varphi \\leftrightarrow \\psi) \\leftrightarrow \\chi$$\nover all eight assignments of $\\varphi, \\psi, \\chi$. Do they agree? Describe in words the assignments that make them true.",
+    "hints": "Compute the inner equivalence first in each formula. Then count how many of $\\varphi, \\psi, \\chi$ are true in each row where the result is $\\mathsf{T}$.",
+    "solution": "$$\\begin{array}{ccc|cc|cc} \\varphi & \\psi & \\chi & \\psi \\leftrightarrow \\chi & \\varphi \\leftrightarrow (\\psi \\leftrightarrow \\chi) & \\varphi \\leftrightarrow \\psi & (\\varphi \\leftrightarrow \\psi) \\leftrightarrow \\chi \\\\ \\hline\n\\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\\n\\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\\\\n\\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\\\\n\\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\\n\\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} \\\\\n\\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\\n\\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\\n\\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} \\end{array}$$\n\nThe fifth and seventh columns agree in all eight rows, so the two formulas have **the same truth table**: equivalence is associative.\n\nBoth are true in rows $\\mathsf{TTT}$, $\\mathsf{TFF}$, $\\mathsf{FTF}$, $\\mathsf{FFT}$, that is, $\\boxed{\\text{exactly when an odd number of } \\varphi, \\psi, \\chi \\text{ is true}}$ (one or three).\n\nCompare implication, which is not associative.",
+    "quiz_prompt": "When is $\\varphi \\leftrightarrow (\\psi \\leftrightarrow \\chi)$ true?",
+    "quiz_options": [
+      "Exactly when $\\varphi, \\psi, \\chi$ all have the same truth value",
+      "Exactly when an even number of $\\varphi, \\psi, \\chi$ is true",
+      "Exactly when an odd number of $\\varphi, \\psi, \\chi$ is true",
+      "Exactly when at least two of $\\varphi, \\psi, \\chi$ are true"
+    ],
+    "quiz_correct_index": 2
+  }
+]
