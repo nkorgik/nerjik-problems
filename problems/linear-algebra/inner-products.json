@@ -20,5 +20,71 @@
     ],
     "quiz_correct_index": 1,
     "archived": false
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-norm-equation-by-bilinearity",
+    "title": "Solving a Norm Equation by Expanding Inner Products",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "statement": "Let $V$ be a real inner product space, and let $u, v \\in V$ satisfy\n$$\\|u\\| = 2, \\qquad \\|v\\| = 3, \\qquad \\langle u, v \\rangle = -1.$$\nFind all real numbers $\\lambda$ such that\n$$\\|u + \\lambda v\\| = \\|u - v\\|.$$",
+    "hints": "Square both sides and write each squared norm as an inner product, $\\|x\\|^2 = \\langle x, x \\rangle$. Expand using linearity in both positions and symmetry $\\langle v, u \\rangle = \\langle u, v \\rangle$, as you would expand $(a + \\lambda b)^2$. You get a quadratic equation in $\\lambda$.",
+    "solution": "Both sides are nonnegative, so the equation is equivalent to $\\|u + \\lambda v\\|^2 = \\|u - v\\|^2$.\n\n**Right side.** By linearity in each position and symmetry,\n$$\\|u - v\\|^2 = \\langle u - v, u - v \\rangle = \\langle u, u \\rangle - \\langle u, v \\rangle - \\langle v, u \\rangle + \\langle v, v \\rangle = \\|u\\|^2 - 2\\langle u, v \\rangle + \\|v\\|^2 = 4 + 2 + 9 = 15.$$\n\n**Left side.**\n$$\\|u + \\lambda v\\|^2 = \\langle u, u \\rangle + \\lambda \\langle u, v \\rangle + \\lambda \\langle v, u \\rangle + \\lambda^2 \\langle v, v \\rangle = 4 - 2\\lambda + 9\\lambda^2.$$\n\n**Equation.** $9\\lambda^2 - 2\\lambda + 4 = 15$, i.e.\n$$9\\lambda^2 - 2\\lambda - 11 = 0 \\iff (\\lambda + 1)(9\\lambda - 11) = 0.$$\n\nHence $\\boxed{\\lambda = -1 \\ \\text{ or } \\ \\lambda = \\tfrac{11}{9}}$.\n\nThe root $\\lambda = -1$ is expected, since then $u + \\lambda v = u - v$. The second root is the interesting one. (Such vectors exist: the data satisfy Cauchy–Schwarz, $|\\langle u, v \\rangle| = 1 \\le 6 = \\|u\\|\\,\\|v\\|$.)",
+    "quiz_prompt": "Which values of $\\lambda$ satisfy $\\|u + \\lambda v\\| = \\|u - v\\|$?",
+    "quiz_options": [
+      "$\\lambda = -1$ only",
+      "$\\lambda = -1$ or $\\lambda = \\tfrac{11}{9}$",
+      "$\\lambda = 1$ or $\\lambda = -\\tfrac{11}{9}$",
+      "$\\lambda = -1$ or $\\lambda = \\tfrac{13}{9}$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-angle-between-combinations",
+    "title": "Angle Between Two Linear Combinations in R³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "statement": "In $\\mathbb{R}^3$ with the dot product, let\n$$u = (3, 2, 1), \\qquad v = (2, -1, 3).$$\nFind the angle $\\theta \\in [0, \\pi]$ between the vectors $u + v$ and $2u - v$, where\n$$\\cos\\theta = \\frac{x \\cdot y}{\\|x\\|\\,\\|y\\|}.$$",
+    "hints": "Either compute $u + v$ and $2u - v$ componentwise, or first find $u \\cdot u$, $v \\cdot v$ and $u \\cdot v$ and expand $(u + v) \\cdot (2u - v)$, $\\|u + v\\|^2$ and $\\|2u - v\\|^2$ by bilinearity. Doing both is a good check.",
+    "solution": "**Basic products.**\n$$u \\cdot u = 9 + 4 + 1 = 14, \\qquad v \\cdot v = 4 + 1 + 9 = 14, \\qquad u \\cdot v = 6 - 2 + 3 = 7.$$\n\n**Expanding by bilinearity and symmetry.**\n$$(u + v) \\cdot (2u - v) = 2\\, u \\cdot u - u \\cdot v + 2\\, v \\cdot u - v \\cdot v = 28 + 7 - 14 = 21,$$\n$$\\|u + v\\|^2 = u \\cdot u + 2\\, u \\cdot v + v \\cdot v = 14 + 14 + 14 = 42,$$\n$$\\|2u - v\\|^2 = 4\\, u \\cdot u - 4\\, u \\cdot v + v \\cdot v = 56 - 28 + 14 = 42.$$\n\n**Check componentwise.** $u + v = (5, 1, 4)$ and $2u - v = (4, 5, -1)$, so $(u + v) \\cdot (2u - v) = 20 + 5 - 4 = 21$, $\\|u + v\\|^2 = 25 + 1 + 16 = 42$ and $\\|2u - v\\|^2 = 16 + 25 + 1 = 42$.\n\n**Angle.**\n$$\\cos\\theta = \\frac{21}{\\sqrt{42}\\,\\sqrt{42}} = \\frac{21}{42} = \\frac12, \\qquad \\boxed{\\theta = \\frac{\\pi}{3}} \\ (60^\\circ).$$",
+    "quiz_prompt": "What is the angle between $u + v$ and $2u - v$?",
+    "quiz_options": [
+      "$\\pi/6$",
+      "$\\pi/4$",
+      "$\\pi/3$",
+      "$2\\pi/3$"
+    ],
+    "quiz_correct_index": 2
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-parameter-for-inner-product-on-r2",
+    "title": "When Does a Bilinear Formula Define an Inner Product?",
+    "difficulty": "Intermediate",
+    "problem_type": "Calculation",
+    "statement": "For a real parameter $\\kappa$, define on $\\mathbb{R}^2$\n$$\\langle x, y \\rangle_\\kappa = x_1 y_1 + 2x_1 y_2 + 2x_2 y_1 + \\kappa\\, x_2 y_2, \\qquad x = (x_1, x_2),\\ y = (y_1, y_2).$$\nFind all $\\kappa$ for which $\\langle \\cdot, \\cdot \\rangle_\\kappa$ is an inner product on $\\mathbb{R}^2$. Justify each axiom: linearity in the first argument, symmetry, and positive definiteness ($\\langle x, x \\rangle_\\kappa > 0$ for $x \\ne 0$).",
+    "hints": "Write $\\langle x, y \\rangle_\\kappa = x^T A y$ for a $2 \\times 2$ matrix $A$. Linearity and symmetry depend on $A$ being a fixed symmetric matrix. For positivity, complete the square in $\\langle x, x \\rangle_\\kappa = x_1^2 + 4x_1 x_2 + \\kappa x_2^2$.",
+    "solution": "In matrix form,\n$$\\langle x, y \\rangle_\\kappa = x^T A y, \\qquad A = \\begin{bmatrix} 1 & 2 \\\\ 2 & \\kappa \\end{bmatrix}.$$\n\n**Linearity and symmetry (every $\\kappa$).** For a fixed matrix, $x \\mapsto x^T A y$ is linear, so $\\langle \\alpha x + \\beta x', y \\rangle_\\kappa = \\alpha \\langle x, y \\rangle_\\kappa + \\beta \\langle x', y \\rangle_\\kappa$. Since $A^T = A$, we get $\\langle y, x \\rangle_\\kappa = y^T A x = (y^T A x)^T = x^T A^T y = x^T A y = \\langle x, y \\rangle_\\kappa$.\n\n**Positive definiteness.** Completing the square,\n$$\\langle x, x \\rangle_\\kappa = x_1^2 + 4x_1 x_2 + \\kappa x_2^2 = (x_1 + 2x_2)^2 + (\\kappa - 4)\\, x_2^2.$$\n- If $\\kappa > 4$: both terms are $\\ge 0$, and the sum is $0$ only if $x_2 = 0$ and $x_1 + 2x_2 = 0$, i.e. $x = 0$. So $\\langle x, x \\rangle_\\kappa > 0$ for $x \\ne 0$.\n- If $\\kappa \\le 4$: take $x = (2, -1) \\ne 0$. Then $x_1 + 2x_2 = 0$ and $\\langle x, x \\rangle_\\kappa = \\kappa - 4 \\le 0$, so positivity fails.\n\nHence $\\boxed{\\langle \\cdot, \\cdot \\rangle_\\kappa \\text{ is an inner product} \\iff \\kappa > 4}$.\n\nThis agrees with the $2 \\times 2$ criterion for positive definiteness: the diagonal entry $1 > 0$ and $\\det A = \\kappa - 4 > 0$.",
+    "quiz_prompt": "For which $\\kappa$ is $\\langle \\cdot, \\cdot \\rangle_\\kappa$ an inner product?",
+    "quiz_options": [
+      "$\\kappa > 0$",
+      "$\\kappa \\ge 4$",
+      "$\\kappa > 4$",
+      "$\\kappa > 2$"
+    ],
+    "quiz_correct_index": 2
   }
 ]
