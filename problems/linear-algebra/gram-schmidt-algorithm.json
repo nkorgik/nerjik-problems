@@ -27,7 +27,7 @@
     "topic": "inner-product-spaces",
     "subtopic": "gram-schmidt-algorithm",
     "title": "Extending an Orthogonal Basis of a Subspace",
-    "difficulty": "Intermediate",
+    "difficulty": "Easy",
     "problem_type": "Proof",
     "source": "",
     "statement": "Let $V$ be a finite-dimensional inner product space of dimension $n$, and suppose $S = \\{w_1, w_2, \\dots, w_r\\}$ is an orthogonal basis for a subspace $W$ of $V$. Prove that $S$ can be extended to an orthogonal basis for $V$; that is, there exist vectors $w_{r+1}, \\dots, w_n \\in V$ such that $\\{w_1, w_2, \\dots, w_n\\}$ is an orthogonal basis for $V$.",
