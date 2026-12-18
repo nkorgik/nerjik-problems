@@ -1,0 +1,178 @@
+[
+  {
+    "key": "lg-fm-official-formulas",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Recognizing Official Propositional Formulas",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Recall the official inductive definition of a propositional **formula** (with all parentheses written):\n\n- **(i)** Every propositional variable ($p, q, r, \\dots$) is a formula (an **atomic formula**).\n- **(ii)** If $\\varphi$ is a formula, then $\\neg\\varphi$ is a formula.\n- **(iii)** If $\\varphi$ and $\\psi$ are formulas and $* \\in \\{\\wedge, \\vee, \\to, \\leftrightarrow\\}$ is a binary connective, then $(\\varphi * \\psi)$ is a formula.\n- Nothing else is a formula.\n\nWhich of the following strings are formulas in this official sense?\n\n- **(a)** $(p \\wedge q)$\n- **(b)** $p \\wedge q$\n- **(c)** $\\neg(p)$\n- **(d)** $((p \\to q) \\vee \\neg r)$\n- **(e)** $(\\neg p)$\n- **(f)** $\\neg\\neg p$\n- **(g)** $(p \\wedge q \\wedge r)$",
+    "hints": "Check each string against rules (i)–(iii). Remember: rule (ii) adds no parentheses around $\\neg\\varphi$, and rule (iii) adds exactly one pair of parentheses for each binary connective.",
+    "solution": "- **(a) Yes.** Both $p$ and $q$ are atomic formulas by (i), so $(p \\wedge q)$ is a formula by (iii).\n- **(b) No.** The outer parentheses required by rule (iii) are missing ($p \\wedge q$ is only an abbreviation of $(p \\wedge q)$).\n- **(c) No.** $(p)$ is not a formula: parentheses are introduced only by rule (iii) together with a binary connective.\n- **(d) Yes.** $(p \\to q)$ is a formula by (iii), $\\neg r$ is a formula by (ii), and combining them by (iii) gives $((p \\to q) \\vee \\neg r)$.\n- **(e) No.** For the same reason as (c): rule (ii) produces $\\neg p$ without parentheses.\n- **(f) Yes.** $p$ is atomic by (i), $\\neg p$ is a formula by (ii), and $\\neg\\neg p$ is a formula by (ii).\n- **(g) No.** There is only one pair of parentheses for two binary connectives; rule (iii) wraps each binary connective in its own pair of parentheses.\n\nSummary: $\\boxed{\\text{(a), (d), and (f) are official formulas; (b), (c), (e), and (g) are not}}$.",
+    "quiz_prompt": "Which of (a)–(g) are formulas in the official sense?",
+    "quiz_options": [
+      "(a), (b), (d), and (f)",
+      "(a), (d), and (f)",
+      "(a), (c), (d), (e), and (f)",
+      "(a), (d), (f), and (g)"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-restore-parentheses",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Restoring Parentheses Using Precedence Conventions",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Under the standard abbreviation conventions for propositional formulas, the connectives bind in order from strongest to weakest:\n\n$$\\neg \\quad > \\quad \\wedge,\\, \\vee \\quad > \\quad \\to \\quad > \\quad \\leftrightarrow,$$\n\nand the outermost pair of parentheses of a formula may be omitted.\n\nRestore all parentheses according to these conventions:\n\n- **(a)** $\\neg p \\wedge q \\to r$\n- **(b)** $p \\to q \\leftrightarrow \\neg q \\to \\neg p$\n- **(c)** $\\neg(p \\vee q) \\wedge r$",
+    "hints": "Group the strongest-binding connectives first ($\\neg$ applies only to the formula immediately following it, then $\\wedge$ and $\\vee$, then $\\to$, then $\\leftrightarrow$), adding one pair of parentheses for every binary connective—including the outermost pair.",
+    "solution": "- **(a)** $\\neg$ binds to $p$ first ($\\neg p$), then $\\wedge$ binds $\\neg p$ and $q$ to give $(\\neg p \\wedge q)$, and finally $\\to$ combines this with $r$:\n  $$\\boxed{((\\neg p \\wedge q) \\to r)}.$$\n- **(b)** $\\neg$ binds to $q$ and $p$ first ($\\neg q$ and $\\neg p$), then each $\\to$ binds stronger than $\\leftrightarrow$, giving $(p \\to q)$ and $(\\neg q \\to \\neg p)$, and finally $\\leftrightarrow$ combines them:\n  $$\\boxed{((p \\to q) \\leftrightarrow (\\neg q \\to \\neg p))}.$$\n- **(c)** $(p \\vee q)$ is already parenthesized, $\\neg$ binds to it as $\\neg(p \\vee q)$, and $\\wedge$ combines this with $r$:\n  $$\\boxed{(\\neg(p \\vee q) \\wedge r)}.$$",
+    "quiz_prompt": "Which option restores all parentheses correctly for (a)–(c)?",
+    "quiz_options": [
+      "(a) $(\\neg(p \\wedge q) \\to r)$ (b) $((p \\to q) \\leftrightarrow (\\neg q \\to \\neg p))$ (c) $(\\neg(p \\vee q) \\wedge r)$",
+      "(a) $((\\neg p \\wedge q) \\to r)$ (b) $(p \\to (q \\leftrightarrow (\\neg q \\to \\neg p)))$ (c) $(\\neg(p \\vee q) \\wedge r)$",
+      "(a) $((\\neg p \\wedge q) \\to r)$ (b) $((p \\to q) \\leftrightarrow (\\neg q \\to \\neg p))$ (c) $(\\neg(p \\vee q) \\wedge r)$",
+      "(a) $((\\neg p \\wedge q) \\to r)$ (b) $((p \\to q) \\leftrightarrow (\\neg q \\to \\neg p))$ (c) $\\neg((p \\vee q) \\wedge r)$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-ambiguous-conjunction-disjunction",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Ambiguity of p ∧ q ∨ r",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Under the standard precedence conventions ($\\neg$ strongest, then $\\wedge$ and $\\vee$ equally strong, then $\\to$, then $\\leftrightarrow$), why is $p \\wedge q \\vee r$ not an acceptable abbreviation? Find a valuation of $p, q, r$ under which its two possible readings have different truth values.",
+    "hints": "Because $\\wedge$ and $\\vee$ have the same binding strength, there are two ways to parenthesize $p \\wedge q \\vee r$. Compare $((p \\wedge q) \\vee r)$ and $(p \\wedge (q \\vee r))$ when $p$ is false.",
+    "solution": "The connectives $\\wedge$ and $\\vee$ bind equally strongly, so the string $p \\wedge q \\vee r$ is ambiguous: it can be read either as\n\n$$((p \\wedge q) \\vee r) \\qquad \\text{or as} \\qquad (p \\wedge (q \\vee r)).$$\n\nTo see that the two readings are not even logically equivalent, take any valuation with $p$ **false** and $r$ **true** (for instance, $p = \\mathsf{F},\\ q = \\mathsf{F},\\ r = \\mathsf{T}$, or $p = \\mathsf{F},\\ q = \\mathsf{T},\\ r = \\mathsf{T}$):\n\n- $((p \\wedge q) \\vee r)$ evaluates to $((\\mathsf{F} \\wedge q) \\vee \\mathsf{T}) = \\mathsf{F} \\vee \\mathsf{T} = \\mathsf{T}$.\n- $(p \\wedge (q \\vee r))$ evaluates to $(\\mathsf{F} \\wedge (q \\vee \\mathsf{T})) = \\mathsf{F} \\wedge \\mathsf{T} = \\mathsf{F}$.\n\nThus $\\boxed{p = \\mathsf{F},\\ r = \\mathsf{T}}$ (with either truth value for $q$) gives different values to the two readings.",
+    "quiz_prompt": "Under which valuation do $((p \\wedge q) \\vee r)$ and $(p \\wedge (q \\vee r))$ have different truth values?",
+    "quiz_options": [
+      "$p = \\mathsf{T},\\ q = \\mathsf{T},\\ r = \\mathsf{T}$",
+      "$p = \\mathsf{T},\\ q = \\mathsf{F},\\ r = \\mathsf{F}$",
+      "$p = \\mathsf{F},\\ q = \\mathsf{F},\\ r = \\mathsf{F}$",
+      "$p = \\mathsf{F},\\ q = \\mathsf{T},\\ r = \\mathsf{T}$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-construction-sequence",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Construction Sequence for a Propositional Formula",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "A **construction sequence** for a formula $\\varphi$ is a finite sequence of formulas $\\varphi_1, \\varphi_2, \\dots, \\varphi_k$ with $\\varphi_k = \\varphi$ such that each $\\varphi_i$ is either an atomic variable or is formed from earlier entries in the sequence by applying $\\neg$ or a binary connective $(\\varphi_j * \\varphi_\\ell)$ ($j, \\ell < i$).\n\nWrite a construction sequence for the formula\n\n$$\\neg((p \\vee q) \\to \\neg r).$$",
+    "hints": "Start with the atomic variables $p, q, r$, then build the innermost compound subformulas $(p \\vee q)$ and $\\neg r$, then combine them with $\\to$, and finally apply the outermost $\\neg$.",
+    "solution": "Building from the atomic variables up to the full formula:\n\n1. $p$ (atomic)\n2. $q$ (atomic)\n3. $r$ (atomic)\n4. $(p \\vee q)$ (from 1 and 2)\n5. $\\neg r$ (from 3)\n6. $((p \\vee q) \\to \\neg r)$ (from 4 and 5)\n7. $\\neg((p \\vee q) \\to \\neg r)$ (from 6)\n\nSo a construction sequence is\n\n$$\\boxed{p,\\ q,\\ r,\\ (p \\vee q),\\ \\neg r,\\ ((p \\vee q) \\to \\neg r),\\ \\neg((p \\vee q) \\to \\neg r)}.$$",
+    "quiz_prompt": "Which of the following is a valid construction sequence for $\\neg((p \\vee q) \\to \\neg r)$?",
+    "quiz_options": [
+      "$p, q, r, (p \\vee q), \\neg r, ((p \\vee q) \\to \\neg r), \\neg((p \\vee q) \\to \\neg r)$",
+      "$p, q, r, ((p \\vee q) \\to \\neg r), (p \\vee q), \\neg r, \\neg((p \\vee q) \\to \\neg r)$",
+      "$p, q, (p \\vee q), \\neg r, ((p \\vee q) \\to \\neg r), \\neg((p \\vee q) \\to \\neg r)$",
+      "$p, q, r, p \\vee q, \\neg r, (p \\vee q) \\to \\neg r, \\neg((p \\vee q) \\to \\neg r)$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-list-subformulas",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Listing All Subformulas",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "List all subformulas of\n\n$$((p \\to q) \\wedge \\neg p).$$",
+    "hints": "Start with the formula itself and recursively break down each compound formula into its immediate constituents until you reach atomic variables. Do not forget to include the formula itself and avoid duplicates.",
+    "solution": "Decomposing $((p \\to q) \\wedge \\neg p)$ step by step:\n\n- The formula itself: $((p \\to q) \\wedge \\neg p)$.\n- Its two immediate subformulas: $(p \\to q)$ and $\\neg p$.\n- Immediate subformulas of $(p \\to q)$: $p$ and $q$.\n- Immediate subformula of $\\neg p$: $p$ (already listed).\n\nCollecting all distinct subformulas gives the $5$ subformulas\n\n$$\\boxed{((p \\to q) \\wedge \\neg p),\\ (p \\to q),\\ \\neg p,\\ p,\\ q}.$$",
+    "quiz_prompt": "What is the complete list of subformulas of $((p \\to q) \\wedge \\neg p)$?",
+    "quiz_options": [
+      "$(p \\to q),\\ \\neg p,\\ p,\\ q$",
+      "$((p \\to q) \\wedge \\neg p),\\ (p \\to q),\\ \\neg p,\\ p,\\ q$",
+      "$((p \\to q) \\wedge \\neg p),\\ (p \\to q),\\ p,\\ q$",
+      "$((p \\to q) \\wedge \\neg p),\\ (p \\to q),\\ (q \\wedge \\neg p),\\ \\neg p,\\ p,\\ q$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-every-formula-has-variable",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Every Formula Contains at Least One Propositional Variable",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Using the inductive definition of propositional formulas (built from atomic propositional variables via $\\neg\\varphi$ and $(\\varphi * \\psi)$ for binary connectives $*$), prove that every formula contains at least one propositional variable.",
+    "hints": "Use structural induction on formulas: verify the base case (atomic formulas) and the two inductive steps ($\\neg\\varphi$ and $(\\varphi * \\psi)$).",
+    "solution": "We proceed by **structural induction** on formulas.\n\n- **Base case (atomic formula):** By rule (i), an atomic formula is itself a propositional variable, so it contains one propositional variable (hence at least one).\n- **Inductive step for $\\neg$:** Assume $\\varphi$ contains at least one propositional variable. Since every symbol of $\\varphi$ appears in $\\neg\\varphi$, the formula $\\neg\\varphi$ also contains at least one propositional variable.\n- **Inductive step for a binary connective $*$:** Assume $\\varphi$ and $\\psi$ each contain at least one propositional variable. Since $\\varphi$ appears as a substring of $(\\varphi * \\psi)$, the formula $(\\varphi * \\psi)$ contains at least one propositional variable (in fact, at least two occurrences of variables).\n\nBy structural induction, every propositional formula contains at least one propositional variable. $\\square$",
+    "quiz_prompt": "In the structural induction proof that every formula contains at least one propositional variable, what does the base case establish?",
+    "quiz_options": [
+      "That $\\neg p$ contains a propositional variable",
+      "That every binary connective joins two variables",
+      "That every atomic formula is itself a propositional variable, so it contains at least one",
+      "That every formula has length at least $2$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-left-parens-equal-binary-connectives",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Left Parentheses Equal Binary Connectives in Every Formula",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Using the official inductive definition of propositional formulas (where rule (i) gives atomic variables, rule (ii) forms $\\neg\\varphi$, and rule (iii) forms $(\\varphi * \\psi)$ for binary connectives $* \\in \\{\\wedge, \\vee, \\to, \\leftrightarrow\\}$), prove that in every formula the number of occurrences of \"(\" equals the number of occurrences of binary connectives.",
+    "hints": "Let $L(\\varphi)$ be the number of occurrences of \"(\" in $\\varphi$ and $B(\\varphi)$ be the number of occurrences of binary connectives in $\\varphi$. Prove $L(\\varphi) = B(\\varphi)$ by structural induction on $\\varphi$.",
+    "solution": "For any formula $\\varphi$, let $L(\\varphi)$ denote the number of occurrences of \"(\" in $\\varphi$, and let $B(\\varphi)$ denote the number of occurrences of binary connectives ($\\wedge, \\vee, \\to, \\leftrightarrow$) in $\\varphi$. We prove $L(\\varphi) = B(\\varphi)$ by **structural induction** on formulas.\n\n- **Base case (rule (i), atomic formula):** If $\\varphi$ is a propositional variable, it contains neither \"(\" nor any binary connective, so $L(\\varphi) = 0 = B(\\varphi)$.\n- **Inductive step for rule (ii) ($\\neg\\varphi$):** Assume $L(\\varphi) = B(\\varphi)$. Prepending $\\neg$ introduces neither \"(\" nor a binary connective, so\n  $$L(\\neg\\varphi) = L(\\varphi) = B(\\varphi) = B(\\neg\\varphi).$$\n- **Inductive step for rule (iii) ($(\\varphi * \\psi)$):** Assume $L(\\varphi) = B(\\varphi)$ and $L(\\psi) = B(\\psi)$. Forming $(\\varphi * \\psi)$ adds exactly one \"(\" and exactly one binary connective $*$ to the combined symbols of $\\varphi$ and $\\psi$. Therefore\n  $$L((\\varphi * \\psi)) = L(\\varphi) + L(\\psi) + 1 = B(\\varphi) + B(\\psi) + 1 = B((\\varphi * \\psi)).$$\n\nBy structural induction, $L(\\varphi) = B(\\varphi)$ for every propositional formula $\\varphi$. $\\square$",
+    "quiz_prompt": "In the structural induction step for $(\\varphi * \\psi)$, how do the counts of \"(\" and binary connectives change relative to $\\varphi$ and $\\psi$?",
+    "quiz_options": [
+      "Both counts increase by $2$ above the sum of the counts for $\\varphi$ and $\\psi$",
+      "The count of \"(\" increases by $1$ and the count of binary connectives increases by $1$ above the sum of the counts for $\\varphi$ and $\\psi$",
+      "Only the count of \"(\" increases by $1$; the binary connective count is unchanged",
+      "Both counts double"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-translate-rain-and-cold",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Translating Everyday Sentences into Propositional Formulas",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $p$ stand for \"it rains\" and $q$ stand for \"it is cold\". Translate each sentence into a propositional formula:\n\n- **(a)** \"it rains, but it is not cold\"\n- **(b)** \"it neither rains nor is cold\"\n- **(c)** \"if it is not cold, it does not rain\"",
+    "hints": "In propositional logic, \"but\" has the same truth-functional meaning as \"and\" ($\\wedge$). \"Neither $A$ nor $B$\" means both \"not $A$\" and \"not $B$\".",
+    "solution": "- **(a)** \"but\" is logical conjunction, and \"it is not cold\" is $\\neg q$, giving\n  $$\\boxed{p \\wedge \\neg q}.$$\n- **(b)** \"it neither rains nor is cold\" means it does not rain and it is not cold, giving\n  $$\\boxed{\\neg p \\wedge \\neg q}$$\n  (which is also logically equivalent to $\\neg(p \\vee q)$).\n- **(c)** \"if $\\neg q$, then $\\neg p$\" translates to\n  $$\\boxed{\\neg q \\to \\neg p}.$$",
+    "quiz_prompt": "Which option gives the correct translations for (a)–(c)?",
+    "quiz_options": [
+      "(a) $p \\wedge \\neg q$ (b) $\\neg p \\vee \\neg q$ (c) $\\neg q \\to \\neg p$",
+      "(a) $p \\wedge \\neg q$ (b) $\\neg p \\wedge \\neg q$ (c) $\\neg p \\to \\neg q$",
+      "(a) $p \\to \\neg q$ (b) $\\neg p \\wedge \\neg q$ (c) $\\neg q \\to \\neg p$",
+      "(a) $p \\wedge \\neg q$ (b) $\\neg p \\wedge \\neg q$ (c) $\\neg q \\to \\neg p$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
+  }
+]
