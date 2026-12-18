@@ -117,7 +117,7 @@
     "archived": false,
     "key": "la-ips-ip-polynomial-orthogonal-to-1-and-t",
     "title": "A Unit Quadratic Orthogonal to 1 and t",
-    "difficulty": "Intermediate",
+    "difficulty": "Easy",
     "problem_type": "Calculation",
     "statement": "On the space of real polynomials, use the inner product\n$$\\langle f, g \\rangle = \\int_0^1 f(t)\\, g(t)\\, dt.$$\nFind the monic quadratic $p(t) = t^2 + \\alpha t + \\beta$ that is orthogonal to both $1$ and $t$. Then compute $\\|p\\|$ and normalize $p$.",
     "hints": "You only need the moments $\\int_0^1 t^k\\, dt = \\frac{1}{k+1}$. The conditions $\\langle p, 1 \\rangle = 0$ and $\\langle p, t \\rangle = 0$ give two linear equations in $\\alpha, \\beta$. For the norm, expanding $\\langle p, p \\rangle$ is easier if you use $p \\perp 1$ and $p \\perp t$.",
@@ -161,7 +161,7 @@
     "archived": false,
     "key": "la-ips-ip-polarization-norm-preserving-map",
     "title": "Norm-Preserving Linear Maps Preserve Inner Products",
-    "difficulty": "Intermediate",
+    "difficulty": "Easy",
     "problem_type": "Proof",
     "statement": "Let $V$ be a real inner product space. Prove the **polarization identity**\n$$\\langle u, v \\rangle = \\tfrac14\\left(\\|u + v\\|^2 - \\|u - v\\|^2\\right) \\qquad \\text{for all } u, v \\in V.$$\nUse it to show: if $T \\colon V \\to V$ is a linear map with $\\|Tv\\| = \\|v\\|$ for every $v \\in V$, then\n$$\\langle Tu, Tv \\rangle = \\langle u, v \\rangle \\qquad \\text{for all } u, v \\in V.$$\nIn particular, $T$ maps orthogonal vectors to orthogonal vectors.",
     "hints": "Expand $\\|u + v\\|^2 = \\langle u + v, u + v \\rangle$ and $\\|u - v\\|^2$ by linearity in both positions and symmetry, then subtract. For the second part, write $\\langle Tu, Tv \\rangle$ by the polarization identity and use linearity of $T$: $Tu \\pm Tv = T(u \\pm v)$.",
@@ -172,6 +172,50 @@
       "$Tu + Tv = T(u + v)$ and $Tu - Tv = T(u - v)$",
       "$\\langle u, v \\rangle = \\langle v, u \\rangle$",
       "$\\|u + v\\|^2 = \\|u\\|^2 + 2\\langle u, v \\rangle + \\|v\\|^2$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-parallelogram-law-diagonals",
+    "title": "Recovering a Diagonal and an Angle from Three Lengths",
+    "problem_type": "Calculation",
+    "statement": "Let $V$ be a real inner product space, and let $u, v \\in V$ satisfy\n$$\\|u\\| = 3, \\qquad \\|v\\| = 5, \\qquad \\|u + v\\| = 7.$$\nFind $\\|u - v\\|$ and the angle $\\theta \\in [0, \\pi]$ between $u$ and $v$.",
+    "hints": "Expand $\\|u + v\\|^2$ and $\\|u - v\\|^2$ by linearity and symmetry. Adding them gives the parallelogram law $\\|u + v\\|^2 + \\|u - v\\|^2 = 2\\|u\\|^2 + 2\\|v\\|^2$; the expansion of $\\|u + v\\|^2$ alone gives $\\langle u, v \\rangle$.",
+    "solution": "By linearity in both positions and symmetry,\n$$\\|u \\pm v\\|^2 = \\|u\\|^2 \\pm 2\\langle u, v \\rangle + \\|v\\|^2.$$\n\n**Inner product.** From the $+$ sign: $49 = 9 + 2\\langle u, v \\rangle + 25$, so $\\langle u, v \\rangle = \\tfrac{15}{2}$.\n\n**Other diagonal.** Adding the two expansions gives the parallelogram law:\n$$\\|u - v\\|^2 = 2\\|u\\|^2 + 2\\|v\\|^2 - \\|u + v\\|^2 = 18 + 50 - 49 = 19,$$\nso $\\|u - v\\| = \\sqrt{19}$. (Check: $9 - 15 + 25 = 19$.)\n\n**Angle.**\n$$\\cos\\theta = \\frac{\\langle u, v \\rangle}{\\|u\\|\\,\\|v\\|} = \\frac{15/2}{15} = \\frac12, \\qquad \\theta = \\frac{\\pi}{3}.$$\n\n$$\\boxed{\\|u - v\\| = \\sqrt{19}, \\qquad \\theta = \\frac{\\pi}{3}}$$\n\nGeometrically: a parallelogram with sides $3$ and $5$ and one diagonal $7$ has its other diagonal equal to $\\sqrt{19}$, and the sides meet at $60^\\circ$.",
+    "quiz_prompt": "What are $\\|u - v\\|$ and the angle between $u$ and $v$?",
+    "quiz_options": [
+      "$\\|u - v\\| = \\sqrt{19}$, $\\theta = \\pi/3$",
+      "$\\|u - v\\| = \\sqrt{19}$, $\\theta = 2\\pi/3$",
+      "$\\|u - v\\| = 1$, $\\theta = \\pi/3$",
+      "$\\|u - v\\| = \\sqrt{34}$, $\\theta = \\pi/2$"
+    ],
+    "quiz_correct_index": 0
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-recover-inner-product-by-polarization",
+    "title": "Recovering an Inner Product from Its Norm",
+    "problem_type": "Calculation",
+    "statement": "An inner product $\\langle \\cdot, \\cdot \\rangle$ on $\\mathbb{R}^2$ is not given directly; only its norm is known:\n$$\\|x\\|^2 = 2x_1^2 + 2x_1 x_2 + 5x_2^2, \\qquad x = (x_1, x_2).$$\nUsing the polarization identity $\\langle x, y \\rangle = \\tfrac14\\left(\\|x + y\\|^2 - \\|x - y\\|^2\\right)$, find the real number $\\beta$ for which $y = (1, \\beta)$ is orthogonal to $x = (1, 1)$.",
+    "hints": "Compute $x + y$ and $x - y$, plug each into the norm formula, and subtract. Alternatively, apply polarization to general $x, y$ to get a formula for $\\langle x, y \\rangle$ first.",
+    "solution": "**Polarization with these vectors.** $x + y = (2, 1 + \\beta)$ and $x - y = (0, 1 - \\beta)$. Then\n$$\\|x + y\\|^2 = 2 \\cdot 4 + 2 \\cdot 2(1 + \\beta) + 5(1 + \\beta)^2 = 12 + 4\\beta + 5(1 + \\beta)^2,$$\n$$\\|x - y\\|^2 = 5(1 - \\beta)^2.$$\nSince $(1 + \\beta)^2 - (1 - \\beta)^2 = 4\\beta$,\n$$\\|x + y\\|^2 - \\|x - y\\|^2 = 12 + 4\\beta + 20\\beta = 12 + 24\\beta,$$\nso $\\langle x, y \\rangle = 3 + 6\\beta$. This vanishes exactly when $\\boxed{\\beta = -\\tfrac12}$.\n\n**Check via the general formula.** Polarizing general vectors, the cross terms give\n$$\\langle x, y \\rangle = 2x_1 y_1 + x_1 y_2 + x_2 y_1 + 5x_2 y_2,$$\ni.e. $\\langle x, y \\rangle = x^T A y$ with $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 5 \\end{bmatrix}$: the diagonal coefficients of the quadratic form stay, and the cross coefficient $2$ is split evenly. For $x = (1, 1)$, $y = (1, \\beta)$: $2 + \\beta + 1 + 5\\beta = 3 + 6\\beta$, as before.\n\nSo $y = (1, -\\tfrac12)$ is orthogonal to $(1, 1)$ in this geometry, although its dot product with $(1, 1)$ is $\\tfrac12$.",
+    "quiz_prompt": "For which $\\beta$ is $(1, \\beta)$ orthogonal to $(1, 1)$?",
+    "quiz_options": [
+      "$\\beta = -1$",
+      "$\\beta = -\\tfrac12$",
+      "$\\beta = -\\tfrac37$",
+      "$\\beta = -\\tfrac25$"
     ],
     "quiz_correct_index": 1
   }
