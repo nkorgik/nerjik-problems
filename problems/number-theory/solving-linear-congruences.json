@@ -1,0 +1,178 @@
+[
+  {
+    "key": "ma-lc-linear-congruence-solvability-theorem",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Existence and Number of Solutions to a Linear Congruence",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Consider the linear congruence\n\n$$ax \\equiv b \\pmod{n},$$\n\nwhere $n \\ge 1$ and $a, b \\in \\mathbb{Z}$, and let $g = \\gcd(a, n)$. Prove that a solution exists if and only if $g \\mid b$, and that when a solution exists there are exactly $g$ solution classes modulo $n$.",
+    "hints": "Rewrite $ax \\equiv b \\pmod{n}$ as an integer equation $ax - nt = b$. For the converse, divide the entire integer equation by $g$ to get a congruence with a coprime coefficient modulo $n/g$, find its unique solution class $x_0$, and lift $x_0$ back to classes modulo $n$.",
+    "solution": "### 1. Necessity ($g \\mid b$)\n\nSuppose $x \\in \\mathbb{Z}$ is a solution to $ax \\equiv b \\pmod{n}$. Then $n \\mid ax - b$, so there is an integer $t$ such that\n\n$$ax - nt = b.$$\n\nSince $g = \\gcd(a, n)$ divides both $a$ and $n$, it divides $ax - nt = b$. Hence $g \\mid b$.\n\n### 2. Sufficiency and count of solution classes\n\nConversely, suppose $g \\mid b$. Dividing the integer equation $ax - nt = b$ by $g$ yields the equivalent equation\n\n$$\\frac{a}{g} x - \\frac{n}{g} t = \\frac{b}{g},$$\n\nwhich is equivalent to the congruence\n\n$$\\frac{a}{g} x \\equiv \\frac{b}{g} \\pmod{\\frac{n}{g}}.$$\n\nSince $g = \\gcd(a, n)$, the new coefficient $a/g$ is coprime to the new modulus $n/g$, so $a/g$ is a unit modulo $n/g$. Therefore there is a unique solution class $x_0$ modulo $n/g$ (when $n/g = 1$, every integer belongs to the single class modulo $1$).\n\nAn integer $x$ satisfies $x \\equiv x_0 \\pmod{n/g}$ if and only if $x = x_0 + k(n/g)$ for some $k \\in \\mathbb{Z}$. Modulo $n$, adding $g$ copies of $n/g$ adds $n$, so the lifts of $x_0$ modulo $n$ are the $g$ classes\n\n$$x_0 + j\\frac{n}{g} \\pmod{n}, \\qquad j = 0, 1, \\dots, g - 1.$$\n\nThese $g$ classes are pairwise distinct modulo $n$ because for $0 \\le j_1 < j_2 \\le g - 1$ we have $0 < (j_2 - j_1)(n/g) < n$, so $n$ cannot divide their difference. Moreover, every solution $x = x_0 + k(n/g)$ reduces to one of these classes by writing $k = qg + j$ with $0 \\le j \\le g - 1$. Thus there are exactly $g$ solution classes modulo $n$.",
+    "quiz_prompt": "After dividing $ax \\equiv b \\pmod{n}$ by $g = \\gcd(a, n)$ to obtain $(a/g)x \\equiv b/g \\pmod{n/g}$, why does the reduced congruence have a unique solution class modulo $n/g$?",
+    "quiz_options": [
+      "Because $n/g$ is always prime",
+      "Because $\\gcd(a/g, n/g) = 1$, so $a/g$ is a unit modulo $n/g$",
+      "Because $b/g$ is coprime to $n/g$",
+      "Because dividing by $g$ leaves the modulus $n$ unchanged"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-solve-6x-equiv-8-mod-14",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Solving 6x ≡ 8 (mod 14)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Solve $6x \\equiv 8 \\pmod{14}$, giving all solution classes as least nonnegative residues modulo $14$.",
+    "hints": "Compute $g = \\gcd(6, 14)$, check that $g \\mid 8$, and divide the congruence (including the modulus!) by $g$. Solve the reduced congruence and lift the solution back modulo $14$.",
+    "solution": "Here $g = \\gcd(6, 14) = 2$, which divides $8$, so there are $2$ solution classes modulo $14$.\n\nDividing the congruence and the modulus by $2$ gives\n\n$$3x \\equiv 4 \\pmod{7}.$$\n\n(The modulus changes at the division step because $14 \\mid 2t$ is equivalent to $7 \\mid t$.)\n\nSince $3 \\cdot 5 = 15 \\equiv 1 \\pmod{7}$, the inverse of $3$ modulo $7$ is $5$. Multiplying both sides by $5$ yields\n\n$$x \\equiv 5 \\cdot 4 = 20 \\equiv 6 \\pmod{7}.$$\n\nLifting $x \\equiv 6 \\pmod{7}$ modulo $14$ gives the two classes $6$ and $6 + 7 = 13$. Thus the solutions modulo $14$ are\n\n$$\\boxed{x \\equiv 6, 13 \\pmod{14}}.$$\n\nCheck: $6 \\cdot 6 = 36 = 2 \\cdot 14 + 8 \\equiv 8 \\pmod{14}$, and $6 \\cdot 13 = 78 = 5 \\cdot 14 + 8 \\equiv 8 \\pmod{14}$.",
+    "quiz_prompt": "What are all solutions to $6x \\equiv 8 \\pmod{14}$ in least nonnegative residues modulo $14$?",
+    "quiz_options": [
+      "$x \\equiv 6 \\pmod{14}$ only",
+      "$x \\equiv 6, 13 \\pmod{14}$",
+      "$x \\equiv 4, 11 \\pmod{14}$",
+      "No solution"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-solve-5x-equiv-4-mod-9",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Solving 5x ≡ 4 (mod 9)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Solve $5x \\equiv 4 \\pmod{9}$.",
+    "hints": "Since $\\gcd(5, 9) = 1$, $5$ has a multiplicative inverse modulo $9$. Find it and multiply both sides of the congruence by it.",
+    "solution": "Since $\\gcd(5, 9) = 1$, there is a unique solution class modulo $9$.\n\nThe inverse of $5$ modulo $9$ is $2$, because $5 \\cdot 2 = 10 \\equiv 1 \\pmod{9}$. Multiplying both sides by $2$ gives\n\n$$x \\equiv 2 \\cdot 4 = \\boxed{8} \\pmod{9}.$$\n\nCheck: $5 \\cdot 8 = 40 = 4 \\cdot 9 + 4 \\equiv 4 \\pmod{9}$.",
+    "quiz_prompt": "What is the solution to $5x \\equiv 4 \\pmod{9}$?",
+    "quiz_options": [
+      "$x \\equiv 2 \\pmod{9}$",
+      "$x \\equiv 5 \\pmod{9}$",
+      "$x \\equiv 8 \\pmod{9}$",
+      "$x \\equiv 1 \\pmod{9}$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-solve-8x-equiv-12-mod-20",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Solving 8x ≡ 12 (mod 20)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Solve $8x \\equiv 12 \\pmod{20}$ in least nonnegative residues.",
+    "hints": "Compute $g = \\gcd(8, 20) = 4$. Divide both sides and the modulus by $4$, solve the resulting congruence modulo $5$, and then list all $4$ lifts modulo $20$.",
+    "solution": "Here $g = \\gcd(8, 20) = 4$, which divides $12$, so there are $4$ solution classes modulo $20$.\n\nDivide by $4$ to obtain\n\n$$2x \\equiv 3 \\pmod{5}.$$\n\nThe inverse of $2$ modulo $5$ is $3$ (since $2 \\cdot 3 = 6 \\equiv 1 \\pmod{5}$), giving\n\n$$x \\equiv 3 \\cdot 3 = 9 \\equiv 4 \\pmod{5}.$$\n\nThe four lifts modulo $20$ are $4 + 5j$ for $j = 0, 1, 2, 3$, namely\n\n$$\\boxed{4,\\ 9,\\ 14,\\ 19}.$$",
+    "quiz_prompt": "What are the solutions to $8x \\equiv 12 \\pmod{20}$ in least nonnegative residues?",
+    "quiz_options": [
+      "$4$ only",
+      "$4, 9, 14, 19$",
+      "$4, 8, 12, 16$",
+      "$3, 8, 13, 18$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-solvability-9x-equiv-5-mod-15",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Solvability of 9x ≡ 5 (mod 15)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether $9x \\equiv 5 \\pmod{15}$ is solvable.",
+    "hints": "Compute $\\gcd(9, 15)$ and check whether it divides $5$.",
+    "solution": "The greatest common divisor is $\\gcd(9, 15) = 3$, which does not divide $5$.\n\nIndeed, $9x \\equiv 5 \\pmod{15}$ is equivalent to $9x - 15t = 5$ for some integer $t$, but every integer of the form $9x - 15t = 3(3x - 5t)$ is divisible by $3$, whereas $5$ is not.\n\nTherefore the congruence is $\\boxed{\\text{not solvable}}$.",
+    "quiz_prompt": "Is $9x \\equiv 5 \\pmod{15}$ solvable?",
+    "quiz_options": [
+      "Yes, it has a unique solution modulo $15$",
+      "Yes, it has $3$ solution classes modulo $15$",
+      "No, because $\\gcd(9, 15) = 3$ does not divide $5$",
+      "No, because $9$ and $5$ are coprime"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-sampler-index-mod-18",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "When Does a Modular Sampler Visit Index 16?",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "A sampler visits indices $4 + 6t$ modulo $18$. At what nonnegative times $t$ does it visit index $16$?",
+    "hints": "Set $4 + 6t \\equiv 16 \\pmod{18}$, isolate $6t$, and divide the congruence and modulus by $\\gcd(6, 18)$.",
+    "solution": "We need $4 + 6t \\equiv 16 \\pmod{18}$, which simplifies to\n\n$$6t \\equiv 12 \\pmod{18}.$$\n\nSince $\\gcd(6, 18) = 6$ divides $12$, dividing the congruence and the modulus by $6$ gives\n\n$$t \\equiv 2 \\pmod{3}.$$\n\nListing all nonnegative integers $t$ in this class, the sampler visits index $16$ at times\n\n$$\\boxed{t = 2, 5, 8, \\dots} \\quad (\\text{i.e., } t = 3k + 2 \\text{ for } k \\in \\mathbb{N}).$$",
+    "quiz_prompt": "At what nonnegative times $t$ does the sampler visit index $16$?",
+    "quiz_options": [
+      "$t = 2, 5, 8, \\dots$ (i.e., $t \\equiv 2 \\pmod{3}$)",
+      "$t = 2, 20, 38, \\dots$ (i.e., $t \\equiv 2 \\pmod{18}$)",
+      "$t = 2, 8, 14, \\dots$ (i.e., $t \\equiv 2 \\pmod{6}$)",
+      "Never, since $\\gcd(6, 18) > 1$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-residues-of-6x-mod-15",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Residues of 6x Modulo 15 and Their Multiplicities",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Which residues occur as $6x$ modulo $15$? How often does each occur as $x$ runs from $0$ to $14$?",
+    "hints": "A residue $b$ occurs as $6x \\pmod{15}$ precisely when $6x \\equiv b \\pmod{15}$ has a solution. Apply the linear congruence theorem with $g = \\gcd(6, 15)$.",
+    "solution": "A residue $b \\in \\{0, 1, \\dots, 14\\}$ occurs as $6x \\pmod{15}$ if and only if the congruence $6x \\equiv b \\pmod{15}$ has a solution.\n\nHere $g = \\gcd(6, 15) = 3$. By the linear congruence theorem, a solution exists if and only if $3 \\mid b$, and when it exists there are exactly $g = 3$ solution classes modulo $15$ (hence $3$ values of $x \\in \\{0, 1, \\dots, 14\\}$).\n\nTherefore, the residues that occur are exactly the multiples of $3$ modulo $15$, namely\n\n$$\\boxed{0,\\ 3,\\ 6,\\ 9,\\ 12},$$\n\nand each occurs $\\boxed{3 \\text{ times}}$ as $x$ runs from $0$ to $14$.",
+    "quiz_prompt": "Which residues occur as $6x \\pmod{15}$, and how often does each occur for $x \\in \\{0, 1, \\dots, 14\\}$?",
+    "quiz_options": [
+      "All $15$ residues $0, 1, \\dots, 14$, each $1$ time",
+      "$0, 6, 12$, each $5$ times",
+      "$0, 3, 6, 9, 12$, each $3$ times",
+      "$0, 5, 10$, each $5$ times"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-cancellation-12x-equiv-12y-mod-18",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Strongest Divisibility Conclusion from 12x ≡ 12y (mod 18)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "State the strongest divisibility conclusion about $x - y$ forced by $12x \\equiv 12y \\pmod{18}$, and give an example of integers $x, y$ attaining it.",
+    "hints": "Rewrite $12x \\equiv 12y \\pmod{18}$ as $18 \\mid 12(x - y)$, cancel the common factor $\\gcd(12, 18) = 6$, and use $\\gcd(2, 3) = 1$.",
+    "solution": "The congruence $12x \\equiv 12y \\pmod{18}$ means\n\n$$18 \\mid 12(x - y).$$\n\nDividing both sides by $\\gcd(12, 18) = 6$ reduces this to\n\n$$3 \\mid 2(x - y).$$\n\nSince $\\gcd(2, 3) = 1$, this is equivalent to\n\n$$\\boxed{3 \\mid (x - y)} \\quad (\\text{i.e., } x \\equiv y \\pmod{3}).$$\n\nTaking $\\boxed{x = 3,\\ y = 0}$ gives $12 \\cdot 3 = 36 \\equiv 0 = 12 \\cdot 0 \\pmod{18}$ with difference $x - y = 3$, so no larger positive divisor of $x - y$ is forced.",
+    "quiz_prompt": "What is the strongest divisibility conclusion about $x - y$ from $12x \\equiv 12y \\pmod{18}$?",
+    "quiz_options": [
+      "$18 \\mid (x - y)$",
+      "$6 \\mid (x - y)$",
+      "$2 \\mid (x - y)$",
+      "$3 \\mid (x - y)$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
+  }
+]
