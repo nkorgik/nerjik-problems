@@ -174,5 +174,71 @@
     ],
     "quiz_correct_index": 3,
     "archived": false
+  },
+  {
+    "key": "ma-lc-colliding-ring-pointers",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Colliding Pointers on a 36-Slot Ring Buffer",
+    "difficulty": "Intermediate",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Two pointers move around a $36$-slot circular buffer numbered $0, 1, \\dots, 35$. At step $t \\in \\mathbb{N}$, Pointer A is at slot $(5 + 7t) \\bmod 36$ and Pointer B is at slot $(17 + 22t) \\bmod 36$.\n\nFind all steps $t \\in \\{0, 1, \\dots, 35\\}$ at which the two pointers occupy the same slot.",
+    "hints": "Set $5 + 7t \\equiv 17 + 22t \\pmod{36}$ and collect the $t$ terms on one side to get a single linear congruence $15t \\equiv 24 \\pmod{36}$. Divide by $\\gcd(15, 36)$, invert the reduced coefficient, and lift all solutions modulo $36$.",
+    "solution": "The two pointers occupy the same slot at step $t$ if and only if\n\n$$5 + 7t \\equiv 17 + 22t \\pmod{36}.$$\n\nRearranging gives\n\n$$15t \\equiv -12 \\equiv 24 \\pmod{36}.$$\n\nHere $g = \\gcd(15, 36) = 3$, and $3 \\mid 24$, so there are $3$ solution classes modulo $36$. Dividing the congruence and the modulus by $3$ yields\n\n$$5t \\equiv 8 \\pmod{12}.$$\n\nSince $5 \\cdot 5 = 25 = 2 \\cdot 12 + 1 \\equiv 1 \\pmod{12}$, the inverse of $5$ modulo $12$ is $5$. Multiplying both sides by $5$ gives\n\n$$t \\equiv 5 \\cdot 8 = 40 \\equiv 4 \\pmod{12}.$$\n\nLifting $t \\equiv 4 \\pmod{12}$ to $\\{0, 1, \\dots, 35\\}$ gives the three collision steps\n\n$$\\boxed{t = 4,\\ 16,\\ 28}.$$\n\nCheck: at $t = 4$ both are at slot $33$; at $t = 16$ both are at slot $9$; at $t = 28$ both are at slot $21$.",
+    "quiz_prompt": "At which steps $t \\in \\{0, 1, \\dots, 35\\}$ do the two pointers occupy the same slot?",
+    "quiz_options": [
+      "$t = 4$ only",
+      "$t = 4, 16, 28$",
+      "$t = 8, 20, 32$",
+      "$t = 4, 13, 22, 31$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-coefficients-for-given-solution-count",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "Finding All Coefficients Yielding a Prescribed Number of Solutions",
+    "difficulty": "Intermediate",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In each part, find all residues $a \\in \\{0, 1, \\dots, n - 1\\}$ for which the linear congruence $ax \\equiv b \\pmod{n}$ has the stated number of solution classes modulo $n$.\n\n- **(a)** $ax \\equiv 6 \\pmod{20}$ has **exactly $2$** solution classes modulo $20$.\n- **(b)** $ax \\equiv 12 \\pmod{18}$ has **exactly $6$** solution classes modulo $18$.",
+    "hints": "By the linear congruence theorem, $ax \\equiv b \\pmod{n}$ has exactly $g$ solution classes if and only if $\\gcd(a, n) = g$ and $g \\mid b$. Write $a = gk$ with $0 \\le k < n/g$ and ask what condition $k$ must satisfy so that $\\gcd(gk, n) = g$.",
+    "solution": "By the linear congruence theorem, $ax \\equiv b \\pmod{n}$ has exactly $g$ solution classes modulo $n$ if and only if $\\gcd(a, n) = g$ and $g \\mid b$. Writing $a = gk$ with $0 \\le k < n/g$, we have $\\gcd(gk, n) = g \\iff \\gcd(k, n/g) = 1$.\n\n### (a) $ax \\equiv 6 \\pmod{20}$ with $2$ solution classes\n\nSince $2 \\mid 6$, we need $\\gcd(a, 20) = 2$. Write $a = 2k$ with $0 \\le k \\le 9$ and $\\gcd(k, 10) = 1$. The integers $k \\in \\{0, \\dots, 9\\}$ coprime to $10$ are $k = 1, 3, 7, 9$, which give\n\n$$\\boxed{a \\in \\{2, 6, 14, 18\\}}.$$\n\n(Note that $a = 4, 8, 12, 16$ have $\\gcd(a, 20) = 4 \\nmid 6$, and $a = 10$ has $\\gcd(10, 20) = 10 \\nmid 6$, so none of those even have solutions.)\n\n### (b) $ax \\equiv 12 \\pmod{18}$ with $6$ solution classes\n\nSince $6 \\mid 12$, we need $\\gcd(a, 18) = 6$. Write $a = 6k$ with $0 \\le k \\le 2$ and $\\gcd(k, 3) = 1$. The valid values are $k = 1, 2$, giving\n\n$$\\boxed{a \\in \\{6, 12\\}}.$$\n\n(Note that $a = 0$ gives $\\gcd(0, 18) = 18 \\nmid 12$, so $0x \\equiv 12 \\pmod{18}$ has no solution.)",
+    "quiz_prompt": "Which option lists all valid residues $a$ for (a) and (b)?",
+    "quiz_options": [
+      "(a) $2, 6, 10, 14, 18$ (b) $6, 12$",
+      "(a) $2, 6, 14, 18$ (b) $0, 6, 12$",
+      "(a) $2, 6, 14, 18$ (b) $6, 12$",
+      "(a) $2, 4, 6, 8, 12, 14, 16, 18$ (b) $6, 12$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-lc-general-cancellation-law",
+    "area": "modular-arithmetic",
+    "topic": "linear-congruences",
+    "subtopic": "solving-linear-congruences",
+    "title": "General Cancellation Law for Congruences",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $n \\ge 1$ and $a, x, y \\in \\mathbb{Z}$, and set $g = \\gcd(a, n)$. Prove that\n\n$$ax \\equiv ay \\pmod{n} \\iff x \\equiv y \\pmod{\\frac{n}{g}}.$$",
+    "hints": "Rewrite $ax \\equiv ay \\pmod{n}$ as $n \\mid a(x - y)$ and divide both sides of the divisibility relation by $g$. Use Euclid's lemma together with $\\gcd(a/g, n/g) = 1$ for the forward direction.",
+    "solution": "Let $a' = a/g$ and $n' = n/g$. Since $g = \\gcd(a, n)$, both $a'$ and $n'$ are integers with $\\gcd(a', n') = 1$.\n\n### ($\\Rightarrow$)\n\nSuppose $ax \\equiv ay \\pmod{n}$. Then $n \\mid a(x - y)$, so there is an integer $k$ such that\n\n$$a(x - y) = kn.$$\n\nDividing both sides by $g$ yields\n\n$$a'(x - y) = kn',$$\n\nwhich means $n' \\mid a'(x - y)$. Since $\\gcd(a', n') = 1$, Euclid's lemma implies $n' \\mid (x - y)$, i.e.\n\n$$x \\equiv y \\pmod{\\frac{n}{g}}.$$\n\n### ($\\Leftarrow$)\n\nConversely, suppose $x \\equiv y \\pmod{n'}$. Then $x - y = mn'$ for some integer $m$. Multiplying both sides by $a = ga'$ gives\n\n$$a(x - y) = ga' \\cdot mn' = (a'm)(gn') = (a'm)n,$$\n\nso $n \\mid a(x - y)$, i.e. $ax \\equiv ay \\pmod{n}$. $\\square$\n\n*Special case:* when $\\gcd(a, n) = 1$, $g = 1$ and we recover ordinary cancellation $ax \\equiv ay \\pmod{n} \\iff x \\equiv y \\pmod{n}$.",
+    "quiz_prompt": "In the ($\\Rightarrow$) direction, which property lets you pass from $(n/g) \\mid (a/g)(x - y)$ to $(n/g) \\mid (x - y)$?",
+    "quiz_options": [
+      "$\\gcd(a/g, n/g) = 1$, together with Euclid's lemma",
+      "$n/g$ is always prime",
+      "$g$ divides $x - y$",
+      "$a/g$ divides $n/g$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
   }
 ]
