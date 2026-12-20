@@ -35,7 +35,8 @@ A theorem from a source becomes a standalone proof problem. Parts of a proof pro
 
 Quizzes must directly verify that the user solved the problem itself—never ask a random or unrelated side question.
 
-- **Calculation problems:** `quiz_prompt` must ask for the **actual final answer(s)** of the problem (covering all subparts `(a)–(d)` when multi-part), with `quiz_options` giving the candidate answer tuples and `quiz_correct_index` pointing to the exact correct answer.
+- **Calculation problems (unique answer):** `quiz_prompt` must ask for the **actual final answer(s)** of the problem (covering all subparts `(a)–(d)` when multi-part), with `quiz_options` giving the candidate answer tuples and `quiz_correct_index` pointing to the exact correct answer.
+- **Calculation problems with non-unique answers** (e.g., "find a basis of $W^\perp$", "find an orthogonal basis of $w^\perp$", "give an example"): **never** list one arbitrary valid basis or example in `quiz_options` and expect the user's calculation to match it—there are infinitely many valid answers. Instead, make `quiz_prompt` and `quiz_options` **independent of the user's particular choices** by asking for a unique invariant or characterizing property of the solution (e.g., the dimension of the subspace together with its defining equation(s) or reduced system, or the exact conditions every valid answer must satisfy).
 - **Proof / theorem problems:** `quiz_prompt` must ask a focused conceptual or key-step question to confirm the user understands how the proof works (e.g., why a hypothesis is needed, what key inequality/property is used, or what an intermediate step establishes). **Never** paste or summarize the proof itself with a `[ ? ]` blank—that spoils the solution before the user solves it.
 
 ## 5. Change-of-basis convention (mandatory)
