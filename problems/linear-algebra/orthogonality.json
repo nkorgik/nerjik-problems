@@ -196,5 +196,71 @@
     ],
     "quiz_correct_index": 2,
     "archived": false
+  },
+  {
+    "key": "la-ips-orth-coordinates-in-orthogonal-basis-r4",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Coordinates Relative to an Orthogonal Basis of R⁴",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^4$ with the standard Euclidean inner product, and let $S = \\{u_1, u_2, u_3, u_4\\}$ where\n\n$$u_1 = (1, -1, 1, 0), \\quad u_2 = (1, 1, 0, 2), \\quad u_3 = (1, 1, 0, -1), \\quad u_4 = (-1, 1, 2, 0).$$\n\nVerify that $S$ is an orthogonal basis of $\\mathbb{R}^4$, and find the coordinates $(\\alpha_1, \\alpha_2, \\alpha_3, \\alpha_4)$ of an arbitrary vector $x = (x_1, x_2, x_3, x_4) \\in \\mathbb{R}^4$ relative to $S$.",
+    "hints": "Check all six pairwise dot products $\\langle u_i, u_j \\rangle$ ($i < j$) to confirm $S$ is an orthogonal set of four nonzero vectors (hence a basis of $\\mathbb{R}^4$). Then compute each Fourier coefficient $\\alpha_i = \\langle x, u_i \\rangle / \\langle u_i, u_i \\rangle$.",
+    "solution": "### 1. Orthogonality and basis verification\n\nCompute all six pairwise inner products:\n\n$$\\begin{aligned} \\langle u_1, u_2 \\rangle &= 1 - 1 + 0 + 0 = 0, & \\langle u_1, u_3 \\rangle &= 1 - 1 + 0 + 0 = 0, & \\langle u_1, u_4 \\rangle &= -1 - 1 + 2 + 0 = 0, \\\\ \\langle u_2, u_3 \\rangle &= 1 + 1 + 0 - 2 = 0, & \\langle u_2, u_4 \\rangle &= -1 + 1 + 0 + 0 = 0, & \\langle u_3, u_4 \\rangle &= -1 + 1 + 0 + 0 = 0. \\end{aligned}$$\n\nEach $u_i$ is nonzero, so $S$ is an orthogonal set of $4$ nonzero vectors, hence linearly independent. Because $\\dim \\mathbb{R}^4 = 4$, $S$ is an orthogonal basis of $\\mathbb{R}^4$.\n\n### 2. Coordinates of $x = (x_1, x_2, x_3, x_4)$ relative to $S$\n\nFirst compute the squared norms:\n\n$$\\langle u_1, u_1 \\rangle = 3, \\qquad \\langle u_2, u_2 \\rangle = 6, \\qquad \\langle u_3, u_3 \\rangle = 3, \\qquad \\langle u_4, u_4 \\rangle = 6.$$\n\nBy the orthogonal basis expansion formula $\\alpha_i = \\langle x, u_i \\rangle / \\langle u_i, u_i \\rangle$,\n\n$$\\alpha_1 = \\frac{x_1 - x_2 + x_3}{3}, \\quad \\alpha_2 = \\frac{x_1 + x_2 + 2x_4}{6}, \\quad \\alpha_3 = \\frac{x_1 + x_2 - x_4}{3}, \\quad \\alpha_4 = \\frac{-x_1 + x_2 + 2x_3}{6}.$$\n\n$$\\boxed{[x]_S = \\left(\\frac{x_1 - x_2 + x_3}{3},\\ \\frac{x_1 + x_2 + 2x_4}{6},\\ \\frac{x_1 + x_2 - x_4}{3},\\ \\frac{-x_1 + x_2 + 2x_3}{6}\\right)^T}$$",
+    "quiz_prompt": "What are the coordinates $(\\alpha_1, \\alpha_2, \\alpha_3, \\alpha_4)$ of $x = (x_1, x_2, x_3, x_4)$ relative to $S$?",
+    "quiz_options": [
+      "$\\left(\\frac{x_1 - x_2 + x_3}{3},\\ \\frac{x_1 + x_2 + 2x_4}{6},\\ \\frac{x_1 + x_2 - x_4}{3},\\ \\frac{-x_1 + x_2 + 2x_3}{6}\\right)$",
+      "$\\left(\\frac{x_1 - x_2 + x_3}{\\sqrt{3}},\\ \\frac{x_1 + x_2 + 2x_4}{\\sqrt{6}},\\ \\frac{x_1 + x_2 - x_4}{\\sqrt{3}},\\ \\frac{-x_1 + x_2 + 2x_3}{\\sqrt{6}}\\right)$",
+      "$\\left(\\frac{x_1 + x_2 + x_3}{3},\\ \\frac{x_1 + x_2 + 2x_4}{6},\\ \\frac{x_1 + x_2 - x_4}{3},\\ \\frac{-x_1 + x_2 + 2x_3}{6}\\right)$",
+      "$\\left(x_1 - x_2 + x_3,\\ x_1 + x_2 + 2x_4,\\ x_1 + x_2 - x_4,\\ -x_1 + x_2 + 2x_3\\right)$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-complement-basic-properties",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Basic Inclusion Properties of Orthogonal Complements",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be an inner product space, and let $S, S_1, S_2 \\subseteq V$ be subsets. Prove the following:\n\n1. $S \\subseteq (S^\\perp)^\\perp$.\n2. If $S_1 \\subseteq S_2$, then $S_2^\\perp \\subseteq S_1^\\perp$.\n3. $S^\\perp = (\\operatorname{span} S)^\\perp$.",
+    "hints": "For (1) and (2), unpack the definition $A^\\perp = \\{u \\in V : \\langle u, v \\rangle = 0 \\text{ for all } v \\in A\\}$. For (3), use part (2) with $S \\subseteq \\operatorname{span} S$ for one inclusion, and linearity of the inner product for the reverse inclusion.",
+    "solution": "### 1. $S \\subseteq (S^\\perp)^\\perp$\n\nLet $w \\in S$. By definition of $S^\\perp$, every vector $v \\in S^\\perp$ satisfies $\\langle v, w \\rangle = 0$, and hence $\\langle w, v \\rangle = \\overline{\\langle v, w \\rangle} = 0$. Since $w$ is orthogonal to every $v \\in S^\\perp$, we have $w \\in (S^\\perp)^\\perp$. Thus $S \\subseteq (S^\\perp)^\\perp$.\n\n### 2. $S_1 \\subseteq S_2 \\implies S_2^\\perp \\subseteq S_1^\\perp$\n\nSuppose $S_1 \\subseteq S_2$, and let $w \\in S_2^\\perp$. Then $\\langle w, v \\rangle = 0$ for every $v \\in S_2$. In particular, since every element of $S_1$ also lies in $S_2$, we have $\\langle w, v \\rangle = 0$ for every $v \\in S_1$. Therefore $w \\in S_1^\\perp$, proving $S_2^\\perp \\subseteq S_1^\\perp$.\n\n### 3. $S^\\perp = (\\operatorname{span} S)^\\perp$\n\n- **($\\supseteq$):** Since $S \\subseteq \\operatorname{span} S$, part (2) immediately gives $(\\operatorname{span} S)^\\perp \\subseteq S^\\perp$.\n- **($\\subseteq$):** Let $u \\in S^\\perp$, and let $v \\in \\operatorname{span} S$. Then $v = \\sum_{i=1}^k \\alpha_i w_i$ for some vectors $w_1, \\dots, w_k \\in S$ and scalars $\\alpha_1, \\dots, \\alpha_k$. Using linearity in the second argument (or conjugate-linearity over $\\mathbb{C}$) and $\\langle u, w_i \\rangle = 0$ for each $i$,\n\n$$\\langle u, v \\rangle = \\left\\langle u,\\, \\sum_{i=1}^k \\alpha_i w_i \\right\\rangle = \\sum_{i=1}^k \\overline{\\alpha_i}\\,\\langle u, w_i \\rangle = \\sum_{i=1}^k \\overline{\\alpha_i} \\cdot 0 = 0.$$\n\nHence $u \\in (\\operatorname{span} S)^\\perp$, so $S^\\perp \\subseteq (\\operatorname{span} S)^\\perp$. Combining both inclusions yields $S^\\perp = (\\operatorname{span} S)^\\perp$. $\\square$",
+    "quiz_prompt": "In proving $S^\\perp = (\\operatorname{span} S)^\\perp$, why does $(\\operatorname{span} S)^\\perp \\subseteq S^\\perp$ hold?",
+    "quiz_options": [
+      "Because $\\operatorname{span} S \\subseteq S$",
+      "Because $S \\subseteq \\operatorname{span} S$, and taking orthogonal complements reverses inclusions",
+      "Because $S^\\perp$ is always finite-dimensional",
+      "Because every vector in $S$ is orthogonal to itself"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-parseval-inner-product-formula",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Inner Product Formula in an Orthonormal Basis (Parseval's Identity)",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $E = \\{e_1, e_2, \\dots, e_n\\}$ be an orthonormal basis of a real inner product space $V$. Prove that for all $u, v \\in V$,\n\n$$\\langle u, v \\rangle = \\langle u, e_1 \\rangle \\langle v, e_1 \\rangle + \\langle u, e_2 \\rangle \\langle v, e_2 \\rangle + \\cdots + \\langle u, e_n \\rangle \\langle v, e_n \\rangle.$$",
+    "hints": "Expand $u = \\sum_{i=1}^n \\alpha_i e_i$ and $v = \\sum_{j=1}^n \\beta_j e_j$ in the orthonormal basis $E$. Determine $\\alpha_i$ and $\\beta_j$ by taking inner products with $e_k$, then expand $\\langle u, v \\rangle$ by bilinearity using $\\langle e_i, e_j \\rangle = \\delta_{ij}$.",
+    "solution": "Since $E = \\{e_1, \\dots, e_n\\}$ is a basis of $V$, any $u, v \\in V$ can be written uniquely as\n\n$$u = \\sum_{i=1}^n \\alpha_i e_i \\qquad \\text{and} \\qquad v = \\sum_{j=1}^n \\beta_j e_j$$\n\nfor real scalars $\\alpha_i, \\beta_j \\in \\mathbb{R}$.\n\nBecause $E$ is orthonormal, $\\langle e_i, e_k \\rangle = \\delta_{ik}$ (which is $1$ if $i = k$ and $0$ if $i \\ne k$). Taking the inner product of $u$ with $e_k$ gives\n\n$$\\langle u, e_k \\rangle = \\left\\langle \\sum_{i=1}^n \\alpha_i e_i,\\, e_k \\right\\rangle = \\sum_{i=1}^n \\alpha_i \\langle e_i, e_k \\rangle = \\alpha_k,$$\n\nand similarly $\\beta_k = \\langle v, e_k \\rangle$ for each $k = 1, \\dots, n$.\n\nNow expand $\\langle u, v \\rangle$ by bilinearity:\n\n$$\\begin{aligned}\\langle u, v \\rangle &= \\left\\langle \\sum_{i=1}^n \\alpha_i e_i,\\, \\sum_{j=1}^n \\beta_j e_j \\right\\rangle \\\\ &= \\sum_{i=1}^n \\sum_{j=1}^n \\alpha_i \\beta_j \\langle e_i, e_j \\rangle \\\\ &= \\sum_{i=1}^n \\alpha_i \\beta_i \\\\ &= \\sum_{i=1}^n \\langle u, e_i \\rangle \\langle v, e_i \\rangle.\\end{aligned}$$\n\nThus $\\langle u, v \\rangle = \\langle u, e_1 \\rangle \\langle v, e_1 \\rangle + \\cdots + \\langle u, e_n \\rangle \\langle v, e_n \\rangle$. $\\square$",
+    "quiz_prompt": "When expanding $\\langle \\sum_{i=1}^n \\alpha_i e_i, \\sum_{j=1}^n \\beta_j e_j \\rangle$ in an orthonormal basis $E$, why does the double sum collapse to $\\sum_{i=1}^n \\alpha_i \\beta_i$?",
+    "quiz_options": [
+      "Because $\\alpha_i = \\beta_i$ for all $i$",
+      "Because $\\langle e_i, e_j \\rangle = 0$ for $i \\ne j$ and $\\langle e_i, e_i \\rangle = 1$",
+      "Because $\\sum_{i=1}^n e_i = 0$",
+      "Because $u$ and $v$ are orthogonal"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
   }
 ]
