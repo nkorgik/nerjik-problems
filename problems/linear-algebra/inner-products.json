@@ -218,5 +218,27 @@
       "$\\beta = -\\tfrac25$"
     ],
     "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "inner-products",
+    "difficulty": "Easy",
+    "source": "",
+    "archived": false,
+    "key": "la-ips-ip-cauchy-schwarz-max-linear-form",
+    "title": "Maximizing a Linear Function on a Sphere via Cauchy–Schwarz",
+    "problem_type": "Calculation",
+    "statement": "Equip $\\mathbb{R}^3$ with the standard Euclidean inner product. Find the maximum value of\n$$2x_1 - 3x_2 + 6x_3$$\nover all vectors $x = (x_1, x_2, x_3) \\in \\mathbb{R}^3$ satisfying $x_1^2 + x_2^2 + x_3^2 = 4$, and find the vector $x$ at which this maximum is attained.",
+    "hints": "Write $2x_1 - 3x_2 + 6x_3$ as an inner product $\\langle v, x \\rangle$ for an appropriate fixed vector $v \\in \\mathbb{R}^3$, then apply the Cauchy–Schwarz inequality $|\\langle v, x \\rangle| \\le \\|v\\|\\,\\|x\\|$ and its equality condition.",
+    "solution": "Let $v = (2, -3, 6) \\in \\mathbb{R}^3$. Then $2x_1 - 3x_2 + 6x_3 = \\langle v, x \\rangle$, and the constraint $x_1^2 + x_2^2 + x_3^2 = 4$ says $\\|x\\| = 2$.\n\nCompute the norm of $v$:\n$$\\|v\\| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7.$$\n\nBy the Cauchy–Schwarz inequality,\n$$\\langle v, x \\rangle \\le |\\langle v, x \\rangle| \\le \\|v\\|\\,\\|x\\| = 7 \\cdot 2 = 14.$$\n\nEquality $\\langle v, x \\rangle = \\|v\\|\\,\\|x\\|$ holds if and only if $x = \\lambda v$ for some scalar $\\lambda > 0$. Imposing $\\|x\\| = 2$ gives\n$$\\lambda \\|v\\| = 7\\lambda = 2 \\implies \\lambda = \\frac{2}{7},$$\nso\n$$x = \\frac{2}{7}(2, -3, 6) = \\left(\\frac{4}{7},\\ -\\frac{6}{7},\\ \\frac{12}{7}\\right).$$\n\nCheck: $\\|x\\|^2 = \\frac{16 + 36 + 144}{49} = \\frac{196}{49} = 4$, and $2\\left(\\frac{4}{7}\\right) - 3\\left(-\\frac{6}{7}\\right) + 6\\left(\\frac{12}{7}\\right) = \\frac{8 + 18 + 72}{7} = \\frac{98}{7} = 14$.\n\n$$\\boxed{\\text{Maximum value: } 14, \\qquad \\text{attained at } x = \\left(\\frac{4}{7},\\ -\\frac{6}{7},\\ \\frac{12}{7}\\right)}$$",
+    "quiz_prompt": "What are the maximum value and the attaining vector $x$?",
+    "quiz_options": [
+      "Maximum $14$, attained at $x = \\left(\\tfrac{4}{7}, -\\tfrac{6}{7}, \\tfrac{12}{7}\\right)$",
+      "Maximum $28$, attained at $x = \\left(\\tfrac{4}{7}, -\\tfrac{6}{7}, \\tfrac{12}{7}\\right)$",
+      "Maximum $14$, attained at $x = \\left(\\tfrac{2}{7}, -\\tfrac{3}{7}, \\tfrac{6}{7}\\right)$",
+      "Maximum $14$, attained at $x = \\left(-\\tfrac{4}{7}, \\tfrac{6}{7}, -\\tfrac{12}{7}\\right)$"
+    ],
+    "quiz_correct_index": 0
   }
 ]
