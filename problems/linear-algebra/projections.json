@@ -64,5 +64,27 @@
     ],
     "quiz_correct_index": 0,
     "archived": false
+  },
+  {
+    "key": "la-ips-proj-best-approximation-theorem",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Best Approximation by Orthogonal Projection",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be an inner product space, let $\\{w_1, w_2, \\dots, w_r\\}$ be an orthogonal set of nonzero vectors in $V$, and let $v \\in V$. Define the Fourier coefficients\n\n$$\\alpha_k = \\frac{\\langle v, w_k \\rangle}{\\langle w_k, w_k \\rangle}, \\qquad k = 1, \\dots, r.$$\n\nProve that for any scalars $\\beta_1, \\dots, \\beta_r$,\n\n$$\\left\\|v - \\sum_{k=1}^r \\alpha_k w_k\\right\\| \\le \\left\\|v - \\sum_{k=1}^r \\beta_k w_k\\right\\|,$$\n\nso $\\sum_{k=1}^r \\alpha_k w_k$ is the closest linear combination of $w_1, \\dots, w_r$ to $v$.",
+    "hints": "Add and subtract $\\sum_{k=1}^r \\alpha_k w_k$ inside the right-hand norm: write $v - \\sum \\beta_k w_k = \\left(v - \\sum \\alpha_k w_k\\right) + \\sum (\\alpha_k - \\beta_k) w_k$. Check that these two summands are orthogonal and apply the Pythagorean theorem.",
+    "solution": "Let $u = \\sum_{k=1}^r \\alpha_k w_k$ and $v' = v - u$.\n\n### Step 1: Orthogonality of $v'$ to $\\operatorname{span}\\{w_1, \\dots, w_r\\}$\n\nFor each $j \\in \\{1, \\dots, r\\}$, since $\\langle w_k, w_j \\rangle = 0$ for $k \\ne j$,\n\n$$\\langle v', w_j \\rangle = \\langle v, w_j \\rangle - \\sum_{k=1}^r \\alpha_k \\langle w_k, w_j \\rangle = \\langle v, w_j \\rangle - \\alpha_j \\langle w_j, w_j \\rangle = 0.$$\n\nHence $v'$ is orthogonal to every linear combination of $w_1, \\dots, w_r$; in particular, $v'$ is orthogonal to $\\sum_{k=1}^r (\\alpha_k - \\beta_k) w_k$.\n\n### Step 2: Apply the Pythagorean theorem\n\nRewrite $v - \\sum_{k=1}^r \\beta_k w_k$ by adding and subtracting $u = \\sum_{k=1}^r \\alpha_k w_k$:\n\n$$v - \\sum_{k=1}^r \\beta_k w_k = \\left(v - \\sum_{k=1}^r \\alpha_k w_k\\right) + \\sum_{k=1}^r (\\alpha_k - \\beta_k) w_k.$$\n\nBecause the two terms on the right are orthogonal, the Pythagorean theorem gives\n\n$$\\left\\|v - \\sum_{k=1}^r \\beta_k w_k\\right\\|^2 = \\left\\|v - \\sum_{k=1}^r \\alpha_k w_k\\right\\|^2 + \\left\\|\\sum_{k=1}^r (\\alpha_k - \\beta_k) w_k\\right\\|^2 \\ge \\left\\|v - \\sum_{k=1}^r \\alpha_k w_k\\right\\|^2,$$\n\nsince every squared norm is nonnegative. Taking square roots of both sides yields\n\n$$\\left\\|v - \\sum_{k=1}^r \\alpha_k w_k\\right\\| \\le \\left\\|v - \\sum_{k=1}^r \\beta_k w_k\\right\\|. \\qquad \\square$$\n\n*(Moreover, equality holds if and only if $\\sum_{k=1}^r (\\alpha_k - \\beta_k) w_k = 0$, which by linear independence of $\\{w_1, \\dots, w_r\\}$ occurs if and only if $\\beta_k = \\alpha_k$ for all $k$.)*",
+    "quiz_prompt": "What is the key step that splits $\\left\\|v - \\sum_{k=1}^r \\beta_k w_k\\right\\|^2$ into $\\left\\|v - \\sum_{k=1}^r \\alpha_k w_k\\right\\|^2 + \\left\\|\\sum_{k=1}^r (\\alpha_k - \\beta_k) w_k\\right\\|^2$?",
+    "quiz_options": [
+      "The triangle inequality applied to $v$ and $\\sum \\beta_k w_k$",
+      "The Cauchy–Schwarz inequality applied to $v$ and each $w_k$",
+      "The Pythagorean theorem, since $v - \\sum \\alpha_k w_k$ is orthogonal to $\\sum (\\alpha_k - \\beta_k) w_k \\in \\operatorname{span}\\{w_1, \\dots, w_r\\}$",
+      "The polarization identity applied to $v$ and $\\sum \\alpha_k w_k$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
   }
 ]

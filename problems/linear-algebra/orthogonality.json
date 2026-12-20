@@ -262,5 +262,49 @@
     ],
     "quiz_correct_index": 1,
     "archived": false
+  },
+  {
+    "key": "la-ips-orth-double-complement-equals-subspace",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Double Orthogonal Complement Equals the Subspace",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be a finite-dimensional inner product space and let $W \\subseteq V$ be a subspace. Prove that\n\n$$W = (W^\\perp)^\\perp.$$",
+    "hints": "First show $W \\subseteq (W^\\perp)^\\perp$ directly from the definition of orthogonal complement. Then use the direct sum decomposition $V = U \\oplus U^\\perp$ applied to both $U = W$ and $U = W^\\perp$ to compare $\\dim W$ and $\\dim (W^\\perp)^\\perp$.",
+    "solution": "### 1. Inclusion $W \\subseteq (W^\\perp)^\\perp$\n\nLet $w \\in W$. By definition of $W^\\perp$, every vector $u \\in W^\\perp$ satisfies $\\langle u, w \\rangle = 0$, hence $\\langle w, u \\rangle = \\overline{\\langle u, w \\rangle} = 0$. Therefore $w$ is orthogonal to every element of $W^\\perp$, which means $w \\in (W^\\perp)^\\perp$. Thus $W \\subseteq (W^\\perp)^\\perp$.\n\n### 2. Equality of dimensions\n\nBecause $V$ is finite-dimensional, every subspace $U \\subseteq V$ satisfies the orthogonal direct sum decomposition $V = U \\oplus U^\\perp$, and therefore $\\dim U + \\dim U^\\perp = \\dim V$.\n\nApplying this to $U = W$ and to $U = W^\\perp$ gives\n\n$$\\dim W = \\dim V - \\dim W^\\perp \\qquad \\text{and} \\qquad \\dim (W^\\perp)^\\perp = \\dim V - \\dim W^\\perp.$$\n\nHence $\\dim W = \\dim (W^\\perp)^\\perp$. Since $W$ is a subspace of $(W^\\perp)^\\perp$ having the same finite dimension, it follows that $W = (W^\\perp)^\\perp$. $\\square$",
+    "quiz_prompt": "Once $W \\subseteq (W^\\perp)^\\perp$ is established, how does finite-dimensionality of $V$ yield equality $W = (W^\\perp)^\\perp$?",
+    "quiz_options": [
+      "By showing that $W^\\perp = \\{0\\}$",
+      "By using $V = W \\oplus W^\\perp$ and $V = W^\\perp \\oplus (W^\\perp)^\\perp$ to conclude $\\dim W = \\dim (W^\\perp)^\\perp$",
+      "By showing that every vector in $V$ lies in $W$",
+      "By applying the Cauchy–Schwarz inequality to $W$ and $W^\\perp$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-bessels-inequality",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Bessel's Inequality",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be a real inner product space, let $\\{e_1, e_2, \\dots, e_r\\}$ be an orthonormal set of vectors in $V$, and let $v \\in V$. Define the Fourier coefficients $\\alpha_k = \\langle v, e_k \\rangle$ for $k = 1, \\dots, r$. Prove **Bessel's inequality**:\n\n$$\\sum_{k=1}^r \\alpha_k^2 \\le \\|v\\|^2.$$",
+    "hints": "Consider the residual $v' = v - \\sum_{k=1}^r \\alpha_k e_k$. Either expand $0 \\le \\|v'\\|^2$ directly using orthonormality, or note that $v' \\perp \\sum_{k=1}^r \\alpha_k e_k$ and apply the Pythagorean theorem to $v = v' + \\sum_{k=1}^r \\alpha_k e_k$.",
+    "solution": "Let $w = \\sum_{k=1}^r \\alpha_k e_k$ and $v' = v - w$.\n\n### Step 1: Orthogonality of the residual\n\nFor each $j \\in \\{1, \\dots, r\\}$, using $\\langle e_k, e_j \\rangle = \\delta_{kj}$,\n\n$$\\langle v', e_j \\rangle = \\left\\langle v - \\sum_{k=1}^r \\alpha_k e_k,\\, e_j \\right\\rangle = \\langle v, e_j \\rangle - \\sum_{k=1}^r \\alpha_k \\langle e_k, e_j \\rangle = \\alpha_j - \\alpha_j = 0.$$\n\nBy linearity, $v'$ is orthogonal to $w = \\sum_{k=1}^r \\alpha_k e_k$.\n\n### Step 2: Apply the Pythagorean theorem\n\nSince $v = v' + w$ with $v' \\perp w$, the Pythagorean theorem gives\n\n$$\\|v\\|^2 = \\|v'\\|^2 + \\|w\\|^2.$$\n\nBecause $\\{e_1, \\dots, e_r\\}$ is orthonormal, the generalized Pythagorean theorem yields\n\n$$\\|w\\|^2 = \\left\\|\\sum_{k=1}^r \\alpha_k e_k\\right\\|^2 = \\sum_{k=1}^r \\alpha_k^2 \\|e_k\\|^2 = \\sum_{k=1}^r \\alpha_k^2.$$\n\nSubstituting back and using $\\|v'\\|^2 \\ge 0$,\n\n$$\\|v\\|^2 = \\|v'\\|^2 + \\sum_{k=1}^r \\alpha_k^2 \\ge \\sum_{k=1}^r \\alpha_k^2. \\qquad \\square$$\n\n*(Remark: Over $\\mathbb{C}$ the same proof gives $\\sum_{k=1}^r |\\alpha_k|^2 \\le \\|v\\|^2$, with equality if and only if $v \\in \\operatorname{span}\\{e_1, \\dots, e_r\\}$.)*",
+    "quiz_prompt": "In the proof of Bessel's inequality, when does equality $\\sum_{k=1}^r \\alpha_k^2 = \\|v\\|^2$ hold?",
+    "quiz_options": [
+      "Whenever $r = 1$",
+      "Whenever $v$ is orthogonal to every $e_k$",
+      "If and only if $v - \\sum_{k=1}^r \\alpha_k e_k = 0$, i.e. $v \\in \\operatorname{span}\\{e_1, \\dots, e_r\\}$",
+      "For every vector $v \\in V$ regardless of $r$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
   }
 ]
