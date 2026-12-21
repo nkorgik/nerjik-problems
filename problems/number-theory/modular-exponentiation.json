@@ -130,5 +130,137 @@
     ],
     "quiz_correct_index": 2,
     "archived": false
+  },
+  {
+    "key": "ma-me-3-pow-14-mod-23",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Computing 3¹⁴ Modulo 23 by Successive Squaring",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Compute $3^{14}$ modulo $23$ (as a least nonnegative residue) by successive squaring.",
+    "hints": "Write $14 = 8 + 4 + 2$. Compute $3^1, 3^2, 3^4, 3^8 \\pmod{23}$ by squaring and reducing at each step, then multiply the residues for exponents $8, 4, 2$.",
+    "solution": "Compute the power-of-two exponents modulo $23$ by successive squaring:\n\n$$\\begin{aligned} 3^1 &\\equiv 3 \\pmod{23}, \\\\ 3^2 &= 9 \\pmod{23}, \\\\ 3^4 &= 9^2 = 81 = 3 \\cdot 23 + 12 \\equiv 12 \\pmod{23}, \\\\ 3^8 &\\equiv 12^2 = 144 = 6 \\cdot 23 + 6 \\equiv 6 \\pmod{23}. \\end{aligned}$$\n\nSince $14 = 8 + 4 + 2$, multiply the selected residues:\n\n$$3^{14} = 3^8 \\cdot 3^4 \\cdot 3^2 \\equiv 6 \\cdot 12 \\cdot 9 = 72 \\cdot 9 \\equiv 3 \\cdot 9 = 27 \\equiv \\boxed{4} \\pmod{23}.$$",
+    "quiz_prompt": "What is $3^{14} \\bmod 23$?",
+    "quiz_options": [
+      "$4$",
+      "$6$",
+      "$12$",
+      "$19$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "ma-me-6-pow-13-mod-19",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Computing 6¹³ Modulo 19 by Successive Squaring",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Compute $6^{13}$ modulo $19$ (as a least nonnegative residue) using $13 = 8 + 4 + 1$.",
+    "hints": "Square repeatedly modulo $19$ to find $6^1, 6^2, 6^4, 6^8 \\pmod{19}$ (replacing $17$ with $-2$ makes squaring fast), then multiply the residues for exponents $8, 4, 1$.",
+    "solution": "Compute the successive squares modulo $19$:\n\n$$\\begin{aligned} 6^1 &\\equiv 6 \\pmod{19}, \\\\ 6^2 &= 36 = 1 \\cdot 19 + 17 \\equiv 17 \\equiv -2 \\pmod{19}, \\\\ 6^4 &\\equiv (-2)^2 = 4 \\pmod{19}, \\\\ 6^8 &\\equiv 4^2 = 16 \\equiv -3 \\pmod{19}. \\end{aligned}$$\n\nUsing $13 = 8 + 4 + 1$,\n\n$$6^{13} = 6^8 \\cdot 6^4 \\cdot 6^1 \\equiv (-3) \\cdot 4 \\cdot 6 = -72 = (-4) \\cdot 19 + 4 \\equiv \\boxed{4} \\pmod{19}.$$",
+    "quiz_prompt": "What is $6^{13} \\bmod 19$?",
+    "quiz_options": [
+      "$15$",
+      "$4$",
+      "$16$",
+      "$6$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-me-last-digit-3-pow-303",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Last Digit of 3³⁰³ via Periodicity",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine the last decimal digit of $3^{303}$ by identifying a short period modulo $10$.",
+    "hints": "Compute small powers of $3$ modulo $10$ until you reach $1$, then reduce $303$ modulo that period.",
+    "solution": "The last decimal digit of $3^{303}$ is its least nonnegative residue modulo $10$.\n\nCompute small powers of $3$ modulo $10$:\n\n$$3^2 = 9 \\equiv -1 \\pmod{10}, \\qquad 3^4 \\equiv (-1)^2 = 1 \\pmod{10}.$$\n\nThus the powers of $3$ modulo $10$ repeat with period $4$. Since $303 = 4 \\cdot 75 + 3$,\n\n$$3^{303} = (3^4)^{75} \\cdot 3^3 \\equiv 1^{75} \\cdot 27 \\equiv \\boxed{7} \\pmod{10}.$$\n\nThe last digit of $3^{303}$ is $7$.",
+    "quiz_prompt": "What is the last decimal digit of $3^{303}$?",
+    "quiz_options": [
+      "$1$",
+      "$3$",
+      "$7$",
+      "$9$"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  },
+  {
+    "key": "ma-me-10-pow-25-mod-15",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Computing 10²⁵ Modulo 15 for a Nonunit Base",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find $10^{25}$ modulo $15$ (as a least nonnegative residue) without assuming that $10$ is a unit modulo $15$.",
+    "hints": "Compute $10^2$ modulo $15$ first and observe how higher powers behave.",
+    "solution": "Compute the square of $10$ modulo $15$:\n\n$$10^2 = 100 = 6 \\cdot 15 + 10 \\equiv 10 \\pmod{15}.$$\n\nBy induction, $10^t \\equiv 10 \\pmod{15}$ for every positive integer $t \\ge 1$: if $10^t \\equiv 10 \\pmod{15}$, then $10^{t+1} = 10^t \\cdot 10 \\equiv 10 \\cdot 10 = 100 \\equiv 10 \\pmod{15}$.\n\nIn particular,\n\n$$10^{25} \\equiv \\boxed{10} \\pmod{15}.$$",
+    "quiz_prompt": "What is $10^{25} \\bmod 15$?",
+    "quiz_options": [
+      "$5$",
+      "$1$",
+      "$0$",
+      "$10$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
+  },
+  {
+    "key": "ma-me-exponent-reduction-error-3-pow-12-mod-11",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Diagnosing an Exponent-Reduction Error Modulo 11",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "An attempted computation replaces $3^{12}$ by $3^1$ modulo $11$ because $12 \\equiv 1 \\pmod{11}$. Check $3^{12} \\bmod 11$ directly, compare it with $3^1 \\bmod 11$, and identify the error (giving the smallest positive period by which exponents of $3$ can be reduced modulo $11$).",
+    "hints": "Compute powers of $3$ modulo $11$ ($3^1, 3^2, 3^3, 3^4, 3^5$) to find the smallest positive $d$ with $3^d \\equiv 1 \\pmod{11}$, then reduce $12$ modulo $d$.",
+    "solution": "Compute small powers of $3$ modulo $11$:\n\n$$3^1 \\equiv 3, \\quad 3^2 = 9, \\quad 3^3 = 27 \\equiv 5, \\quad 3^4 \\equiv 15 \\equiv 4, \\quad 3^5 \\equiv 12 \\equiv 1 \\pmod{11}.$$\n\nThus the smallest positive period of $3$ modulo $11$ is $\\boxed{5}$. Since $12 = 2 \\cdot 5 + 2$,\n\n$$3^{12} = (3^5)^2 \\cdot 3^2 \\equiv 1^2 \\cdot 9 = \\boxed{9} \\pmod{11},$$\n\nwhereas $3^1 \\equiv 3 \\pmod{11}$, so the attempted computation is wrong.\n\n**The error:** Exponents cannot be reduced modulo the modulus $n = 11$; they must be reduced modulo a period $d$ satisfying $3^d \\equiv 1 \\pmod{11}$ (here $d = 5$, or any multiple such as $10$).",
+    "quiz_prompt": "What is the true value of $3^{12} \\bmod 11$, and what is the smallest positive period modulo which exponents of $3$ can be reduced modulo $11$?",
+    "quiz_options": [
+      "$3^{12} \\equiv 3 \\pmod{11}$; period $11$",
+      "$3^{12} \\equiv 9 \\pmod{11}$; period $5$ (since $3^5 \\equiv 1 \\pmod{11}$)",
+      "$3^{12} \\equiv 4 \\pmod{11}$; period $5$",
+      "$3^{12} \\equiv 9 \\pmod{11}$; period $6$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-me-squarings-multiplications-a-pow-150",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Counting Squarings and Multiplications for a¹⁵⁰",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "How many squarings and how many subsequent multiplications suffice to compute $a^{150}$ using the binary expansion of $150$?",
+    "hints": "Write $150$ as a sum of distinct powers of $2$. Reaching $a^{2^k}$ from $a$ takes $k$ squarings, and multiplying $m$ selected powers together takes $m - 1$ multiplications.",
+    "solution": "Write $150$ in binary (as a sum of distinct powers of $2$):\n\n$$150 = 128 + 16 + 4 + 2 = 2^7 + 2^4 + 2^2 + 2^1.$$\n\n- **Squarings:** Starting from $a = a^{2^0}$, reaching $a^{128} = a^{2^7}$ requires computing $a^2, a^4, a^8, a^{16}, a^{32}, a^{64}, a^{128}$, which takes **$7$ squarings**.\n- **Subsequent multiplications:** There are $4$ selected powers ($a^{128}, a^{16}, a^4, a^2$), so combining them into $a^{150} = a^{128} \\cdot a^{16} \\cdot a^4 \\cdot a^2$ takes $4 - 1 =$ **$3$ further multiplications**.\n\n$$\\boxed{7 \\text{ squarings and } 3 \\text{ subsequent multiplications}}$$",
+    "quiz_prompt": "How many squarings and how many subsequent multiplications suffice for $a^{150}$?",
+    "quiz_options": [
+      "$7$ squarings and $4$ multiplications",
+      "$8$ squarings and $3$ multiplications",
+      "$7$ squarings and $3$ multiplications",
+      "$6$ squarings and $3$ multiplications"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
   }
 ]
