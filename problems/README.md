@@ -30,6 +30,7 @@ Each `.json` file may contain a JSON array of problem objects (or `{ "problems":
       "$\\langle u, v \\rangle \\in \\mathbb{R}$"
     ],
     "quiz_correct_index": 0,
+    "prerequisites": [],
     "archived": false
   }
 ]
@@ -42,6 +43,7 @@ Each `.json` file may contain a JSON array of problem objects (or `{ "problems":
 - `subtopic` *(optional, requires `topic`)*: Fine-grained subtopic slug or title under `topic` (e.g. `gram-schmidt-algorithm`, `projections`; auto-created if new).
 - `difficulty`: `Easy` | `Intermediate` | `Advanced` | `Epic`.
 - `problem_type` *(optional, default `Proof`)*: `Proof` (theorem, lemma, corollary, or proof-based) | `Calculation` (explicit computation, evaluation, or concrete problem-solving).
+- `prerequisites` *(optional, default `[]`)*: Ordered list of problem `key` strings that should be solved before this problem (shown in the **Prerequisites** section on the problem page and validated during sync).
 - `archived` *(optional, default `false`)*: Set to `true` to hide a problem from public lists and daily rotation while preserving past user solve history.
 
 ## Commands

@@ -217,6 +217,10 @@
       "Because $\\varphi$ must contain at least one binary connective"
     ],
     "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-fm-parenthesis-balance-lemma",
+      "lg-fm-every-formula-has-variable"
+    ],
     "archived": false
   },
   {
@@ -239,6 +243,9 @@
       "By counting the total number of $\\neg$ symbols in $\\chi$"
     ],
     "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-fm-no-formula-proper-prefix"
+    ],
     "archived": false
   }
 ]
