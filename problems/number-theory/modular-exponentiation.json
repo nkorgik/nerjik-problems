@@ -1,0 +1,134 @@
+[
+  {
+    "key": "ma-me-2-pow-13-mod-19",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Computing 2¹³ Modulo 19 by Successive Squaring",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Compute $2^{13}$ modulo $19$ (as a least nonnegative residue) by successive squaring.",
+    "hints": "Write the exponent $13$ as a sum of powers of $2$: $13 = 8 + 4 + 1$. Compute $2^1, 2^2, 2^4, 2^8 \\pmod{19}$ by squaring and reducing at each step, then multiply the selected residues.",
+    "solution": "Compute the power-of-two exponents modulo $19$ by successive squaring:\n\n$$\\begin{aligned} 2^1 &\\equiv 2 \\pmod{19}, \\\\ 2^2 &\\equiv 2^2 = 4 \\pmod{19}, \\\\ 2^4 &\\equiv 4^2 = 16 \\pmod{19}, \\\\ 2^8 &\\equiv 16^2 = 256 = 13 \\cdot 19 + 9 \\equiv 9 \\pmod{19}. \\end{aligned}$$\n\nSince $13 = 8 + 4 + 1$, multiply the residues for exponents $8, 4, 1$:\n\n$$2^{13} = 2^8 \\cdot 2^4 \\cdot 2^1 \\equiv 9 \\cdot 16 \\cdot 2 = 288 = 15 \\cdot 19 + 3 \\equiv \\boxed{3} \\pmod{19}.$$",
+    "quiz_prompt": "What is $2^{13} \\bmod 19$?",
+    "quiz_options": [
+      "$3$",
+      "$9$",
+      "$16$",
+      "$6$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "ma-me-5-pow-11-mod-17",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Computing 5¹¹ Modulo 17 by Successive Squaring",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Compute $5^{11}$ modulo $17$ (as a least nonnegative residue) using $11 = 8 + 2 + 1$.",
+    "hints": "Square repeatedly modulo $17$ to find $5^1, 5^2, 5^4, 5^8 \\pmod{17}$, then multiply the residues for exponents $8, 2, 1$. Replacing $16$ by $-1 \\pmod{17}$ simplifies the final product.",
+    "solution": "Compute the successive squares modulo $17$:\n\n$$\\begin{aligned} 5^1 &\\equiv 5 \\pmod{17}, \\\\ 5^2 &= 25 \\equiv 8 \\pmod{17}, \\\\ 5^4 &\\equiv 8^2 = 64 = 3 \\cdot 17 + 13 \\equiv 13 \\pmod{17}, \\\\ 5^8 &\\equiv 13^2 = 169 = 9 \\cdot 17 + 16 \\equiv 16 \\equiv -1 \\pmod{17}. \\end{aligned}$$\n\nUsing $11 = 8 + 2 + 1$,\n\n$$5^{11} = 5^8 \\cdot 5^2 \\cdot 5^1 \\equiv 16 \\cdot 8 \\cdot 5 \\equiv (-1) \\cdot 40 = -40 = (-3) \\cdot 17 + 11 \\equiv \\boxed{11} \\pmod{17}.$$",
+    "quiz_prompt": "What is $5^{11} \\bmod 17$?",
+    "quiz_options": [
+      "$6$",
+      "$11$",
+      "$13$",
+      "$16$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-me-last-digit-7-pow-202",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Last Digit of 7²⁰² via Periodicity",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine the last decimal digit of $7^{202}$ by identifying a short period modulo $10$.",
+    "hints": "Compute small powers of $7$ modulo $10$ until you hit $1$, then divide $202$ by that period.",
+    "solution": "The last decimal digit of $7^{202}$ is its least nonnegative residue modulo $10$.\n\nCompute small powers of $7$ modulo $10$:\n\n$$7^2 = 49 \\equiv 9 \\equiv -1 \\pmod{10}, \\qquad 7^4 \\equiv (-1)^2 = 1 \\pmod{10}.$$\n\nThus the powers of $7$ modulo $10$ repeat with period $4$. Since $202 = 4 \\cdot 50 + 2$,\n\n$$7^{202} = (7^4)^{50} \\cdot 7^2 \\equiv 1^{50} \\cdot 9 = \\boxed{9} \\pmod{10}.$$\n\nThe last digit of $7^{202}$ is $9$.",
+    "quiz_prompt": "What is the last decimal digit of $7^{202}$?",
+    "quiz_options": [
+      "$1$",
+      "$3$",
+      "$7$",
+      "$9$"
+    ],
+    "quiz_correct_index": 3,
+    "archived": false
+  },
+  {
+    "key": "ma-me-6-pow-20-mod-15",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Computing 6²⁰ Modulo 15 for a Nonunit Base",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find $6^{20}$ modulo $15$ (as a least nonnegative residue) without assuming that $6$ is a unit modulo $15$.",
+    "hints": "Compute $6^2$ modulo $15$ first and see what happens to higher powers.",
+    "solution": "Compute the square of $6$ modulo $15$:\n\n$$6^2 = 36 = 2 \\cdot 15 + 6 \\equiv 6 \\pmod{15}.$$\n\nBy induction, $6^t \\equiv 6 \\pmod{15}$ for every positive integer $t \\ge 1$: if $6^t \\equiv 6 \\pmod{15}$, then $6^{t+1} = 6^t \\cdot 6 \\equiv 6 \\cdot 6 = 36 \\equiv 6 \\pmod{15}$.\n\nIn particular,\n\n$$6^{20} \\equiv \\boxed{6} \\pmod{15}.$$",
+    "quiz_prompt": "What is $6^{20} \\bmod 15$?",
+    "quiz_options": [
+      "$1$",
+      "$6$",
+      "$9$",
+      "$0$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-me-exponent-reduction-error-2-pow-8-mod-7",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Diagnosing an Exponent-Reduction Error Modulo 7",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "An attempted computation replaces $2^8$ by $2^1$ modulo $7$ because $8 \\equiv 1 \\pmod{7}$. Check $2^8 \\bmod 7$ directly, compare it with $2^1 \\bmod 7$, and identify the error (giving the correct period by which exponents of $2$ can be reduced modulo $7$).",
+    "hints": "Compute $2^8$ directly and reduce modulo $7$. Then find the smallest positive integer $d$ such that $2^d \\equiv 1 \\pmod{7}$ and reduce $8$ modulo $d$.",
+    "solution": "Checking directly:\n\n$$2^8 = 256 = 36 \\cdot 7 + 4 \\equiv \\boxed{4} \\pmod{7},$$\n\nwhereas $2^1 \\equiv 2 \\pmod{7}$, so the attempted computation is wrong.\n\n**The error:** Exponents cannot be reduced modulo the modulus $n = 7$; they can only be reduced modulo a **period** $d$ satisfying $2^d \\equiv 1 \\pmod{7}$. Here\n\n$$2^3 = 8 \\equiv 1 \\pmod{7},$$\n\nso the period is $\\boxed{3}$. Since $8 \\equiv 2 \\pmod{3}$, we correctly get\n\n$$2^8 = (2^3)^2 \\cdot 2^2 \\equiv 1^2 \\cdot 4 = 4 \\pmod{7}.$$",
+    "quiz_prompt": "What is the true value of $2^8 \\bmod 7$, and modulo what period should the exponent $8$ be reduced?",
+    "quiz_options": [
+      "$2^8 \\equiv 2 \\pmod{7}$; reduce the exponent modulo $7$",
+      "$2^8 \\equiv 4 \\pmod{7}$; reduce the exponent modulo $3$ (since $2^3 \\equiv 1 \\pmod{7}$)",
+      "$2^8 \\equiv 4 \\pmod{7}$; reduce the exponent modulo $4$",
+      "$2^8 \\equiv 1 \\pmod{7}$; reduce the exponent modulo $3$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "ma-me-squarings-multiplications-a-pow-100",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Modular Exponentiation & Repeated Squaring",
+    "title": "Counting Squarings and Multiplications for a¹⁰⁰",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "How many squarings and how many subsequent multiplications suffice to compute $a^{100}$ using the binary expansion of $100$?",
+    "hints": "Write $100$ as a sum of distinct powers of $2$. Reaching $a^{2^k}$ from $a$ takes $k$ squarings, and multiplying $m$ selected powers together takes $m - 1$ multiplications.",
+    "solution": "Write $100$ in binary (as a sum of distinct powers of $2$):\n\n$$100 = 64 + 32 + 4 = 2^6 + 2^5 + 2^2.$$\n\n- **Squarings:** Starting from $a = a^{2^0}$, reaching $a^{64} = a^{2^6}$ requires computing $a^2, a^4, a^8, a^{16}, a^{32}, a^{64}$, which takes **$6$ squarings**.\n- **Subsequent multiplications:** There are $3$ selected powers ($a^{64}, a^{32}, a^4$), so combining them into $a^{100} = a^{64} \\cdot a^{32} \\cdot a^4$ takes $3 - 1 =$ **$2$ further multiplications**.\n\n$$\\boxed{6 \\text{ squarings and } 2 \\text{ subsequent multiplications}}$$",
+    "quiz_prompt": "How many squarings and how many subsequent multiplications suffice for $a^{100}$?",
+    "quiz_options": [
+      "$6$ squarings and $3$ multiplications",
+      "$7$ squarings and $2$ multiplications",
+      "$6$ squarings and $2$ multiplications",
+      "$5$ squarings and $3$ multiplications"
+    ],
+    "quiz_correct_index": 2,
+    "archived": false
+  }
+]
