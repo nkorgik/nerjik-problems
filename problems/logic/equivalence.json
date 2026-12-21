@@ -41,7 +41,11 @@
       "$\\mathsf{T}, \\mathsf{F}, \\mathsf{F}, \\mathsf{T}$",
       "$\\mathsf{F}, \\mathsf{T}, \\mathsf{T}, \\mathsf{F}$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-imp-truth-values-of-implications",
+      "lg-eq-truth-values-of-equivalences"
+    ]
   },
   {
     "area": "logic",
@@ -85,7 +89,11 @@
       "Prove the contrapositive: if $n$ is odd, then $n^2$ is odd",
       "Check the statement for $n = 0, 1, 2, 3$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-eq-equivalence-as-two-implications",
+      "lg-cic-write-the-contrapositive"
+    ]
   },
   {
     "area": "logic",
@@ -107,7 +115,11 @@
       "(a) $x \\ge 0$ (b) $x \\le 0$ (c) $x \\ge 0$ (d) $x < 1$",
       "(a) $x \\ge 0$ (b) $x < 0$ (c) $x \\ge 1$ (d) $x > 1$"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-imp-necessary-or-sufficient",
+      "lg-eq-equivalence-as-two-implications"
+    ]
   },
   {
     "area": "logic",

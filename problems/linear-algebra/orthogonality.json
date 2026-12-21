@@ -41,7 +41,10 @@
       "The Cauchy–Schwarz inequality"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-complement-subspace"
+    ]
   },
   {
     "key": "la-ips-orth-set-linearly-independent",
@@ -107,7 +110,10 @@
       "By differentiating with respect to $u_j$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-set-linearly-independent"
+    ]
   },
   {
     "key": "la-ips-orth-pythagorean-linear-combination",
@@ -129,7 +135,10 @@
       "$\\|3u_1 - 4u_2 + 2u_3\\| = 30$, $\\alpha = 1$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-pythagorean-theorem"
+    ]
   },
   {
     "key": "la-ips-orth-parameter-for-orthogonality-r4",
@@ -173,7 +182,10 @@
       "$3$ vectors satisfying $x_1 = 2x_2 - 4x_4 + 4x_5$ and $x_3 = -x_4 + 3x_5$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-complement-subspace"
+    ]
   },
   {
     "key": "la-ips-orth-orthogonal-basis-of-hyperplane-r4",
@@ -195,7 +207,10 @@
       "$2$ pairwise orthogonal vectors satisfying $x_1 - x_2 + 2x_3 + x_4 = 0$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-complement-subspace"
+    ]
   },
   {
     "key": "la-ips-orth-coordinates-in-orthogonal-basis-r4",
@@ -217,7 +232,11 @@
       "$\\left(x_1 - x_2 + x_3,\\ x_1 + x_2 + 2x_4,\\ x_1 + x_2 - x_4,\\ -x_1 + x_2 + 2x_3\\right)$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-set-linearly-independent",
+      "la-ips-orth-basis-fourier-expansion"
+    ]
   },
   {
     "key": "la-ips-orth-complement-basic-properties",
@@ -261,7 +280,10 @@
       "Because $u$ and $v$ are orthogonal"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-basis-fourier-expansion"
+    ]
   },
   {
     "key": "la-ips-orth-double-complement-equals-subspace",
@@ -283,7 +305,11 @@
       "By applying the Cauchy–Schwarz inequality to $W$ and $W^\\perp$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-complement-basic-properties",
+      "la-ips-orth-direct-sum-decomposition"
+    ]
   },
   {
     "key": "la-ips-orth-bessels-inequality",
@@ -305,6 +331,10 @@
       "For every vector $v \\in V$ regardless of $r$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-orth-pythagorean-theorem",
+      "la-ips-proj-residual-orthogonality"
+    ]
   }
 ]

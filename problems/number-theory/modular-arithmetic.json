@@ -63,7 +63,10 @@
       "(a) $1, 5, 7, 11$, each its own inverse (b) $1, 3, 7, 9$ with $3^{-1} = 7$, $7^{-1} = 3$, $9^{-1} = 9$",
       "(a) $1, 5, 7, 11$, each its own inverse (b) $1, 3, 5, 7, 9$ with $3^{-1} = 7$, $9^{-1} = 9$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "ma-lc-unit-iff-coprime"
+    ]
   },
   {
     "area": "modular-arithmetic",
@@ -85,7 +88,10 @@
       "(a) $8$ (b) $7$",
       "(a) $5$ (b) $19$"
     ],
-    "quiz_correct_index": 0
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "ma-lc-unit-iff-coprime"
+    ]
   },
   {
     "area": "modular-arithmetic",
@@ -107,7 +113,10 @@
       "(a) no inverse, since $7$ divides every $14u - 35v$ (b) inverse $8$",
       "(a) no inverse, since $7$ divides every $14u - 35v$ (b) inverse $13$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "ma-lc-unit-iff-coprime"
+    ]
   },
   {
     "area": "modular-arithmetic",
@@ -129,6 +138,9 @@
       "(a) $135$ (b) $399$",
       "(a) $5$ (b) $9$"
     ],
-    "quiz_correct_index": 3
+    "quiz_correct_index": 3,
+    "prerequisites": [
+      "ma-lc-inverse-by-euclid"
+    ]
   }
 ]

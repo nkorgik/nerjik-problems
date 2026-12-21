@@ -41,7 +41,10 @@
       "(a) $((\\neg p \\wedge q) \\to r)$ (b) $((p \\to q) \\leftrightarrow (\\neg q \\to \\neg p))$ (c) $\\neg((p \\vee q) \\wedge r)$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "lg-fm-official-formulas"
+    ]
   },
   {
     "key": "lg-fm-ambiguous-conjunction-disjunction",
@@ -63,7 +66,10 @@
       "$p = \\mathsf{F},\\ q = \\mathsf{T},\\ r = \\mathsf{T}$"
     ],
     "quiz_correct_index": 3,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "lg-fm-restore-parentheses"
+    ]
   },
   {
     "key": "lg-fm-construction-sequence",
@@ -85,7 +91,10 @@
       "$p, q, r, p \\vee q, \\neg r, (p \\vee q) \\to \\neg r, \\neg((p \\vee q) \\to \\neg r)$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "lg-fm-official-formulas"
+    ]
   },
   {
     "key": "lg-fm-list-subformulas",
@@ -107,7 +116,10 @@
       "$((p \\to q) \\wedge \\neg p),\\ (p \\to q),\\ (q \\wedge \\neg p),\\ \\neg p,\\ p,\\ q$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "lg-fm-official-formulas"
+    ]
   },
   {
     "key": "lg-fm-every-formula-has-variable",
@@ -151,7 +163,10 @@
       "Both counts double"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "lg-fm-every-formula-has-variable"
+    ]
   },
   {
     "key": "lg-fm-translate-rain-and-cold",
@@ -195,7 +210,10 @@
       "Because $\\sigma$ contains no right parentheses \")\""
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "lg-fm-left-parens-equal-binary-connectives"
+    ]
   },
   {
     "key": "lg-fm-no-formula-proper-prefix",

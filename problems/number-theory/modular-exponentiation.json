@@ -19,7 +19,10 @@
       "$6$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-5-pow-11-mod-17",
@@ -41,7 +44,10 @@
       "$16$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-last-digit-7-pow-202",
@@ -63,7 +69,10 @@
       "$9$"
     ],
     "quiz_correct_index": 3,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-6-pow-20-mod-15",
@@ -85,7 +94,10 @@
       "$0$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-exponent-reduction-error-2-pow-8-mod-7",
@@ -151,7 +163,10 @@
       "$19$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-6-pow-13-mod-19",
@@ -173,7 +188,10 @@
       "$6$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-last-digit-3-pow-303",
@@ -195,7 +213,10 @@
       "$9$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-10-pow-25-mod-15",
@@ -217,7 +238,10 @@
       "$10$"
     ],
     "quiz_correct_index": 3,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-me-exponent-reduction-error-3-pow-12-mod-11",

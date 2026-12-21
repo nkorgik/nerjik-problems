@@ -19,7 +19,10 @@
       "Because dividing by $g$ leaves the modulus $n$ unchanged"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-unit-iff-coprime"
+    ]
   },
   {
     "key": "ma-lc-solve-6x-equiv-8-mod-14",
@@ -41,7 +44,10 @@
       "No solution"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-linear-congruence-solvability-theorem"
+    ]
   },
   {
     "key": "ma-lc-solve-5x-equiv-4-mod-9",
@@ -63,7 +69,10 @@
       "$x \\equiv 1 \\pmod{9}$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-unit-iff-coprime"
+    ]
   },
   {
     "key": "ma-lc-solve-8x-equiv-12-mod-20",
@@ -85,7 +94,10 @@
       "$3, 8, 13, 18$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-linear-congruence-solvability-theorem"
+    ]
   },
   {
     "key": "ma-lc-solvability-9x-equiv-5-mod-15",
@@ -107,7 +119,10 @@
       "No, because $9$ and $5$ are coprime"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-linear-congruence-solvability-theorem"
+    ]
   },
   {
     "key": "ma-lc-sampler-index-mod-18",
@@ -129,7 +144,10 @@
       "Never, since $\\gcd(6, 18) > 1$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-linear-congruence-solvability-theorem"
+    ]
   },
   {
     "key": "ma-lc-residues-of-6x-mod-15",
@@ -151,7 +169,10 @@
       "$0, 5, 10$, each $5$ times"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-linear-congruence-solvability-theorem"
+    ]
   },
   {
     "key": "ma-lc-cancellation-12x-equiv-12y-mod-18",
@@ -173,7 +194,10 @@
       "$3 \\mid (x - y)$"
     ],
     "quiz_correct_index": 3,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-general-cancellation-law"
+    ]
   },
   {
     "key": "ma-lc-colliding-ring-pointers",
@@ -195,7 +219,10 @@
       "$t = 4, 13, 22, 31$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-linear-congruence-solvability-theorem"
+    ]
   },
   {
     "key": "ma-lc-coefficients-for-given-solution-count",
@@ -217,7 +244,10 @@
       "(a) $2, 4, 6, 8, 12, 14, 16, 18$ (b) $6, 12$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-lc-linear-congruence-solvability-theorem"
+    ]
   },
   {
     "key": "ma-lc-general-cancellation-law",

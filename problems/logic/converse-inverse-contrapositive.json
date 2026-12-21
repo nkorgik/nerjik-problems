@@ -19,7 +19,10 @@
       "Only the contrapositive",
       "The converse and the contrapositive"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-imp-truth-values-of-implications"
+    ]
   },
   {
     "area": "logic",
@@ -63,7 +66,10 @@
       "The converse is the contrapositive of the original implication",
       "The converse always has the same truth value as the original implication"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-imp-truth-values-of-implications"
+    ]
   },
   {
     "area": "logic",
@@ -129,6 +135,9 @@
       "$16 \\mid k^2$, so $4 \\mid k$",
       "$2 \\mid k^2$ only, which is not enough"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-cic-write-the-contrapositive"
+    ]
   }
 ]

@@ -19,7 +19,10 @@
       "Note that $ab - a'b' = (a - a')(b - b')$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-residue-equivalence"
+    ]
   },
   {
     "key": "ma-crc-last-two-digits",
@@ -41,7 +44,10 @@
       "(a) $98$ (b) $70$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-crc-polynomial-value-mod-13",
@@ -63,7 +69,10 @@
       "(a) $3$ (b) $9$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-crc-circular-buffer-slot",
@@ -107,7 +116,10 @@
       "$10 \\equiv -1 \\pmod{9}$, so the powers alternate in sign"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-respects-operations"
+    ]
   },
   {
     "key": "ma-crc-residue-mod-9-by-digit-sum",
@@ -129,7 +141,10 @@
       "(a) $8$ (b) $7$"
     ],
     "quiz_correct_index": 3,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-digit-sum-mod-9"
+    ]
   },
   {
     "key": "ma-crc-square-roots-of-one-mod-8",

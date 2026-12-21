@@ -107,6 +107,10 @@
       "(b) $\\exists x, y:\\ x < y \\wedge f(x) \\ge f(y)$ (c) $\\exists \\varepsilon > 0\\ \\forall N\\ \\exists n \\ge N:\\ |a_n - L| \\ge \\varepsilon$ (d) $\\exists \\varepsilon > 0\\ \\forall \\delta > 0\\ \\exists x:\\ |x - a| < \\delta \\wedge |f(x) - f(a)| \\ge \\varepsilon$",
       "(b) $\\exists x, y:\\ x < y \\wedge f(x) \\ge f(y)$ (c) $\\forall N\\ \\exists \\varepsilon > 0\\ \\exists n \\ge N:\\ |a_n - L| \\ge \\varepsilon$ (d) $\\forall \\delta > 0\\ \\exists \\varepsilon > 0\\ \\exists x:\\ |x - a| < \\delta \\wedge |f(x) - f(a)| \\ge \\varepsilon$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-neg-negate-in-words",
+      "lg-fls-quantifier-order-truth-values"
+    ]
   }
 ]

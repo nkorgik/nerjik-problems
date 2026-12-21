@@ -19,7 +19,10 @@
       "So that $\\alpha_i = 1$ for all $i$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-proj-unique-scalar-orthogonal-residual"
+    ]
   },
   {
     "key": "la-ips-proj-unique-scalar-orthogonal-residual",
@@ -63,7 +66,10 @@
       "$\\alpha = -\\tfrac{3}{5}$, $\\operatorname{proj}_w(v) = \\left(-\\tfrac{3}{5}, \\tfrac{6}{5}, -\\tfrac{6}{5}, -\\tfrac{3}{5}\\right)$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-proj-unique-scalar-orthogonal-residual"
+    ]
   },
   {
     "key": "la-ips-proj-best-approximation-theorem",
@@ -85,6 +91,10 @@
       "The polarization identity applied to $v$ and $\\sum \\alpha_k w_k$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-proj-residual-orthogonality",
+      "la-ips-orth-pythagorean-theorem"
+    ]
   }
 ]

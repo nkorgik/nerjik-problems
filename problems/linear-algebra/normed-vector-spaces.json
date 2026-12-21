@@ -63,7 +63,10 @@
       "Jensen's inequality"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-ip-cauchy-schwarz-real"
+    ]
   },
   {
     "key": "la-ips-nvs-metric-induced-by-norm",
@@ -85,6 +88,9 @@
       "The parallelogram law"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-nvs-induced-norm-axioms"
+    ]
   }
 ]

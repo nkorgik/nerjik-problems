@@ -41,7 +41,10 @@
       "(a) $11, 1, 5$ (b) $6, 1, 4$ (c) $8, 1, 1$ (d) $2, 11, 7$"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-residue-equivalence"
+    ]
   },
   {
     "key": "ma-crc-listing-class-members",
@@ -63,7 +66,10 @@
       "(a) $-17, -10, -3, 4, 11, 18$ (b) $-22, -13, -4, 5, 14, 23$ (c) $-19, -11, -3, 5, 13, 21$ (d) $17, 32, 47, 62, 77, 92$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-congruence-residue-equivalence"
+    ]
   },
   {
     "key": "ma-crc-moduli-for-given-congruence",
@@ -151,6 +157,9 @@
       "Because $m$ and $n$ are coprime"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "ma-crc-changing-the-modulus"
+    ]
   }
 ]

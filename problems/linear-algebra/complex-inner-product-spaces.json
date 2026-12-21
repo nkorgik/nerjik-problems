@@ -63,6 +63,9 @@
       "They can be any complex numbers"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-cips-matrix-representation"
+    ]
   }
 ]

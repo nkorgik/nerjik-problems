@@ -41,7 +41,10 @@
       "$\\dim V = n$ implies every operator on $V$ is injective",
       "$[T]_S$ is always diagonal for a suitable basis $S$"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -63,7 +66,10 @@
       "$\\sum_k g_{ik}\\, f_{kj}$",
       "$\\sum_k g_{ki}\\, f_{jk}$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -107,7 +113,10 @@
       "$M = P^{-1}$: it converts coordinates from $S$ to $E$, since $[v]_E = \\sum_j \\alpha_j u_j = M[v]_S$",
       "$M = I_n$, because $E$ is the usual basis"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-change-of-coordinates-formula"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -129,7 +138,10 @@
       "Because $Px = 0$ means the vector $v = \\sum_j \\alpha_j u_j$ has $[v]_{S'} = 0$, so $v = 0$ and hence $x = 0$",
       "Because $\\det P = 1$ for any change of coordinates"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-change-of-coordinates-inverse"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -151,7 +163,11 @@
       "$[T]_{S'} = P^T [T]_S P$",
       "$[T]_{S'} = [T]_S$, since the operator does not change"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates",
+      "la-lmm-mr-change-of-coordinates-formula"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -173,7 +189,10 @@
       "$P = A$",
       "$P = R^{-1}$, because $R$ converts $S'$-coordinates to $S$-coordinates"
     ],
-    "quiz_correct_index": 3
+    "quiz_correct_index": 3,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-under-change-of-basis"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -195,7 +214,10 @@
       "$R$ is the matrix of $T$ relative to $S'$",
       "$R$ is the identity, because $S'$ is a basis of eigenvectors"
     ],
-    "quiz_correct_index": 0
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -239,7 +261,10 @@
       "$\\dim \\operatorname{Hom}(V, U) = n^2$",
       "$\\dim \\operatorname{Hom}(V, U) = mn$"
     ],
-    "quiz_correct_index": 3
+    "quiz_correct_index": 3,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -261,7 +286,10 @@
       "Because $U$ must equal $V$",
       "Because otherwise $G \\circ F$ would not be linear"
     ],
-    "quiz_correct_index": 0
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -283,7 +311,11 @@
       "$[F]_{E',B'} = Q[F]_{E,B}P^{-1}$",
       "$[F]_{E',B'} = Q[F]_{E,B}P$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates",
+      "la-lmm-mr-change-of-coordinates-formula"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -305,6 +337,9 @@
       "Because $r \\le m$",
       "Because the $v_i$ are orthonormal"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-under-change-of-bases"
+    ]
   }
 ]

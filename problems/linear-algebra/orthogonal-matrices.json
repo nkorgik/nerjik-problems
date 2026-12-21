@@ -41,7 +41,11 @@
       "Because $\\det P = 1$ forces $P^T = P^{-1}$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-om-characterization-rows-columns",
+      "la-lmm-mr-change-of-coordinates-formula"
+    ]
   },
   {
     "key": "la-ips-om-preserves-orthonormal-basis",
@@ -63,6 +67,9 @@
       "Because $e_i' = e_i$ for all $i$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-om-characterization-rows-columns"
+    ]
   }
 ]

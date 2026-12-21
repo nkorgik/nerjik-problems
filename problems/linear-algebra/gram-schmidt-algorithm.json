@@ -19,7 +19,11 @@
       "Because $P$ is orthogonal, so its lower part vanishes"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-proj-residual-orthogonality",
+      "la-ips-orth-set-linearly-independent"
+    ]
   },
   {
     "key": "la-ips-gs-extend-orthogonal-basis",
@@ -41,7 +45,10 @@
       "They become zero vectors"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-gs-triangular-orthonormal-basis"
+    ]
   },
   {
     "key": "la-ips-gs-orthonormal-basis-subspace-r4",
@@ -63,6 +70,9 @@
       "$u_1 = (1, 0, 1, 0),\\ u_2 = (0, 1, 0, 1),\\ u_3 = (1, 1, -1, -1)$ and $e_1 = \\tfrac{u_1}{2},\\ e_2 = \\tfrac{u_2}{2},\\ e_3 = \\tfrac{u_3}{4}$"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-gs-triangular-orthonormal-basis"
+    ]
   }
 ]

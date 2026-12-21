@@ -85,7 +85,10 @@
       "$\\kappa > 4$",
       "$\\kappa > 2$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-ips-pd-2x2-criterion"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -217,7 +220,10 @@
       "$\\beta = -\\tfrac37$",
       "$\\beta = -\\tfrac25$"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-ip-polarization-norm-preserving-map"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -239,7 +245,10 @@
       "Maximum $14$, attained at $x = \\left(\\tfrac{2}{7}, -\\tfrac{3}{7}, \\tfrac{6}{7}\\right)$",
       "Maximum $14$, attained at $x = \\left(-\\tfrac{4}{7}, \\tfrac{6}{7}, -\\tfrac{12}{7}\\right)$"
     ],
-    "quiz_correct_index": 0
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-ip-cauchy-schwarz-real"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -261,7 +270,10 @@
       "$\\langle u, v \\rangle = 8$, $\\|v\\| = 16$",
       "$\\langle u, v \\rangle = 4$, $\\|v\\| = 5$"
     ],
-    "quiz_correct_index": 0
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-ip-polarization-norm-preserving-map"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -283,7 +295,10 @@
       "$5$",
       "$-1$"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-ip-polarization-norm-preserving-map"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -305,7 +320,10 @@
       "$4$",
       "$6$"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-ips-ip-polarization-norm-preserving-map"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -327,7 +345,10 @@
       "$\\langle e_1, e_2 \\rangle = 3$, $\\langle x, y \\rangle = -1$",
       "$\\langle e_1, e_2 \\rangle = 3$, $\\langle x, y \\rangle = 4$"
     ],
-    "quiz_correct_index": 1
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-ip-polarization-norm-preserving-map"
+    ]
   },
   {
     "area": "linear-algebra",
@@ -349,6 +370,10 @@
       "$1,\\ 0,\\ 2$; additivity fails",
       "$2,\\ 0,\\ 2$; additivity holds"
     ],
-    "quiz_correct_index": 2
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-ips-ip-polarization-norm-preserving-map",
+      "la-ips-nvs-l1-linf-rn"
+    ]
   }
 ]

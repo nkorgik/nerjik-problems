@@ -85,6 +85,9 @@
       "Because $A$ is diagonal"
     ],
     "quiz_correct_index": 0,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-pd-matrix-representation-formula"
+    ]
   }
 ]
