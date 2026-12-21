@@ -174,5 +174,71 @@
     ],
     "quiz_correct_index": 3,
     "archived": false
+  },
+  {
+    "key": "lg-fm-parenthesis-balance-lemma",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Parenthesis Balance of Formulas and Their Proper Beginnings",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "For any string $\\sigma$ over the propositional alphabet, define its **balance** $b(\\sigma)$ to be the number of occurrences of \"(\" in $\\sigma$ minus the number of occurrences of \")\" in $\\sigma$. A **proper beginning** (proper prefix) of $\\sigma$ is a nonempty initial segment of $\\sigma$ strictly shorter than $\\sigma$.\n\nUsing the official inductive definition of propositional formulas (atomic variables $p$; $\\neg\\varphi$; and $(\\varphi * \\psi)$ for binary connectives $*$), prove:\n\n1. Every formula has balance $0$.\n2. Every proper beginning of a formula either consists solely of the symbol $\\neg$ (repeated one or more times), or has strictly positive balance ($b(\\sigma) > 0$).",
+    "hints": "Prove (1) and (2) simultaneously by structural induction on formulas. For $(\\varphi * \\psi)$, list every possible form of a proper beginning by length—\"(\", \"($\\sigma$\", \"($\\varphi$\", \"($\\varphi *$\", \"($\\varphi * \\tau$\", and \"($\\varphi * \\psi$\"—and note that the inductive hypothesis implies $b(\\sigma) \\ge 0$ for every proper beginning $\\sigma$ of a formula.",
+    "solution": "We prove (1) and (2) simultaneously by **structural induction** on formulas.\n\n### Base case: atomic formula $p$\n\n- **(1)** $p$ contains no parentheses, so $b(p) = 0$.\n- **(2)** $p$ is a single symbol, so it has no nonempty proper beginning; thus (2) holds vacuously.\n\n### Inductive step 1: $\\neg\\varphi$\n\nAssume (1) and (2) hold for $\\varphi$.\n\n- **(1)** Since $\\neg$ is not a parenthesis, $b(\\neg\\varphi) = b(\\varphi) = 0$.\n- **(2)** Any proper beginning of $\\neg\\varphi$ is either \"$\\neg$\" alone (which consists solely of $\\neg$'s), or \"$\\neg\\sigma$\" where $\\sigma$ is a proper beginning of $\\varphi$. In the second case, by the inductive hypothesis, either $\\sigma$ consists solely of $\\neg$'s (and then so does $\\neg\\sigma$), or $b(\\sigma) > 0$ (and then $b(\\neg\\sigma) = b(\\sigma) > 0$).\n\n### Inductive step 2: $(\\varphi * \\psi)$\n\nAssume (1) and (2) hold for $\\varphi$ and $\\psi$. Note that (2) implies $b(\\sigma) \\ge 0$ for every proper beginning $\\sigma$ of $\\varphi$ or $\\psi$ (since a string of $\\neg$'s has balance $0$, and otherwise the balance is $> 0$).\n\n- **(1)** Counting parentheses across the concatenation gives\n  $$b((\\varphi * \\psi)) = 1 + b(\\varphi) + 0 + b(\\psi) - 1 = 1 + 0 + 0 + 0 - 1 = 0.$$\n- **(2)** Every proper beginning of $(\\varphi * \\psi)$ has one of the following six forms (listed in order of increasing length):\n  - \"(\" : $b = 1$.\n  - \"($\\sigma$\" with $\\sigma$ a proper beginning of $\\varphi$ : $b = 1 + b(\\sigma) \\ge 1$ (since $b(\\sigma) \\ge 0$ by IH).\n  - \"($\\varphi$\" : $b = 1 + b(\\varphi) = 1 + 0 = 1$.\n  - \"($\\varphi *$\" : $b = 1 + 0 + 0 = 1$.\n  - \"($\\varphi * \\tau$\" with $\\tau$ a proper beginning of $\\psi$ : $b = 1 + 0 + 0 + b(\\tau) \\ge 1$ (since $b(\\tau) \\ge 0$ by IH).\n  - \"($\\varphi * \\psi$\" : $b = 1 + 0 + 0 + 0 = 1$.\n\n  In every case the balance is at least $1 > 0$.\n\nBy structural induction, both (1) and (2) hold for every formula. $\\square$",
+    "quiz_prompt": "In the inductive step for $(\\varphi * \\psi)$, why does a proper beginning of the form \"($\\sigma$\" (where $\\sigma$ is a proper beginning of $\\varphi$) always have balance $\\ge 1$?",
+    "quiz_options": [
+      "Because $\\sigma$ always contains at least one \"(\"",
+      "Because by the inductive hypothesis $b(\\sigma) \\ge 0$ (either $0$ if $\\sigma$ is all $\\neg$'s, or $> 0$), and the leading \"(\" adds $1$",
+      "Because $b(\\varphi) = 1$",
+      "Because $\\sigma$ contains no right parentheses \")\""
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-no-formula-proper-prefix",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "No Formula Is a Proper Beginning of Another Formula",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Using the parenthesis balance lemma—(a) every formula has balance $0$, and (b) every proper beginning of a formula either consists solely of $\\neg$'s or has strictly positive balance—together with the fact that every formula contains at least one propositional variable, prove that **no formula is a proper beginning (proper prefix) of another formula**.",
+    "hints": "Suppose for contradiction that a formula $\\varphi$ is a proper beginning of a formula $\\psi$. Apply both parts of the balance lemma to $\\varphi$ and rule out each of the two cases in part (b).",
+    "solution": "Suppose for the sake of contradiction that $\\varphi$ and $\\psi$ are formulas and $\\varphi$ is a proper beginning of $\\psi$.\n\nSince $\\varphi$ is a proper beginning of the formula $\\psi$, part (b) of the parenthesis balance lemma gives two possibilities:\n\n1. **$\\varphi$ consists solely of occurrences of $\\neg$:** This is impossible, because every formula contains at least one propositional variable.\n2. **$b(\\varphi) > 0$:** This is also impossible, because $\\varphi$ is itself a formula, so part (a) of the balance lemma gives $b(\\varphi) = 0$.\n\nBoth cases lead to a contradiction. Therefore, no formula is a proper beginning of another formula. $\\square$",
+    "quiz_prompt": "Why does the case \"$\\varphi$ consists solely of $\\neg$'s\" yield a contradiction when $\\varphi$ is assumed to be a formula?",
+    "quiz_options": [
+      "Because a string of $\\neg$'s has positive balance",
+      "Because every formula contains at least one propositional variable",
+      "Because a formula cannot begin with $\\neg$",
+      "Because $\\varphi$ must contain at least one binary connective"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
+  },
+  {
+    "key": "lg-fm-unique-readability-theorem",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Unique Readability Theorem for Propositional Formulas",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove the **Unique Readability Theorem**: every propositional formula $\\chi$ is of **exactly one** of the following three forms:\n\n- an atomic formula (a propositional variable),\n- $\\neg\\varphi$ for a formula $\\varphi$, or\n- $(\\varphi * \\psi)$ for formulas $\\varphi, \\psi$ and a binary connective $* \\in \\{\\wedge, \\vee, \\to, \\leftrightarrow\\}$.\n\nMoreover, in the second case $\\varphi$ is uniquely determined by $\\chi$, and in the third case $\\varphi$, $*$, and $\\psi$ are uniquely determined by $\\chi$.\n\nYou may use the prefix-free corollary: *no formula is a proper beginning (proper prefix) of another formula.*",
+    "hints": "Look at the first symbol of $\\chi$ to see why the three forms are mutually exclusive. For uniqueness in the third form, suppose $(\\varphi * \\psi) = (\\varphi' *' \\psi')$, delete the leading \"(\", and compare the lengths of $\\varphi$ and $\\varphi'$ using the prefix-free corollary.",
+    "solution": "### 1. Exclusivity of the three forms\n\nBy the inductive definition of formulas, every formula $\\chi$ is produced by at least one of the three rules:\n\n- Rule (i) produces a string starting with a propositional variable.\n- Rule (ii) produces a string starting with $\\neg$.\n- Rule (iii) produces a string starting with \"(\".\n\nSince these first symbols are pairwise distinct, the very first symbol of $\\chi$ uniquely determines which of the three forms $\\chi$ has.\n\n### 2. Uniqueness in the second form ($\\chi = \\neg\\varphi$)\n\nIf $\\neg\\varphi = \\neg\\varphi'$, deleting the first symbol $\\neg$ from both sides yields $\\varphi = \\varphi'$. Thus $\\varphi$ is uniquely determined by $\\chi$.\n\n### 3. Uniqueness in the third form ($\\chi = (\\varphi * \\psi)$)\n\nSuppose $\\chi = (\\varphi * \\psi) = (\\varphi' *' \\psi')$, where $\\varphi, \\psi, \\varphi', \\psi'$ are formulas and $*, *'$ are binary connectives. Deleting the first symbol \"(\" from both strings gives the equality of strings\n\n$$\\varphi * \\psi) = \\varphi' *' \\psi').$$\n\nBoth $\\varphi$ and $\\varphi'$ are beginnings (prefixes) of this same string, so the shorter of $\\varphi$ and $\\varphi'$ is a beginning of the longer. If $\\varphi$ and $\\varphi'$ had different lengths, then one formula would be a **proper beginning** of the other formula, contradicting the prefix-free corollary.\n\nHence $\\varphi$ and $\\varphi'$ have the same length, and since both are prefixes of the same string, $\\varphi = \\varphi'$.\n\nDeleting the common prefix $\\varphi$ from both sides leaves the equality of strings\n\n$$*\\psi) = *'\\psi').$$\n\nComparing first symbols gives $* = *'$, and deleting that first symbol along with the final \")\" gives $\\psi = \\psi'$. Thus $\\varphi$, $*$, and $\\psi$ are uniquely determined by $\\chi$. $\\square$",
+    "quiz_prompt": "In the proof of uniqueness for $(\\varphi * \\psi) = (\\varphi' *' \\psi')$, how is $\\varphi = \\varphi'$ deduced after stripping the leading \"(\"?",
+    "quiz_options": [
+      "By comparing the main connectives $*$ and $*'$ first",
+      "Because $\\varphi$ and $\\varphi'$ are both prefixes of the same string, so if their lengths differed one formula would be a proper beginning of another, contradicting the prefix-free corollary",
+      "Because all propositional formulas have the same length",
+      "By counting the total number of $\\neg$ symbols in $\\chi$"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
   }
 ]
