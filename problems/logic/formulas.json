@@ -265,5 +265,130 @@
       "lg-fm-no-formula-proper-prefix"
     ],
     "archived": false
+  },
+  {
+    "key": "lg-fm-bracket-balance-sequence",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Bracket Balance of Every Beginning of a Formula",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "For any string $\\sigma$ over the propositional alphabet, its **bracket balance** $b(\\sigma)$ is the number of occurrences of \"(\" in $\\sigma$ minus the number of occurrences of \")\" in $\\sigma$. A **beginning** (prefix) of a formula is a nonempty initial segment of it, and a **proper beginning** is one strictly shorter than the whole formula.\n\nWrite the bracket balance of every beginning of the formula\n\n$$((p \\wedge \\neg q) \\to r),$$\n\nand check that it satisfies the parenthesis balance lemma (every proper beginning either consists solely of $\\neg$'s or has strictly positive balance, and the whole formula has balance $0$).",
+    "hints": "Read the formula one symbol at a time from left to right. Start at $0$, add $1$ for each \"(\", subtract $1$ for each \")\", and leave the running balance unchanged for every other symbol.",
+    "solution": "The formula $((p \\wedge \\neg q) \\to r)$ has $10$ symbols. Reading from left to right and updating the running balance ($+1$ for \"(\", $-1$ for \")\", $0$ otherwise):\n\n| Length | Beginning | Added symbol | Balance |\n| :---: | :--- | :---: | :---: |\n| $1$ | $($ | $($ | $1$ |\n| $2$ | $(($ | $($ | $2$ |\n| $3$ | $((p$ | $p$ | $2$ |\n| $4$ | $((p \\wedge$ | $\\wedge$ | $2$ |\n| $5$ | $((p \\wedge \\neg$ | $\\neg$ | $2$ |\n| $6$ | $((p \\wedge \\neg q$ | $q$ | $2$ |\n| $7$ | $((p \\wedge \\neg q)$ | $)$ | $1$ |\n| $8$ | $((p \\wedge \\neg q) \\to$ | $\\to$ | $1$ |\n| $9$ | $((p \\wedge \\neg q) \\to r$ | $r$ | $1$ |\n| $10$ | $((p \\wedge \\neg q) \\to r)$ | $)$ | $0$ |\n\nThus the sequence of balances is\n\n$$\\boxed{1, 2, 2, 2, 2, 2, 1, 1, 1, 0}.$$\n\nEvery proper beginning (lengths $1$ through $9$) has strictly positive balance ($1$ or $2$), and the whole formula (length $10$) has balance $0$, in agreement with the parenthesis balance lemma.",
+    "quiz_prompt": "What is the sequence of bracket balances for the $10$ beginnings of $((p \\wedge \\neg q) \\to r)$ (from length $1$ to length $10$)?",
+    "quiz_options": [
+      "$1, 2, 2, 2, 2, 2, 1, 1, 1, 0$",
+      "$1, 2, 2, 2, 1, 1, 0, 0, 0, 0$",
+      "$1, 2, 2, 2, 2, 2, 1, 1, 0, 0$",
+      "$1, 2, 2, 1, 1, 1, 1, 1, 1, 0$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-fm-parenthesis-balance-lemma"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-fm-proper-beginnings-zero-balance",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Proper Beginnings with Balance Zero",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Which proper beginnings of the formula\n\n$$\\neg\\neg(p \\wedge q)$$\n\nhave bracket balance $0$?",
+    "hints": "List all $6$ proper beginnings of $\\neg\\neg(p \\wedge q)$ (excluding the full formula itself) and compute the bracket balance of each.",
+    "solution": "The formula $\\neg\\neg(p \\wedge q)$ has $7$ symbols, so it has $6$ proper beginnings:\n\n1. \"$\\neg$\" : balance $0$\n2. \"$\\neg\\neg$\" : balance $0$\n3. \"$\\neg\\neg($\" : balance $1$\n4. \"$\\neg\\neg(p$\" : balance $1$\n5. \"$\\neg\\neg(p \\wedge$\" : balance $1$\n6. \"$\\neg\\neg(p \\wedge q$\" : balance $1$\n\n(The whole string $\\neg\\neg(p \\wedge q)$ also has balance $0$, but it is not a *proper* beginning.)\n\nHence the proper beginnings with balance $0$ are\n\n$$\\boxed{\\text{exactly } \"\\neg\" \\text{ and } \"\\neg\\neg\"}.$$\n\nBoth consist solely of $\\neg$, in agreement with part (2) of the parenthesis balance lemma; all other proper beginnings have balance $1$.",
+    "quiz_prompt": "Which proper beginnings of $\\neg\\neg(p \\wedge q)$ have bracket balance $0$?",
+    "quiz_options": [
+      "None of them; every proper beginning has positive balance",
+      "Only \"$\\neg$\"",
+      "Exactly \"$\\neg$\" and \"$\\neg\\neg$\"",
+      "\"$\\neg$\", \"$\\neg\\neg$\", and \"$\\neg\\neg(p \\wedge q)$\""
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-fm-parenthesis-balance-lemma"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-fm-unique-decomposition",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Finding the Unique Main Decomposition of a Formula",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the formulas $\\varphi, \\psi$ and the binary connective $*$ such that\n\n$$(((p \\to q) \\wedge r) \\vee \\neg s) = (\\varphi * \\psi).$$",
+    "hints": "Remove the outermost pair of parentheses and scan from left to right while tracking the bracket balance. The first proper prefix that is a complete formula (balance returns to $0$) is $\\varphi$; the symbol immediately after it is the main connective $*$.",
+    "solution": "Remove the outermost \"(\" and \")\" to obtain the inner string\n\n$$((p \\to q) \\wedge r) \\vee \\neg s.$$\n\nScanning from left to right and tracking the bracket balance of this inner string:\n\n- $($ : $1$\n- $(($ : $2$\n- $((p \\to q)$ : $1$\n- $((p \\to q) \\wedge r)$ : $0$\n\nAt this point the bracket balance returns to $0$ for the first time, yielding the complete formula $\\varphi = ((p \\to q) \\wedge r)$. The next symbol is the main binary connective $* = \\vee$, and the remaining part is the formula $\\psi = \\neg s$.\n\nBy the Unique Readability Theorem, this decomposition is unique:\n\n$$\\boxed{\\varphi = ((p \\to q) \\wedge r), \\qquad * = \\vee, \\qquad \\psi = \\neg s}.$$",
+    "quiz_prompt": "What are $\\varphi$, $*$, and $\\psi$ in $(((p \\to q) \\wedge r) \\vee \\neg s) = (\\varphi * \\psi)$?",
+    "quiz_options": [
+      "$\\varphi = (p \\to q),\\ * = \\wedge,\\ \\psi = (r \\vee \\neg s)$",
+      "$\\varphi = ((p \\to q) \\wedge r),\\ * = \\vee,\\ \\psi = \\neg s$",
+      "$\\varphi = ((p \\to q) \\wedge r),\\ * = \\vee,\\ \\psi = s$",
+      "$\\varphi = p,\\ * = \\to,\\ \\psi = ((q \\wedge r) \\vee \\neg s)$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-fm-unique-readability-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-fm-ambiguous-implication-chain",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Ambiguity of p → q → r Without Parentheses",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Show that if parentheses were dropped altogether, the string $p \\to q \\to r$ would be ambiguous: give its two readings and a valuation of $p, q, r$ on which they have different truth values.",
+    "hints": "There are two ways to parenthesize $p \\to q \\to r$: right-associated $(p \\to (q \\to r))$ and left-associated $((p \\to q) \\to r)$. Test a valuation with $p = \\mathsf{F}$ and $r = \\mathsf{F}$.",
+    "solution": "Without parentheses, the string $p \\to q \\to r$ has two possible readings:\n\n$$(p \\to (q \\to r)) \\qquad \\text{and} \\qquad ((p \\to q) \\to r).$$\n\nTo see that they are not logically equivalent, take any valuation with $p = \\mathsf{F}$ and $r = \\mathsf{F}$ (with either truth value for $q$, e.g., $p = \\mathsf{F},\\ q = \\mathsf{T},\\ r = \\mathsf{F}$ or $p = \\mathsf{F},\\ q = \\mathsf{F},\\ r = \\mathsf{F}$):\n\n- In $(p \\to (q \\to r))$, the antecedent $p$ is $\\mathsf{F}$, so the implication evaluates to $\\mathsf{T}$.\n- In $((p \\to q) \\to r)$, the antecedent $(p \\to q) = (\\mathsf{F} \\to q)$ is $\\mathsf{T}$ while the consequent $r$ is $\\mathsf{F}$, so $(\\mathsf{T} \\to \\mathsf{F})$ evaluates to $\\mathsf{F}$.\n\n(One can check that on all remaining $6$ valuations, both readings agree: when $r = \\mathsf{T}$ both are $\\mathsf{T}$, and when $p = \\mathsf{T}, r = \\mathsf{F}$ both are $\\mathsf{F}$ if $q = \\mathsf{T}$ and $\\mathsf{T}$ if $q = \\mathsf{F}$.)\n\nThus the two readings are $\\boxed{(p \\to (q \\to r)) \\text{ and } ((p \\to q) \\to r)}$, and they differ precisely when $\\boxed{p = \\mathsf{F} \\text{ and } r = \\mathsf{F}}$.",
+    "quiz_prompt": "What are the two readings of $p \\to q \\to r$, and on which valuations do they differ?",
+    "quiz_options": [
+      "$(p \\to (q \\to r))$ and $((p \\to q) \\to r)$; they differ precisely when $p = \\mathsf{T}$ and $r = \\mathsf{F}$ (for either value of $q$)",
+      "$(p \\to (q \\to r))$ and $((p \\to q) \\to r)$; they differ precisely when $p = \\mathsf{F}$ and $r = \\mathsf{T}$ (for either value of $q$)",
+      "$(p \\to (q \\to r))$ and $((p \\to q) \\to r)$; they are logically equivalent and never differ",
+      "$(p \\to (q \\to r))$ and $((p \\to q) \\to r)$; they differ precisely when $p = \\mathsf{F}$ and $r = \\mathsf{F}$ (for either value of $q$)"
+    ],
+    "quiz_correct_index": 3,
+    "prerequisites": [
+      "lg-fm-unique-readability-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-fm-polish-notation-conversion",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Formulas",
+    "title": "Converting Between Ordinary and Polish Notation",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In **Polish (prefix) notation**, one writes $*\\varphi\\psi$ instead of $(\\varphi * \\psi)$ for every binary connective $*$, keeps $\\neg\\varphi$ for negation, and uses no parentheses at all.\n\n- **(a)** Write $((p \\wedge q) \\to \\neg r)$ in Polish notation.\n- **(b)** Write $\\vee \\neg p \\wedge q r$ in ordinary (official parenthesized) notation.",
+    "hints": "For (a), place the main connective first, then recursively convert its left and right subformulas. For (b), read from left to right: each binary connective takes the next two complete formulas as its operands, and $\\neg$ takes the next single complete formula.",
+    "solution": "- **(a)** The main connective of $((p \\wedge q) \\to \\neg r)$ is $\\to$, with left subformula $(p \\wedge q)$ and right subformula $\\neg r$.\n  - $(p \\wedge q)$ converts to $\\wedge p q$.\n  - $\\neg r$ remains $\\neg r$.\n  - Placing $\\to$ in front gives\n    $$\\boxed{\\to \\wedge p q \\neg r}.$$\n\n- **(b)** In $\\vee \\neg p \\wedge q r$, the leading binary connective $\\vee$ requires two operands:\n  - The first operand starts with unary $\\neg$, which binds to the atomic variable $p$, giving $\\neg p$.\n  - The second operand starts with binary $\\wedge$, which binds to the next two atomic variables $q$ and $r$, giving $(q \\wedge r)$.\n  - Combining the two operands with $\\vee$ in ordinary notation yields\n    $$\\boxed{(\\neg p \\vee (q \\wedge r))}.$$",
+    "quiz_prompt": "Which option gives the correct conversions for (a) and (b)?",
+    "quiz_options": [
+      "(a) $\\wedge p q \\to \\neg r$ (b) $(\\neg p \\vee (q \\wedge r))$",
+      "(a) $\\to \\wedge p q \\neg r$ (b) $(\\neg p \\vee (q \\wedge r))$",
+      "(a) $\\to \\wedge p q \\neg r$ (b) $\\neg(p \\vee (q \\wedge r))$",
+      "(a) $\\to \\wedge p q \\neg r$ (b) $((\\neg p \\vee q) \\wedge r)$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-fm-unique-readability-theorem"
+    ],
+    "archived": false
   }
 ]
