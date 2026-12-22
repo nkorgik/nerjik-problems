@@ -49,5 +49,55 @@
       "ma-ord-existence-of-order"
     ],
     "archived": false
+  },
+  {
+    "key": "ma-ord-orders-of-2-and-3-mod-7",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Multiplicative Order",
+    "title": "Orders of 2 and 3 Modulo 7",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the multiplicative order modulo $7$ of:\n\n- **(a)** $2$.\n- **(b)** $3$.",
+    "hints": "Compute successive positive powers $a^1, a^2, a^3, \\dots$ reduced modulo $7$ until you reach $1$ for the first time. The first positive exponent that gives $1 \\pmod{7}$ is the multiplicative order.",
+    "solution": "Compute the successive positive powers modulo $7$ until hitting $1$.\n\n### (a) Order of $2$ modulo $7$\n\n$$2^1 \\equiv 2, \\qquad 2^2 = 4 \\equiv 4, \\qquad 2^3 = 8 \\equiv 1 \\pmod{7}.$$\n\nThe first positive exponent giving $1$ is $\\boxed{3}$.\n\n### (b) Order of $3$ modulo $7$\n\n$$\\begin{aligned} 3^1 &\\equiv 3 \\pmod{7}, \\\\ 3^2 &= 9 \\equiv 2 \\pmod{7}, \\\\ 3^3 &\\equiv 2 \\cdot 3 = 6 \\pmod{7}, \\\\ 3^4 &\\equiv 6 \\cdot 3 = 18 \\equiv 4 \\pmod{7}, \\\\ 3^5 &\\equiv 4 \\cdot 3 = 12 \\equiv 5 \\pmod{7}, \\\\ 3^6 &\\equiv 5 \\cdot 3 = 15 \\equiv 1 \\pmod{7}. \\end{aligned}$$\n\nThe first positive exponent giving $1$ is $\\boxed{6}$.",
+    "quiz_prompt": "What are the multiplicative orders of $2$ and $3$ modulo $7$?",
+    "quiz_options": [
+      "(a) $2$ (b) $6$",
+      "(a) $3$ (b) $3$",
+      "(a) $3$ (b) $6$",
+      "(a) $6$ (b) $3$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "ma-ord-existence-of-order"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-ord-orders-mod-15",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Multiplicative Order",
+    "title": "Orders of All Units Modulo 15",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Compute the multiplicative order modulo $15$ of each of the eight units $1, 2, 4, 7, 8, 11, 13, 14$. Does any unit modulo $15$ have order $8$?",
+    "hints": "For each unit $u$, compute $u^1, u^2, u^3, u^4$ modulo $15$ until you hit $1$. Notice that $-u$ modulo $15$ can simplify powers (for example, $14 \\equiv -1$, $11 \\equiv -4$, and $13 \\equiv -2 \\pmod{15}$).",
+    "solution": "Compute the successive positive powers modulo $15$ for each unit until reaching $1$:\n\n- **$u = 1$:** $1^1 = 1 \\pmod{15} \\implies$ order **$1$**.\n- **$u = 2$:** $2^1 \\equiv 2$, $2^2 = 4$, $2^3 = 8$, $2^4 = 16 \\equiv 1 \\pmod{15} \\implies$ order **$4$**.\n- **$u = 4$:** $4^1 \\equiv 4$, $4^2 = 16 \\equiv 1 \\pmod{15} \\implies$ order **$2$**.\n- **$u = 7$:** $7^1 \\equiv 7$, $7^2 = 49 \\equiv 4$, $7^3 \\equiv 28 \\equiv 13$, $7^4 \\equiv 91 \\equiv 1 \\pmod{15} \\implies$ order **$4$**.\n- **$u = 8$:** $8^1 \\equiv 8$, $8^2 = 64 \\equiv 4$, $8^3 \\equiv 32 \\equiv 2$, $8^4 \\equiv 16 \\equiv 1 \\pmod{15} \\implies$ order **$4$**.\n- **$u = 11$:** $11^1 \\equiv 11$, $11^2 = 121 \\equiv 1 \\pmod{15} \\implies$ order **$2$**.\n- **$u = 13$:** $13^1 \\equiv 13$, $13^2 = 169 \\equiv 4$, $13^3 \\equiv 52 \\equiv 7$, $13^4 \\equiv 91 \\equiv 1 \\pmod{15} \\implies$ order **$4$**.\n- **$u = 14$:** $14^1 \\equiv 14 \\equiv -1$, $14^2 \\equiv (-1)^2 = 1 \\pmod{15} \\implies$ order **$2$**.\n\nIn order for $1, 2, 4, 7, 8, 11, 13, 14$, the multiplicative orders are\n\n$$\\boxed{1,\\ 4,\\ 2,\\ 4,\\ 4,\\ 2,\\ 4,\\ 2}.$$\n\nTherefore, **no unit modulo $15$ has order $8$** (every unit has order $1$, $2$, or $4$, even though there are $8$ units modulo $15$).",
+    "quiz_prompt": "What are the multiplicative orders of $1, 2, 4, 7, 8, 11, 13, 14$ modulo $15$ (in that order), and does any unit modulo $15$ have order $8$?",
+    "quiz_options": [
+      "$1, 4, 2, 4, 4, 2, 4, 2$; yes, $7$ has order $8$",
+      "$1, 4, 2, 4, 4, 2, 4, 2$; no unit modulo $15$ has order $8$",
+      "$1, 4, 2, 8, 4, 2, 8, 2$; yes, $7$ and $13$ have order $8$",
+      "$1, 4, 2, 4, 2, 4, 4, 2$; no unit modulo $15$ has order $8$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-ord-existence-of-order"
+    ],
+    "archived": false
   }
 ]
