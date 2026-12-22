@@ -74,30 +74,5 @@
       "ma-ord-existence-of-order"
     ],
     "archived": false
-  },
-  {
-    "key": "ma-ord-unit-mod-15-order-8",
-    "area": "modular-arithmetic",
-    "topic": "Fermat & Euler Theorems",
-    "subtopic": "Multiplicative Order",
-    "title": "Must a Unit Modulo 15 Have Order 8?",
-    "difficulty": "Easy",
-    "problem_type": "Calculation",
-    "source": "",
-    "statement": "If $a$ is a unit modulo $15$, must $8$ be its order? Decide yes or no, and give an explicit counterexample if no.",
-    "hints": "Remember that Euler's theorem gives $a^8 \\equiv 1 \\pmod{15}$ because $\\varphi(15) = 8$, which only forces the order of $a$ to *divide* $8$. Test the simplest unit modulo $15$, such as $a = 1$ (or $a = 4$ or $a = 14$).",
-    "solution": "**No**, $8$ does not have to be the order of $a$.\n\nFor the simplest counterexample, take $\\boxed{a = 1}$: it is a unit modulo $15$ and satisfies $1^1 \\equiv 1 \\pmod{15}$, so its order is $1 < 8$.\n\n*(Other counterexamples: $4^2 = 16 \\equiv 1 \\pmod{15}$, so $4$ has order $2$; $2^4 = 16 \\equiv 1 \\pmod{15}$, so $2$ has order $4$. In fact, every unit modulo $15$—namely $1, 2, 4, 7, 8, 11, 13, 14$—has order $1$, $2$, or $4$, so no unit modulo $15$ actually has order $8$.)*",
-    "quiz_prompt": "If $a$ is a unit modulo $15$, must $8$ be its multiplicative order modulo $15$?",
-    "quiz_options": [
-      "Yes, because $\\varphi(15) = 8$ forces every unit to have order $8$",
-      "No; $a^8 \\equiv 1 \\pmod{15}$ only guarantees the order divides $8$, so it can be strictly smaller (e.g., $1$ has order $1$)",
-      "Yes, because $a^9 \\equiv a \\pmod{15}$ prevents any smaller positive exponent from giving $1$",
-      "No, because $15$ is composite so units modulo $15$ do not have a multiplicative order"
-    ],
-    "quiz_correct_index": 1,
-    "prerequisites": [
-      "ma-ord-order-divides-exponent"
-    ],
-    "archived": false
   }
 ]

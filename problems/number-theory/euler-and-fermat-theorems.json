@@ -132,19 +132,19 @@
     "area": "modular-arithmetic",
     "topic": "Fermat & Euler Theorems",
     "subtopic": "Euler's & Fermat's Theorems",
-    "title": "Every Unit Modulo 15 Satisfies a⁹ ≡ a (mod 15)",
+    "title": "Units Modulo 15: a⁹ ≡ a and Multiplicative Order",
     "difficulty": "Easy",
     "problem_type": "Proof",
     "source": "",
-    "statement": "If $a$ is a unit modulo $15$, prove that $a^9 \\equiv a \\pmod{15}$.",
-    "hints": "List the units modulo $15$ by removing multiples of $3$ and $5$ from $\\{0, 1, \\dots, 14\\}$ to compute $\\varphi(15)$. Apply Euler's theorem to $a$ and multiply both sides by $a$.",
-    "solution": "### 1. Computing $\\varphi(15)$\n\nSince $15 = 3 \\cdot 5$, a residue $k \\in \\{0, 1, \\dots, 14\\}$ is a unit modulo $15$ if and only if $\\gcd(k, 15) = 1$, meaning $k$ is divisible by neither $3$ nor $5$. Removing all multiples of $3$ ($0, 3, 6, 9, 12$) and multiples of $5$ ($0, 5, 10$) from $\\{0, 1, \\dots, 14\\}$ leaves the eight units\n\n$$1,\\ 2,\\ 4,\\ 7,\\ 8,\\ 11,\\ 13,\\ 14.$$\n\nTherefore $\\varphi(15) = 8$.\n\n### 2. Applying Euler's Theorem\n\nBecause $a$ is a unit modulo $15$, Euler's theorem yields\n\n$$a^8 = a^{\\varphi(15)} \\equiv 1 \\pmod{15}.$$\n\nMultiplying both sides by $a$ gives\n\n$$a^9 = a^8 \\cdot a \\equiv 1 \\cdot a = a \\pmod{15}. \\qquad \\square$$\n\n*(Remark: Note that Euler's theorem guarantees $a^8 \\equiv 1 \\pmod{15}$, not that $8$ is the multiplicative order of $a$. For example, $a = 1$ has order $1$.)*",
-    "quiz_prompt": "In the proof that $a^9 \\equiv a \\pmod{15}$ for every unit $a$ modulo $15$, which exponent comes from $\\varphi(15)$?",
+    "statement": "If $a$ is a unit modulo $15$, prove that $a^9 \\equiv a$. Must $8$ be its order?",
+    "hints": "Remove the multiples of $3$ or $5$ from $0, \\dots, 14$ to count the units modulo $15$, then apply Euler's theorem and multiply by $a$. For the second question, test a simple unit such as $a = 1$.",
+    "solution": "### 1. Proving $a^9 \\equiv a \\pmod{15}$\n\nRemoving the multiples of $3$ or $5$ from $\\{0, 1, \\dots, 14\\}$ leaves the eight units\n\n$$1,\\ 2,\\ 4,\\ 7,\\ 8,\\ 11,\\ 13,\\ 14,$$\n\nso $\\varphi(15) = 8$. Since $a$ is a unit modulo $15$, Euler's theorem gives\n\n$$a^8 \\equiv 1 \\pmod{15}.$$\n\nMultiplying both sides by $a$ yields\n\n$$a^9 \\equiv a \\pmod{15}.$$\n\n### 2. Must $8$ be its order?\n\n**No.** The order may be smaller—for example, $1$ is a unit modulo $15$ and has order $1$ (since $1^1 \\equiv 1 \\pmod{15}$). In fact, $a^8 \\equiv 1 \\pmod{15}$ only guarantees that the order divides $8$. $\\square$",
+    "quiz_prompt": "Why does $a^9 \\equiv a \\pmod{15}$ hold for every unit $a$ modulo $15$, and must $8$ be its order?",
     "quiz_options": [
-      "$\\varphi(15) = 14$, because $15$ has $14$ nonzero residues",
-      "$\\varphi(15) = 8$, obtained by excluding the multiples of $3$ and $5$ from $\\{0, 1, \\dots, 14\\}$",
-      "$\\varphi(15) = 4$, because the maximum order of a unit modulo $15$ is $4$",
-      "$\\varphi(15) = 9$, because $a^9 \\equiv a \\pmod{15}$"
+      "Because $\\varphi(15) = 8$ gives $a^8 \\equiv 1 \\pmod{15}$, and yes, $8$ must be its order",
+      "Because $\\varphi(15) = 8$ gives $a^8 \\equiv 1 \\pmod{15}$ (hence $a^9 \\equiv a$), and no—the order may be smaller (e.g., $1$ has order $1$)",
+      "Because $\\varphi(15) = 9$ gives $a^9 \\equiv 1 \\pmod{15}$, and no—the order must be $9$",
+      "Because $15$ is prime, so Fermat's theorem gives $a^9 \\equiv a$, and yes, $8$ must be its order"
     ],
     "quiz_correct_index": 1,
     "prerequisites": [
