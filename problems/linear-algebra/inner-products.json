@@ -85,10 +85,7 @@
       "$\\kappa > 4$",
       "$\\kappa > 2$"
     ],
-    "quiz_correct_index": 2,
-    "prerequisites": [
-      "la-ips-pd-2x2-criterion"
-    ]
+    "quiz_correct_index": 2
   },
   {
     "area": "linear-algebra",
@@ -372,8 +369,7 @@
     ],
     "quiz_correct_index": 2,
     "prerequisites": [
-      "la-ips-ip-polarization-norm-preserving-map",
-      "la-ips-nvs-l1-linf-rn"
+      "la-ips-ip-polarization-norm-preserving-map"
     ]
   }
 ]

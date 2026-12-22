@@ -333,8 +333,7 @@
     "quiz_correct_index": 2,
     "archived": false,
     "prerequisites": [
-      "la-ips-orth-pythagorean-theorem",
-      "la-ips-proj-residual-orthogonality"
+      "la-ips-orth-pythagorean-theorem"
     ]
   }
 ]
