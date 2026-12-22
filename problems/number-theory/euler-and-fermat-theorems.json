@@ -1,0 +1,54 @@
+[
+  {
+    "key": "ma-fe-eulers-theorem",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Euler's & Fermat's Theorems",
+    "title": "Euler's Theorem",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $n \\ge 2$ be an integer. Denote by $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ the set of all units (invertible residue classes) modulo $n$, and let $\\varphi(n) = |(\\mathbb{Z}/n\\mathbb{Z})^\\times|$ be Euler's totient function (the number of units modulo $n$).\n\nProve **Euler's Theorem**: for every unit $a$ modulo $n$,\n\n$$a^{\\varphi(n)} \\equiv 1 \\pmod{n}.$$",
+    "hints": "List the distinct unit classes modulo $n$ as $[u_1], [u_2], \\dots, [u_h]$, where $h = \\varphi(n)$. Show that multiplying every element of this list by $[a]$ permutes the list (use the inverse of $a$ modulo $n$ to reverse the map). Then compare the product of the images with the original product $P = u_1 u_2 \\cdots u_h$ modulo $n$, and explain why $P$ can be cancelled.",
+    "solution": "Let $h = \\varphi(n)$, and let $[u_1], [u_2], \\dots, [u_h]$ be a complete list of the $h$ distinct unit classes in $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ (with representatives $u_1, \\dots, u_h \\in \\mathbb{Z}$). Note that $h \\ge 1$, since $[1]$ is always a unit modulo $n$.\n\n### 1. Multiplication by $a$ permutes the units\n\nSince $a$ is a unit modulo $n$, it has a multiplicative inverse $b \\in \\mathbb{Z}$ satisfying $ab \\equiv 1 \\pmod{n}$. Consider the map\n\n$$f : (\\mathbb{Z}/n\\mathbb{Z})^\\times \\to (\\mathbb{Z}/n\\mathbb{Z})^\\times, \\qquad f([x]) = [ax].$$\n\n- **Well-defined and lands in $(\\mathbb{Z}/n\\mathbb{Z})^\\times$:** Congruence respects multiplication, so $[ax]$ depends only on $[x]$. Moreover, since $[a]$ and $[x]$ are both units, their product $[ax]$ is also a unit (if $[x][y] = [1]$, then $[ax][by] = [1]$).\n- **Bijective (a permutation):** Define $g : (\\mathbb{Z}/n\\mathbb{Z})^\\times \\to (\\mathbb{Z}/n\\mathbb{Z})^\\times$ by $g([x]) = [bx]$. For every unit class $[x]$,\n  $$g(f([x])) = [bax] = [1 \\cdot x] = [x] \\qquad \\text{and} \\qquad f(g([x])) = [abx] = [1 \\cdot x] = [x].$$\n  Because $f$ has a two-sided inverse $g$, it is a bijection from $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ onto itself.\n\nTherefore, the classes $[au_1], [au_2], \\dots, [au_h]$ are simply the classes $[u_1], [u_2], \\dots, [u_h]$ in some (possibly different) order.\n\n### 2. Comparing the products\n\nLet $P = u_1 u_2 \\cdots u_h$. Because multiplication modulo $n$ is commutative and associative, the product of the permuted classes equals the original product:\n\n$$(au_1)(au_2) \\cdots (au_h) \\equiv u_1 u_2 \\cdots u_h \\pmod{n}.$$\n\nFactoring out the $h$ copies of $a$ from the left-hand side gives\n\n$$a^h P \\equiv P \\pmod{n}.$$\n\n### 3. Cancelling $P$\n\nEvery factor $u_1, \\dots, u_h$ is a unit modulo $n$. Since the product of units modulo $n$ is again a unit (by induction on the number of factors), $P = u_1 u_2 \\cdots u_h$ is a unit modulo $n$ and therefore has a multiplicative inverse $P^{-1}$ modulo $n$ satisfying $P P^{-1} \\equiv 1 \\pmod{n}$.\n\nMultiplying both sides of $a^h P \\equiv P \\pmod{n}$ by $P^{-1}$ yields\n\n$$a^h (P P^{-1}) \\equiv P P^{-1} \\pmod{n} \\implies a^h \\equiv 1 \\pmod{n}.$$\n\nSince $h = \\varphi(n)$, we conclude that $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$. $\\square$\n\n*Illustration:* For $n = 10$, the units are $1, 3, 7, 9$, so $\\varphi(10) = 4$ and $P = 1 \\cdot 3 \\cdot 7 \\cdot 9 = 189 \\equiv 9 \\pmod{10}$. Taking $a = 3$, the multiplied list is $3, 9, 21 \\equiv 1, 27 \\equiv 7$—the same four classes reordered—so $3^4 P \\equiv P \\pmod{10}$, and cancelling the unit $P$ gives $3^4 = 81 \\equiv 1 \\pmod{10}$.",
+    "quiz_prompt": "In the proof of Euler's theorem, why does the congruence $a^h P \\equiv P \\pmod{n}$ (where $P = u_1 \\cdots u_h$ is the product of all units modulo $n$) imply $a^h \\equiv 1 \\pmod{n}$?",
+    "quiz_options": [
+      "Because every factor $u_k$ is a unit modulo $n$, so their product $P$ is also a unit and can be cancelled by multiplying by its inverse",
+      "Because $P$ is always congruent to $1 \\pmod{n}$",
+      "Because $n$ is prime, so every nonzero residue can be cancelled",
+      "Because $P$ is strictly smaller than $n$, so ordinary integer division applies"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "ma-lc-product-of-units-inverse",
+      "ma-crc-congruence-respects-operations"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-fe-fermats-little-theorem",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Euler's & Fermat's Theorems",
+    "title": "Fermat's Little Theorem",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $p$ be a prime number and let $a \\in \\mathbb{Z}$ be an integer such that $p \\nmid a$.\n\nProve **Fermat's Little Theorem**:\n\n$$a^{p - 1} \\equiv 1 \\pmod{p}.$$",
+    "hints": "Apply Euler's theorem with modulus $n = p$. Determine which residue classes modulo $p$ are units (i.e., coprime to $p$) to compute $\\varphi(p)$, and check that $a$ is a unit modulo $p$.",
+    "solution": "Set $n = p$, where $p$ is prime (so $p \\ge 2$).\n\n### 1. Computing $\\varphi(p)$\n\nA residue class $[k] \\in \\mathbb{Z}/p\\mathbb{Z}$ is a unit modulo $p$ if and only if $\\gcd(k, p) = 1$. Since $p$ is prime, its only positive divisors are $1$ and $p$. Therefore, for any integer $k$,\n\n$$\\gcd(k, p) = \\begin{cases} p & \\text{if } p \\mid k, \\\\ 1 & \\text{if } p \\nmid k. \\end{cases}$$\n\nAmong the $p$ distinct residue classes $[0], [1], \\dots, [p - 1]$ modulo $p$, only $[0]$ consists of multiples of $p$. All $p - 1$ nonzero classes $[1], [2], \\dots, [p - 1]$ are coprime to $p$ and hence are units. Thus\n\n$$\\varphi(p) = p - 1.$$\n\n### 2. Applying Euler's Theorem\n\nSince $p \\nmid a$, the same reasoning gives $\\gcd(a, p) = 1$, so $a$ is a unit modulo $p$. Applying Euler's theorem with $n = p$ yields\n\n$$a^{p - 1} = a^{\\varphi(p)} \\equiv 1 \\pmod{p}. \\qquad \\square$$\n\n*(Remark: Multiplying both sides by $a$ gives $a^p \\equiv a \\pmod{p}$, which also holds when $p \\mid a$ because both sides are then $0 \\pmod{p}$.)*\n\n*Illustration:* Modulo $7$, $2$ has multiplicative order $3$ (since $2^3 = 8 \\equiv 1 \\pmod{7}$) although $\\varphi(7) = 6$. Since $3 \\mid 6$, we indeed have $2^6 = 64 = 9 \\cdot 7 + 1 \\equiv 1 \\pmod{7}$, so either $3$ or $6$ is a valid period for powers of $2$ modulo $7$.",
+    "quiz_prompt": "When deriving Fermat's Little Theorem from Euler's theorem by setting $n = p$ (prime), why is $\\varphi(p) = p - 1$?",
+    "quiz_options": [
+      "Because all $p - 1$ nonzero residue classes $[1], \\dots, [p - 1]$ satisfy $\\gcd(k, p) = 1$ and are therefore units modulo $p$",
+      "Because every residue class including $[0]$ is a unit modulo $p$, except $[p - 1]$",
+      "Because $p - 1$ is always even for odd primes $p$",
+      "Because the multiplicative order of every nonzero residue modulo $p$ is exactly $p - 1$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "ma-fe-eulers-theorem",
+      "ma-lc-unit-iff-coprime"
+    ],
+    "archived": false
+  }
+]

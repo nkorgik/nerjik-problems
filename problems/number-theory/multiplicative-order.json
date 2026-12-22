@@ -24,5 +24,30 @@
       "ma-lc-product-of-units-inverse"
     ],
     "archived": false
+  },
+  {
+    "key": "ma-ord-order-divides-exponent",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Multiplicative Order",
+    "title": "The Order of a Unit Divides Any Exponent Giving 1",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $n \\ge 2$ be an integer, let $a \\in \\mathbb{Z}$ be a unit modulo $n$, and let $r$ be the multiplicative order of $a$ modulo $n$ (the smallest positive integer with $a^r \\equiv 1 \\pmod{n}$).\n\nProve that for every positive integer $t$, if\n\n$$a^t \\equiv 1 \\pmod{n},$$\n\nthen $r \\mid t$.",
+    "hints": "Apply the division algorithm to divide $t$ by $r$: write $t = qr + s$ with $0 \\le s < r$. Rewrite $a^t$ using $a^r \\equiv 1 \\pmod{n}$ to show $a^s \\equiv 1 \\pmod{n}$, then argue why $s$ cannot be positive.",
+    "solution": "Suppose $t$ is a positive integer satisfying $a^t \\equiv 1 \\pmod{n}$.\n\nBy the **division algorithm**, there exist integers $q$ and $s$ with\n\n$$t = qr + s \\qquad \\text{and} \\qquad 0 \\le s < r.$$\n\nNote that $q \\ge 0$ (since $t \\ge 1$ and $s \\le r - 1$ imply $qr = t - s > -r$, so $q > -1$).\n\nUsing $a^r \\equiv 1 \\pmod{n}$ and compatibility of congruences with multiplication, we obtain\n\n$$1 \\equiv a^t = a^{qr + s} = (a^r)^q \\cdot a^s \\equiv 1^q \\cdot a^s = a^s \\pmod{n},$$\n\nso $a^s \\equiv 1 \\pmod{n}$.\n\nIf $s > 0$, then $s$ would be a positive integer strictly smaller than $r$ satisfying $a^s \\equiv 1 \\pmod{n}$, contradicting the **minimality** of the order $r$.\n\nSince $0 \\le s < r$, we must have $s = 0$. Hence $t = qr$, which means $r \\mid t$. $\\square$\n\n*(Remark: Conversely, if $t = qr$ for a positive integer $q$, then $a^t = (a^r)^q \\equiv 1^q = 1 \\pmod{n}$. Thus for positive integers $t$, we have $a^t \\equiv 1 \\pmod{n} \\iff r \\mid t$: the order $r$ is the exact period of powers of $a$, while any known positive multiple of $r$ also serves as a valid period.)*",
+    "quiz_prompt": "After writing $t = qr + s$ with $0 \\le s < r$ and deducing $a^s \\equiv 1 \\pmod{n}$, why must $s = 0$?",
+    "quiz_options": [
+      "Because $q$ is always a multiple of $r$",
+      "Because if $s > 0$, then $0 < s < r$ with $a^s \\equiv 1 \\pmod{n}$ would contradict the minimality of the order $r$",
+      "Because $a^s \\equiv 1 \\pmod{n}$ implies $a = 1$ whenever $s > 0$",
+      "Because $s$ must be divisible by $n$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-ord-existence-of-order"
+    ],
+    "archived": false
   }
 ]
