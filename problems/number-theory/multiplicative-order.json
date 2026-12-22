@@ -95,5 +95,26 @@
     "quiz_correct_index": 1,
     "prerequisites": [],
     "archived": true
+  },
+  {
+    "key": "ma-ord-orders-mod-15",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Multiplicative Order",
+    "title": "Orders of All Units Modulo 15",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Compute the multiplicative order modulo $15$ of each of the eight units $1, 2, 4, 7, 8, 11, 13, 14$. Does any unit modulo $15$ have order $8$?",
+    "hints": "",
+    "solution": "Orders are $1, 4, 2, 4, 4, 2, 4, 2$; no unit modulo $15$ has order $8$.",
+    "quiz_prompt": "Does any unit modulo $15$ have order $8$?",
+    "quiz_options": [
+      "Yes",
+      "No"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [],
+    "archived": true
   }
 ]
