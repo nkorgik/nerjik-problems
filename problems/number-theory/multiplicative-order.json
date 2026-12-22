@@ -74,5 +74,26 @@
       "ma-ord-existence-of-order"
     ],
     "archived": false
+  },
+  {
+    "key": "ma-ord-unit-mod-15-order-8",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Multiplicative Order",
+    "title": "Must a Unit Modulo 15 Have Order 8?",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "If $a$ is a unit modulo $15$, must $8$ be its order? Decide yes or no, and give an explicit counterexample if no.",
+    "hints": "",
+    "solution": "**No**, for example $a = 1$ has order $1$.",
+    "quiz_prompt": "If $a$ is a unit modulo $15$, must $8$ be its multiplicative order modulo $15$?",
+    "quiz_options": [
+      "Yes",
+      "No"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [],
+    "archived": true
   }
 ]
