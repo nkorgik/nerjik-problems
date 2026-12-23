@@ -335,5 +335,304 @@
     "prerequisites": [
       "la-ips-orth-pythagorean-theorem"
     ]
+  },
+  {
+    "key": "la-ips-orth-polynomial-complement-p2",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Basis of the Orthogonal Complement of a Linear Polynomial in P₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $P_2(\\mathbb{R})$ be the real vector space of polynomials of degree at most $2$ equipped with the inner product\n\n$$\\langle p, q \\rangle = \\int_0^1 p(t)q(t)\\,dt.$$\n\nFind a basis of the subspace $W \\subseteq P_2(\\mathbb{R})$ consisting of all polynomials orthogonal to $h(t) = 3t - 1$.",
+    "hints": "Write an arbitrary polynomial in $P_2(\\mathbb{R})$ as $p(t) = \\alpha_0 + \\alpha_1 t + \\alpha_2 t^2$, compute the integral $\\langle p, h \\rangle = 0$ to obtain a single linear equation in $(\\alpha_0, \\alpha_1, \\alpha_2)$, and pick two linearly independent solutions.",
+    "solution": "Write $p(t) = \\alpha_0 + \\alpha_1 t + \\alpha_2 t^2 \\in P_2(\\mathbb{R})$. Compute $\\langle p, h \\rangle$:\n\n$$\\begin{aligned}\\langle p, h \\rangle &= \\int_0^1 (\\alpha_0 + \\alpha_1 t + \\alpha_2 t^2)(3t - 1)\\,dt \\\\ &= \\alpha_0 \\int_0^1 (3t - 1)\\,dt + \\alpha_1 \\int_0^1 (3t^2 - t)\\,dt + \\alpha_2 \\int_0^1 (3t^3 - t^2)\\,dt \\\\ &= \\alpha_0\\left(\\frac{3}{2} - 1\\right) + \\alpha_1\\left(1 - \\frac{1}{2}\\right) + \\alpha_2\\left(\\frac{3}{4} - \\frac{1}{3}\\right) \\\\ &= \\frac{1}{2}\\alpha_0 + \\frac{1}{2}\\alpha_1 + \\frac{5}{12}\\alpha_2.\\end{aligned}$$\n\nSetting $\\langle p, h \\rangle = 0$ and multiplying by $12$ gives the characterizing equation\n\n$$6\\alpha_0 + 6\\alpha_1 + 5\\alpha_2 = 0.$$\n\nSince $\\dim P_2(\\mathbb{R}) = 3$ and $h \\ne 0$, the orthogonal complement $W$ has dimension $2$. Setting $(\\alpha_1, \\alpha_2) = (1, 0)$ gives $\\alpha_0 = -1$ (polynomial $t - 1$), and setting $(\\alpha_1, \\alpha_2) = (0, 6)$ gives $\\alpha_0 = -5$ (polynomial $6t^2 - 5$).\n\nThus $\\boxed{\\{t - 1,\\ 6t^2 - 5\\}}$ is a basis of $W$.",
+    "quiz_prompt": "Any basis of $W = h^\\perp$ in $P_2(\\mathbb{R})$ consists of how many linearly independent polynomials, and which condition must $p(t) = \\alpha_0 + \\alpha_1 t + \\alpha_2 t^2$ satisfy?",
+    "quiz_options": [
+      "$2$ polynomials satisfying $6\\alpha_0 + 6\\alpha_1 + 5\\alpha_2 = 0$",
+      "$2$ polynomials satisfying $6\\alpha_0 - 6\\alpha_1 + 5\\alpha_2 = 0$",
+      "$1$ polynomial satisfying $6\\alpha_0 + 6\\alpha_1 + 5\\alpha_2 = 0$",
+      "$2$ polynomials satisfying $3\\alpha_0 + 3\\alpha_1 + 2\\alpha_2 = 0$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-orth-complement-subspace"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-complement-basis-r4",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Basis of the Orthogonal Complement of Two Vectors in R⁴",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^4$ with the standard Euclidean inner product. Find a basis of the subspace $W \\subseteq \\mathbb{R}^4$ orthogonal to both\n\n$$u_1 = (1, 2, -1, 3) \\qquad \\text{and} \\qquad u_2 = (2, 5, -1, 4).$$",
+    "hints": "Write $\\langle x, u_1 \\rangle = 0$ and $\\langle x, u_2 \\rangle = 0$ for $x = (x_1, x_2, x_3, x_4)$, row-reduce the $2 \\times 4$ homogeneous system, and assign $(1, 0)$ and $(0, 1)$ to the free variables.",
+    "solution": "A vector $x = (x_1, x_2, x_3, x_4)$ lies in $W$ if and only if\n\n$$\\begin{cases} x_1 + 2x_2 - x_3 + 3x_4 = 0, \\\\ 2x_1 + 5x_2 - x_3 + 4x_4 = 0. \\end{cases}$$\n\nApplying $R_2 \\leftarrow R_2 - 2R_1$ and then $R_1 \\leftarrow R_1 - 2R_2$ gives the reduced system\n\n$$\\begin{cases} x_1 - 3x_3 + 7x_4 = 0, \\\\ x_2 + x_3 - 2x_4 = 0, \\end{cases}$$\n\ni.e. $x_1 = 3x_3 - 7x_4$ and $x_2 = -x_3 + 2x_4$, with free variables $x_3, x_4$. Setting $(x_3, x_4) = (1, 0)$ and $(0, 1)$ yields the basis\n\n$$\\boxed{\\{(3, -1, 1, 0),\\ (-7, 2, 0, 1)\\}}$$\n\nof dimension $2$.",
+    "quiz_prompt": "Any basis of $W$ consists of how many linearly independent vectors, and which reduced system characterizes every $x = (x_1, x_2, x_3, x_4) \\in W$?",
+    "quiz_options": [
+      "$2$ vectors satisfying $x_1 = 3x_3 - 7x_4$ and $x_2 = -x_3 + 2x_4$",
+      "$2$ vectors satisfying $x_1 = -3x_3 + 7x_4$ and $x_2 = x_3 - 2x_4$",
+      "$3$ vectors satisfying $x_1 = 3x_3 - 7x_4$ and $x_2 = -x_3 + 2x_4$",
+      "$2$ vectors satisfying $x_1 = 3x_3 + 7x_4$ and $x_2 = -x_3 - 2x_4$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-orth-complement-subspace"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-complement-basis-r5-second",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Orthogonal Complement of Two Vectors in R⁵",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^5$ with the standard Euclidean inner product. Find a basis of the subspace $W \\subseteq \\mathbb{R}^5$ orthogonal to both\n\n$$u_1 = (1, 1, 2, -1, 3) \\qquad \\text{and} \\qquad u_2 = (1, 2, 1, 1, 2).$$",
+    "hints": "Solve the homogeneous linear system $\\langle x, u_1 \\rangle = 0$ and $\\langle x, u_2 \\rangle = 0$ by row reduction, expressing the pivot variables $x_1, x_2$ in terms of the free variables $x_3, x_4, x_5$.",
+    "solution": "We solve\n\n$$\\begin{cases} x_1 + x_2 + 2x_3 - x_4 + 3x_5 = 0, \\\\ x_1 + 2x_2 + x_3 + x_4 + 2x_5 = 0. \\end{cases}$$\n\nApplying $R_2 \\leftarrow R_2 - R_1$ and then $R_1 \\leftarrow R_1 - R_2$ produces\n\n$$\\begin{cases} x_1 + 3x_3 - 3x_4 + 4x_5 = 0, \\\\ x_2 - x_3 + 2x_4 - x_5 = 0, \\end{cases}$$\n\nso $x_1 = -3x_3 + 3x_4 - 4x_5$ and $x_2 = x_3 - 2x_4 + x_5$, with free variables $x_3, x_4, x_5$. Assigning each free variable to $1$ in turn yields the basis\n\n$$\\boxed{\\{(-3, 1, 1, 0, 0),\\ (3, -2, 0, 1, 0),\\ (-4, 1, 0, 0, 1)\\}}$$\n\nof dimension $3$.",
+    "quiz_prompt": "Any basis of $W$ consists of how many linearly independent vectors, and which reduced system characterizes every $x = (x_1, x_2, x_3, x_4, x_5) \\in W$?",
+    "quiz_options": [
+      "$2$ vectors satisfying $x_1 = -3x_3 + 3x_4 - 4x_5$ and $x_2 = x_3 - 2x_4 + x_5$",
+      "$3$ vectors satisfying $x_1 = -3x_3 + 3x_4 - 4x_5$ and $x_2 = x_3 - 2x_4 + x_5$",
+      "$3$ vectors satisfying $x_1 = 3x_3 - 3x_4 + 4x_5$ and $x_2 = x_3 - 2x_4 + x_5$",
+      "$3$ vectors satisfying $x_1 = -3x_3 + 3x_4 - 4x_5$ and $x_2 = -x_3 + 2x_4 - x_5$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-orth-complement-subspace"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-orthonormal-basis-hyperplane-r4",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Finding an Orthonormal Basis for w⊥ in R⁴",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^4$ with the standard Euclidean inner product, and let\n\n$$w = (2, 1, -1, 2) \\in \\mathbb{R}^4.$$\n\nFind an **orthonormal basis** for $w^\\perp$.",
+    "hints": "First construct three pairwise orthogonal nonzero vectors $v_1, v_2, v_3$ satisfying $2x_1 + x_2 - x_3 + 2x_4 = 0$, then divide each vector by its norm $\\|v_i\\|$.",
+    "solution": "The hyperplane $w^\\perp$ has dimension $3$ and is defined by\n\n$$2x_1 + x_2 - x_3 + 2x_4 = 0.$$\n\n### Step 1: Build an orthogonal basis $\\{v_1, v_2, v_3\\}$ of $w^\\perp$\n\n- Take $v_1 = (0, 1, 1, 0)$ (clearly $2(0) + 1 - 1 + 0 = 0$).\n- Require $v_2 \\perp w$ and $v_2 \\perp v_1$ ($x_2 + x_3 = 0$). Setting $x_2 = x_3 = 0$ leaves $2x_1 + 2x_4 = 0$, so take $v_2 = (1, 0, 0, -1)$.\n- Require $v_3 \\perp w, v_1, v_2$: $x_2 + x_3 = 0 \\implies x_3 = -x_2$, and $x_1 - x_4 = 0 \\implies x_4 = x_1$. Substituting into $2x_1 + x_2 - x_3 + 2x_4 = 0$ gives $4x_1 + 2x_2 = 0 \\implies x_2 = -2x_1$. Setting $x_1 = 1$ yields $v_3 = (1, -2, 2, 1)$.\n\n### Step 2: Normalize\n\nThe norms are $\\|v_1\\| = \\sqrt{2}$, $\\|v_2\\| = \\sqrt{2}$, and $\\|v_3\\| = \\sqrt{1 + 4 + 4 + 1} = \\sqrt{10}$. Dividing each vector by its norm gives an orthonormal basis of $w^\\perp$:\n\n$$\\boxed{\\left\\{\\frac{1}{\\sqrt{2}}(0, 1, 1, 0),\\ \\frac{1}{\\sqrt{2}}(1, 0, 0, -1),\\ \\frac{1}{\\sqrt{10}}(1, -2, 2, 1)\\right\\}}.$$",
+    "quiz_prompt": "Any orthonormal basis of $w^\\perp$ for $w = (2, 1, -1, 2) \\in \\mathbb{R}^4$ consists of how many unit vectors, and which equation must every basis vector $x = (x_1, x_2, x_3, x_4)$ satisfy?",
+    "quiz_options": [
+      "$3$ pairwise orthogonal unit vectors satisfying $2x_1 + x_2 - x_3 + 2x_4 = 0$",
+      "$3$ pairwise orthogonal unit vectors satisfying $2x_1 - x_2 + x_3 + 2x_4 = 0$",
+      "$4$ pairwise orthogonal unit vectors satisfying $2x_1 + x_2 - x_3 + 2x_4 = 0$",
+      "$2$ pairwise orthogonal unit vectors satisfying $2x_1 + x_2 - x_3 + 2x_4 = 0$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-orth-orthogonal-basis-of-hyperplane-r4"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-orthonormal-basis-2d-complement-r4",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Orthonormal Basis of a Two-Dimensional Orthogonal Complement in R⁴",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^4$ with the standard Euclidean inner product, and let $W \\subseteq \\mathbb{R}^4$ be the subspace orthogonal to both\n\n$$u_1 = (1, -1, 1, 1) \\qquad \\text{and} \\qquad u_2 = (0, 1, 1, -2).$$\n\nFind an **orthonormal basis** for $W$.",
+    "hints": "Row-reduce the system $\\langle x, u_1 \\rangle = \\langle x, u_2 \\rangle = 0$ to parametrize $W$. Pick one nonzero vector $v_1 \\in W$, solve $\\langle v_2, v_1 \\rangle = 0$ inside $W$ for a second nonzero vector $v_2$, and normalize both.",
+    "solution": "The defining system for $x = (x_1, x_2, x_3, x_4) \\in W$ is\n\n$$\\begin{cases} x_1 - x_2 + x_3 + x_4 = 0, \\\\ x_2 + x_3 - 2x_4 = 0. \\end{cases}$$\n\nAdding the second equation to the first gives the reduced system\n\n$$x_1 = -2x_3 + x_4, \\qquad x_2 = -x_3 + 2x_4,$$\n\nso $\\dim W = 2$.\n\n- Choose $(x_3, x_4) = (1, 0)$ to get $v_1 = (-2, -1, 1, 0)$ with $\\|v_1\\| = \\sqrt{6}$.\n- Impose $v_2 \\in W$ and $\\langle v_1, v_2 \\rangle = 0$: substituting $x_1 = -2x_3 + x_4$ and $x_2 = -x_3 + 2x_4$ into $-2x_1 - x_2 + x_3 = 0$ yields $6x_3 - 4x_4 = 0$, i.e. $3x_3 = 2x_4$. Taking $(x_3, x_4) = (2, 3)$ gives $v_2 = (-1, 4, 2, 3)$ with $\\|v_2\\| = \\sqrt{1 + 16 + 4 + 9} = \\sqrt{30}$.\n\nNormalizing gives an orthonormal basis of $W$:\n\n$$\\boxed{\\left\\{\\frac{1}{\\sqrt{6}}(-2, -1, 1, 0),\\ \\frac{1}{\\sqrt{30}}(-1, 4, 2, 3)\\right\\}}.$$",
+    "quiz_prompt": "Any orthonormal basis of $W$ consists of how many unit vectors, and which reduced system characterizes every $x = (x_1, x_2, x_3, x_4) \\in W$?",
+    "quiz_options": [
+      "$2$ orthogonal unit vectors satisfying $x_1 = -2x_3 + x_4$ and $x_2 = -x_3 + 2x_4$",
+      "$2$ orthogonal unit vectors satisfying $x_1 = 2x_3 - x_4$ and $x_2 = -x_3 + 2x_4$",
+      "$3$ orthogonal unit vectors satisfying $x_1 = -2x_3 + x_4$ and $x_2 = -x_3 + 2x_4$",
+      "$2$ orthogonal unit vectors satisfying $x_1 = -2x_3 + x_4$ and $x_2 = x_3 - 2x_4$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-orth-complement-basis-r4"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-hadamard-basis-expansion-r4",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Expanding a Vector in a Hadamard Orthogonal Basis of R⁴",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^4$ with the standard Euclidean inner product, and consider the orthogonal basis $S = \\{u_1, u_2, u_3, u_4\\}$ of $\\mathbb{R}^4$ given by\n\n$$u_1 = (1, 1, 1, 1), \\quad u_2 = (1, -1, 1, -1), \\quad u_3 = (1, 1, -1, -1), \\quad u_4 = (1, -1, -1, 1).$$\n\nExpress $v = (4, -2, 6, 0)$ as a linear combination of $u_1, u_2, u_3, u_4$, and normalize $S$ to obtain an orthonormal basis of $\\mathbb{R}^4$.",
+    "hints": "Since $S$ is orthogonal, the coefficients in $v = \\alpha_1 u_1 + \\alpha_2 u_2 + \\alpha_3 u_3 + \\alpha_4 u_4$ are given by $\\alpha_i = \\langle v, u_i \\rangle / \\langle u_i, u_i \\rangle$, and each $u_i$ has the same norm $\\|u_i\\| = 2$.",
+    "solution": "Each basis vector has squared norm $\\langle u_i, u_i \\rangle = 1^2 + 1^2 + 1^2 + 1^2 = 4$ (so $\\|u_i\\| = 2$).\n\n### 1. Fourier coefficients of $v = (4, -2, 6, 0)$\n\n$$\\alpha_1 = \\frac{4 - 2 + 6 + 0}{4} = 2, \\qquad \\alpha_2 = \\frac{4 + 2 + 6 - 0}{4} = 3,$$\n\n$$\\alpha_3 = \\frac{4 - 2 - 6 - 0}{4} = -1, \\qquad \\alpha_4 = \\frac{4 + 2 - 6 + 0}{4} = 0.$$\n\nTherefore\n\n$$v = 2u_1 + 3u_2 - u_3.$$\n\n(Check: $2(1, 1, 1, 1) + 3(1, -1, 1, -1) - (1, 1, -1, -1) = (4, -2, 6, 0)$.)\n\n### 2. Orthonormal basis\n\nDividing each $u_i$ by $\\|u_i\\| = 2$ yields the orthonormal basis $\\left\\{\\tfrac{1}{2}u_1,\\ \\tfrac{1}{2}u_2,\\ \\tfrac{1}{2}u_3,\\ \\tfrac{1}{2}u_4\\right\\}$.\n\n$$\\boxed{v = 2u_1 + 3u_2 - u_3; \\qquad e_i = \\frac{1}{2}u_i \\ (i = 1, 2, 3, 4)}$$",
+    "quiz_prompt": "What are the coordinates $(\\alpha_1, \\alpha_2, \\alpha_3, \\alpha_4)$ of $v$ relative to $S$ and the normalization factor $1/\\|u_i\\|$?",
+    "quiz_options": [
+      "$(2, 3, -1, 0)$ and normalization factor $\\tfrac{1}{2}$",
+      "$(2, 3, -1, 0)$ and normalization factor $\\tfrac{1}{4}$",
+      "$(8, 12, -4, 0)$ and normalization factor $\\tfrac{1}{2}$",
+      "$(2, -3, -1, 0)$ and normalization factor $\\tfrac{1}{2}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-orth-basis-fourier-expansion"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-standard-basis-m22-orthonormal",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "The Standard Matrix Units Form an Orthonormal Basis of M₂×₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Equip $M_{2 \\times 2}(\\mathbb{R})$ with the Frobenius inner product $\\langle A, B \\rangle = \\operatorname{tr}(B^T A)$. Prove that the four matrix units\n\n$$E_{11} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}, \\quad E_{12} = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}, \\quad E_{21} = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}, \\quad E_{22} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$$\n\nform an orthonormal basis of $M_{2 \\times 2}(\\mathbb{R})$.",
+    "hints": "Use the entrywise formula $\\langle A, B \\rangle = \\sum_{i,j} a_{ij} b_{ij}$ to compute $\\langle E_{ij}, E_{k\\ell} \\rangle$, then note that an orthonormal set of $4$ vectors in the $4$-dimensional space $M_{2 \\times 2}(\\mathbb{R})$ is a basis.",
+    "solution": "Recall that for $A = [a_{ij}]$ and $B = [b_{ij}]$ in $M_{2 \\times 2}(\\mathbb{R})$,\n\n$$\\langle A, B \\rangle = \\operatorname{tr}(B^T A) = a_{11}b_{11} + a_{12}b_{12} + a_{21}b_{21} + a_{22}b_{22}.$$\n\nEach $E_{ij}$ has $1$ in position $(i, j)$ and $0$ in all other entries. Therefore:\n\n- **Unit norm:** $\\langle E_{ij}, E_{ij} \\rangle = 1^2 = 1$, so $\\|E_{ij}\\| = 1$ for all $i, j \\in \\{1, 2\\}$.\n- **Pairwise orthogonality:** If $(i, j) \\ne (k, \\ell)$, then $E_{ij}$ and $E_{k\\ell}$ have no overlapping nonzero entry, so every product in the entrywise sum is $0$ and $\\langle E_{ij}, E_{k\\ell} \\rangle = 0$.\n\nHence $\\{E_{11}, E_{12}, E_{21}, E_{22}\\}$ is an orthonormal set of $4$ nonzero vectors, which is therefore linearly independent. Since $\\dim M_{2 \\times 2}(\\mathbb{R}) = 4$, it is an orthonormal basis of $M_{2 \\times 2}(\\mathbb{R})$. $\\square$",
+    "quiz_prompt": "Why does $\\langle E_{ij}, E_{k\\ell} \\rangle = 0$ whenever $(i, j) \\ne (k, \\ell)$ under $\\langle A, B \\rangle = \\operatorname{tr}(B^T A)$?",
+    "quiz_options": [
+      "Because $\\operatorname{tr}(E_{ij}) = 0$ for all $i, j$",
+      "Because $\\langle A, B \\rangle = \\sum_{r,s} a_{rs} b_{rs}$, and $E_{ij}, E_{k\\ell}$ have no common nonzero entry position",
+      "Because $E_{ij} E_{k\\ell} = 0$ for all $(i, j) \\ne (k, \\ell)$",
+      "Because every $E_{ij}$ is symmetric"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-ip-frobenius-matrix-inner-product",
+      "la-ips-orth-set-linearly-independent"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-complement-diagonal-m22",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Orthogonal Complement of Diagonal Matrices in M₂×₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $M_{2 \\times 2}(\\mathbb{R})$ with the Frobenius inner product $\\langle A, B \\rangle = \\operatorname{tr}(B^T A)$, and let $D \\subseteq M_{2 \\times 2}(\\mathbb{R})$ be the subspace of all diagonal $2 \\times 2$ matrices.\n\nFind an orthogonal basis for the orthogonal complement $D^\\perp$.",
+    "hints": "Write $A = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}$ and impose $\\langle A, E_{11} \\rangle = 0$ and $\\langle A, E_{22} \\rangle = 0$, since $\\{E_{11}, E_{22}\\}$ spans $D$.",
+    "solution": "The subspace $D$ of diagonal $2 \\times 2$ matrices is spanned by $E_{11} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ and $E_{22} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$.\n\nFor $A = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}$,\n\n$$\\langle A, E_{11} \\rangle = a_{11} = 0 \\qquad \\text{and} \\qquad \\langle A, E_{22} \\rangle = a_{22} = 0.$$\n\nThus $D^\\perp$ consists precisely of all $2 \\times 2$ matrices with zero diagonal ($a_{11} = a_{22} = 0$), which has dimension $4 - 2 = 2$. An orthogonal (in fact orthonormal) basis for $D^\\perp$ is\n\n$$\\boxed{\\left\\{\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix},\\ \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}\\right\\}}.$$",
+    "quiz_prompt": "What is the dimension of $D^\\perp$, and which $2 \\times 2$ matrices $A = [a_{ij}]$ belong to $D^\\perp$?",
+    "quiz_options": [
+      "Dimension $2$; all matrices with $a_{11} = a_{22} = 0$",
+      "Dimension $2$; all matrices with $a_{12} = a_{21} = 0$",
+      "Dimension $1$; all matrices with $a_{11} + a_{22} = 0$",
+      "Dimension $3$; all matrices with $\\operatorname{tr}(A) = 0$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-orth-standard-basis-m22-orthonormal"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-complement-symmetric-m22",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Orthogonal Complement of Symmetric Matrices in M₂×₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $M_{2 \\times 2}(\\mathbb{R})$ with the Frobenius inner product $\\langle A, B \\rangle = \\operatorname{tr}(B^T A)$, and let $S \\subseteq M_{2 \\times 2}(\\mathbb{R})$ be the subspace of all symmetric $2 \\times 2$ matrices ($B^T = B$).\n\nFind an orthogonal basis for the orthogonal complement $S^\\perp$.",
+    "hints": "A basis for $S$ is $\\left\\{\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix},\\ \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix},\\ \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\right\\}$. Set the Frobenius inner product of $A = [a_{ij}]$ with each of these three matrices equal to $0$.",
+    "solution": "The subspace $S$ of symmetric $2 \\times 2$ matrices has dimension $3$, with basis\n\n$$B_1 = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}, \\qquad B_2 = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}, \\qquad B_3 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}.$$\n\nFor $A = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}$, orthogonality to $B_1, B_2, B_3$ gives\n\n$$a_{11} = 0, \\qquad a_{22} = 0, \\qquad a_{12} + a_{21} = 0 \\implies a_{21} = -a_{12}.$$\n\nHence $S^\\perp$ is the $1$-dimensional subspace of all **skew-symmetric** $2 \\times 2$ matrices ($A^T = -A$), with orthogonal basis\n\n$$\\boxed{\\left\\{\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}\\right\\}}.$$",
+    "quiz_prompt": "What is the dimension of $S^\\perp$, and which $2 \\times 2$ matrices $A$ belong to $S^\\perp$?",
+    "quiz_options": [
+      "Dimension $2$; all diagonal matrices",
+      "Dimension $1$; all skew-symmetric matrices ($A^T = -A$)",
+      "Dimension $3$; all traceless matrices ($\\operatorname{tr}(A) = 0$)",
+      "Dimension $1$; all scalar multiples of $I_2$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-orth-standard-basis-m22-orthonormal"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-scaled-orthogonal-set",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Scalar Multiples of an Orthogonal Set Remain Orthogonal",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $\\{u_1, u_2, \\dots, u_r\\}$ be an orthogonal set of vectors in an inner product space $V$ (over $\\mathbb{R}$ or $\\mathbb{C}$). Prove that for any scalars $\\alpha_1, \\alpha_2, \\dots, \\alpha_r$, the set $\\{\\alpha_1 u_1, \\alpha_2 u_2, \\dots, \\alpha_r u_r\\}$ is also orthogonal.",
+    "hints": "Take any distinct indices $i \\ne j$ and compute $\\langle \\alpha_i u_i, \\alpha_j u_j \\rangle$ by pulling the scalars out of the inner product.",
+    "solution": "Let $i, j \\in \\{1, \\dots, r\\}$ with $i \\ne j$. By linearity in the first argument and linearity (over $\\mathbb{R}$) or conjugate-linearity (over $\\mathbb{C}$) in the second argument,\n\n$$\\langle \\alpha_i u_i, \\alpha_j u_j \\rangle = \\alpha_i \\overline{\\alpha_j} \\langle u_i, u_j \\rangle.$$\n\nSince $\\{u_1, \\dots, u_r\\}$ is orthogonal and $i \\ne j$, we have $\\langle u_i, u_j \\rangle = 0$. Therefore\n\n$$\\langle \\alpha_i u_i, \\alpha_j u_j \\rangle = \\alpha_i \\overline{\\alpha_j} \\cdot 0 = 0.$$\n\nThis holds for all $i \\ne j$, so $\\{\\alpha_1 u_1, \\dots, \\alpha_r u_r\\}$ is an orthogonal set. $\\square$",
+    "quiz_prompt": "Does the statement still hold if some of the scalars $\\alpha_i$ equal $0$?",
+    "quiz_options": [
+      "Yes, because $\\langle 0, v \\rangle = 0$ for every vector $v \\in V$, so pairwise orthogonality still holds",
+      "No, because $\\alpha_i$ must be nonzero for $\\alpha_i \\overline{\\alpha_j} \\cdot 0 = 0$",
+      "Only over $\\mathbb{R}$, not over $\\mathbb{C}$",
+      "Only when $r = 2$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-complement-of-sum",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Orthogonal Complement of a Sum of Subspaces",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $U$ and $W$ be subspaces of an inner product space $V$. Prove that\n\n$$(U + W)^\\perp = U^\\perp \\cap W^\\perp.$$",
+    "hints": "Prove both inclusions directly from the definition of orthogonal complement: use $U \\subseteq U + W$ and $W \\subseteq U + W$ for ($\\subseteq$), and linearity of the inner product for ($\\supseteq$).",
+    "solution": "### 1. $(U + W)^\\perp \\subseteq U^\\perp \\cap W^\\perp$\n\nSince $0 \\in W$, every $u \\in U$ can be written as $u = u + 0 \\in U + W$, so $U \\subseteq U + W$; similarly $W \\subseteq U + W$. Because taking orthogonal complements reverses inclusions, $(U + W)^\\perp \\subseteq U^\\perp$ and $(U + W)^\\perp \\subseteq W^\\perp$, hence\n\n$$(U + W)^\\perp \\subseteq U^\\perp \\cap W^\\perp.$$\n\n### 2. $U^\\perp \\cap W^\\perp \\subseteq (U + W)^\\perp$\n\nLet $v \\in U^\\perp \\cap W^\\perp$, and let $x \\in U + W$. Write $x = u + w$ with $u \\in U$ and $w \\in W$. Since $v \\in U^\\perp$ and $v \\in W^\\perp$, we have $\\langle v, u \\rangle = 0$ and $\\langle v, w \\rangle = 0$. By additivity of the inner product in the second argument,\n\n$$\\langle v, x \\rangle = \\langle v, u + w \\rangle = \\langle v, u \\rangle + \\langle v, w \\rangle = 0 + 0 = 0.$$\n\nThus $v \\in (U + W)^\\perp$, proving $U^\\perp \\cap W^\\perp \\subseteq (U + W)^\\perp$. Combining both inclusions gives $(U + W)^\\perp = U^\\perp \\cap W^\\perp$. $\\square$",
+    "quiz_prompt": "In proving $U^\\perp \\cap W^\\perp \\subseteq (U + W)^\\perp$, how do we show $\\langle v, u + w \\rangle = 0$?",
+    "quiz_options": [
+      "By writing $\\langle v, u + w \\rangle = \\langle v, u \\rangle + \\langle v, w \\rangle = 0 + 0 = 0$",
+      "By assuming $U \\cap W = \\{0\\}$",
+      "By using finite-dimensionality of $V$",
+      "By applying Cauchy–Schwarz to $u$ and $w$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-orth-complement-basic-properties"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-orth-complement-of-intersection",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "orthogonality-orthogonal-complements-sets",
+    "title": "Orthogonal Complement of an Intersection of Subspaces",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $U$ and $W$ be subspaces of a finite-dimensional inner product space $V$. Prove that\n\n$$(U \\cap W)^\\perp = U^\\perp + W^\\perp.$$",
+    "hints": "Apply the identity $(A + B)^\\perp = A^\\perp \\cap B^\\perp$ to the subspaces $A = U^\\perp$ and $B = W^\\perp$, then use the double orthogonal complement theorem $(X^\\perp)^\\perp = X$ (valid in finite-dimensional spaces).",
+    "solution": "Apply the identity $(A + B)^\\perp = A^\\perp \\cap B^\\perp$ to the subspaces $A = U^\\perp$ and $B = W^\\perp$:\n\n$$(U^\\perp + W^\\perp)^\\perp = (U^\\perp)^\\perp \\cap (W^\\perp)^\\perp.$$\n\nBecause $V$ is finite-dimensional, every subspace $X \\subseteq V$ satisfies $(X^\\perp)^\\perp = X$. Applying this to $X = U$ and $X = W$ gives\n\n$$(U^\\perp + W^\\perp)^\\perp = U \\cap W.$$\n\nTaking the orthogonal complement of both sides and applying $(X^\\perp)^\\perp = X$ once more to the subspace $X = U^\\perp + W^\\perp$ yields\n\n$$(U \\cap W)^\\perp = \\bigl((U^\\perp + W^\\perp)^\\perp\\bigr)^\\perp = U^\\perp + W^\\perp. \\qquad \\square$$",
+    "quiz_prompt": "Where is the finite-dimensionality of $V$ used in proving $(U \\cap W)^\\perp = U^\\perp + W^\\perp$?",
+    "quiz_options": [
+      "To prove $(U^\\perp + W^\\perp)^\\perp = (U^\\perp)^\\perp \\cap (W^\\perp)^\\perp$",
+      "To guarantee that $(X^\\perp)^\\perp = X$ for subspaces $X \\subseteq V$",
+      "To ensure that $U \\cap W = \\{0\\}$",
+      "To guarantee that $U$ and $W$ are orthogonal"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-orth-complement-of-sum",
+      "la-ips-orth-double-complement-equals-subspace"
+    ],
+    "archived": false
   }
 ]
