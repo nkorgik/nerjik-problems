@@ -1,0 +1,149 @@
+[
+  {
+    "key": "lg-vt-evaluate-implication-under-valuation",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Valuations & Truth Tables",
+    "title": "Evaluating a Formula Under a Valuation",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Compute the value of $(p \\vee q) \\to (p \\wedge r)$ under the valuation $v(p) = \\mathsf{F}$, $v(q) = \\mathsf{T}$, $v(r) = \\mathsf{T}$.",
+    "hints": "Evaluate the antecedent $p \\vee q$ and the consequent $p \\wedge r$ separately under $v$, then apply the truth table for implication $\\to$.",
+    "solution": "Evaluate each side under $v(p) = \\mathsf{F}$, $v(q) = \\mathsf{T}$, $v(r) = \\mathsf{T}$:\n\n- Antecedent: $v(p \\vee q) = \\mathsf{F} \\vee \\mathsf{T} = \\mathsf{T}$.\n- Consequent: $v(p \\wedge r) = \\mathsf{F} \\wedge \\mathsf{T} = \\mathsf{F}$.\n\nSince the antecedent is true and the consequent is false,\n\n$$v\\bigl((p \\vee q) \\to (p \\wedge r)\\bigr) = (\\mathsf{T} \\to \\mathsf{F}) = \\boxed{\\mathsf{F}}.$$",
+    "quiz_prompt": "What is the value of $(p \\vee q) \\to (p \\wedge r)$ under $v(p) = \\mathsf{F}, v(q) = \\mathsf{T}, v(r) = \\mathsf{T}$?",
+    "quiz_options": [
+      "$\\mathsf{T}$",
+      "$\\mathsf{F}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-fm-official-formulas"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-vt-truth-table-neg-conjunction-iff",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Valuations & Truth Tables",
+    "title": "Truth Table of ¬(p ∧ q) ↔ (¬p ∧ ¬q)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Write the truth table of $\\neg(p \\wedge q) \\leftrightarrow (\\neg p \\wedge \\neg q)$.",
+    "hints": "List all four rows $(p, q) = \\mathsf{TT}, \\mathsf{TF}, \\mathsf{FT}, \\mathsf{FF}$, compute $\\neg(p \\wedge q)$ and $\\neg p \\wedge \\neg q$ in separate columns, and compare them with $\\leftrightarrow$.",
+    "solution": "$$\\begin{array}{cc|cc|c} p & q & \\neg(p \\wedge q) & \\neg p \\wedge \\neg q & \\neg(p \\wedge q) \\leftrightarrow (\\neg p \\wedge \\neg q) \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{F} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\end{array}$$\n\nIn the row order $(p, q) = \\mathsf{TT}, \\mathsf{TF}, \\mathsf{FT}, \\mathsf{FF}$, the final column is $\\boxed{\\mathsf{T},\\ \\mathsf{F},\\ \\mathsf{F},\\ \\mathsf{T}}$.",
+    "quiz_prompt": "What is the column of $\\neg(p \\wedge q) \\leftrightarrow (\\neg p \\wedge \\neg q)$ in the row order $(p, q) = \\mathsf{TT}, \\mathsf{TF}, \\mathsf{FT}, \\mathsf{FF}$?",
+    "quiz_options": [
+      "$\\mathsf{T}, \\mathsf{T}, \\mathsf{T}, \\mathsf{T}$",
+      "$\\mathsf{T}, \\mathsf{F}, \\mathsf{F}, \\mathsf{T}$",
+      "$\\mathsf{F}, \\mathsf{T}, \\mathsf{T}, \\mathsf{F}$",
+      "$\\mathsf{T}, \\mathsf{F}, \\mathsf{T}, \\mathsf{T}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-vt-evaluate-implication-under-valuation"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-vt-truth-table-rows-5-variables",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Valuations & Truth Tables",
+    "title": "Number of Rows in a Five-Variable Truth Table",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "How many rows has the truth table of a formula with exactly $5$ distinct variables?",
+    "hints": "Each distinct propositional variable can independently take $2$ truth values ($\\mathsf{T}$ or $\\mathsf{F}$).",
+    "solution": "Each of the $5$ distinct variables independently has $2$ possible truth values ($\\mathsf{T}$ or $\\mathsf{F}$), so the number of distinct valuations (rows) is\n\n$$2^5 = \\boxed{32}.$$",
+    "quiz_prompt": "How many rows does the truth table of a formula with exactly $5$ distinct variables have?",
+    "quiz_options": [
+      "$10$",
+      "$25$",
+      "$32$",
+      "$64$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-vt-evaluate-implication-under-valuation"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-vt-satisfying-valuations-3-vars",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Valuations & Truth Tables",
+    "title": "Finding All Satisfying Valuations of a Conjunction",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find all valuations of $p, q, r$ making $(p \\vee q) \\wedge \\neg r \\wedge (p \\to q)$ true.",
+    "hints": "For a conjunction to be true, every conjunct must be true. Start with $\\neg r$, then check both cases for $q$ ($\\mathsf{F}$ vs $\\mathsf{T}$).",
+    "solution": "For the conjunction $(p \\vee q) \\wedge \\neg r \\wedge (p \\to q)$ to be true, all three conjuncts must be true:\n\n1. $\\neg r$ is true $\\implies v(r) = \\mathsf{F}$.\n2. Suppose $v(q) = \\mathsf{F}$. Then $p \\vee q$ being true forces $v(p) = \\mathsf{T}$, which makes $p \\to q$ false—impossible. Hence $v(q) = \\mathsf{T}$.\n3. With $v(q) = \\mathsf{T}$ and $v(r) = \\mathsf{F}$, both $p \\vee q$ and $p \\to q$ are true regardless of whether $v(p) = \\mathsf{T}$ or $v(p) = \\mathsf{F}$.\n\nThus there are two satisfying valuations:\n\n$$\\boxed{(p, q, r) = (\\mathsf{T}, \\mathsf{T}, \\mathsf{F}) \\quad \\text{and} \\quad (\\mathsf{F}, \\mathsf{T}, \\mathsf{F})}.$$",
+    "quiz_prompt": "Which valuations $(p, q, r)$ make $(p \\vee q) \\wedge \\neg r \\wedge (p \\to q)$ true?",
+    "quiz_options": [
+      "$(\\mathsf{T}, \\mathsf{T}, \\mathsf{F})$ only",
+      "$(\\mathsf{T}, \\mathsf{T}, \\mathsf{F})$ and $(\\mathsf{F}, \\mathsf{T}, \\mathsf{F})$",
+      "$(\\mathsf{T}, \\mathsf{T}, \\mathsf{F})$, $(\\mathsf{F}, \\mathsf{T}, \\mathsf{F})$, and $(\\mathsf{T}, \\mathsf{F}, \\mathsf{F})$",
+      "$(\\mathsf{T}, \\mathsf{T}, \\mathsf{T})$ and $(\\mathsf{F}, \\mathsf{T}, \\mathsf{T})$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-vt-evaluate-implication-under-valuation"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-vt-infer-antecedent-from-implication",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Valuations & Truth Tables",
+    "title": "Deducing v(p) from a True Implication with False Consequent",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Given $v(p \\to q) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$, find $v(p)$.",
+    "hints": "Check what $v(p \\to q)$ would be if $v(p) = \\mathsf{T}$.",
+    "solution": "If $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$, then $v(p \\to q) = (\\mathsf{T} \\to \\mathsf{F}) = \\mathsf{F}$, contradicting $v(p \\to q) = \\mathsf{T}$.\n\nTherefore $\\boxed{v(p) = \\mathsf{F}}$.",
+    "quiz_prompt": "What must $v(p)$ be?",
+    "quiz_options": [
+      "$\\mathsf{T}$",
+      "$\\mathsf{F}$",
+      "Either $\\mathsf{T}$ or $\\mathsf{F}$ (not uniquely determined)"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-vt-evaluate-implication-under-valuation"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-vt-true-and-false-valuations-implication",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Valuations & Truth Tables",
+    "title": "Making p → (q ∧ ¬p) True and False",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find a valuation making $p \\to (q \\wedge \\neg p)$ true, and one making it false.",
+    "hints": "Consider the two cases $v(p) = \\mathsf{F}$ and $v(p) = \\mathsf{T}$ separately. Notice what happens to $q \\wedge \\neg p$ whenever $v(p) = \\mathsf{T}$.",
+    "solution": "- **Making it true:** Whenever $v(p) = \\mathsf{F}$, the antecedent $p$ is false, so $p \\to (q \\wedge \\neg p)$ is automatically $\\mathsf{T}$ (for either value of $q$). For example, $v(p) = \\mathsf{F},\\ v(q) = \\mathsf{F}$.\n- **Making it false:** Whenever $v(p) = \\mathsf{T}$, we have $v(\\neg p) = \\mathsf{F}$, so the consequent $q \\wedge \\neg p$ is $\\mathsf{F}$ (for either value of $q$). Thus $p \\to (q \\wedge \\neg p)$ evaluates to $\\mathsf{T} \\to \\mathsf{F} = \\mathsf{F}$. For example, $v(p) = \\mathsf{T},\\ v(q) = \\mathsf{T}$.\n\nIn summary: $\\boxed{\\text{true iff } v(p) = \\mathsf{F};\\ \\text{false iff } v(p) = \\mathsf{T}}$.",
+    "quiz_prompt": "Which valuations make $p \\to (q \\wedge \\neg p)$ true, and which make it false?",
+    "quiz_options": [
+      "True whenever $v(p) = \\mathsf{F}$; false whenever $v(p) = \\mathsf{T}$ (regardless of $v(q)$)",
+      "True whenever $v(q) = \\mathsf{T}$; false whenever $v(q) = \\mathsf{F}$ (regardless of $v(p)$)",
+      "True only when $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{T}$; false otherwise",
+      "True for every valuation (it is a tautology)"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-vt-evaluate-implication-under-valuation"
+    ],
+    "archived": false
+  }
+]
