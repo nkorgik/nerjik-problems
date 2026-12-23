@@ -86,7 +86,7 @@
     "difficulty": "Easy",
     "problem_type": "Calculation",
     "source": "",
-    "statement": "Use Fermat's theorem to find $5^{102}$ modulo $11$.",
+    "statement": "Find the least nonnegative residue of $5^{102}$ modulo $11$.",
     "hints": "Verify that $11$ is prime and $11 \\nmid 5$. Then apply Fermat's Little Theorem to obtain $5^{10} \\equiv 1 \\pmod{11}$, and reduce the exponent $102$ modulo $10$.",
     "solution": "Because $11$ is prime and $11 \\nmid 5$, Fermat's Little Theorem gives\n\n$$5^{10} \\equiv 1 \\pmod{11}.$$\n\nDividing the exponent $102$ by $10$ gives $102 = 10 \\cdot 10 + 2$, so\n\n$$5^{102} = (5^{10})^{10} \\cdot 5^2 \\equiv 1^{10} \\cdot 25 = 25 = 2 \\cdot 11 + 3 \\equiv \\boxed{3} \\pmod{11}.$$",
     "quiz_prompt": "What is $5^{102} \\bmod 11$?",

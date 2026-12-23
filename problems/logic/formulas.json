@@ -224,8 +224,8 @@
     "difficulty": "Easy",
     "problem_type": "Proof",
     "source": "",
-    "statement": "Using the parenthesis balance lemma—(a) every formula has balance $0$, and (b) every proper beginning of a formula either consists solely of $\\neg$'s or has strictly positive balance—together with the fact that every formula contains at least one propositional variable, prove that **no formula is a proper beginning (proper prefix) of another formula**.",
-    "hints": "Suppose for contradiction that a formula $\\varphi$ is a proper beginning of a formula $\\psi$. Apply both parts of the balance lemma to $\\varphi$ and rule out each of the two cases in part (b).",
+    "statement": "Prove that under the official inductive definition of propositional formulas (all parentheses written), **no formula is a proper beginning (proper prefix) of another formula**.",
+    "hints": "Suppose for contradiction that a formula $\\varphi$ is a proper beginning of a formula $\\psi$. Use the parenthesis balance lemma—(a) every formula has balance $0$, and (b) every proper beginning of a formula either consists solely of $\\neg$'s or has strictly positive balance—together with the fact that every formula contains at least one propositional variable to rule out both cases.",
     "solution": "Suppose for the sake of contradiction that $\\varphi$ and $\\psi$ are formulas and $\\varphi$ is a proper beginning of $\\psi$.\n\nSince $\\varphi$ is a proper beginning of the formula $\\psi$, part (b) of the parenthesis balance lemma gives two possibilities:\n\n1. **$\\varphi$ consists solely of occurrences of $\\neg$:** This is impossible, because every formula contains at least one propositional variable.\n2. **$b(\\varphi) > 0$:** This is also impossible, because $\\varphi$ is itself a formula, so part (a) of the balance lemma gives $b(\\varphi) = 0$.\n\nBoth cases lead to a contradiction. Therefore, no formula is a proper beginning of another formula. $\\square$",
     "quiz_prompt": "Why does the case \"$\\varphi$ consists solely of $\\neg$'s\" yield a contradiction when $\\varphi$ is assumed to be a formula?",
     "quiz_options": [

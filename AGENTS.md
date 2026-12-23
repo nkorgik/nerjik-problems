@@ -68,6 +68,7 @@ Use conventional letters so a reader can tell vectors from scalars at a glance.
 
 ## 7. General conventions
 
+- **Never leak the solution method in `statement`:** Do not tell the solver *how* to solve or prove a problem inside `statement` (e.g., never write "Using the Pigeonhole Principle, prove…", "Using the polarization identity, find…", "Use Fermat's theorem to…", "by successive squaring", "You may use Bézout's identity…"). Put method and technique pointers in `hints` (and prerequisite theorems in `prerequisites`), keeping `statement` purely to the mathematical question and any definitions needed to make the problem well-posed (only specify an algorithm when the output would otherwise be non-unique, such as Gram–Schmidt in a fixed order).
 - **Natural numbers include $0$:** $\mathbb{N} = \{0, 1, 2, 3, \dots\}$. Write $\mathbb{N}_{>0}$ or "positive integers" when $0$ must be excluded. Never follow a source that starts $\mathbb{N}$ at $1$; restate its problems (and recheck their answers) for $0 \in \mathbb{N}$.
 - Leave `source` as `""` unless the user explicitly asks for a source.
 - Follow the JSON format and fields in `problems/README.md`, and use subtopic slugs or titles from the catalog where they exist.

@@ -130,8 +130,8 @@
     "difficulty": "Easy",
     "problem_type": "Calculation",
     "source": "",
-    "statement": "Using the fact that an integer is congruent to its decimal digit sum modulo $9$, find the least nonnegative residue modulo $9$ of:\n\n- **(a)** $58{,}724$.\n- **(b)** $3{,}141{,}592$.",
-    "hints": "Add the digits, then reduce. You may repeat the digit sum on the result if it is still larger than $9$.",
+    "statement": "Find the least nonnegative residue modulo $9$ of:\n\n- **(a)** $58{,}724$.\n- **(b)** $3{,}141{,}592$.",
+    "hints": "An integer is congruent to its decimal digit sum modulo $9$. Add the digits, then reduce; you may repeat the digit sum on the result if it is still larger than $9$.",
     "solution": "### (a)\n$$5 + 8 + 7 + 2 + 4 = 26 \\equiv 2 + 6 = 8 \\pmod{9},$$\n\nso $58{,}724 \\equiv \\boxed{8} \\pmod{9}$. (Check: $58{,}724 = 6524 \\cdot 9 + 8$.)\n\n### (b)\n$$3 + 1 + 4 + 1 + 5 + 9 + 2 = 25 \\equiv 2 + 5 = 7 \\pmod{9},$$\n\nso $3{,}141{,}592 \\equiv \\boxed{7} \\pmod{9}$. (Check: $3{,}141{,}592 = 349{,}065 \\cdot 9 + 7$.)",
     "quiz_prompt": "What are the residues modulo $9$ in (a) and (b)?",
     "quiz_options": [
