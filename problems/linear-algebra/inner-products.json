@@ -511,7 +511,7 @@
     "area": "linear-algebra",
     "topic": "inner-product-spaces",
     "subtopic": "inner-products",
-    "difficulty": "Intermediate",
+    "difficulty": "Easy",
     "source": "",
     "archived": false,
     "key": "la-ips-ip-cauchy-schwarz-equality-case",
