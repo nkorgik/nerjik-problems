@@ -177,5 +177,107 @@
       "ma-fe-fermats-little-theorem"
     ],
     "archived": false
+  },
+  {
+    "key": "ma-fe-units-mod-14-and-5-pow-75",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Euler's & Fermat's Theorems",
+    "title": "Units Modulo 14 and Computing 5⁷⁵ Modulo 14",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "List the units modulo $14$ and compute the least nonnegative residue of $5^{75}$ modulo $14$.",
+    "hints": "A residue $k \\in \\{0, 1, \\dots, 13\\}$ is a unit modulo $14$ if and only if $\\gcd(k, 14) = 1$ (neither $2$ nor $7$ divides $k$). Count them to find $\\varphi(14)$, then apply Euler's theorem to reduce the exponent $75$ modulo $\\varphi(14)$.",
+    "solution": "### 1. Units modulo $14$ and $\\varphi(14)$\n\nSince $14 = 2 \\cdot 7$, a residue $k \\in \\{0, 1, \\dots, 13\\}$ satisfies $\\gcd(k, 14) = 1$ if and only if it is odd and not divisible by $7$. Listing these gives the six units\n\n$$\\boxed{1,\\ 3,\\ 5,\\ 9,\\ 11,\\ 13},$$\n\nso $\\varphi(14) = 6$.\n\n### 2. Computing $5^{75}$ modulo $14$\n\nSince $5$ is a unit modulo $14$, Euler's theorem gives $5^6 \\equiv 1 \\pmod{14}$. Dividing $75$ by $6$ yields $75 = 6 \\cdot 12 + 3$, so\n\n$$5^{75} = (5^6)^{12} \\cdot 5^3 \\equiv 1^{12} \\cdot 125 = 8 \\cdot 14 + 13 \\equiv \\boxed{13} \\pmod{14}.$$",
+    "quiz_prompt": "What are the units modulo $14$ and the least nonnegative residue of $5^{75} \\bmod 14$?",
+    "quiz_options": [
+      "Units $1, 3, 5, 7, 9, 11, 13$; $5^{75} \\equiv 13 \\pmod{14}$",
+      "Units $1, 3, 5, 9, 11, 13$; $5^{75} \\equiv 1 \\pmod{14}$",
+      "Units $1, 3, 5, 9, 11, 13$; $5^{75} \\equiv 13 \\pmod{14}$",
+      "Units $1, 3, 5, 9, 11, 13$; $5^{75} \\equiv 5 \\pmod{14}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "ma-fe-eulers-theorem",
+      "ma-lc-unit-iff-coprime"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-fe-3-pow-146-mod-13",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Euler's & Fermat's Theorems",
+    "title": "Computing 3¹⁴⁶ Modulo 13 with Fermat's Little Theorem",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the least nonnegative residue of $3^{146}$ modulo $13$.",
+    "hints": "Since $13$ is prime and $13 \\nmid 3$, Fermat's Little Theorem gives $3^{12} \\equiv 1 \\pmod{13}$. Reduce the exponent $146$ modulo $12$.",
+    "solution": "Because $13$ is prime and $13 \\nmid 3$, Fermat's Little Theorem gives\n\n$$3^{12} \\equiv 1 \\pmod{13}.$$\n\nDividing $146$ by $12$ gives $146 = 12 \\cdot 12 + 2$, so\n\n$$3^{146} = (3^{12})^{12} \\cdot 3^2 \\equiv 1^{12} \\cdot 9 = \\boxed{9} \\pmod{13}.$$",
+    "quiz_prompt": "What is $3^{146} \\bmod 13$?",
+    "quiz_options": [
+      "$1$",
+      "$3$",
+      "$9$",
+      "$12$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "ma-fe-fermats-little-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-fe-euler-fails-4-mod-12",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Euler's & Fermat's Theorems",
+    "title": "Why Euler's Theorem Fails for 4 Modulo 12",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Show directly why Euler's conclusion fails for $a = 4$ modulo $12$.",
+    "hints": "List the units modulo $12$ to find $\\varphi(12)$, then compute $4^{\\varphi(12)} \\pmod{12}$ directly and inspect what multiplying the list of units by $4$ modulo $12$ produces.",
+    "solution": "### 1. Units modulo $12$ and $\\varphi(12)$\n\nSince $12 = 2^2 \\cdot 3$, the residues coprime to $12$ are\n\n$$1,\\ 5,\\ 7,\\ 11,$$\n\nso $\\varphi(12) = 4$.\n\n### 2. Failure of Euler's conclusion\n\nFor $a = 4$,\n\n$$4^{\\varphi(12)} = 4^4 = 256 = 21 \\cdot 12 + 4 \\equiv \\boxed{4} \\not\\equiv 1 \\pmod{12}.$$\n\n### 3. Why the proof fails\n\nBecause $\\gcd(4, 12) = 4 \\ne 1$, the base $4$ is a **nonunit** modulo $12$. Multiplying the four units $1, 5, 7, 11$ by $4$ modulo $12$ yields\n\n$$4,\\ 8,\\ 4,\\ 8 \\pmod{12},$$\n\nwhich leaves the set of units and repeats values (failing injectivity), so multiplication by $4$ cannot permute the list of units.",
+    "quiz_prompt": "For $a = 4$ modulo $12$, what is $4^{\\varphi(12)} \\bmod 12$, and why does Euler's theorem fail?",
+    "quiz_options": [
+      "$4^4 \\equiv 0 \\pmod{12}$, because $4$ divides $12$",
+      "$4^4 \\equiv 4 \\pmod{12}$, because $4$ is not a unit modulo $12$ and multiplication by $4$ maps $\\{1, 5, 7, 11\\}$ to $\\{4, 8, 4, 8\\}$ instead of permuting the units",
+      "$4^4 \\equiv 1 \\pmod{12}$, so Euler's conclusion actually holds",
+      "$4^6 \\equiv 4 \\pmod{12}$, because $\\varphi(12) = 6$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-fe-eulers-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-fe-units-mod-21-pow-13",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Euler's & Fermat's Theorems",
+    "title": "Units Modulo 21: a¹³ ≡ a and Multiplicative Order",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "If $a$ is a unit modulo $21$, prove that $a^{13} \\equiv a \\pmod{21}$. Must $12$ be its multiplicative order?",
+    "hints": "Remove the multiples of $3$ and $7$ from $\\{0, 1, \\dots, 20\\}$ to find $\\varphi(21)$, then apply Euler's theorem and multiply both sides by $a$. For the second question, test a simple unit such as $a = 1$ or $a = 20$.",
+    "solution": "### 1. Proving $a^{13} \\equiv a \\pmod{21}$\n\nSince $21 = 3 \\cdot 7$, removing the multiples of $3$ or $7$ from $\\{0, 1, \\dots, 20\\}$ leaves the $12$ units\n\n$$1,\\ 2,\\ 4,\\ 5,\\ 8,\\ 10,\\ 11,\\ 13,\\ 16,\\ 17,\\ 19,\\ 20,$$\n\nso $\\varphi(21) = 12$. Because $a$ is a unit modulo $21$, Euler's theorem gives\n\n$$a^{12} \\equiv 1 \\pmod{21}.$$\n\nMultiplying both sides by $a$ yields\n\n$$a^{13} \\equiv a \\pmod{21}.$$\n\n### 2. Must $12$ be its multiplicative order?\n\n**No.** The order only needs to divide $12$ and may be strictly smaller—for instance, $a = 1$ is a unit modulo $21$ with order $1$ (and $a = 20 \\equiv -1$ has order $2$). $\\square$",
+    "quiz_prompt": "Why does $a^{13} \\equiv a \\pmod{21}$ hold for every unit $a$ modulo $21$, and must $12$ be its multiplicative order?",
+    "quiz_options": [
+      "Because $\\varphi(21) = 12$ gives $a^{12} \\equiv 1 \\pmod{21}$ (hence $a^{13} \\equiv a$), and yes, $12$ must be its order",
+      "Because $\\varphi(21) = 13$ gives $a^{13} \\equiv 1 \\pmod{21}$, and no—the order may be smaller",
+      "Because $\\varphi(21) = 12$ gives $a^{12} \\equiv 1 \\pmod{21}$ (hence $a^{13} \\equiv a$), and no—the order only divides $12$ (e.g., $1$ has order $1$)",
+      "Because $21$ is odd, so Fermat's Little Theorem applies with $p - 1 = 12$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "ma-fe-eulers-theorem",
+      "ma-lc-unit-iff-coprime"
+    ],
+    "archived": false
   }
 ]

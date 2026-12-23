@@ -116,5 +116,30 @@
     "quiz_correct_index": 1,
     "prerequisites": [],
     "archived": true
+  },
+  {
+    "key": "ma-ord-orders-of-3-and-2-mod-11",
+    "area": "modular-arithmetic",
+    "topic": "Fermat & Euler Theorems",
+    "subtopic": "Multiplicative Order",
+    "title": "Orders of 3 and 2 Modulo 11",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the multiplicative orders of $3$ and $2$ modulo $11$.",
+    "hints": "Compute successive positive powers $a^1, a^2, a^3, \\dots$ reduced modulo $11$ until you hit $1$ for the first time.",
+    "solution": "Compute the successive positive powers modulo $11$ until hitting $1$.\n\n### (a) Order of $3$ modulo $11$\n\n$$\\begin{aligned} 3^1 &\\equiv 3 \\pmod{11}, \\\\ 3^2 &= 9 \\pmod{11}, \\\\ 3^3 &\\equiv 9 \\cdot 3 = 27 \\equiv 5 \\pmod{11}, \\\\ 3^4 &\\equiv 5 \\cdot 3 = 15 \\equiv 4 \\pmod{11}, \\\\ 3^5 &\\equiv 4 \\cdot 3 = 12 \\equiv 1 \\pmod{11}. \\end{aligned}$$\n\nThe first positive exponent giving $1$ is $\\boxed{5}$.\n\n### (b) Order of $2$ modulo $11$\n\n$$\\begin{aligned} 2^1 &\\equiv 2, & 2^2 &= 4, & 2^3 &= 8, & 2^4 &\\equiv 5, & 2^5 &\\equiv 10, \\\\ 2^6 &\\equiv 9, & 2^7 &\\equiv 7, & 2^8 &\\equiv 3, & 2^9 &\\equiv 6, & 2^{10} &\\equiv 1 \\pmod{11}. \\end{aligned}$$\n\nThe first positive exponent giving $1$ is $\\boxed{10}$.",
+    "quiz_prompt": "What are the multiplicative orders of $3$ and $2$ modulo $11$?",
+    "quiz_options": [
+      "(a) $5$ (b) $5$",
+      "(a) $5$ (b) $10$",
+      "(a) $10$ (b) $5$",
+      "(a) $4$ (b) $10$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-ord-existence-of-order"
+    ],
+    "archived": false
   }
 ]
