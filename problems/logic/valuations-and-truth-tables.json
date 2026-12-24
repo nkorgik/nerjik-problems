@@ -145,5 +145,30 @@
       "lg-vt-evaluate-implication-under-valuation"
     ],
     "archived": false
+  },
+  {
+    "key": "lg-vt-coincidence-lemma",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Valuations & Truth Tables",
+    "title": "Coincidence Lemma for Valuations",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $\\varphi$ be a propositional formula, and let $v$ and $v'$ be two valuations that agree on every propositional variable occurring in $\\varphi$. Prove that\n\n$$v(\\varphi) = v'(\\varphi).$$",
+    "hints": "Proceed by structural induction on $\\varphi$: check the base case (atomic variable $p$) and the two inductive steps $\\varphi = \\neg\\psi$ and $\\varphi = (\\psi * \\chi)$, noting which variables occur in the immediate subformulas.",
+    "solution": "We proceed by **structural induction** on the formula $\\varphi$.\n\n- **Base case ($\\varphi = p$, an atomic variable):** The only variable occurring in $\\varphi$ is $p$. By hypothesis, $v$ and $v'$ agree on all variables occurring in $\\varphi$, so $v(p) = v'(p)$, i.e. $v(\\varphi) = v'(\\varphi)$.\n- **Inductive step 1 ($\\varphi = \\neg\\psi$):** The variables occurring in $\\psi$ are the exact same variables that occur in $\\neg\\psi = \\varphi$, so $v$ and $v'$ agree on all variables occurring in $\\psi$. By the inductive hypothesis, $v(\\psi) = v'(\\psi)$. Since $v(\\neg\\psi)$ and $v'(\\neg\\psi)$ are computed from $v(\\psi)$ and $v'(\\psi)$ by the same negation truth table, $v(\\neg\\psi) = v'(\\neg\\psi)$.\n- **Inductive step 2 ($\\varphi = (\\psi * \\chi)$):** Every variable occurring in $\\psi$ or in $\\chi$ also occurs in $\\varphi$, so $v$ and $v'$ agree on all variables of $\\psi$ and on all variables of $\\chi$. By the inductive hypothesis, $v(\\psi) = v'(\\psi)$ and $v(\\chi) = v'(\\chi)$. Because $v(\\psi * \\chi)$ and $v'(\\psi * \\chi)$ are determined from these pairs of truth values by the same truth table for $*$, we conclude $v(\\varphi) = v'(\\varphi)$.\n\nBy structural induction, $v(\\varphi) = v'(\\varphi)$ for every propositional formula $\\varphi$. $\\square$",
+    "quiz_prompt": "In the inductive step for $\\varphi = (\\psi * \\chi)$, why are we allowed to apply the inductive hypothesis to both $\\psi$ and $\\chi$?",
+    "quiz_options": [
+      "Because $\\psi$ and $\\chi$ contain the exact same variables as each other",
+      "Because every variable occurring in $\\psi$ or $\\chi$ also occurs in $\\varphi$, so $v$ and $v'$ agree on all variables of $\\psi$ and on all variables of $\\chi$",
+      "Because $v$ and $v'$ agree on all propositional variables in the entire language",
+      "Because $\\psi$ and $\\chi$ are always atomic variables"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-fm-unique-readability-theorem"
+    ],
+    "archived": false
   }
 ]
