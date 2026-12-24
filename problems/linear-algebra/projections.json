@@ -96,5 +96,206 @@
       "la-ips-proj-residual-orthogonality",
       "la-ips-orth-pythagorean-theorem"
     ]
+  },
+  {
+    "key": "la-ips-proj-along-vector-r3",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Fourier Coefficient and Projection Along a Vector in R³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^3$ with the standard Euclidean inner product. Find the Fourier coefficient $\\alpha$ and the orthogonal projection $\\operatorname{proj}_w(v)$ of\n\n$$v = (5, -2, 1) \\qquad \\text{along} \\qquad w = (2, 1, -2).$$",
+    "hints": "Compute $\\langle v, w \\rangle$ and $\\|w\\|^2 = \\langle w, w \\rangle$. Then $\\alpha = \\langle v, w \\rangle / \\|w\\|^2$ and $\\operatorname{proj}_w(v) = \\alpha w$.",
+    "solution": "Compute the inner product and squared norm:\n\n$$\\langle v, w \\rangle = 5(2) + (-2)(1) + 1(-2) = 10 - 2 - 2 = 6,$$\n\n$$\\|w\\|^2 = 2^2 + 1^2 + (-2)^2 = 4 + 1 + 4 = 9.$$\n\nThus the Fourier coefficient is $\\alpha = \\frac{6}{9} = \\frac{2}{3}$, and the projection is\n\n$$\\operatorname{proj}_w(v) = \\frac{2}{3}(2, 1, -2) = \\left(\\frac{4}{3},\\ \\frac{2}{3},\\ -\\frac{4}{3}\\right).$$\n\n$$\\boxed{\\alpha = \\frac{2}{3}, \\qquad \\operatorname{proj}_w(v) = \\left(\\frac{4}{3},\\ \\frac{2}{3},\\ -\\frac{4}{3}\\right)}$$",
+    "quiz_prompt": "What are the Fourier coefficient $\\alpha$ and the projection $\\operatorname{proj}_w(v)$?",
+    "quiz_options": [
+      "$\\alpha = \\tfrac{2}{3}$, $\\operatorname{proj}_w(v) = \\left(\\tfrac{4}{3}, \\tfrac{2}{3}, -\\tfrac{4}{3}\\right)$",
+      "$\\alpha = \\tfrac{2}{3}$, $\\operatorname{proj}_w(v) = \\left(\\tfrac{10}{3}, -\\tfrac{4}{3}, \\tfrac{2}{3}\\right)$",
+      "$\\alpha = \\tfrac{1}{5}$, $\\operatorname{proj}_w(v) = \\left(\\tfrac{2}{5}, \\tfrac{1}{5}, -\\tfrac{2}{5}\\right)$",
+      "$\\alpha = 2$, $\\operatorname{proj}_w(v) = (4, 2, -4)$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-unique-scalar-orthogonal-residual"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-proj-polynomial-along-linear",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Projecting t² Along a Linear Polynomial on [0, 1]",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip the polynomial space $P(\\mathbb{R})$ with the inner product $\\langle f, g \\rangle = \\int_0^1 f(t)g(t)\\,dt$. Find the Fourier coefficient $\\alpha$ and the orthogonal projection $\\operatorname{proj}_g(f)$ of\n\n$$f(t) = t^2 \\qquad \\text{along} \\qquad g(t) = 2t + 1.$$",
+    "hints": "Evaluate the two definite integrals $\\langle f, g \\rangle = \\int_0^1 t^2(2t + 1)\\,dt$ and $\\langle g, g \\rangle = \\int_0^1 (2t + 1)^2\\,dt$, then form $\\alpha = \\langle f, g \\rangle / \\langle g, g \\rangle$ and $\\alpha g(t)$.",
+    "solution": "Compute the two inner products:\n\n$$\\langle f, g \\rangle = \\int_0^1 t^2(2t + 1)\\,dt = \\int_0^1 (2t^3 + t^2)\\,dt = \\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6},$$\n\n$$\\langle g, g \\rangle = \\int_0^1 (2t + 1)^2\\,dt = \\int_0^1 (4t^2 + 4t + 1)\\,dt = \\frac{4}{3} + 2 + 1 = \\frac{13}{3}.$$\n\nTherefore the Fourier coefficient is\n\n$$\\alpha = \\frac{5/6}{13/3} = \\frac{5}{26},$$\n\nand the orthogonal projection is\n\n$$\\operatorname{proj}_g(f)(t) = \\frac{5}{26}(2t + 1) = \\frac{5}{13}t + \\frac{5}{26}.$$\n\n$$\\boxed{\\alpha = \\frac{5}{26}, \\qquad \\operatorname{proj}_g(f)(t) = \\frac{5}{13}t + \\frac{5}{26}}$$",
+    "quiz_prompt": "What are the Fourier coefficient $\\alpha$ and the projection $\\operatorname{proj}_g(f)(t)$?",
+    "quiz_options": [
+      "$\\alpha = \\tfrac{5}{26}$, $\\operatorname{proj}_g(f)(t) = \\tfrac{5}{13}t + \\tfrac{5}{26}$",
+      "$\\alpha = \\tfrac{5}{13}$, $\\operatorname{proj}_g(f)(t) = \\tfrac{10}{13}t + \\tfrac{5}{13}$",
+      "$\\alpha = \\tfrac{1}{6}$, $\\operatorname{proj}_g(f)(t) = \\tfrac{1}{3}t + \\tfrac{1}{6}$",
+      "$\\alpha = \\tfrac{5}{26}$, $\\operatorname{proj}_g(f)(t) = \\tfrac{5}{26}t^2$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-unique-scalar-orthogonal-residual"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-proj-matrix-frobenius",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Projecting a 2×2 Matrix Under the Frobenius Inner Product",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $M_{2 \\times 2}(\\mathbb{R})$ with the Frobenius inner product $\\langle A, B \\rangle = \\operatorname{tr}(B^T A)$. Find the Fourier coefficient $\\alpha$ and the orthogonal projection $\\operatorname{proj}_B(A)$ of\n\n$$A = \\begin{pmatrix} 3 & -2 \\\\ 5 & 2 \\end{pmatrix} \\qquad \\text{along} \\qquad B = \\begin{pmatrix} 1 & 2 \\\\ 1 & 2 \\end{pmatrix}.$$",
+    "hints": "Recall that $\\operatorname{tr}(B^T A) = \\sum_{i,j} a_{ij} b_{ij}$. Compute $\\langle A, B \\rangle$ and $\\langle B, B \\rangle$, then compute $\\alpha = \\langle A, B \\rangle / \\langle B, B \\rangle$ and $\\alpha B$.",
+    "solution": "Using the entrywise formula $\\langle A, B \\rangle = \\sum_{i,j} a_{ij} b_{ij}$:\n\n$$\\langle A, B \\rangle = 3(1) + (-2)(2) + 5(1) + 2(2) = 3 - 4 + 5 + 4 = 8,$$\n\n$$\\langle B, B \\rangle = 1^2 + 2^2 + 1^2 + 2^2 = 1 + 4 + 1 + 4 = 10.$$\n\nTherefore $\\alpha = \\frac{8}{10} = \\frac{4}{5}$, and\n\n$$\\operatorname{proj}_B(A) = \\frac{4}{5}\\begin{pmatrix} 1 & 2 \\\\ 1 & 2 \\end{pmatrix} = \\begin{pmatrix} 4/5 & 8/5 \\\\ 4/5 & 8/5 \\end{pmatrix}.$$\n\n$$\\boxed{\\alpha = \\frac{4}{5}, \\qquad \\operatorname{proj}_B(A) = \\begin{pmatrix} 4/5 & 8/5 \\\\ 4/5 & 8/5 \\end{pmatrix}}$$",
+    "quiz_prompt": "What are $\\alpha$ and $\\operatorname{proj}_B(A)$?",
+    "quiz_options": [
+      "$\\alpha = \\tfrac{4}{5}$, $\\operatorname{proj}_B(A) = \\begin{pmatrix} 4/5 & 8/5 \\\\ 4/5 & 8/5 \\end{pmatrix}$",
+      "$\\alpha = \\tfrac{4}{5}$, $\\operatorname{proj}_B(A) = \\begin{pmatrix} 12/5 & -8/5 \\\\ 4 & 8/5 \\end{pmatrix}$",
+      "$\\alpha = \\tfrac{8}{42}$, $\\operatorname{proj}_B(A) = \\begin{pmatrix} 4/21 & 8/21 \\\\ 4/21 & 8/21 \\end{pmatrix}$",
+      "$\\alpha = \\tfrac{5}{4}$, $\\operatorname{proj}_B(A) = \\begin{pmatrix} 5/4 & 5/2 \\\\ 5/4 & 5/2 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-unique-scalar-orthogonal-residual",
+      "la-ips-ip-frobenius-matrix-inner-product"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-proj-onto-3d-subspace-r4",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Projecting a Vector onto a Three-Dimensional Subspace of R⁴",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^4$ with the standard Euclidean inner product, and let $U = \\operatorname{span}\\{u_1, u_2, u_3\\} \\subseteq \\mathbb{R}^4$, where\n\n$$u_1 = (1, 1, 0, 0), \\qquad u_2 = (0, 0, 1, 1), \\qquad u_3 = (1, -1, 1, -1).$$\n\nFind the orthogonal projection of $v = (5, -1, 3, 1)$ onto $U$.",
+    "hints": "First check that $\\{u_1, u_2, u_3\\}$ is an orthogonal basis of $U$. Then $\\operatorname{proj}_U(v) = \\sum_{i=1}^3 \\frac{\\langle v, u_i \\rangle}{\\langle u_i, u_i \\rangle} u_i$.",
+    "solution": "Check pairwise orthogonality: $\\langle u_1, u_2 \\rangle = 0$, $\\langle u_1, u_3 \\rangle = 1 - 1 = 0$, and $\\langle u_2, u_3 \\rangle = 1 - 1 = 0$. Thus $\\{u_1, u_2, u_3\\}$ is an orthogonal basis of $U$ with squared norms\n\n$$\\langle u_1, u_1 \\rangle = 2, \\qquad \\langle u_2, u_2 \\rangle = 2, \\qquad \\langle u_3, u_3 \\rangle = 4.$$\n\nCompute the three Fourier coefficients of $v = (5, -1, 3, 1)$:\n\n$$\\alpha_1 = \\frac{5 - 1}{2} = 2, \\qquad \\alpha_2 = \\frac{3 + 1}{2} = 2, \\qquad \\alpha_3 = \\frac{5 + 1 + 3 - 1}{4} = 2.$$\n\nTherefore\n\n$$\\operatorname{proj}_U(v) = 2(1, 1, 0, 0) + 2(0, 0, 1, 1) + 2(1, -1, 1, -1) = \\boxed{(4, 0, 4, 0)}.$$\n\n(Check: $v - \\operatorname{proj}_U(v) = (1, -1, -1, 1)$ is orthogonal to $u_1, u_2, u_3$.)",
+    "quiz_prompt": "What is $\\operatorname{proj}_U(v)$?",
+    "quiz_options": [
+      "$(4, 0, 4, 0)$",
+      "$(2, 2, 2, 2)$",
+      "$(5, -1, 3, 1)$",
+      "$(3, 1, 3, 1)$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-residual-orthogonality"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-proj-onto-orthogonal-span-r5",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Closest Vector in a Subspace of R⁵ with an Orthogonal Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^5$ with the standard Euclidean inner product, and let $W = \\operatorname{span}\\{u_1, u_2\\}$ where\n\n$$u_1 = (1, 1, -1, 1, 0), \\qquad u_2 = (1, -1, 0, 0, 2).$$\n\nFind the vector $w \\in W$ that minimizes $\\|v - w\\|$ for $v = (2, 1, -1, 4, 3)$.",
+    "hints": "The closest vector $w \\in W$ to $v$ is the orthogonal projection $\\operatorname{proj}_W(v)$. Check whether $\\{u_1, u_2\\}$ is already orthogonal before summing the projections along each basis vector.",
+    "solution": "Check orthogonality: $\\langle u_1, u_2 \\rangle = 1 - 1 + 0 + 0 + 0 = 0$, so $\\{u_1, u_2\\}$ is an orthogonal basis of $W$ with $\\langle u_1, u_1 \\rangle = 4$ and $\\langle u_2, u_2 \\rangle = 6$.\n\nBy the best approximation theorem, the closest vector $w \\in W$ to $v$ is $\\operatorname{proj}_W(v)$:\n\n$$\\alpha_1 = \\frac{\\langle v, u_1 \\rangle}{\\langle u_1, u_1 \\rangle} = \\frac{2 + 1 + 1 + 4 + 0}{4} = \\frac{8}{4} = 2,$$\n\n$$\\alpha_2 = \\frac{\\langle v, u_2 \\rangle}{\\langle u_2, u_2 \\rangle} = \\frac{2 - 1 + 0 + 0 + 6}{6} = \\frac{7}{6}.$$\n\nHence\n\n$$w = 2(1, 1, -1, 1, 0) + \\frac{7}{6}(1, -1, 0, 0, 2) = \\boxed{\\left(\\frac{19}{6},\\ \\frac{5}{6},\\ -2,\\ 2,\\ \\frac{7}{3}\\right)}.$$",
+    "quiz_prompt": "What is the closest vector $w \\in W$ to $v$?",
+    "quiz_options": [
+      "$\\left(\\tfrac{19}{6},\\ \\tfrac{5}{6},\\ -2,\\ 2,\\ \\tfrac{7}{3}\\right)$",
+      "$\\left(\\tfrac{17}{6},\\ \\tfrac{7}{6},\\ -2,\\ 2,\\ \\tfrac{7}{3}\\right)$",
+      "$(3,\\ 1,\\ -2,\\ 2,\\ 2)$",
+      "$\\left(\\tfrac{19}{6},\\ \\tfrac{5}{6},\\ 2,\\ 2,\\ \\tfrac{7}{3}\\right)$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-best-approximation-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-proj-onto-nonorthogonal-span-r5",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Closest Vector in a Subspace of R⁵ with a Non-Orthogonal Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $\\mathbb{R}^5$ with the standard Euclidean inner product, and let $W = \\operatorname{span}\\{v_1, v_2\\}$ where\n\n$$v_1 = (1, 1, 1, 1, 0), \\qquad v_2 = (1, 1, 0, 0, 2).$$\n\nFind the vector $w \\in W$ that minimizes $\\|v - w\\|$ for $v = (2, 0, 4, 2, -2)$.",
+    "hints": "Because $\\langle v_1, v_2 \\rangle \\ne 0$, you cannot project onto $v_1$ and $v_2$ directly. First orthogonalize $\\{v_1, v_2\\}$ by setting $u_1 = v_1$ and $u_2 = v_2 - \\frac{\\langle v_2, u_1 \\rangle}{\\langle u_1, u_1 \\rangle} u_1$, then project $v$ onto $\\{u_1, u_2\\}$.",
+    "solution": "### Step 1: Orthogonalize $\\{v_1, v_2\\}$\n\nSet $u_1 = v_1 = (1, 1, 1, 1, 0)$ with $\\langle u_1, u_1 \\rangle = 4$. Since $\\langle v_2, u_1 \\rangle = 1 + 1 + 0 + 0 + 0 = 2$,\n\n$$u_2 = v_2 - \\frac{2}{4} u_1 = (1, 1, 0, 0, 2) - \\left(\\frac{1}{2}, \\frac{1}{2}, \\frac{1}{2}, \\frac{1}{2}, 0\\right) = \\left(\\frac{1}{2}, \\frac{1}{2}, -\\frac{1}{2}, -\\frac{1}{2}, 2\\right).$$\n\nTo avoid fractions, rescale $u_2$ by $2$ to get $w_2 = (1, 1, -1, -1, 4)$, which still spans $W$ together with $u_1$ and satisfies $\\langle u_1, w_2 \\rangle = 0$ and $\\langle w_2, w_2 \\rangle = 20$.\n\n### Step 2: Project $v = (2, 0, 4, 2, -2)$ onto $W$\n\n$$\\alpha_1 = \\frac{\\langle v, u_1 \\rangle}{\\langle u_1, u_1 \\rangle} = \\frac{2 + 0 + 4 + 2 + 0}{4} = \\frac{8}{4} = 2,$$\n\n$$\\alpha_2 = \\frac{\\langle v, w_2 \\rangle}{\\langle w_2, w_2 \\rangle} = \\frac{2 + 0 - 4 - 2 - 8}{20} = \\frac{-12}{20} = -\\frac{3}{5}.$$\n\nTherefore\n\n$$w = 2(1, 1, 1, 1, 0) - \\frac{3}{5}(1, 1, -1, -1, 4) = \\boxed{\\left(\\frac{7}{5},\\ \\frac{7}{5},\\ \\frac{13}{5},\\ \\frac{13}{5},\\ -\\frac{12}{5}\\right)}.$$",
+    "quiz_prompt": "What is the closest vector $w \\in W$ to $v$?",
+    "quiz_options": [
+      "$\\left(\\tfrac{7}{5},\\ \\tfrac{7}{5},\\ \\tfrac{13}{5},\\ \\tfrac{13}{5},\\ -\\tfrac{12}{5}\\right)$",
+      "$\\left(\\tfrac{5}{3},\\ \\tfrac{5}{3},\\ 2,\\ 2,\\ -\\tfrac{2}{3}\\right)$",
+      "$\\left(\\tfrac{13}{5},\\ \\tfrac{13}{5},\\ \\tfrac{7}{5},\\ \\tfrac{7}{5},\\ \\tfrac{12}{5}\\right)$",
+      "$(2, 2, 2, 2, 0)$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-best-approximation-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-proj-cubic-onto-p2-01",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Best Quadratic Approximation to t³ on [0, 1]",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip the polynomial space $P(\\mathbb{R})$ with the inner product $\\langle f, g \\rangle = \\int_0^1 f(t)g(t)\\,dt$. Find the orthogonal projection of $f(t) = t^3$ onto the subspace $P_2(\\mathbb{R})$ of polynomials of degree at most $2$.",
+    "hints": "Use the orthogonal basis $\\{q_0, q_1, q_2\\} = \\{1,\\ 2t - 1,\\ 6t^2 - 6t + 1\\}$ of $P_2(\\mathbb{R})$ (or solve the normal equations $\\langle t^3 - (\\alpha_0 + \\alpha_1 t + \\alpha_2 t^2),\\, t^k \\rangle = 0$ for $k = 0, 1, 2$).",
+    "solution": "The polynomials $q_0(t) = 1$, $q_1(t) = 2t - 1$, and $q_2(t) = 6t^2 - 6t + 1$ form an orthogonal basis of $P_2(\\mathbb{R})$ on $[0, 1]$, with squared norms\n\n$$\\langle q_0, q_0 \\rangle = 1, \\qquad \\langle q_1, q_1 \\rangle = \\frac{1}{3}, \\qquad \\langle q_2, q_2 \\rangle = \\frac{1}{5}.$$\n\nCompute the inner products with $f(t) = t^3$:\n\n$$\\langle t^3, 1 \\rangle = \\frac{1}{4}, \\qquad \\langle t^3, 2t - 1 \\rangle = \\frac{2}{5} - \\frac{1}{4} = \\frac{3}{20},$$\n\n$$\\langle t^3, 6t^2 - 6t + 1 \\rangle = 1 - \\frac{6}{5} + \\frac{1}{4} = \\frac{1}{20}.$$\n\nSumming the projections gives\n\n$$\\begin{aligned}\\operatorname{proj}_{P_2}(t^3) &= \\frac{1/4}{1}(1) + \\frac{3/20}{1/3}(2t - 1) + \\frac{1/20}{1/5}(6t^2 - 6t + 1) \\\\ &= \\frac{1}{4} + \\frac{9}{20}(2t - 1) + \\frac{1}{4}(6t^2 - 6t + 1) \\\\ &= \\boxed{\\frac{3}{2}t^2 - \\frac{3}{5}t + \\frac{1}{20}}.\\end{aligned}$$",
+    "quiz_prompt": "What is the orthogonal projection of $t^3$ onto $P_2(\\mathbb{R})$ on $[0, 1]$?",
+    "quiz_options": [
+      "$\\tfrac{3}{2}t^2 - \\tfrac{3}{5}t + \\tfrac{1}{20}$",
+      "$\\tfrac{3}{2}t^2 - \\tfrac{1}{2}t + \\tfrac{1}{10}$",
+      "$\\tfrac{3}{2}t^2 + \\tfrac{3}{5}t - \\tfrac{1}{20}$",
+      "$t^2 - \\tfrac{1}{4}t + \\tfrac{1}{20}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-best-approximation-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-proj-t4-onto-p3-sym",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "projections",
+    "title": "Best Cubic Approximation to t⁴ on [−1, 1]",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip the polynomial space $P(\\mathbb{R})$ with the inner product $\\langle f, g \\rangle = \\int_{-1}^1 f(t)g(t)\\,dt$. Find the orthogonal projection of $f(t) = t^4$ onto the subspace $P_3(\\mathbb{R})$ of polynomials of degree at most $3$.",
+    "hints": "Use the orthogonal basis $\\{1,\\ t,\\ t^2 - \\tfrac{1}{3},\\ t^3 - \\tfrac{3}{5}t\\}$ of $P_3(\\mathbb{R})$ on $[-1, 1]$. By parity, every odd polynomial is orthogonal to the even function $t^4$.",
+    "solution": "The monic Legendre polynomials\n\n$$u_0(t) = 1, \\qquad u_1(t) = t, \\qquad u_2(t) = t^2 - \\frac{1}{3}, \\qquad u_3(t) = t^3 - \\frac{3}{5}t$$\n\nform an orthogonal basis of $P_3(\\mathbb{R})$ on $[-1, 1]$. Since $t^4$ is even while $u_1$ and $u_3$ are odd, $\\langle t^4, u_1 \\rangle = \\langle t^4, u_3 \\rangle = 0$.\n\nFor the two even basis polynomials:\n\n$$\\langle u_0, u_0 \\rangle = 2, \\qquad \\langle t^4, u_0 \\rangle = \\int_{-1}^1 t^4\\,dt = \\frac{2}{5},$$\n\n$$\\langle u_2, u_2 \\rangle = \\int_{-1}^1 \\left(t^4 - \\frac{2}{3}t^2 + \\frac{1}{9}\\right)dt = \\frac{2}{5} - \\frac{4}{9} + \\frac{2}{9} = \\frac{8}{45},$$\n\n$$\\langle t^4, u_2 \\rangle = \\int_{-1}^1 \\left(t^6 - \\frac{1}{3}t^4\\right)dt = \\frac{2}{7} - \\frac{2}{15} = \\frac{16}{105}.$$\n\nTherefore\n\n$$\\operatorname{proj}_{P_3}(t^4) = \\frac{2/5}{2}(1) + \\frac{16/105}{8/45}\\left(t^2 - \\frac{1}{3}\\right) = \\frac{1}{5} + \\frac{6}{7}\\left(t^2 - \\frac{1}{3}\\right) = \\boxed{\\frac{6}{7}t^2 - \\frac{3}{35}}.$$",
+    "quiz_prompt": "What is the orthogonal projection of $t^4$ onto $P_3(\\mathbb{R})$ on $[-1, 1]$?",
+    "quiz_options": [
+      "$\\tfrac{6}{7}t^2 - \\tfrac{3}{35}$",
+      "$\\tfrac{6}{7}t^2 + \\tfrac{3}{35}$",
+      "$\\tfrac{5}{7}t^2 - \\tfrac{1}{5}$",
+      "$\\tfrac{6}{7}t^2 - \\tfrac{1}{5}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-best-approximation-theorem"
+    ],
+    "archived": false
   }
 ]
