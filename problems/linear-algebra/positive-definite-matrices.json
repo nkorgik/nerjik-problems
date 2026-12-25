@@ -89,5 +89,174 @@
     "prerequisites": [
       "la-ips-pd-matrix-representation-formula"
     ]
+  },
+  {
+    "key": "la-ips-pd-gram-matrix-standard-r2",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Matrix Representing the Standard Inner Product on R² in a New Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the matrix $A$ that represents the standard Euclidean inner product on $\\mathbb{R}^2$ relative to the basis $S = \\{v_1, v_2\\}$, where\n\n$$v_1 = (2, -1), \\qquad v_2 = (3, 4).$$",
+    "hints": "The $(i, j)$-entry of $A$ is $a_{ij} = \\langle v_i, v_j \\rangle$, the standard dot product of $v_i$ and $v_j$.",
+    "solution": "Compute the pairwise Euclidean dot products $a_{ij} = \\langle v_i, v_j \\rangle$:\n\n$$a_{11} = \\langle v_1, v_1 \\rangle = 2^2 + (-1)^2 = 5,$$\n\n$$a_{12} = a_{21} = \\langle v_1, v_2 \\rangle = 2(3) + (-1)(4) = 2,$$\n\n$$a_{22} = \\langle v_2, v_2 \\rangle = 3^2 + 4^2 = 25.$$\n\nThus\n\n$$\\boxed{A = \\begin{pmatrix} 5 & 2 \\\\ 2 & 25 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A$ representing the standard inner product relative to $S = \\{v_1, v_2\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 5 & 2 \\\\ 2 & 25 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 3 \\\\ -1 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 5 & 10 \\\\ 10 & 25 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-pd-matrix-representation-formula"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-gram-matrix-nonstandard-r2",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Matrix Representing a Non-Standard Inner Product on R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the inner product on $\\mathbb{R}^2$ defined for $x = (x_1, x_2)$ and $y = (y_1, y_2)$ by\n\n$$\\langle x, y \\rangle = 2x_1 y_1 - 3x_1 y_2 - 3x_2 y_1 + 6x_2 y_2.$$\n\nFind the matrix $A$ that represents this inner product relative to the basis $S = \\{v_1, v_2\\}$, where $v_1 = (1, 1)$ and $v_2 = (2, -1)$.",
+    "hints": "Compute $a_{11} = \\langle v_1, v_1 \\rangle$, $a_{12} = a_{21} = \\langle v_1, v_2 \\rangle$, and $a_{22} = \\langle v_2, v_2 \\rangle$ directly using the given inner product formula.",
+    "solution": "Evaluate the inner product on each pair of basis vectors:\n\n- $a_{11} = \\langle v_1, v_1 \\rangle = 2(1)(1) - 3(1)(1) - 3(1)(1) + 6(1)(1) = 2 - 3 - 3 + 6 = 2$.\n- $a_{12} = a_{21} = \\langle v_1, v_2 \\rangle = 2(1)(2) - 3(1)(-1) - 3(1)(2) + 6(1)(-1) = 4 + 3 - 6 - 6 = -5$.\n- $a_{22} = \\langle v_2, v_2 \\rangle = 2(2)(2) - 3(2)(-1) - 3(-1)(2) + 6(-1)(-1) = 8 + 6 + 6 + 6 = 26$.\n\nTherefore\n\n$$\\boxed{A = \\begin{pmatrix} 2 & -5 \\\\ -5 & 26 \\end{pmatrix}}.$$\n\n(Check: $a_{11} = 2 > 0$ and $\\det A = 52 - 25 = 27 > 0$, confirming $A$ is positive definite.)",
+    "quiz_prompt": "What is the matrix $A$ representing $\\langle \\cdot, \\cdot \\rangle$ relative to $S = \\{(1, 1), (2, -1)\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 2 & -3 \\\\ -3 & 6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -5 \\\\ -5 & 26 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 5 \\\\ 5 & 26 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -5 \\\\ -5 & 14 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-pd-matrix-representation-formula"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-gram-matrix-standard-r3",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Matrix Representing the Standard Inner Product on R³ in a Given Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the matrix $A$ that represents the standard Euclidean inner product on $\\mathbb{R}^3$ relative to the basis $S = \\{u_1, u_2, u_3\\}$ where\n\n$$u_1 = (1, -1, 2), \\qquad u_2 = (2, 1, 0), \\qquad u_3 = (0, 2, -1).$$",
+    "hints": "Compute the six distinct dot products $a_{ij} = \\langle u_i, u_j \\rangle$ for $1 \\le i \\le j \\le 3$ and fill in the symmetric $3 \\times 3$ matrix $A = [a_{ij}]$.",
+    "solution": "Compute $a_{ij} = \\langle u_i, u_j \\rangle$:\n\n- Diagonal entries: $a_{11} = 1 + 1 + 4 = 6$, $a_{22} = 4 + 1 + 0 = 5$, $a_{33} = 0 + 4 + 1 = 5$.\n- Off-diagonal entries: $a_{12} = 2 - 1 + 0 = 1$, $a_{13} = 0 - 2 - 2 = -4$, $a_{23} = 0 + 2 + 0 = 2$.\n\nBy symmetry ($a_{ji} = a_{ij}$),\n\n$$\\boxed{A = \\begin{pmatrix} 6 & 1 & -4 \\\\ 1 & 5 & 2 \\\\ -4 & 2 & 5 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A$ representing the standard inner product on $\\mathbb{R}^3$ relative to $S$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 6 & 1 & -4 \\\\ 1 & 5 & 2 \\\\ -4 & 2 & 5 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 6 & 1 & 4 \\\\ 1 & 5 & 2 \\\\ 4 & 2 & 5 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 0 \\\\ -1 & 1 & 2 \\\\ 2 & 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 6 & -1 & -4 \\\\ -1 & 5 & 2 \\\\ -4 & 2 & 5 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-pd-matrix-representation-formula"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-hilbert-matrix-p2",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Matrix Representation of the L² Inner Product on P₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Equip $P_2(\\mathbb{R})$ with the inner product $\\langle f, g \\rangle = \\int_0^1 f(t)g(t)\\,dt$. Find the matrix $A$ representing this inner product relative to the standard basis $S = \\{1, t, t^2\\}$, and use $[f]_S^T A [g]_S$ to compute $\\langle f, g \\rangle$ for $f(t) = 2t - 1$ and $g(t) = 3t^2 + 2t - 1$.",
+    "hints": "The $(i, j)$-entry of $A$ (for $i, j \\in \\{0, 1, 2\\}$) is $\\int_0^1 t^i t^j\\,dt = \\frac{1}{i + j + 1}$. Write $[f]_S = (-1, 2, 0)^T$ and $[g]_S = (-1, 2, 3)^T$ and multiply $[f]_S^T A [g]_S$.",
+    "solution": "### 1. Matrix $A$ relative to $S = \\{1, t, t^2\\}$\n\nFor $i, j \\in \\{0, 1, 2\\}$,\n\n$$\\langle t^i, t^j \\rangle = \\int_0^1 t^{i+j}\\,dt = \\frac{1}{i + j + 1},$$\n\ngiving the $3 \\times 3$ Hilbert matrix\n\n$$A = \\begin{pmatrix} 1 & 1/2 & 1/3 \\\\ 1/2 & 1/3 & 1/4 \\\\ 1/3 & 1/4 & 1/5 \\end{pmatrix}.$$\n\n### 2. Computing $\\langle f, g \\rangle$ via $[f]_S^T A [g]_S$\n\nWith $[f]_S = (-1, 2, 0)^T$ and $[g]_S = (-1, 2, 3)^T$, first compute\n\n$$A[g]_S = \\begin{pmatrix} -1 + 1 + 1 \\\\ -1/2 + 2/3 + 3/4 \\\\ -1/3 + 1/2 + 3/5 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 11/12 \\\\ 23/30 \\end{pmatrix}.$$\n\nThen\n\n$$\\langle f, g \\rangle = [f]_S^T A [g]_S = (-1)(1) + 2\\left(\\frac{11}{12}\\right) + 0 = -1 + \\frac{11}{6} = \\frac{5}{6}.$$\n\n(Check by direct integration: $\\int_0^1 (2t - 1)(3t^2 + 2t - 1)\\,dt = \\int_0^1 (6t^3 + t^2 - 4t + 1)\\,dt = \\frac{3}{2} + \\frac{1}{3} - 2 + 1 = \\frac{5}{6}$.)\n\n$$\\boxed{A = \\begin{pmatrix} 1 & 1/2 & 1/3 \\\\ 1/2 & 1/3 & 1/4 \\\\ 1/3 & 1/4 & 1/5 \\end{pmatrix}, \\qquad \\langle f, g \\rangle = \\frac{5}{6}}$$",
+    "quiz_prompt": "What are the matrix $A$ and the inner product $\\langle f, g \\rangle$?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} 1 & 1/2 & 1/3 \\\\ 1/2 & 1/3 & 1/4 \\\\ 1/3 & 1/4 & 1/5 \\end{pmatrix}$ and $\\langle f, g \\rangle = \\tfrac{5}{6}$",
+      "$A = \\begin{pmatrix} 1 & 1/2 & 1/3 \\\\ 1/2 & 1/3 & 1/4 \\\\ 1/3 & 1/4 & 1/5 \\end{pmatrix}$ and $\\langle f, g \\rangle = \\tfrac{11}{6}$",
+      "$A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1/3 & 0 \\\\ 0 & 0 & 1/5 \\end{pmatrix}$ and $\\langle f, g \\rangle = \\tfrac{5}{6}$",
+      "$A = \\begin{pmatrix} 1 & 1/2 & 1/3 \\\\ 1/2 & 1/3 & 1/4 \\\\ 1/3 & 1/4 & 1/5 \\end{pmatrix}$ and $\\langle f, g \\rangle = \\tfrac{1}{6}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-pd-matrix-representation-formula"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-classify-2x2-matrices",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Identifying Positive Definite 2×2 Symmetric Matrices",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine which of the following $2 \\times 2$ real symmetric matrices are positive definite:\n\n$$A_1 = \\begin{pmatrix} 2 & 4 \\\\ 4 & 7 \\end{pmatrix}, \\qquad A_2 = \\begin{pmatrix} 3 & -2 \\\\ -2 & 5 \\end{pmatrix}, \\qquad A_3 = \\begin{pmatrix} -2 & 1 \\\\ 1 & -4 \\end{pmatrix}, \\qquad A_4 = \\begin{pmatrix} 5 & -6 \\\\ -6 & 8 \\end{pmatrix}.$$",
+    "hints": "A $2 \\times 2$ real symmetric matrix $\\begin{pmatrix} a & b \\\\ b & d \\end{pmatrix}$ is positive definite if and only if both $a > 0$ and $\\det = ad - b^2 > 0$. Watch out for matrices with positive determinant but negative diagonal entries!",
+    "solution": "Apply the $2 \\times 2$ positive definiteness criterion ($a_{11} > 0$ and $\\det A > 0$):\n\n- **$A_1$:** $a_{11} = 2 > 0$, but $\\det A_1 = 2(7) - 4^2 = 14 - 16 = -2 < 0$. **Not positive definite.**\n- **$A_2$:** $a_{11} = 3 > 0$ and $\\det A_2 = 3(5) - (-2)^2 = 15 - 4 = 11 > 0$. **Positive definite.**\n- **$A_3$:** $\\det A_3 = (-2)(-4) - 1^2 = 7 > 0$, but $a_{11} = -2 < 0$ (indeed $e_1^T A_3 e_1 = -2 < 0$; $A_3$ is negative definite). **Not positive definite.**\n- **$A_4$:** $a_{11} = 5 > 0$ and $\\det A_4 = 5(8) - (-6)^2 = 40 - 36 = 4 > 0$. **Positive definite.**\n\nTherefore only $\\boxed{A_2 \\text{ and } A_4}$ are positive definite.",
+    "quiz_prompt": "Which of the matrices $A_1, A_2, A_3, A_4$ are positive definite?",
+    "quiz_options": [
+      "$A_2$ and $A_4$ only",
+      "$A_2$, $A_3$, and $A_4$",
+      "$A_1$, $A_2$, and $A_4$",
+      "$A_2$ only"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-pd-2x2-criterion"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-positive-combination-of-pd-matrices",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "Positive Linear Combinations of Positive Definite Matrices",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $A$ and $B$ be $n \\times n$ real symmetric positive definite matrices, and let $\\alpha, \\beta > 0$ be positive real scalars. Prove that $\\alpha A + \\beta B$ is also symmetric and positive definite.",
+    "hints": "Check symmetry using $(\\alpha A + \\beta B)^T = \\alpha A^T + \\beta B^T$, and check positive definiteness by expanding $x^T (\\alpha A + \\beta B) x$ for any nonzero $x \\in \\mathbb{R}^n$.",
+    "solution": "### 1. Symmetry\n\nSince $A^T = A$ and $B^T = B$, linearity of the transpose gives\n\n$$(\\alpha A + \\beta B)^T = \\alpha A^T + \\beta B^T = \\alpha A + \\beta B.$$\n\n### 2. Positive definiteness\n\nLet $x \\in \\mathbb{R}^n$ be any nonzero column vector. Because $A$ and $B$ are positive definite, $x^T A x > 0$ and $x^T B x > 0$. Since $\\alpha > 0$ and $\\beta > 0$, we obtain\n\n$$x^T (\\alpha A + \\beta B) x = \\alpha (x^T A x) + \\beta (x^T B x) > 0.$$\n\nHence $\\alpha A + \\beta B$ is symmetric and positive definite. $\\square$",
+    "quiz_prompt": "Why does $x^T(\\alpha A + \\beta B)x > 0$ hold for every nonzero $x \\in \\mathbb{R}^n$?",
+    "quiz_options": [
+      "Because $x^T(\\alpha A + \\beta B)x = \\alpha(x^T A x) + \\beta(x^T B x)$, and both terms are strictly positive since $x^T A x > 0$, $x^T B x > 0$, and $\\alpha, \\beta > 0$",
+      "Because $\\det(\\alpha A + \\beta B) = \\alpha\\det A + \\beta\\det B$",
+      "Because every entry of $A$ and $B$ is strictly positive",
+      "Because $AB = BA$"
+    ],
+    "quiz_correct_index": 0,
+    "archived": false
+  },
+  {
+    "key": "la-ips-pd-btb-is-positive-definite",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "positive-definite-matrices-inner-products",
+    "title": "BᵀB Is Symmetric Positive Definite for Every Nonsingular Real Matrix B",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $B$ be a real nonsingular (invertible) $n \\times n$ matrix. Prove that $B^T B$ is symmetric and positive definite.",
+    "hints": "For symmetry, compute $(B^T B)^T$. For positive definiteness, rewrite $x^T (B^T B) x$ as $\\|Bx\\|^2$ for any nonzero $x \\in \\mathbb{R}^n$, and explain where nonsingularity of $B$ is used.",
+    "solution": "### 1. Symmetry\n\nUsing $(XY)^T = Y^T X^T$ and $(B^T)^T = B$,\n\n$$(B^T B)^T = B^T (B^T)^T = B^T B,$$\n\nso $B^T B$ is symmetric.\n\n### 2. Positive definiteness\n\nLet $x \\in \\mathbb{R}^n$ be any nonzero column vector. Then\n\n$$x^T (B^T B) x = (Bx)^T (Bx) = \\|Bx\\|_2^2 \\ge 0.$$\n\nBecause $B$ is nonsingular, its null space is trivial ($Bx = 0 \\implies x = 0$). Since $x \\ne 0$, we have $Bx \\ne 0$, and therefore\n\n$$x^T (B^T B) x = \\|Bx\\|_2^2 > 0.$$\n\nHence $B^T B$ is symmetric and positive definite. $\\square$",
+    "quiz_prompt": "Where is the assumption that $B$ is nonsingular used in proving $B^T B$ is positive definite?",
+    "quiz_options": [
+      "To show that $(B^T B)^T = B^T B$",
+      "To guarantee that $Bx \\ne 0$ whenever $x \\ne 0$, so $\\|Bx\\|_2^2 > 0$",
+      "To ensure that $B^T = B^{-1}$",
+      "To show that $B$ is symmetric"
+    ],
+    "quiz_correct_index": 1,
+    "archived": false
   }
 ]
