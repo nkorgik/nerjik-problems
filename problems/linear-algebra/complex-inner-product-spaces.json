@@ -67,5 +67,326 @@
     "prerequisites": [
       "la-ips-cips-matrix-representation"
     ]
+  },
+  {
+    "key": "la-ips-cips-sesquilinear-expansion",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Expanding a Complex Inner Product of Linear Combinations",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be a complex inner product space (linear in the first argument and conjugate-symmetric). For any positive integers $m$ and $n$, any vectors $u_1, \\dots, u_m, v_1, \\dots, v_n \\in V$, and any scalars $\\alpha_1, \\dots, \\alpha_m, \\beta_1, \\dots, \\beta_n \\in \\mathbb{C}$, prove that\n\n$$\\left\\langle \\sum_{i=1}^m \\alpha_i u_i,\\; \\sum_{j=1}^n \\beta_j v_j \\right\\rangle = \\sum_{i=1}^m \\sum_{j=1}^n \\alpha_i \\overline{\\beta_j}\\,\\langle u_i, v_j \\rangle.$$",
+    "hints": "First deduce conjugate-linearity in the second argument from linearity in the first argument and conjugate symmetry. Then apply induction on $m$ to expand the first slot, and induction on $n$ to expand the second slot.",
+    "solution": "### 1. Conjugate-linearity in the second argument\n\nFor any $u, v, w \\in V$ and $\\beta, \\gamma \\in \\mathbb{C}$, conjugate symmetry and linearity in the first argument give\n\n$$\\langle u, \\beta v + \\gamma w \\rangle = \\overline{\\langle \\beta v + \\gamma w, u \\rangle} = \\overline{\\beta\\langle v, u \\rangle + \\gamma\\langle w, u \\rangle} = \\overline{\\beta}\\,\\overline{\\langle v, u \\rangle} + \\overline{\\gamma}\\,\\overline{\\langle w, u \\rangle} = \\overline{\\beta}\\langle u, v \\rangle + \\overline{\\gamma}\\langle u, w \\rangle.$$\n\n### 2. Expanding the first slot by induction on $m$\n\nFix $w = \\sum_{j=1}^n \\beta_j v_j$. We claim that $\\left\\langle \\sum_{i=1}^m \\alpha_i u_i, w \\right\\rangle = \\sum_{i=1}^m \\alpha_i \\langle u_i, w \\rangle$ for every positive integer $m$.\n\n- **Base case ($m = 1$):** $\\langle \\alpha_1 u_1, w \\rangle = \\alpha_1 \\langle u_1, w \\rangle$ by homogeneity in the first argument.\n- **Inductive step:** Assuming the identity for $m - 1$,\n  $$\\left\\langle \\sum_{i=1}^m \\alpha_i u_i, w \\right\\rangle = \\left\\langle \\sum_{i=1}^{m-1} \\alpha_i u_i + \\alpha_m u_m, w \\right\\rangle = \\sum_{i=1}^{m-1} \\alpha_i \\langle u_i, w \\rangle + \\alpha_m \\langle u_m, w \\rangle = \\sum_{i=1}^m \\alpha_i \\langle u_i, w \\rangle.$$\n\n### 3. Expanding the second slot by induction on $n$\n\nFor each fixed $u_i$, we similarly show by induction on $n$ using conjugate-linearity in the second argument that\n\n$$\\left\\langle u_i, \\sum_{j=1}^n \\beta_j v_j \\right\\rangle = \\sum_{j=1}^n \\overline{\\beta_j}\\,\\langle u_i, v_j \\rangle.$$\n\nThe base case $n = 1$ is $\\langle u_i, \\beta_1 v_1 \\rangle = \\overline{\\beta_1}\\langle u_i, v_1 \\rangle$, and the inductive step splits off the $n$-th term using step 1.\n\nCombining steps 2 and 3 yields\n\n$$\\left\\langle \\sum_{i=1}^m \\alpha_i u_i,\\; \\sum_{j=1}^n \\beta_j v_j \\right\\rangle = \\sum_{i=1}^m \\alpha_i \\left\\langle u_i,\\; \\sum_{j=1}^n \\beta_j v_j \\right\\rangle = \\sum_{i=1}^m \\sum_{j=1}^n \\alpha_i \\overline{\\beta_j}\\,\\langle u_i, v_j \\rangle. \\qquad \\square$$\n\n*Illustration ($m = n = 2$):* $\\langle \\alpha_1 u_1 + \\alpha_2 u_2,\\; \\beta_1 v_1 + \\beta_2 v_2 \\rangle = \\alpha_1\\overline{\\beta_1}\\langle u_1, v_1 \\rangle + \\alpha_1\\overline{\\beta_2}\\langle u_1, v_2 \\rangle + \\alpha_2\\overline{\\beta_1}\\langle u_2, v_1 \\rangle + \\alpha_2\\overline{\\beta_2}\\langle u_2, v_2 \\rangle$.",
+    "quiz_prompt": "In the expansion $\\left\\langle \\sum_{i=1}^m \\alpha_i u_i,\\; \\sum_{j=1}^n \\beta_j v_j \\right\\rangle = \\sum_{i=1}^m \\sum_{j=1}^n \\alpha_i \\overline{\\beta_j}\\,\\langle u_i, v_j \\rangle$, why is $\\beta_j$ conjugated while $\\alpha_i$ is not?",
+    "quiz_options": [
+      "Because $\\alpha_i$ is always real in a complex inner product space",
+      "Because the inner product is linear in the first argument and conjugate-linear in the second (by conjugate symmetry)",
+      "Because both arguments are conjugate-linear, and the conjugation on $\\alpha_i$ cancels",
+      "Because $\\langle u_i, v_j \\rangle$ is always purely imaginary"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-inner-product-norms-distance-c3",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Inner Product, Norms, and Distance in C³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the vectors $u = (2 - i,\\; 1 + i,\\; 3)$ and $v = (1 + 2i,\\; 2 - i,\\; 2 + 2i)$ in $\\mathbb{C}^3$ equipped with the standard complex inner product $\\langle u, v \\rangle = \\sum_{k=1}^3 u_k \\overline{v_k}$. Compute $\\langle u, v \\rangle$, $\\langle v, u \\rangle$, $\\|u\\|$, $\\|v\\|$, and the distance $d(u, v) = \\|u - v\\|$.",
+    "hints": "Remember to conjugate the components of the second vector in $\\langle u, v \\rangle$, and use conjugate symmetry $\\langle v, u \\rangle = \\overline{\\langle u, v \\rangle}$ as a check. For each norm, sum $|z_k|^2 = (\\operatorname{Re} z_k)^2 + (\\operatorname{Im} z_k)^2$ and take the square root.",
+    "solution": "### 1. Inner products $\\langle u, v \\rangle$ and $\\langle v, u \\rangle$\n\nConjugating the entries of $v$ gives $\\overline{v} = (1 - 2i,\\; 2 + i,\\; 2 - 2i)$. Hence\n\n$$\\begin{aligned}\\langle u, v \\rangle &= (2 - i)(1 - 2i) + (1 + i)(2 + i) + 3(2 - 2i) \\\\ &= (2 - 4i - i + 2i^2) + (2 + i + 2i + i^2) + (6 - 6i) \\\\ &= (-5i) + (1 + 3i) + (6 - 6i) \\\\ &= \\boxed{7 - 8i}.\\end{aligned}$$\n\nBy conjugate symmetry,\n\n$$\\langle v, u \\rangle = \\overline{\\langle u, v \\rangle} = \\boxed{7 + 8i}.$$\n\n### 2. Norms $\\|u\\|$ and $\\|v\\|$\n\n$$\\|u\\|^2 = |2 - i|^2 + |1 + i|^2 + |3|^2 = 5 + 2 + 9 = 16 \\implies \\|u\\| = \\boxed{4}.$$\n\n$$\\|v\\|^2 = |1 + 2i|^2 + |2 - i|^2 + |2 + 2i|^2 = 5 + 5 + 8 = 18 \\implies \\|v\\| = \\sqrt{18} = \\boxed{3\\sqrt{2}}.$$\n\n### 3. Distance $d(u, v)$\n\nFirst form the difference:\n\n$$u - v = (2 - i - (1 + 2i),\\; 1 + i - (2 - i),\\; 3 - (2 + 2i)) = (1 - 3i,\\; -1 + 2i,\\; 1 - 2i).$$\n\nThen\n\n$$\\|u - v\\|^2 = |1 - 3i|^2 + |-1 + 2i|^2 + |1 - 2i|^2 = 10 + 5 + 5 = 20,$$\n\nso\n\n$$d(u, v) = \\sqrt{20} = \\boxed{2\\sqrt{5}}.$$\n\n*(Check via expansion: $\\|u - v\\|^2 = \\|u\\|^2 + \\|v\\|^2 - 2\\operatorname{Re}\\langle u, v \\rangle = 16 + 18 - 2(7) = 20$.)*",
+    "quiz_prompt": "What are $\\langle u, v \\rangle$, $\\langle v, u \\rangle$, $\\|u\\|$, $\\|v\\|$, and $d(u, v)$?",
+    "quiz_options": [
+      "$\\langle u, v \\rangle = 7 - 8i$, $\\langle v, u \\rangle = 7 + 8i$, $\\|u\\| = 4$, $\\|v\\| = 3\\sqrt{2}$, $d(u, v) = 2\\sqrt{5}$",
+      "$\\langle u, v \\rangle = 7 + 8i$, $\\langle v, u \\rangle = 7 - 8i$, $\\|u\\| = 4$, $\\|v\\| = 3\\sqrt{2}$, $d(u, v) = 2\\sqrt{5}$",
+      "$\\langle u, v \\rangle = 7 - 8i$, $\\langle v, u \\rangle = 7 - 8i$, $\\|u\\| = 16$, $\\|v\\| = 18$, $d(u, v) = 20$",
+      "$\\langle u, v \\rangle = 11 + 8i$, $\\langle v, u \\rangle = 11 - 8i$, $\\|u\\| = 4$, $\\|v\\| = 3\\sqrt{2}$, $d(u, v) = 2\\sqrt{3}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-projection-along-vector-c2",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Fourier Coefficient and Orthogonal Projection in C²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In $\\mathbb{C}^2$ with the standard complex inner product, let $u = (4 + 3i,\\; -1 + 2i)$ and $w = (2 - i,\\; 1 + 2i)$. Find the Fourier coefficient $\\lambda$ of $u$ along $w$ and the orthogonal projection $\\lambda w$ of $u$ along $w$.",
+    "hints": "With the inner product linear in the first slot, the Fourier coefficient is $\\lambda = \\dfrac{\\langle u, w \\rangle}{\\langle w, w \\rangle}$. After computing $\\lambda w$, check that $\\langle u - \\lambda w, w \\rangle = 0$.",
+    "solution": "Compute the numerator $\\langle u, w \\rangle$ and denominator $\\langle w, w \\rangle = \\|w\\|^2$:\n\n$$\\begin{aligned}\\langle u, w \\rangle &= (4 + 3i)\\overline{(2 - i)} + (-1 + 2i)\\overline{(1 + 2i)} \\\\ &= (4 + 3i)(2 + i) + (-1 + 2i)(1 - 2i) \\\\ &= (8 + 4i + 6i - 3) + (-1 + 2i + 2i + 4) \\\\ &= (5 + 10i) + (3 + 4i) = 8 + 14i.\\end{aligned}$$\n\n$$\\langle w, w \\rangle = |2 - i|^2 + |1 + 2i|^2 = 5 + 5 = 10.$$\n\nTherefore the Fourier coefficient is\n\n$$\\lambda = \\frac{\\langle u, w \\rangle}{\\langle w, w \\rangle} = \\frac{8 + 14i}{10} = \\boxed{\\frac{4 + 7i}{5}}.$$\n\nMultiplying $w$ by $\\lambda$ gives the orthogonal projection:\n\n$$\\begin{aligned}\\lambda w &= \\frac{4 + 7i}{5}(2 - i,\\; 1 + 2i) \\\\ &= \\frac{1}{5}\\big((8 - 4i + 14i + 7),\\; (4 + 8i + 7i - 14)\\big) \\\\ &= \\frac{1}{5}(15 + 10i,\\; -10 + 15i) \\\\ &= \\boxed{(3 + 2i,\\; -2 + 3i)}.\\end{aligned}$$\n\n*(Check: $u - \\lambda w = (1 + i,\\; 1 - i)$, and $\\langle u - \\lambda w, w \\rangle = (1 + i)(2 + i) + (1 - i)(1 - 2i) = (1 + 3i) + (-1 - 3i) = 0$.)*",
+    "quiz_prompt": "What are the Fourier coefficient $\\lambda$ and orthogonal projection $\\lambda w$ of $u$ along $w$?",
+    "quiz_options": [
+      "$\\lambda = \\dfrac{4 - 7i}{5}$, $\\lambda w = (3 - 2i,\\; 2 + 3i)$",
+      "$\\lambda = \\dfrac{4 + 7i}{5}$, $\\lambda w = (3 + 2i,\\; -2 + 3i)$",
+      "$\\lambda = \\dfrac{4 + 7i}{5}$, $\\lambda w = (3 + 2i,\\; 2 - 3i)$",
+      "$\\lambda = \\dfrac{8 + 14i}{5}$, $\\lambda w = (6 + 4i,\\; -4 + 6i)$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-proj-unique-scalar-orthogonal-residual"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-projection-along-vector-c3",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Fourier Coefficient and Orthogonal Projection in C³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In $\\mathbb{C}^3$ with the standard complex inner product, let $u = (1 + 2i,\\; 2 + i,\\; 1 - i)$ and $w = (1 + i,\\; 2 - i,\\; 1 + i)$. Find the Fourier coefficient $\\lambda$ of $u$ along $w$ and the orthogonal projection $\\lambda w$ of $u$ along $w$.",
+    "hints": "Compute $\\langle u, w \\rangle$ (conjugating the entries of $w$) and $\\langle w, w \\rangle = \\|w\\|^2$, then form $\\lambda = \\dfrac{\\langle u, w \\rangle}{\\langle w, w \\rangle}$ and multiply $w$ by $\\lambda$.",
+    "solution": "First compute $\\langle u, w \\rangle$ using $\\overline{w} = (1 - i,\\; 2 + i,\\; 1 - i)$:\n\n$$\\begin{aligned}\\langle u, w \\rangle &= (1 + 2i)(1 - i) + (2 + i)(2 + i) + (1 - i)(1 - i) \\\\ &= (1 - i + 2i + 2) + (4 + 4i - 1) + (1 - 2i - 1) \\\\ &= (3 + i) + (3 + 4i) + (-2i) \\\\ &= 6 + 3i.\\end{aligned}$$\n\nNext compute $\\langle w, w \\rangle$:\n\n$$\\langle w, w \\rangle = |1 + i|^2 + |2 - i|^2 + |1 + i|^2 = 2 + 5 + 2 = 9.$$\n\nHence the Fourier coefficient is\n\n$$\\lambda = \\frac{\\langle u, w \\rangle}{\\langle w, w \\rangle} = \\frac{6 + 3i}{9} = \\boxed{\\frac{2 + i}{3}}.$$\n\nMultiplying $w$ by $\\lambda$ gives the orthogonal projection:\n\n$$\\begin{aligned}\\lambda w &= \\frac{2 + i}{3}(1 + i,\\; 2 - i,\\; 1 + i) \\\\ &= \\frac{1}{3}\\big((2 + 2i + i - 1),\\; (4 - 2i + 2i + 1),\\; (2 + 2i + i - 1)\\big) \\\\ &= \\boxed{\\frac{1}{3}(1 + 3i,\\; 5,\\; 1 + 3i)}.\\end{aligned}$$\n\n*(Check: $u - \\lambda w = \\frac{1}{3}(2 + 3i,\\; 1 + 3i,\\; 2 - 6i)$, and $3\\langle u - \\lambda w, w \\rangle = (2 + 3i)(1 - i) + (1 + 3i)(2 + i) + (2 - 6i)(1 - i) = (5 + i) + (-1 + 7i) + (-4 - 8i) = 0$.)*",
+    "quiz_prompt": "What are the Fourier coefficient $\\lambda$ and orthogonal projection $\\lambda w$ of $u$ along $w$?",
+    "quiz_options": [
+      "$\\lambda = \\dfrac{2 + i}{3}$, $\\lambda w = \\dfrac{1}{3}(1 + 3i,\\; 5,\\; 1 + 3i)$",
+      "$\\lambda = \\dfrac{2 - i}{3}$, $\\lambda w = \\dfrac{1}{3}(3 + i,\\; 3 - 4i,\\; 3 + i)$",
+      "$\\lambda = \\dfrac{2 + i}{3}$, $\\lambda w = \\dfrac{1}{3}(3 + i,\\; 5,\\; 3 + i)$",
+      "$\\lambda = \\dfrac{2 + i}{9}$, $\\lambda w = \\dfrac{1}{9}(1 + 3i,\\; 5,\\; 1 + 3i)$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-proj-unique-scalar-orthogonal-residual"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-verify-nonstandard-c2",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Verifying a Non-Standard Complex Inner Product on C²",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "For $u = (z_1, z_2)$ and $v = (w_1, w_2)$ in $\\mathbb{C}^2$, prove that\n\n$$\\langle u, v \\rangle = 2z_1\\overline{w_1} + (1 - 2i)z_1\\overline{w_2} + (1 + 2i)z_2\\overline{w_1} + 4z_2\\overline{w_2}$$\n\ndefines a complex inner product on $\\mathbb{C}^2$.",
+    "hints": "Write $\\langle u, v \\rangle = u^T A \\overline{v}$ for a $2 \\times 2$ matrix $A$, or verify the three axioms directly. For positive definiteness, complete the square in $\\langle u, u \\rangle$ to express it as a sum of positive multiples of squared moduli.",
+    "solution": "We verify the three axioms of a complex inner product on $\\mathbb{C}^2$ (linear in the first argument, conjugate-symmetric, and positive definite).\n\n### 1. Linearity in the first argument\n\nWrite $u = (z_1, z_2)$, $u' = (z'_1, z'_2)$, $v = (w_1, w_2)$, and $\\alpha \\in \\mathbb{C}$. Since the formula is a linear combination of $z_1$ and $z_2$ with coefficients depending only on $v$,\n\n$$\\begin{aligned}\\langle u + u', v \\rangle &= 2(z_1 + z'_1)\\overline{w_1} + (1 - 2i)(z_1 + z'_1)\\overline{w_2} + (1 + 2i)(z_2 + z'_2)\\overline{w_1} + 4(z_2 + z'_2)\\overline{w_2} \\\\ &= \\langle u, v \\rangle + \\langle u', v \\rangle,\\end{aligned}$$\n\nand\n\n$$\\langle \\alpha u, v \\rangle = 2(\\alpha z_1)\\overline{w_1} + (1 - 2i)(\\alpha z_1)\\overline{w_2} + (1 + 2i)(\\alpha z_2)\\overline{w_1} + 4(\\alpha z_2)\\overline{w_2} = \\alpha\\langle u, v \\rangle.$$\n\n### 2. Conjugate symmetry\n\nTaking the complex conjugate of $\\langle u, v \\rangle$ and using $\\overline{1 - 2i} = 1 + 2i$ and $\\overline{1 + 2i} = 1 - 2i$ gives\n\n$$\\begin{aligned}\\overline{\\langle u, v \\rangle} &= 2\\overline{z_1}w_1 + (1 + 2i)\\overline{z_1}w_2 + (1 - 2i)\\overline{z_2}w_1 + 4\\overline{z_2}w_2 \\\\ &= 2w_1\\overline{z_1} + (1 - 2i)w_1\\overline{z_2} + (1 + 2i)w_2\\overline{z_1} + 4w_2\\overline{z_2} = \\langle v, u \\rangle.\\end{aligned}$$\n\n### 3. Positive definiteness\n\nSetting $v = u = (z_1, z_2)$ gives\n\n$$\\langle u, u \\rangle = 2|z_1|^2 + (1 - 2i)z_1\\overline{z_2} + (1 + 2i)\\overline{z_1}z_2 + 4|z_2|^2.$$\n\nComplete the square in $z_1$. Note that\n\n$$2\\left|z_1 + \\frac{1 + 2i}{2}z_2\\right|^2 = 2|z_1|^2 + (1 - 2i)z_1\\overline{z_2} + (1 + 2i)\\overline{z_1}z_2 + 2\\left|\\frac{1 + 2i}{2}\\right|^2 |z_2|^2,$$\n\nwhere $2\\left|\\frac{1 + 2i}{2}\\right|^2 = 2 \\cdot \\frac{5}{4} = \\frac{5}{2}$. Subtracting $\\frac{5}{2}|z_2|^2$ from $4|z_2|^2$ leaves $\\frac{3}{2}|z_2|^2$, so\n\n$$\\langle u, u \\rangle = 2\\left|z_1 + \\frac{1 + 2i}{2}z_2\\right|^2 + \\frac{3}{2}|z_2|^2.$$\n\nBoth terms are real and nonnegative, so $\\langle u, u \\rangle \\ge 0$. Moreover, $\\langle u, u \\rangle = 0$ if and only if both squared moduli vanish, i.e. $z_2 = 0$ and $z_1 + \\frac{1 + 2i}{2}z_2 = 0$, which holds if and only if $z_1 = z_2 = 0$ ($u = 0$).\n\nTherefore $\\langle \\cdot, \\cdot \\rangle$ is a complex inner product on $\\mathbb{C}^2$. $\\square$",
+    "quiz_prompt": "When completing the square in $\\langle u, u \\rangle = 2|z_1|^2 + (1 - 2i)z_1\\overline{z_2} + (1 + 2i)\\overline{z_1}z_2 + 4|z_2|^2$, what is the resulting positive-definite expression?",
+    "quiz_options": [
+      "$2\\left|z_1 + \\frac{1 + 2i}{2}z_2\\right|^2 + \\frac{3}{2}|z_2|^2$",
+      "$2\\left|z_1 + (1 + 2i)z_2\\right|^2 - |z_2|^2$",
+      "$2\\left|z_1 + \\frac{1 - 2i}{2}z_2\\right|^2 + \\frac{3}{2}|z_2|^2$",
+      "$2|z_1|^2 + 4|z_2|^2$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-cips-hermitian-induces-inner-product"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-gram-schmidt-subspace-c3",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Gram–Schmidt Orthogonalization for a Subspace of C³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $W \\subseteq \\mathbb{C}^3$ be the subspace spanned by $u_1 = (1,\\; -i,\\; 1 + i)$ and $u_2 = (2i,\\; 2,\\; 0)$ (with the standard complex inner product). Apply the Gram–Schmidt process in the given order $(u_1, u_2)$ to find an orthogonal basis $\\{w_1, w_2\\}$ and the corresponding orthonormal basis $\\{e_1, e_2\\}$ of $W$.",
+    "hints": "Set $w_1 = u_1$, then subtract the orthogonal projection of $u_2$ along $w_1$: $w_2 = u_2 - \\dfrac{\\langle u_2, w_1 \\rangle}{\\langle w_1, w_1 \\rangle} w_1$. Finally normalize $w_1$ and $w_2$ by dividing each by its norm.",
+    "solution": "### 1. Orthogonal basis $\\{w_1, w_2\\}$\n\nSet\n\n$$w_1 = u_1 = (1,\\; -i,\\; 1 + i).$$\n\nCompute $\\langle w_1, w_1 \\rangle$ and $\\langle u_2, w_1 \\rangle$ (using $\\overline{w_1} = (1,\\; i,\\; 1 - i)$):\n\n$$\\langle w_1, w_1 \\rangle = |1|^2 + |-i|^2 + |1 + i|^2 = 1 + 1 + 2 = 4,$$\n\n$$\\langle u_2, w_1 \\rangle = (2i)(1) + (2)(i) + (0)(1 - i) = 4i.$$\n\nHence the projection coefficient is $\\lambda = \\dfrac{4i}{4} = i$, and\n\n$$w_2 = u_2 - i w_1 = (2i,\\; 2,\\; 0) - i(1,\\; -i,\\; 1 + i) = (2i,\\; 2,\\; 0) - (i,\\; 1,\\; i - 1) = (i,\\; 1,\\; 1 - i).$$\n\n*(Check orthogonality: $\\langle w_2, w_1 \\rangle = i(1) + 1(i) + (1 - i)(1 - i) = 2i - 2i = 0$.)*\n\nThus the orthogonal basis is\n\n$$\\boxed{w_1 = (1,\\; -i,\\; 1 + i), \\qquad w_2 = (i,\\; 1,\\; 1 - i)}.$$\n\n### 2. Orthonormal basis $\\{e_1, e_2\\}$\n\nWe already have $\\|w_1\\| = \\sqrt{4} = 2$, and\n\n$$\\|w_2\\|^2 = |i|^2 + |1|^2 + |1 - i|^2 = 1 + 1 + 2 = 4 \\implies \\|w_2\\| = 2.$$\n\nDividing each vector by $2$ gives the orthonormal basis\n\n$$\\boxed{e_1 = \\frac{1}{2}(1,\\; -i,\\; 1 + i), \\qquad e_2 = \\frac{1}{2}(i,\\; 1,\\; 1 - i)}.$$",
+    "quiz_prompt": "What are the orthogonal basis $\\{w_1, w_2\\}$ and orthonormal basis $\\{e_1, e_2\\}$ produced by Gram–Schmidt in the order $(u_1, u_2)$?",
+    "quiz_options": [
+      "$w_1 = (1, -i, 1 + i)$, $w_2 = (3i, 1, 1 - i)$; $e_1 = \\frac{1}{2}w_1$, $e_2 = \\frac{1}{\\sqrt{12}}w_2$",
+      "$w_1 = (1, -i, 1 + i)$, $w_2 = (i, 1, 1 - i)$; $e_1 = \\frac{1}{2}(1, -i, 1 + i)$, $e_2 = \\frac{1}{2}(i, 1, 1 - i)$",
+      "$w_1 = (1, -i, 1 + i)$, $w_2 = (i, 3, -1 + i)$; $e_1 = \\frac{1}{2}w_1$, $e_2 = \\frac{1}{\\sqrt{12}}w_2$",
+      "$w_1 = (1, -i, 1 + i)$, $w_2 = (i, 1, 1 - i)$; $e_1 = \\frac{1}{4}(1, -i, 1 + i)$, $e_2 = \\frac{1}{4}(i, 1, 1 - i)$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-cips-projection-along-vector-c3"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-2x2-inner-product-criterion",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Conditions for a Sesquilinear Form on C² to Be an Inner Product",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "For $u = (z_1, z_2)$ and $v = (w_1, w_2)$ in $\\mathbb{C}^2$, consider the form\n\n$$f(u, v) = a_{11}z_1\\overline{w_1} + a_{12}z_1\\overline{w_2} + a_{21}z_2\\overline{w_1} + a_{22}z_2\\overline{w_2},$$\n\nwhere $a_{11}, a_{12}, a_{21}, a_{22} \\in \\mathbb{C}$. Determine, with proof, necessary and sufficient conditions on $a_{11}, a_{12}, a_{21}, a_{22}$ for $f$ to be a complex inner product on $\\mathbb{C}^2$.",
+    "hints": "Linearity in the first argument holds automatically. Evaluate conjugate symmetry $f(v, u) = \\overline{f(u, v)}$ on standard basis vectors to relate $a_{11}, a_{22}, a_{12}, a_{21}$. Then complete the square in $f(u, u)$ to characterize positive definiteness.",
+    "solution": "We prove that $f$ is a complex inner product on $\\mathbb{C}^2$ if and only if\n\n$$a_{11}, a_{22} \\in \\mathbb{R}, \\qquad a_{11} > 0, \\qquad a_{21} = \\overline{a_{12}}, \\qquad \\text{and} \\qquad a_{11}a_{22} - |a_{12}|^2 > 0.$$\n\n(Note that $a_{11} > 0$ and $a_{11}a_{22} > |a_{12}|^2 \\ge 0$ automatically imply $a_{22} > 0$.)\n\n### 1. Linearity in the first argument\n\nBecause $f(u, v)$ is linear in $(z_1, z_2)$ for every fixed $v$, linearity in the first argument holds for all choices of $a_{ij} \\in \\mathbb{C}$.\n\n### 2. Necessity\n\nSuppose $f$ is an inner product on $\\mathbb{C}^2$, and let $e_1 = (1, 0)$, $e_2 = (0, 1)$.\n\n- **Real and positive diagonal entries:** By positive definiteness, $a_{11} = f(e_1, e_1)$ and $a_{22} = f(e_2, e_2)$ are real and strictly positive.\n- **Hermitian off-diagonal entries:** By conjugate symmetry,\n  $$a_{21} = f(e_2, e_1) = \\overline{f(e_1, e_2)} = \\overline{a_{12}}.$$\n- **Positive determinant:** Test the nonzero vector $u = (-\\overline{a_{12}},\\; a_{11})$ (nonzero since $a_{11} > 0$). Using $a_{21} = \\overline{a_{12}}$,\n  $$\\begin{aligned}f(u, u) &= a_{11}|a_{12}|^2 + a_{12}(-\\overline{a_{12}})a_{11} + \\overline{a_{12}}a_{11}(-a_{12}) + a_{22}a_{11}^2 \\\\ &= a_{11}|a_{12}|^2 - 2a_{11}|a_{12}|^2 + a_{11}^2 a_{22} \\\\ &= a_{11}\\big(a_{11}a_{22} - |a_{12}|^2\\big).\\end{aligned}$$\n  Since $f(u, u) > 0$ and $a_{11} > 0$, we must have $a_{11}a_{22} - |a_{12}|^2 > 0$.\n\n### 3. Sufficiency\n\nConversely, assume $a_{11}, a_{22} \\in \\mathbb{R}$, $a_{11} > 0$, $a_{21} = \\overline{a_{12}}$, and $a_{11}a_{22} - |a_{12}|^2 > 0$.\n\n- **Conjugate symmetry:** For all $u = (z_1, z_2)$ and $v = (w_1, w_2)$,\n  $$\\overline{f(u, v)} = a_{11}\\overline{z_1}w_1 + \\overline{a_{12}}\\,\\overline{z_1}w_2 + a_{12}\\overline{z_2}w_1 + a_{22}\\overline{z_2}w_2 = f(v, u).$$\n- **Positive definiteness:** Completing the square in $z_1$ (valid since $a_{11} > 0$) gives\n  $$\\begin{aligned}f(u, u) &= a_{11}|z_1|^2 + a_{12}z_1\\overline{z_2} + \\overline{a_{12}}\\,\\overline{z_1}z_2 + a_{22}|z_2|^2 \\\\ &= a_{11}\\left|z_1 + \\frac{\\overline{a_{12}}}{a_{11}}z_2\\right|^2 + \\frac{a_{11}a_{22} - |a_{12}|^2}{a_{11}}|z_2|^2.\\end{aligned}$$\n  Since $a_{11} > 0$ and $\\dfrac{a_{11}a_{22} - |a_{12}|^2}{a_{11}} > 0$, we have $f(u, u) \\ge 0$ for all $u \\in \\mathbb{C}^2$, with equality if and only if $z_2 = 0$ and $z_1 + \\frac{\\overline{a_{12}}}{a_{11}}z_2 = 0$, i.e. $u = 0$.\n\nHence $f$ is a complex inner product on $\\mathbb{C}^2$. $\\square$",
+    "quiz_prompt": "Which set of conditions on $a_{11}, a_{12}, a_{21}, a_{22} \\in \\mathbb{C}$ is both necessary and sufficient for $f(u, v) = a_{11}z_1\\overline{w_1} + a_{12}z_1\\overline{w_2} + a_{21}z_2\\overline{w_1} + a_{22}z_2\\overline{w_2}$ to be a complex inner product on $\\mathbb{C}^2$?",
+    "quiz_options": [
+      "$a_{11} > 0$, $a_{22} > 0$, $a_{21} = a_{12}$, and $a_{11}a_{22} - a_{12}^2 > 0$",
+      "$a_{11}, a_{22} \\in \\mathbb{R}$ with $a_{11} > 0$, $a_{21} = \\overline{a_{12}}$, and $a_{11}a_{22} - |a_{12}|^2 > 0$",
+      "$a_{11}, a_{22} > 0$ and $a_{21} = \\overline{a_{12}}$ (no determinant condition is needed)",
+      "$a_{11}, a_{22} \\in \\mathbb{R}$, $a_{21} = -\\overline{a_{12}}$, and $a_{11}a_{22} + |a_{12}|^2 > 0$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-cips-hermitian-induces-inner-product",
+      "la-ips-cips-representation-is-positive-definite-hermitian"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-complex-polarization-identity",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Complex Polarization Identity",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be a complex inner product space (linear in the first argument and conjugate-linear in the second). Prove the **complex polarization identity**: for all $u, v \\in V$,\n\n$$\\langle u, v \\rangle = \\frac{1}{4}\\|u + v\\|^2 - \\frac{1}{4}\\|u - v\\|^2 + \\frac{i}{4}\\|u + iv\\|^2 - \\frac{i}{4}\\|u - iv\\|^2.$$",
+    "hints": "Expand each of the four squared norms $\\|u \\pm v\\|^2$ and $\\|u \\pm iv\\|^2$ using $\\|x\\|^2 = \\langle x, x \\rangle$, linearity in the first slot, and conjugate-linearity in the second slot. Notice that $\\|u + v\\|^2 - \\|u - v\\|^2$ isolates the real part of $\\langle u, v \\rangle$, while $\\|u + iv\\|^2 - \\|u - iv\\|^2$ isolates the imaginary part.",
+    "solution": "Expand each of the four squared norms using linearity in the first argument and conjugate-linearity in the second (remembering $\\langle u, iv \\rangle = -i\\langle u, v \\rangle$ and $\\langle iv, u \\rangle = i\\langle v, u \\rangle$):\n\n$$\\begin{aligned}\\|u + v\\|^2 &= \\langle u + v, u + v \\rangle = \\|u\\|^2 + \\langle u, v \\rangle + \\langle v, u \\rangle + \\|v\\|^2, \\\\ \\|u - v\\|^2 &= \\langle u - v, u - v \\rangle = \\|u\\|^2 - \\langle u, v \\rangle - \\langle v, u \\rangle + \\|v\\|^2, \\\\ \\|u + iv\\|^2 &= \\langle u + iv, u + iv \\rangle = \\|u\\|^2 - i\\langle u, v \\rangle + i\\langle v, u \\rangle + \\|v\\|^2, \\\\ \\|u - iv\\|^2 &= \\langle u - iv, u - iv \\rangle = \\|u\\|^2 + i\\langle u, v \\rangle - i\\langle v, u \\rangle + \\|v\\|^2.\\end{aligned}$$\n\nSubtracting the first pair eliminates $\\|u\\|^2$ and $\\|v\\|^2$:\n\n$$\\|u + v\\|^2 - \\|u - v\\|^2 = 2\\langle u, v \\rangle + 2\\langle v, u \\rangle = 4\\operatorname{Re}\\langle u, v \\rangle.$$\n\nSubtracting the second pair gives\n\n$$\\|u + iv\\|^2 - \\|u - iv\\|^2 = -2i\\langle u, v \\rangle + 2i\\langle v, u \\rangle.$$\n\nMultiplying the second difference by $i$ (using $i^2 = -1$) yields\n\n$$i\\big(\\|u + iv\\|^2 - \\|u - iv\\|^2\\big) = 2\\langle u, v \\rangle - 2\\langle v, u \\rangle.$$\n\nAdding the two results cancels $\\langle v, u \\rangle$:\n\n$$\\big(\\|u + v\\|^2 - \\|u - v\\|^2\\big) + i\\big(\\|u + iv\\|^2 - \\|u - iv\\|^2\\big) = 4\\langle u, v \\rangle.$$\n\nDividing by $4$ gives\n\n$$\\langle u, v \\rangle = \\frac{1}{4}\\|u + v\\|^2 - \\frac{1}{4}\\|u - v\\|^2 + \\frac{i}{4}\\|u + iv\\|^2 - \\frac{i}{4}\\|u - iv\\|^2. \\qquad \\square$$",
+    "quiz_prompt": "In the complex polarization identity, what does the real expression $\\frac{1}{4}\\|u + iv\\|^2 - \\frac{1}{4}\\|u - iv\\|^2$ equal (for an inner product linear in the first slot)?",
+    "quiz_options": [
+      "$\\operatorname{Re}\\langle u, v \\rangle$",
+      "$\\operatorname{Im}\\langle u, v \\rangle$",
+      "$-\\operatorname{Im}\\langle u, v \\rangle$",
+      "$|\\langle u, v \\rangle|$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-cips-sesquilinear-expansion"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-complex-equal-norms-criterion",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "When Are u + v and u − v Orthogonal in a Complex Inner Product Space?",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be a complex inner product space and let $u, v \\in V$. Prove that\n\n$$\\langle u + v,\\; u - v \\rangle = 0 \\iff \\|u\\| = \\|v\\| \\text{ and } \\langle u, v \\rangle \\in \\mathbb{R}.$$\n\nDeduce why $\\|u\\| = \\|v\\| \\iff \\langle u + v, u - v \\rangle = 0$ holds in every real inner product space, whereas in $\\mathbb{C}^2$ the condition $\\|u\\| = \\|v\\|$ alone does not imply $\\langle u + v, u - v \\rangle = 0$.",
+    "hints": "Expand $\\langle u + v, u - v \\rangle$ and separate its real and imaginary parts using $\\langle v, u \\rangle = \\overline{\\langle u, v \\rangle}$. Then test a simple pair of unit vectors in $\\mathbb{C}^2$ whose inner product is purely imaginary, such as $u = (1, 0)$ and $v = (i, 0)$.",
+    "solution": "### 1. Expanding $\\langle u + v, u - v \\rangle$\n\nUsing linearity in the first slot, conjugate-linearity in the second slot, and conjugate symmetry $\\langle v, u \\rangle = \\overline{\\langle u, v \\rangle}$,\n\n$$\\begin{aligned}\\langle u + v,\\; u - v \\rangle &= \\langle u, u \\rangle - \\langle u, v \\rangle + \\langle v, u \\rangle - \\langle v, v \\rangle \\\\ &= \\big(\\|u\\|^2 - \\|v\\|^2\\big) - \\big(\\langle u, v \\rangle - \\overline{\\langle u, v \\rangle}\\big) \\\\ &= \\big(\\|u\\|^2 - \\|v\\|^2\\big) - 2i\\operatorname{Im}\\langle u, v \\rangle.\\end{aligned}$$\n\n### 2. Equivalence\n\nBecause $\\|u\\|^2 - \\|v\\|^2$ and $-2\\operatorname{Im}\\langle u, v \\rangle$ are both real, a complex number equals $0$ if and only if both its real and imaginary parts vanish:\n\n$$\\langle u + v,\\; u - v \\rangle = 0 \\iff \\|u\\|^2 = \\|v\\|^2 \\text{ and } \\operatorname{Im}\\langle u, v \\rangle = 0 \\iff \\|u\\| = \\|v\\| \\text{ and } \\langle u, v \\rangle \\in \\mathbb{R}.$$\n\n### 3. Real case vs. failure in $\\mathbb{C}^2$\n\n- **Real inner product space:** Every inner product $\\langle u, v \\rangle$ is automatically real, so the second condition is vacuous and $\\langle u + v, u - v \\rangle = 0 \\iff \\|u\\| = \\|v\\|$.\n- **Counterexample in $\\mathbb{C}^2$:** Take $u = (1, 0)$ and $v = (i, 0)$ under the standard inner product. Then $\\|u\\| = \\|v\\| = 1$, yet\n  $$\\langle u + v,\\; u - v \\rangle = (1 + i)\\overline{(1 - i)} = (1 + i)^2 = 2i \\ne 0$$\n  (indeed, $\\langle u, v \\rangle = -i \\notin \\mathbb{R}$). $\\square$",
+    "quiz_prompt": "In a complex inner product space $V$, what is the exact condition for $\\langle u + v, u - v \\rangle = 0$?",
+    "quiz_options": [
+      "$\\|u\\| = \\|v\\|$ alone",
+      "$\\|u\\| = \\|v\\|$ and $\\langle u, v \\rangle = 0$",
+      "$\\|u\\| = \\|v\\|$ and $\\langle u, v \\rangle \\in \\mathbb{R}$ (i.e. $\\operatorname{Im}\\langle u, v \\rangle = 0$)",
+      "$\\|u\\| = \\|v\\|$ and $\\operatorname{Re}\\langle u, v \\rangle = 0$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-ips-cips-sesquilinear-expansion"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-complex-pythagorean-criterion",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Pythagorean Equality in a Complex Inner Product Space",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be a complex inner product space and let $u, v \\in V$. Prove that\n\n$$\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2 \\iff \\operatorname{Re}\\langle u, v \\rangle = 0.$$\n\nDeduce why $\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2 \\iff \\langle u, v \\rangle = 0$ holds in every real inner product space, whereas in $\\mathbb{C}^2$ the equality $\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2$ does not imply $\\langle u, v \\rangle = 0$.",
+    "hints": "Expand $\\|u + v\\|^2 = \\langle u + v, u + v \\rangle$ and use $\\langle u, v \\rangle + \\langle v, u \\rangle = 2\\operatorname{Re}\\langle u, v \\rangle$. For a counterexample in $\\mathbb{C}^2$, pick two vectors whose inner product is nonzero and purely imaginary.",
+    "solution": "### 1. Expanding $\\|u + v\\|^2$\n\nUsing sesquilinearity and conjugate symmetry $\\langle v, u \\rangle = \\overline{\\langle u, v \\rangle}$,\n\n$$\\begin{aligned}\\|u + v\\|^2 &= \\langle u + v,\\; u + v \\rangle \\\\ &= \\|u\\|^2 + \\langle u, v \\rangle + \\langle v, u \\rangle + \\|v\\|^2 \\\\ &= \\|u\\|^2 + \\|v\\|^2 + 2\\operatorname{Re}\\langle u, v \\rangle.\\end{aligned}$$\n\n### 2. Equivalence\n\nSubtracting $\\|u\\|^2 + \\|v\\|^2$ from both sides shows that\n\n$$\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2 \\iff 2\\operatorname{Re}\\langle u, v \\rangle = 0 \\iff \\operatorname{Re}\\langle u, v \\rangle = 0.$$\n\n### 3. Real case vs. failure in $\\mathbb{C}^2$\n\n- **Real inner product space:** Since $\\langle u, v \\rangle \\in \\mathbb{R}$, we have $\\operatorname{Re}\\langle u, v \\rangle = \\langle u, v \\rangle$, so $\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2 \\iff \\langle u, v \\rangle = 0$.\n- **Counterexample in $\\mathbb{C}^2$:** Take $u = (1, 0)$ and $v = (i, 0)$ under the standard inner product. Then $\\|u\\|^2 = 1$, $\\|v\\|^2 = 1$, and $\\|u + v\\|^2 = |1 + i|^2 = 2 = \\|u\\|^2 + \\|v\\|^2$, yet $\\langle u, v \\rangle = 1 \\cdot \\overline{i} = -i \\ne 0$. $\\square$",
+    "quiz_prompt": "In a complex inner product space $V$, when does the Pythagorean equality $\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2$ hold?",
+    "quiz_options": [
+      "If and only if $\\langle u, v \\rangle = 0$",
+      "If and only if $\\operatorname{Re}\\langle u, v \\rangle = 0$",
+      "If and only if $\\operatorname{Im}\\langle u, v \\rangle = 0$",
+      "If and only if $\\|u\\| = \\|v\\|$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-cips-sesquilinear-expansion"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-gram-matrix-standard-c3",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Matrix Representing the Standard Inner Product on C³ in a New Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the $3 \\times 3$ matrix $A$ that represents the standard complex inner product on $\\mathbb{C}^3$ relative to the basis $S = \\{u_1, u_2, u_3\\}$, where\n\n$$u_1 = (1,\\; 0,\\; i), \\qquad u_2 = (1 + i,\\; 1,\\; 0), \\qquad u_3 = (0,\\; i,\\; 1 - i).$$",
+    "hints": "The $(j, k)$-entry of $A$ is $a_{jk} = \\langle u_j, u_k \\rangle$ (linear in the first slot, conjugate-linear in the second). Compute the diagonal entries and the upper-triangular entries, then fill in the lower triangle using $a_{kj} = \\overline{a_{jk}}$.",
+    "solution": "Recall that the matrix $A = [a_{jk}]$ representing a complex inner product relative to $S = \\{u_1, u_2, u_3\\}$ has entries $a_{jk} = \\langle u_j, u_k \\rangle$, so $A$ is Hermitian ($a_{kj} = \\overline{a_{jk}}$).\n\n### 1. Diagonal entries\n\n$$a_{11} = \\langle u_1, u_1 \\rangle = |1|^2 + |0|^2 + |i|^2 = 2,$$\n\n$$a_{22} = \\langle u_2, u_2 \\rangle = |1 + i|^2 + |1|^2 + |0|^2 = 3,$$\n\n$$a_{33} = \\langle u_3, u_3 \\rangle = |0|^2 + |i|^2 + |1 - i|^2 = 3.$$\n\n### 2. Upper-triangular entries\n\n$$a_{12} = \\langle u_1, u_2 \\rangle = 1(1 - i) + 0(1) + i(0) = 1 - i,$$\n\n$$a_{13} = \\langle u_1, u_3 \\rangle = 1(0) + 0(-i) + i(1 + i) = -1 + i,$$\n\n$$a_{23} = \\langle u_2, u_3 \\rangle = (1 + i)(0) + 1(-i) + 0(1 + i) = -i.$$\n\n### 3. Lower-triangular entries (by conjugate symmetry)\n\n$$a_{21} = \\overline{a_{12}} = 1 + i, \\qquad a_{31} = \\overline{a_{13}} = -1 - i, \\qquad a_{32} = \\overline{a_{23}} = i.$$\n\nTherefore\n\n$$\\boxed{A = \\begin{pmatrix} 2 & 1 - i & -1 + i \\\\ 1 + i & 3 & -i \\\\ -1 - i & i & 3 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A$ representing the standard complex inner product on $\\mathbb{C}^3$ relative to $S = \\{u_1, u_2, u_3\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 2 & 1 - i & -1 + i \\\\ 1 + i & 3 & -i \\\\ -1 - i & i & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 1 + i & -1 - i \\\\ 1 - i & 3 & i \\\\ -1 + i & -i & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 1 - i & -1 + i \\\\ 1 - i & 3 & -i \\\\ -1 + i & -i & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 1 + i & 0 \\\\ 0 & 1 & i \\\\ i & 0 & 1 - i \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-cips-matrix-representation",
+      "la-ips-cips-representation-is-positive-definite-hermitian"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-unitary-matrix-2x2-first-row",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Constructing a 2×2 Unitary Matrix from Its First Row",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "A complex $n \\times n$ matrix $U$ is **unitary** if $U^{-1} = U^H$ (equivalently, its rows form an orthonormal basis of $\\mathbb{C}^n$ under the standard complex inner product). Find a $2 \\times 2$ unitary matrix whose first row is a scalar multiple of $w_1 = (2,\\; 1 - 2i)$.",
+    "hints": "First normalize $w_1$ to get a unit first row $r_1$. Then find a nonzero vector $w_2 = (z_1, z_2)$ satisfying $\\langle w_2, w_1 \\rangle = 0$ (don't forget to conjugate the entries of $w_1$!) and normalize it to get the second row $r_2$.",
+    "solution": "### 1. Normalize the first row\n\nCompute the norm of $w_1 = (2,\\; 1 - 2i)$:\n\n$$\\|w_1\\| = \\sqrt{|2|^2 + |1 - 2i|^2} = \\sqrt{4 + 5} = 3.$$\n\nDividing by $3$ gives a unit first row:\n\n$$r_1 = \\frac{1}{3}(2,\\; 1 - 2i).$$\n\n(Any unit-modulus scalar multiple $e^{i\\theta} r_1$ is also valid.)\n\n### 2. Find a unit second row orthogonal to $r_1$\n\nA vector $w_2 = (z_1, z_2) \\in \\mathbb{C}^2$ is orthogonal to $w_1 = (2,\\; 1 - 2i)$ if and only if\n\n$$\\langle w_2, w_1 \\rangle = 2z_1 + (1 + 2i)z_2 = 0.$$\n\nTaking $z_1 = 1 + 2i$ and $z_2 = -2$ satisfies this equation ($2(1 + 2i) + (1 + 2i)(-2) = 0$) and has norm\n\n$$\\|w_2\\| = \\sqrt{|1 + 2i|^2 + |-2|^2} = \\sqrt{5 + 4} = 3.$$\n\nNormalizing gives $r_2 = \\frac{1}{3}(1 + 2i,\\; -2)$, yielding the unitary matrix\n\n$$\\boxed{U = \\frac{1}{3}\\begin{pmatrix} 2 & 1 - 2i \\\\ 1 + 2i & -2 \\end{pmatrix}}.$$\n\n*(Check: $U U^H = \\frac{1}{9}\\begin{pmatrix} 2 & 1 - 2i \\\\ 1 + 2i & -2 \\end{pmatrix}\\begin{pmatrix} 2 & 1 - 2i \\\\ 1 + 2i & -2 \\end{pmatrix} = \\frac{1}{9}\\begin{pmatrix} 4 + 5 & 2(1 - 2i) - 2(1 - 2i) \\\\ 2(1 + 2i) - 2(1 + 2i) & 5 + 4 \\end{pmatrix} = I_2$. Note that multiplying either row by any complex scalar of modulus $1$ produces another valid unitary matrix.)*",
+    "quiz_prompt": "For ANY valid $2 \\times 2$ unitary matrix whose first row is a multiple of $w_1 = (2,\\; 1 - 2i)$, which exact conditions must its second row $r_2 = (z_1, z_2)$ satisfy?",
+    "quiz_options": [
+      "$2z_1 + (1 - 2i)z_2 = 0$ and $|z_1|^2 + |z_2|^2 = 1$",
+      "$2z_1 + (1 + 2i)z_2 = 0$ and $|z_1|^2 + |z_2|^2 = 1$",
+      "$2z_1 + (1 + 2i)z_2 = 0$ and $z_1^2 + z_2^2 = 1$",
+      "$(1 - 2i)z_1 + 2z_2 = 0$ and $|z_1|^2 + |z_2|^2 = 1$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [],
+    "archived": false
+  },
+  {
+    "key": "la-ips-cips-unitary-matrix-3x3-first-row",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "complex-inner-product-spaces",
+    "title": "Constructing a 3×3 Unitary Matrix from Its First Row",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find a $3 \\times 3$ unitary matrix $U$ (so $U^{-1} = U^H$, i.e., its rows form an orthonormal basis of $\\mathbb{C}^3$ under the standard complex inner product) whose first row is a scalar multiple of $w_1 = (1,\\; i,\\; 1 + i)$.",
+    "hints": "Normalize $w_1$ to obtain the first row $r_1$. Then find an orthogonal pair $\\{w_2, w_3\\}$ inside $w_1^\\perp = \\{(z_1, z_2, z_3) \\in \\mathbb{C}^3 : \\langle (z_1, z_2, z_3), w_1 \\rangle = 0\\}$ and normalize both vectors to form rows $2$ and $3$.",
+    "solution": "### 1. Normalize the first row\n\nCompute the norm of $w_1 = (1,\\; i,\\; 1 + i)$:\n\n$$\\|w_1\\| = \\sqrt{|1|^2 + |i|^2 + |1 + i|^2} = \\sqrt{1 + 1 + 2} = 2.$$\n\nDividing by $2$ gives the unit first row\n\n$$r_1 = \\frac{1}{2}(1,\\; i,\\; 1 + i).$$\n\n### 2. Find an orthogonal pair in $w_1^\\perp$\n\nA vector $w = (z_1, z_2, z_3) \\in \\mathbb{C}^3$ lies in $w_1^\\perp$ if and only if\n\n$$\\langle w, w_1 \\rangle = z_1\\overline{1} + z_2\\overline{i} + z_3\\overline{(1 + i)} = z_1 - iz_2 + (1 - i)z_3 = 0.$$\n\nChoose a simple nonzero solution with $z_3 = 0$: setting $z_2 = 1$ gives $z_1 = i$, so\n\n$$w_2 = (i,\\; 1,\\; 0), \\qquad \\|w_2\\| = \\sqrt{|i|^2 + |1|^2} = \\sqrt{2}.$$\n\nNext find a nonzero $w_3 = (z_1, z_2, z_3)$ orthogonal to both $w_1$ and $w_2$. Orthogonality to $w_2 = (i, 1, 0)$ requires\n\n$$\\langle w_3, w_2 \\rangle = -iz_1 + z_2 = 0 \\implies z_2 = iz_1.$$\n\nSubstituting $z_2 = iz_1$ into $z_1 - iz_2 + (1 - i)z_3 = 0$ yields\n\n$$z_1 - i(iz_1) + (1 - i)z_3 = 2z_1 + (1 - i)z_3 = 0.$$\n\nSetting $z_1 = 1$ gives $z_2 = i$ and $z_3 = -\\dfrac{2}{1 - i} = -\\dfrac{2(1 + i)}{2} = -1 - i$, so\n\n$$w_3 = (1,\\; i,\\; -1 - i), \\qquad \\|w_3\\| = \\sqrt{1 + 1 + 2} = 2.$$\n\n### 3. Assemble the unitary matrix\n\nNormalizing $w_2$ and $w_3$ gives $r_2 = \\frac{1}{\\sqrt{2}}(i,\\; 1,\\; 0)$ and $r_3 = \\frac{1}{2}(1,\\; i,\\; -1 - i)$, so one valid unitary matrix is\n\n$$\\boxed{U = \\begin{pmatrix} \\frac{1}{2} & \\frac{i}{2} & \\frac{1 + i}{2} \\\\[4pt] \\frac{i}{\\sqrt{2}} & \\frac{1}{\\sqrt{2}} & 0 \\\\[4pt] \\frac{1}{2} & \\frac{i}{2} & -\\frac{1 + i}{2} \\end{pmatrix}}.$$\n\n*(Check: all three rows have norm $1$, and $\\langle r_1, r_2 \\rangle = \\langle r_1, r_3 \\rangle = \\langle r_2, r_3 \\rangle = 0$. Any other choice of orthonormal basis for the $2$-dimensional subspace $w_1^\\perp$, or scaling any row by a complex number of modulus $1$, also gives a valid unitary matrix.)*",
+    "quiz_prompt": "For ANY valid $3 \\times 3$ unitary matrix whose first row is a multiple of $w_1 = (1,\\; i,\\; 1 + i)$, rows $2$ and $3$ must form an orthonormal basis of $w_1^\\perp$. What are the dimension and defining equation of $w_1^\\perp$?",
+    "quiz_options": [
+      "Dimension $2$, defined by $z_1 + iz_2 + (1 + i)z_3 = 0$",
+      "Dimension $2$, defined by $z_1 - iz_2 + (1 - i)z_3 = 0$",
+      "Dimension $1$, defined by $z_1 - iz_2 + (1 - i)z_3 = 0$",
+      "Dimension $2$, defined by $z_1 - iz_2 + (1 + i)z_3 = 0$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-cips-unitary-matrix-2x2-first-row"
+    ],
+    "archived": false
   }
 ]
