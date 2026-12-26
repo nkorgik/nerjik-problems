@@ -92,5 +92,82 @@
     "prerequisites": [
       "la-ips-nvs-induced-norm-axioms"
     ]
+  },
+  {
+    "key": "la-ips-nvs-norms-distances-r5",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "normed-vector-spaces",
+    "title": "L∞, L1, and L2 Norms and Distances in R⁵",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the vectors $u = (3, -2, 1, -1, 1)$ and $v = (-3, -4, -3, 1, -1)$ in $\\mathbb{R}^5$. Compute the norms $\\|u\\|_\\infty$, $\\|v\\|_\\infty$, $\\|u\\|_1$, $\\|v\\|_1$, $\\|u\\|_2$, and $\\|v\\|_2$, together with the induced distances $d_\\infty(u, v)$, $d_1(u, v)$, and $d_2(u, v)$.",
+    "hints": "For $x = (x_1, \\dots, x_5) \\in \\mathbb{R}^5$, use $\\|x\\|_\\infty = \\max_i |x_i|$, $\\|x\\|_1 = \\sum_{i=1}^5 |x_i|$, and $\\|x\\|_2 = \\sqrt{\\sum_{i=1}^5 x_i^2}$. Each distance $d_p(u, v)$ is simply $\\|u - v\\|_p$.",
+    "solution": "### 1. Norms of $u = (3, -2, 1, -1, 1)$ and $v = (-3, -4, -3, 1, -1)$\n\n- **$L_\\infty$ norms:**\n  $$\\|u\\|_\\infty = \\max(3, 2, 1, 1, 1) = \\boxed{3}, \\qquad \\|v\\|_\\infty = \\max(3, 4, 3, 1, 1) = \\boxed{4}.$$\n- **$L_1$ norms:**\n  $$\\|u\\|_1 = 3 + 2 + 1 + 1 + 1 = \\boxed{8}, \\qquad \\|v\\|_1 = 3 + 4 + 3 + 1 + 1 = \\boxed{12}.$$\n- **$L_2$ norms:**\n  $$\\|u\\|_2 = \\sqrt{3^2 + (-2)^2 + 1^2 + (-1)^2 + 1^2} = \\sqrt{9 + 4 + 1 + 1 + 1} = \\sqrt{16} = \\boxed{4},$$\n  $$\\|v\\|_2 = \\sqrt{(-3)^2 + (-4)^2 + (-3)^2 + 1^2 + (-1)^2} = \\sqrt{9 + 16 + 9 + 1 + 1} = \\sqrt{36} = \\boxed{6}.$$\n\n### 2. Distances between $u$ and $v$\n\nFirst form the difference vector:\n\n$$u - v = (3 - (-3),\\; -2 - (-4),\\; 1 - (-3),\\; -1 - 1,\\; 1 - (-1)) = (6, 2, 4, -2, 2).$$\n\nApplying each norm to $u - v$ gives\n\n- $d_\\infty(u, v) = \\|u - v\\|_\\infty = \\max(6, 2, 4, 2, 2) = \\boxed{6}$,\n- $d_1(u, v) = \\|u - v\\|_1 = 6 + 2 + 4 + 2 + 2 = \\boxed{16}$,\n- $d_2(u, v) = \\|u - v\\|_2 = \\sqrt{36 + 4 + 16 + 4 + 4} = \\sqrt{64} = \\boxed{8}$.\n\n*(Notice that $d_\\infty(u, v) \\le d_2(u, v) \\le d_1(u, v)$, i.e. $6 \\le 8 \\le 16$, as always holds in $\\mathbb{R}^n$.)*",
+    "quiz_prompt": "What are the norms $(\\|u\\|_\\infty, \\|v\\|_\\infty;\\; \\|u\\|_1, \\|v\\|_1;\\; \\|u\\|_2, \\|v\\|_2)$ and distances $(d_\\infty, d_1, d_2)$ for $u$ and $v$?",
+    "quiz_options": [
+      "Norms: $(3, 4;\\; 8, 12;\\; 4, 6)$; distances: $(6, 16, 8)$",
+      "Norms: $(3, 4;\\; 8, 12;\\; 16, 36)$; distances: $(6, 16, 64)$",
+      "Norms: $(3, 4;\\; 2, -10;\\; 4, 6)$; distances: $(6, 12, 8)$",
+      "Norms: $(3, 4;\\; 8, 12;\\; 4, 6)$; distances: $(4, 14, 2\\sqrt{15})$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-nvs-l1-linf-rn",
+      "la-ips-nvs-metric-induced-by-norm"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-nvs-norms-distances-c2",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "normed-vector-spaces",
+    "title": "L∞, L1, and L2 Norms and Distances in C²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the vectors $u = (3 + 4i,\\; 12i)$ and $v = (3 - 4i,\\; 5 + 12i)$ in $\\mathbb{C}^2$. Compute the norms $\\|u\\|_\\infty$, $\\|v\\|_\\infty$, $\\|u\\|_1$, $\\|v\\|_1$, $\\|u\\|_2$, and $\\|v\\|_2$, together with the induced distances $d_\\infty(u, v)$, $d_1(u, v)$, and $d_2(u, v)$.",
+    "hints": "For $z = (z_1, z_2) \\in \\mathbb{C}^2$, compute the complex modulus $|z_k| = \\sqrt{(\\operatorname{Re} z_k)^2 + (\\operatorname{Im} z_k)^2}$ of each coordinate first; then $\\|z\\|_\\infty = \\max(|z_1|, |z_2|)$, $\\|z\\|_1 = |z_1| + |z_2|$, and $\\|z\\|_2 = \\sqrt{|z_1|^2 + |z_2|^2}$.",
+    "solution": "### 1. Coordinate moduli and norms of $u$ and $v$\n\nFor $u = (3 + 4i,\\; 12i)$, the coordinate moduli are\n\n$$|3 + 4i| = \\sqrt{3^2 + 4^2} = 5, \\qquad |12i| = 12.$$\n\nHence\n\n$$\\|u\\|_\\infty = \\max(5, 12) = \\boxed{12}, \\qquad \\|u\\|_1 = 5 + 12 = \\boxed{17}, \\qquad \\|u\\|_2 = \\sqrt{5^2 + 12^2} = \\sqrt{169} = \\boxed{13}.$$\n\nFor $v = (3 - 4i,\\; 5 + 12i)$, the coordinate moduli are\n\n$$|3 - 4i| = \\sqrt{3^2 + (-4)^2} = 5, \\qquad |5 + 12i| = \\sqrt{5^2 + 12^2} = 13.$$\n\nHence\n\n$$\\|v\\|_\\infty = \\max(5, 13) = \\boxed{13}, \\qquad \\|v\\|_1 = 5 + 13 = \\boxed{18}, \\qquad \\|v\\|_2 = \\sqrt{5^2 + 13^2} = \\boxed{\\sqrt{194}}.$$\n\n### 2. Distances between $u$ and $v$\n\nCompute the difference:\n\n$$u - v = \\big((3 + 4i) - (3 - 4i),\\; 12i - (5 + 12i)\\big) = (8i,\\; -5).$$\n\nIts coordinate moduli are $|8i| = 8$ and $|-5| = 5$, so\n\n- $d_\\infty(u, v) = \\|u - v\\|_\\infty = \\max(8, 5) = \\boxed{8}$,\n- $d_1(u, v) = \\|u - v\\|_1 = 8 + 5 = \\boxed{13}$,\n- $d_2(u, v) = \\|u - v\\|_2 = \\sqrt{8^2 + 5^2} = \\boxed{\\sqrt{89}}$.",
+    "quiz_prompt": "What are the norms $(\\|u\\|_\\infty, \\|v\\|_\\infty;\\; \\|u\\|_1, \\|v\\|_1;\\; \\|u\\|_2, \\|v\\|_2)$ and distances $(d_\\infty, d_1, d_2)$ for $u$ and $v$ in $\\mathbb{C}^2$?",
+    "quiz_options": [
+      "Norms: $(12, 13;\\; 17, 18;\\; 13, \\sqrt{194})$; distances: $(8, 13, \\sqrt{89})$",
+      "Norms: $(12, 13;\\; 17, 18;\\; 13, 18)$; distances: $(8, 13, 13)$",
+      "Norms: $(12, 12;\\; 19, 24;\\; 13, \\sqrt{194})$; distances: $(8, 13, \\sqrt{89})$",
+      "Norms: $(12, 13;\\; 17, 18;\\; 13, \\sqrt{194})$; distances: $(5, 13, \\sqrt{39})$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-ips-nvs-norms-distances-r5"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-ips-nvs-distances-continuous-functions",
+    "area": "linear-algebra",
+    "topic": "inner-product-spaces",
+    "subtopic": "normed-vector-spaces",
+    "title": "L∞, L1, and L2 Distances Between Two Functions in C[0, 3]",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the functions $f(t) = t^2 - t + 2$ and $g(t) = t^2 - 3t + 4$ in $C[0, 3]$. Compute the distances $d_\\infty(f, g)$, $d_1(f, g)$, and $d_2(f, g)$ induced by the $L_\\infty$, $L_1$, and $L_2$ norms on $C[0, 3]$:\n\n$$\\|h\\|_\\infty = \\max_{t \\in [0, 3]} |h(t)|, \\qquad \\|h\\|_1 = \\int_0^3 |h(t)|\\,dt, \\qquad \\|h\\|_2 = \\left(\\int_0^3 |h(t)|^2\\,dt\\right)^{1/2}.$$",
+    "hints": "First simplify $h(t) = f(t) - g(t)$ and find where $h(t)$ changes sign on $[0, 3]$. Split the $L_1$ integral at that root so you integrate $|h(t)|$ rather than $h(t)$.",
+    "solution": "Form the difference function $h(t) = f(t) - g(t)$:\n\n$$h(t) = (t^2 - t + 2) - (t^2 - 3t + 4) = 2t - 2 = 2(t - 1).$$\n\nNotice that $h(t) \\le 0$ on $[0, 1]$ and $h(t) \\ge 0$ on $[1, 3]$.\n\n### 1. $L_\\infty$ distance\n\nSince $h(t) = 2(t - 1)$ is linear on $[0, 3]$, $|h(t)|$ attains its maximum at one of the endpoints:\n\n$$|h(0)| = |-2| = 2, \\qquad |h(3)| = |4| = 4.$$\n\nTherefore\n\n$$d_\\infty(f, g) = \\max_{t \\in [0, 3]} |2t - 2| = \\boxed{4}.$$\n\n### 2. $L_1$ distance\n\nSplit the integral at $t = 1$ where $2t - 2$ changes sign:\n\n$$\\begin{aligned}d_1(f, g) = \\int_0^3 |2t - 2|\\,dt &= \\int_0^1 (2 - 2t)\\,dt + \\int_1^3 (2t - 2)\\,dt \\\\ &= \\Big[2t - t^2\\Big]_0^1 + \\Big[t^2 - 2t\\Big]_1^3 \\\\ &= (1 - 0) + \\big((9 - 6) - (1 - 2)\\big) \\\\ &= 1 + 4 = \\boxed{5}.\\end{aligned}$$\n\n*(Note: omitting the absolute value would give $\\int_0^3 (2t - 2)\\,dt = 3$, which is incorrect because the negative area on $[0, 1]$ would cancel part of the positive area on $[1, 3]$.)*\n\n### 3. $L_2$ distance\n\nCompute the squared $L_2$ norm first:\n\n$$d_2(f, g)^2 = \\int_0^3 (2t - 2)^2\\,dt = 4\\int_0^3 (t - 1)^2\\,dt = 4\\left[\\frac{(t - 1)^3}{3}\\right]_0^3 = \\frac{4}{3}\\big(2^3 - (-1)^3\\big) = \\frac{4}{3}(8 + 1) = 12.$$\n\nTaking the square root gives\n\n$$d_2(f, g) = \\sqrt{12} = \\boxed{2\\sqrt{3}}.$$",
+    "quiz_prompt": "What are the distances $d_\\infty(f, g)$, $d_1(f, g)$, and $d_2(f, g)$ in $C[0, 3]$?",
+    "quiz_options": [
+      "$d_\\infty(f, g) = 4$, $d_1(f, g) = 3$, $d_2(f, g) = 2\\sqrt{3}$",
+      "$d_\\infty(f, g) = 4$, $d_1(f, g) = 5$, $d_2(f, g) = 2\\sqrt{3}$",
+      "$d_\\infty(f, g) = 4$, $d_1(f, g) = 5$, $d_2(f, g) = 12$",
+      "$d_\\infty(f, g) = 2$, $d_1(f, g) = 5$, $d_2(f, g) = 2\\sqrt{3}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-ips-nvs-l1-linf-cab",
+      "la-ips-nvs-metric-induced-by-norm"
+    ],
+    "archived": false
   }
 ]

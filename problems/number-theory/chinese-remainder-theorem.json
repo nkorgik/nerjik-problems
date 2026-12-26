@@ -25,5 +25,106 @@
       "ma-lc-unit-iff-coprime"
     ],
     "archived": false
+  },
+  {
+    "key": "ma-crt-constructive-solution",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Constructive Solution to a System of Two Congruences",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $u, v \\ge 2$ be coprime integers (i.e. $\\gcd(u, v) = 1$), and let $s, h \\in \\mathbb{Z}$. Consider the system of simultaneous congruences\n\n$$x \\equiv s \\pmod{u}, \\qquad x \\equiv h \\pmod{v}.$$\n\nProve constructively that this system has a unique solution modulo $uv$, and derive an explicit formula for a solution $x$ in terms of $u, v, s, h$, and a multiplicative inverse $u^{-1}$ of $u$ modulo $v$.",
+    "hints": "Write every integer satisfying the first congruence as $x = s + ut$ ($t \\in \\mathbb{Z}$), then substitute this into the second congruence to obtain a linear congruence for $t$ modulo $v$. Use $\\gcd(u, v) = 1$ to solve for $t$ uniquely modulo $v$, and check how shifting $t$ by a multiple of $v$ affects $x$.",
+    "solution": "### 1. Existence and explicit construction\n\nEvery integer $x$ satisfying the first congruence $x \\equiv s \\pmod{u}$ can be written as\n\n$$x = s + ut \\qquad \\text{for some } t \\in \\mathbb{Z}.$$\n\nSubstituting $x = s + ut$ into the second congruence $x \\equiv h \\pmod{v}$ gives\n\n$$s + ut \\equiv h \\pmod{v} \\iff ut \\equiv h - s \\pmod{v}.$$\n\nBecause $\\gcd(u, v) = 1$, $u$ is a unit modulo $v$ and therefore has a multiplicative inverse $u^{-1} \\in \\mathbb{Z}$ satisfying $u u^{-1} \\equiv 1 \\pmod{v}$. Multiplying both sides of $ut \\equiv h - s \\pmod{v}$ by $u^{-1}$ yields\n\n$$t \\equiv u^{-1}(h - s) \\pmod{v}.$$\n\nChoose any integer $t_0$ in this residue class (for example, the least nonnegative residue $t_0 = u^{-1}(h - s) \\bmod v$), and set\n\n$$x_0 = s + u t_0.$$\n\nThen $x_0$ satisfies both congruences:\n- $x_0 = s + u t_0 \\equiv s \\pmod{u}$, and\n- $x_0 = s + u t_0 \\equiv s + u \\cdot u^{-1}(h - s) \\equiv s + (h - s) = h \\pmod{v}$.\n\n### 2. Uniqueness modulo $uv$\n\nSuppose $x$ is any integer solving both congruences. From $x \\equiv s \\pmod{u}$ we have $x = s + ut$ for some $t \\in \\mathbb{Z}$, and from $x \\equiv h \\pmod{v}$ we get $ut \\equiv h - s \\pmod{v}$. Multiplying by $u^{-1}$ modulo $v$ forces\n\n$$t \\equiv u^{-1}(h - s) \\equiv t_0 \\pmod{v},$$\n\nso $t = t_0 + kv$ for some $k \\in \\mathbb{Z}$. Substituting back into $x = s + ut$ gives\n\n$$x = s + u(t_0 + kv) = (s + u t_0) + k(uv) = x_0 + k(uv) \\equiv x_0 \\pmod{uv}.$$\n\nConversely, any integer $x \\equiv x_0 \\pmod{uv}$ differs from $x_0$ by a multiple of $uv$ (hence a multiple of both $u$ and $v$), so it also satisfies both congruences. Therefore the solution is unique modulo $uv$, given explicitly by $x \\equiv s + u\\big(u^{-1}(h - s) \\bmod v\\big) \\pmod{uv}$. $\\square$\n\n*Illustration:* For $x \\equiv 2 \\pmod{5}$ and $x \\equiv 3 \\pmod{7}$, write $x = 2 + 5t$. Then $5t \\equiv 3 - 2 = 1 \\pmod{7}$. Since $5 \\cdot 3 = 15 \\equiv 1 \\pmod{7}$, taking $t = 3$ gives $x = 2 + 5 \\cdot 3 = 17 \\pmod{35}$.",
+    "quiz_prompt": "In the constructive proof, after substituting $x = s + ut$ into $x \\equiv h \\pmod{v}$ and finding $t$ uniquely modulo $v$, why is $x$ determined uniquely modulo $uv$?",
+    "quiz_options": [
+      "Because replacing $t$ by $t + kv$ changes $x = s + ut$ by $k(uv)$, leaving $x$ unchanged modulo $uv$",
+      "Because $s$ is always a multiple of $v$",
+      "Because $t$ can only take the single integer value $0$",
+      "Because $u$ and $v$ must both be prime numbers"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "ma-crt-chinese-remainder-theorem",
+      "ma-lc-unit-iff-coprime"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-crt-solve-system-mod-7-and-11",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Solving a Simultaneous Congruence Modulo 7 and 11",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the unique integer $x$ with $0 \\le x < 77$ satisfying the system of congruences\n\n$$x \\equiv 4 \\pmod{7}, \\qquad x \\equiv 9 \\pmod{11}.$$",
+    "hints": "Write $x = 4 + 7t$ from the first congruence and substitute into the second to get $7t \\equiv 5 \\pmod{11}$. Find the inverse of $7$ modulo $11$ to solve for $t$, then compute $x = 4 + 7t$.",
+    "solution": "Since $\\gcd(7, 11) = 1$, there is a unique solution modulo $7 \\cdot 11 = 77$.\n\nFrom the first congruence $x \\equiv 4 \\pmod{7}$, write\n\n$$x = 4 + 7t \\qquad (t \\in \\mathbb{Z}).$$\n\nSubstitute into the second congruence $x \\equiv 9 \\pmod{11}$:\n\n$$4 + 7t \\equiv 9 \\pmod{11} \\implies 7t \\equiv 5 \\pmod{11}.$$\n\nFind the inverse of $7$ modulo $11$: since $7 \\cdot 8 = 56 = 5 \\cdot 11 + 1 \\equiv 1 \\pmod{11}$, we have $7^{-1} \\equiv 8 \\pmod{11}$. Multiplying both sides by $8$ gives\n\n$$t \\equiv 8 \\cdot 5 = 40 = 3 \\cdot 11 + 7 \\equiv 7 \\pmod{11}.$$\n\nTaking $t = 7$ yields\n\n$$x = 4 + 7 \\cdot 7 = \\boxed{53}.$$\n\n*(Check: $53 = 7 \\cdot 7 + 4 \\equiv 4 \\pmod{7}$ and $53 = 4 \\cdot 11 + 9 \\equiv 9 \\pmod{11}$, with $0 \\le 53 < 77$.)*",
+    "quiz_prompt": "What is the unique solution $x \\in \\{0, 1, \\dots, 76\\}$ to $x \\equiv 4 \\pmod{7}$ and $x \\equiv 9 \\pmod{11}$?",
+    "quiz_options": [
+      "$31$",
+      "$53$",
+      "$60$",
+      "$67$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-crt-constructive-solution"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-crt-solve-system-mod-9-and-13",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Solving a Simultaneous Congruence Modulo 9 and 13",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the unique integer $x$ with $0 \\le x < 117$ satisfying the system of congruences\n\n$$x \\equiv 7 \\pmod{9}, \\qquad x \\equiv 2 \\pmod{13}.$$",
+    "hints": "Write $x = 7 + 9t$ from the first congruence and substitute into the second to get $9t \\equiv -5 \\equiv 8 \\pmod{13}$. Multiply by $9^{-1} \\pmod{13}$ to find $t$, then compute $x = 7 + 9t$.",
+    "solution": "Since $\\gcd(9, 13) = 1$, there is a unique solution modulo $9 \\cdot 13 = 117$.\n\nFrom the first congruence $x \\equiv 7 \\pmod{9}$, write\n\n$$x = 7 + 9t \\qquad (t \\in \\mathbb{Z}).$$\n\nSubstitute into the second congruence $x \\equiv 2 \\pmod{13}$:\n\n$$7 + 9t \\equiv 2 \\pmod{13} \\implies 9t \\equiv -5 \\equiv 8 \\pmod{13}.$$\n\nNote that $9 \\cdot 3 = 27 = 2 \\cdot 13 + 1 \\equiv 1 \\pmod{13}$, so $9^{-1} \\equiv 3 \\pmod{13}$. Multiplying both sides by $3$ gives\n\n$$t \\equiv 3 \\cdot 8 = 24 = 13 + 11 \\equiv 11 \\pmod{13}.$$\n\nTaking $t = 11$ yields\n\n$$x = 7 + 9 \\cdot 11 = \\boxed{106}.$$\n\n*(Check: $106 = 11 \\cdot 9 + 7 \\equiv 7 \\pmod{9}$ and $106 = 8 \\cdot 13 + 2 \\equiv 2 \\pmod{13}$, with $0 \\le 106 < 117$.)*",
+    "quiz_prompt": "What is the unique solution $x \\in \\{0, 1, \\dots, 116\\}$ to $x \\equiv 7 \\pmod{9}$ and $x \\equiv 2 \\pmod{13}$?",
+    "quiz_options": [
+      "$28$",
+      "$79$",
+      "$106$",
+      "$115$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "ma-crt-constructive-solution"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-crt-solve-system-mod-8-and-15",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Solving a Simultaneous Congruence Modulo 8 and 15",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Find the unique integer $x$ with $0 \\le x < 120$ satisfying the system of congruences\n\n$$x \\equiv 5 \\pmod{8}, \\qquad x \\equiv 11 \\pmod{15}.$$",
+    "hints": "Although neither $8$ nor $15$ is prime, $\\gcd(8, 15) = 1$, so the construction applies. Write $x = 5 + 8t$, substitute into $x \\equiv 11 \\pmod{15}$, and use $8 \\cdot 2 \\equiv 1 \\pmod{15}$ to solve for $t$.",
+    "solution": "Even though both $8$ and $15$ are composite, $\\gcd(8, 15) = 1$, so there is a unique solution modulo $8 \\cdot 15 = 120$.\n\nFrom the first congruence $x \\equiv 5 \\pmod{8}$, write\n\n$$x = 5 + 8t \\qquad (t \\in \\mathbb{Z}).$$\n\nSubstitute into the second congruence $x \\equiv 11 \\pmod{15}$:\n\n$$5 + 8t \\equiv 11 \\pmod{15} \\implies 8t \\equiv 6 \\pmod{15}.$$\n\nSince $8 \\cdot 2 = 16 \\equiv 1 \\pmod{15}$, we have $8^{-1} \\equiv 2 \\pmod{15}$. Multiplying both sides by $2$ gives\n\n$$t \\equiv 2 \\cdot 6 = 12 \\pmod{15}.$$\n\nTaking $t = 12$ yields\n\n$$x = 5 + 8 \\cdot 12 = \\boxed{101}.$$\n\n*(Check: $101 = 12 \\cdot 8 + 5 \\equiv 5 \\pmod{8}$ and $101 = 6 \\cdot 15 + 11 \\equiv 11 \\pmod{15}$, with $0 \\le 101 < 120$.)*",
+    "quiz_prompt": "What is the unique solution $x \\in \\{0, 1, \\dots, 119\\}$ to $x \\equiv 5 \\pmod{8}$ and $x \\equiv 11 \\pmod{15}$?",
+    "quiz_options": [
+      "$101$",
+      "$53$",
+      "$77$",
+      "$117$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "ma-crt-constructive-solution"
+    ],
+    "archived": false
   }
 ]
