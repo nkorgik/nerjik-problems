@@ -1,0 +1,29 @@
+[
+  {
+    "key": "ma-crt-chinese-remainder-theorem",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "The Chinese Remainder Theorem",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $u, v \\ge 2$ be coprime integers (i.e. $\\gcd(u, v) = 1$). Denote by $[x]_m \\in \\mathbb{Z}/m\\mathbb{Z}$ the residue class of an integer $x$ modulo $m$, and consider the reduction map\n\n$$\\Phi : \\mathbb{Z}/uv\\mathbb{Z} \\to \\mathbb{Z}/u\\mathbb{Z} \\times \\mathbb{Z}/v\\mathbb{Z}, \\qquad \\Phi([x]_{uv}) = ([x]_u, [x]_v).$$\n\nProve the **Chinese Remainder Theorem**:\n\n1. $\\Phi$ is well-defined (independent of the choice of representative $x$).\n2. $\\Phi$ is a bijection from $\\mathbb{Z}/uv\\mathbb{Z}$ to $\\mathbb{Z}/u\\mathbb{Z} \\times \\mathbb{Z}/v\\mathbb{Z}$.\n3. $\\Phi$ respects addition and multiplication: for all $[x]_{uv}, [y]_{uv} \\in \\mathbb{Z}/uv\\mathbb{Z}$,\n\n$$\\Phi([x]_{uv} + [y]_{uv}) = \\Phi([x]_{uv}) + \\Phi([y]_{uv}) \\qquad \\text{and} \\qquad \\Phi([x]_{uv} \\cdot [y]_{uv}) = \\Phi([x]_{uv}) \\cdot \\Phi([y]_{uv}),$$\n\nwhere addition and multiplication on $\\mathbb{Z}/u\\mathbb{Z} \\times \\mathbb{Z}/v\\mathbb{Z}$ are defined componentwise.",
+    "hints": "For well-definedness, use that $u$ and $v$ both divide $uv$. For injectivity, if two integers give the same pair, both $u$ and $v$ divide their difference $D$: write $D = uk$ and use that $\\gcd(u, v) = 1$ makes $u$ a unit modulo $v$ to show $v \\mid k$. For surjectivity, compare the sizes of the domain and codomain.",
+    "solution": "### 1. Well-definedness\n\nSuppose $[x]_{uv} = [y]_{uv}$, so $uv \\mid (x - y)$. Since $u \\mid uv$ and $v \\mid uv$, transitivity of divisibility gives $u \\mid (x - y)$ and $v \\mid (x - y)$, i.e. $[x]_u = [y]_u$ and $[x]_v = [y]_v$. Hence $\\Phi([x]_{uv}) = \\Phi([y]_{uv})$, so $\\Phi$ does not depend on the chosen representative $x$.\n\n### 2. Bijectivity\n\n**Injectivity:** Suppose $\\Phi([x]_{uv}) = \\Phi([y]_{uv})$, meaning $[x]_u = [y]_u$ and $[x]_v = [y]_v$. Let $D = x - y$. Then both $u$ and $v$ divide $D$. Write $D = uk$ for some $k \\in \\mathbb{Z}$. Since $v \\mid D = uk$, we have\n\n$$uk \\equiv 0 \\pmod{v}.$$\n\nBecause $\\gcd(u, v) = 1$, $u$ is a unit modulo $v$ and therefore has a multiplicative inverse $u^{-1}$ modulo $v$. Multiplying both sides by $u^{-1}$ gives\n\n$$k \\equiv u^{-1} uk \\equiv 0 \\pmod{v},$$\n\nso $v \\mid k$. Writing $k = v\\ell$ with $\\ell \\in \\mathbb{Z}$ yields $D = u(v\\ell) = (uv)\\ell$, hence $uv \\mid D$, i.e. $[x]_{uv} = [y]_{uv}$. Therefore $\\Phi$ is injective.\n\n**Surjectivity:** The domain $\\mathbb{Z}/uv\\mathbb{Z}$ has $uv$ elements, and the codomain $\\mathbb{Z}/u\\mathbb{Z} \\times \\mathbb{Z}/v\\mathbb{Z}$ has\n\n$$|\\mathbb{Z}/u\\mathbb{Z}| \\cdot |\\mathbb{Z}/v\\mathbb{Z}| = u \\cdot v = uv$$\n\nelements. Since $\\Phi$ is an injective map between two finite sets of the same cardinality $uv$, it is automatically surjective, and hence a bijection.\n\n### 3. Respecting addition and multiplication\n\nBecause addition and multiplication on residue classes are defined by $[x]_m + [y]_m = [x + y]_m$ and $[x]_m \\cdot [y]_m = [xy]_m$ for every modulus $m$, we have for all $[x]_{uv}, [y]_{uv} \\in \\mathbb{Z}/uv\\mathbb{Z}$:\n\n$$\\Phi([x]_{uv} + [y]_{uv}) = \\Phi([x + y]_{uv}) = ([x + y]_u, [x + y]_v) = ([x]_u + [y]_u, [x]_v + [y]_v) = \\Phi([x]_{uv}) + \\Phi([y]_{uv}),$$\n\n$$\\Phi([x]_{uv} \\cdot [y]_{uv}) = \\Phi([xy]_{uv}) = ([xy]_u, [xy]_v) = ([x]_u \\cdot [y]_u, [x]_v \\cdot [y]_v) = \\Phi([x]_{uv}) \\cdot \\Phi([y]_{uv}). \\qquad \\square$$\n\n*Illustration:* For $u = 3$ and $v = 5$ ($\\gcd(3, 5) = 1$, $uv = 15$), $\\Phi([11]_{15}) = ([2]_3, [1]_5)$ and $\\Phi([7]_{15}) = ([1]_3, [2]_5)$. Their product $[77]_{15} = [2]_{15}$ maps to $([2]_3, [2]_5) = ([2]_3 \\cdot [1]_3, [1]_5 \\cdot [2]_5)$, and every pair $([a]_3, [b]_5)$ corresponds to a unique class modulo $15$.",
+    "quiz_prompt": "Where is the coprimality hypothesis $\\gcd(u, v) = 1$ used in proving that $\\Phi : \\mathbb{Z}/uv\\mathbb{Z} \\to \\mathbb{Z}/u\\mathbb{Z} \\times \\mathbb{Z}/v\\mathbb{Z}$ is a bijection?",
+    "quiz_options": [
+      "To ensure that $\\Phi$ is well-defined when reducing modulo $u$ and modulo $v$",
+      "To deduce $uv \\mid D$ from $u \\mid D$ and $v \\mid D$ (using that $u$ is a unit modulo $v$), which establishes injectivity",
+      "To ensure that $\\mathbb{Z}/u\\mathbb{Z} \\times \\mathbb{Z}/v\\mathbb{Z}$ has $uv$ elements",
+      "To ensure that reduction modulo $u$ and modulo $v$ respects addition and multiplication"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-crc-congruence-residue-equivalence",
+      "ma-crc-congruence-respects-operations",
+      "ma-lc-unit-iff-coprime"
+    ],
+    "archived": false
+  }
+]
