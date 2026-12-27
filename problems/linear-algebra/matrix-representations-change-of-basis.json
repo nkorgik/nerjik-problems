@@ -216,7 +216,8 @@
     ],
     "quiz_correct_index": 0,
     "prerequisites": [
-      "la-lmm-mr-same-operator-iff-similar"
+      "la-lmm-mr-same-operator-iff-similar",
+      "la-ips-gs-triangular-orthonormal-basis"
     ]
   },
   {
