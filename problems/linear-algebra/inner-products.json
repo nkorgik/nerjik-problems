@@ -505,7 +505,10 @@
       "$\\sum_{i=1}^m \\sum_{j=1}^n a_{ij} b_{ji}$",
       "$\\left(\\sum_{i=1}^m \\sum_{j=1}^n a_{ij}\\right)\\left(\\sum_{i=1}^m \\sum_{j=1}^n b_{ij}\\right)$"
     ],
-    "quiz_correct_index": 0
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ]
   },
   {
     "area": "linear-algebra",

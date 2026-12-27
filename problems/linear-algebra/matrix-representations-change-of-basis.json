@@ -341,5 +341,232 @@
     "prerequisites": [
       "la-lmm-mr-linear-map-matrix-under-change-of-bases"
     ]
+  },
+  {
+    "key": "la-lmm-mr-operator-matrix-change-of-basis-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Linear Operator on R² Under a Change of Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be defined by $T(x, y) = (3x + 2y,\\; x - 2y)$. Let $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ be the usual basis of $\\mathbb{R}^2$ and let $S = \\{u_1, u_2\\}$ be the basis with $u_1 = (1, 2)$ and $u_2 = (2, 5)$.\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$, defined by $[v]_S = P\\,[v]_E$ for every $v \\in \\mathbb{R}^2$ (equivalently, $\\mathbf{e}_j = \\sum_{k=1}^2 p_{kj}\\,u_k$ for $j = 1, 2$), so that\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix} = \\Big([\\mathbf{e}_1]_S \\;\\Big|\\; [\\mathbf{e}_2]_S\\Big).$$\n\nFind the matrix $A = [T]_E$ representing $T$ relative to $E$, the change-of-coordinates matrix $P$ from $E$ to $S$, and the matrix $B = [T]_S$ representing $T$ relative to $S$.",
+    "hints": "The columns of $A = [T]_E$ are $T(\\mathbf{e}_1)$ and $T(\\mathbf{e}_2)$. The matrix $M = (u_1 \\mid u_2)$ is the change-of-coordinates matrix from $S$ to $E$, so $P = M^{-1}$. Then use $B = P A P^{-1}$ (or compute $[T(u_1)]_S$ and $[T(u_2)]_S$ directly).",
+    "solution": "### 1. Matrix $A = [T]_E$ in the usual basis\n\nEvaluating $T$ on the standard basis vectors gives $T(1, 0) = (3, 1)$ and $T(0, 1) = (2, -2)$, so\n\n$$\\boxed{A = \\begin{pmatrix} 3 & 2 \\\\ 1 & -2 \\end{pmatrix}}.$$\n\n### 2. Change-of-coordinates matrix $P$ from $E$ to $S$\n\nThe matrix $P^{-1} = M = \\big(u_1 \\mid u_2\\big) = \\begin{pmatrix} 1 & 2 \\\\ 2 & 5 \\end{pmatrix}$ converts $S$-coordinates to $E$-coordinates ($[v]_E = P^{-1}[v]_S$). Since $\\det(P^{-1}) = 1 \\cdot 5 - 2 \\cdot 2 = 1$,\n\n$$\\boxed{P = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}}.$$\n\n*(Check: $5u_1 - 2u_2 = 5(1, 2) - 2(2, 5) = (1, 0) = \\mathbf{e}_1$ and $-2u_1 + u_2 = (0, 1) = \\mathbf{e}_2$.)*\n\n### 3. Matrix $B = [T]_S$ in the basis $S$\n\nBy the change-of-basis formula $B = P A P^{-1}$,\n\n$$A P^{-1} = \\begin{pmatrix} 3 & 2 \\\\ 1 & -2 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 2 & 5 \\end{pmatrix} = \\begin{pmatrix} 7 & 16 \\\\ -3 & -8 \\end{pmatrix},$$\n\n$$B = P(A P^{-1}) = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}\\begin{pmatrix} 7 & 16 \\\\ -3 & -8 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 41 & 96 \\\\ -17 & -40 \\end{pmatrix}}.$$\n\n*(Check: $\\operatorname{tr}(B) = 41 - 40 = 1 = \\operatorname{tr}(A)$ and $\\det(B) = -1640 + 1632 = -8 = \\det(A)$.)*",
+    "quiz_prompt": "What are $A = [T]_E$, $P$ (from $E$ to $S$), and $B = [T]_S$?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} 3 & 2 \\\\ 1 & -2 \\end{pmatrix}$, $P = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 41 & 96 \\\\ -17 & -40 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 3 & 2 \\\\ 1 & -2 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & 2 \\\\ 2 & 5 \\end{pmatrix}$, $B = \\begin{pmatrix} 41 & 96 \\\\ -17 & -40 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 3 & 1 \\\\ 2 & -2 \\end{pmatrix}$, $P = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 41 & -17 \\\\ 96 & -40 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 3 & 2 \\\\ 1 & -2 \\end{pmatrix}$, $P = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} -40 & -96 \\\\ 17 & 41 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-under-change-of-basis",
+      "la-lmm-mr-usual-basis-change-of-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-matrix-operator-new-basis-and-coords-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Changing Basis for a Matrix Operator and Computing Coordinates in R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the linear operator defined by $T(v) = Av$ (in the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$), where\n\n$$A = \\begin{pmatrix} 4 & -3 \\\\ 1 & 2 \\end{pmatrix},$$\n\nand let $S = \\{u_1, u_2\\}$ be the basis of $\\mathbb{R}^2$ with $u_1 = (1, 1)$ and $u_2 = (2, 3)$. Let $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$ ($[v]_S = P\\,[v]_E$, $\\mathbf{e}_j = \\sum_{k=1}^2 p_{kj}\\,u_k$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix} = \\Big([\\mathbf{e}_1]_S \\;\\Big|\\; [\\mathbf{e}_2]_S\\Big).$$\n\nFind the matrix $B = [T]_S$ representing $T$ relative to $S$, and for $v = (5, 7)$ compute $[v]_S$ and $[T(v)]_S$.",
+    "hints": "Invert $P^{-1} = (u_1 \\mid u_2)$ to get $P$, compute $B = P A P^{-1}$ and $[v]_S = P v$, and find $[T(v)]_S$ either as $B[v]_S$ or as $P(Av)$ (and check that both agree!).",
+    "solution": "### 1. Change-of-coordinates matrix $P$ from $E$ to $S$\n\nThe matrix $P^{-1} = \\big(u_1 \\mid u_2\\big) = \\begin{pmatrix} 1 & 2 \\\\ 1 & 3 \\end{pmatrix}$ has determinant $3 - 2 = 1$, so\n\n$$P = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix}.$$\n\n### 2. Matrix $B = [T]_S$\n\nUsing $B = P A P^{-1}$,\n\n$$A P^{-1} = \\begin{pmatrix} 4 & -3 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 1 & 3 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 \\\\ 3 & 8 \\end{pmatrix},$$\n\n$$B = P(A P^{-1}) = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & -1 \\\\ 3 & 8 \\end{pmatrix} = \\boxed{\\begin{pmatrix} -3 & -19 \\\\ 2 & 9 \\end{pmatrix}}.$$\n\n### 3. Coordinates $[v]_S$ and $[T(v)]_S$ for $v = (5, 7)$\n\n$$[v]_S = P\\,[v]_E = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix}\\begin{pmatrix} 5 \\\\ 7 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}}$$\n\n(check: $1(1, 1) + 2(2, 3) = (5, 7)$). Then\n\n$$[T(v)]_S = B\\,[v]_S = \\begin{pmatrix} -3 & -19 \\\\ 2 & 9 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} = \\boxed{\\begin{pmatrix} -41 \\\\ 20 \\end{pmatrix}}.$$\n\n*(Check via $E$-coordinates: $T(v) = Av = \\begin{pmatrix} 4 & -3 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 5 \\\\ 7 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 19 \\end{pmatrix}$, and $P\\begin{pmatrix} -1 \\\\ 19 \\end{pmatrix} = \\begin{pmatrix} -3 - 38 \\\\ 1 + 19 \\end{pmatrix} = \\begin{pmatrix} -41 \\\\ 20 \\end{pmatrix}$.)*",
+    "quiz_prompt": "What are $B = [T]_S$, $[v]_S$, and $[T(v)]_S$ for $v = (5, 7)$?",
+    "quiz_options": [
+      "$B = \\begin{pmatrix} -3 & -19 \\\\ 2 & 9 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, $[T(v)]_S = \\begin{pmatrix} -41 \\\\ 20 \\end{pmatrix}$",
+      "$B = \\begin{pmatrix} -3 & -19 \\\\ 2 & 9 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 19 \\\\ 26 \\end{pmatrix}$, $[T(v)]_S = \\begin{pmatrix} -1 \\\\ 19 \\end{pmatrix}$",
+      "$B = \\begin{pmatrix} 9 & 19 \\\\ -2 & -3 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, $[T(v)]_S = \\begin{pmatrix} 47 \\\\ -8 \\end{pmatrix}$",
+      "$B = \\begin{pmatrix} -3 & 2 \\\\ -19 & 9 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, $[T(v)]_S = \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-change-of-basis-r2"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-rotation-matrix-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a 60° Counterclockwise Rotation in R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $L : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the counterclockwise rotation of the plane about the origin by $60^\\circ$ ($\\pi/3$ radians). Find the matrix $A = [L]_E$ representing $L$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$.",
+    "hints": "Find the images $L(1, 0)$ and $L(0, 1)$ geometrically using $\\cos 60^\\circ = \\frac{1}{2}$ and $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, and place them as the columns of $A$.",
+    "solution": "The columns of $A = [L]_E$ are the images of the standard basis vectors $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$:\n\n- Rotating $\\mathbf{e}_1 = (1, 0)$ counterclockwise by $60^\\circ$ yields\n  $$L(\\mathbf{e}_1) = (\\cos 60^\\circ,\\; \\sin 60^\\circ) = \\left(\\frac{1}{2},\\; \\frac{\\sqrt{3}}{2}\\right).$$\n- Rotating $\\mathbf{e}_2 = (0, 1)$ counterclockwise by $60^\\circ$ (to angle $150^\\circ$) yields\n  $$L(\\mathbf{e}_2) = (-\\sin 60^\\circ,\\; \\cos 60^\\circ) = \\left(-\\frac{\\sqrt{3}}{2},\\; \\frac{1}{2}\\right).$$\n\nPlacing $L(\\mathbf{e}_1)$ and $L(\\mathbf{e}_2)$ as the columns gives\n\n$$\\boxed{A = \\begin{pmatrix} \\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\[4pt] \\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A = [L]_E$ representing counterclockwise rotation by $60^\\circ$ in $\\mathbb{R}^2$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\\\[4pt] -\\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\end{pmatrix}$",
+      "$\\begin{pmatrix} \\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\[4pt] \\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\end{pmatrix}$",
+      "$\\begin{pmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\\\[4pt] \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{pmatrix}$",
+      "$\\begin{pmatrix} \\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\[4pt] -\\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-reflection-matrix-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of Reflection Across the Line y = −x in R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $L : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the reflection of the plane across the line $y = -x$. Find the matrix $A = [L]_E$ representing $L$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$.",
+    "hints": "Determine where the reflection sends $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$, and use those images as the columns of $A$.",
+    "solution": "Reflecting a point $(x, y)$ across the line $y = -x$ sends it to $(-y, -x)$:\n\n- $L(\\mathbf{e}_1) = L(1, 0) = (0, -1)$,\n- $L(\\mathbf{e}_2) = L(0, 1) = (-1, 0)$.\n\n*(Check: points $(t, -t)$ on the line $y = -x$ map to $(t, -t)$ and are fixed, while points $(t, t)$ on the perpendicular line $y = x$ map to $(-t, -t)$.)*\n\nPlacing $L(\\mathbf{e}_1)$ and $L(\\mathbf{e}_2)$ as the columns gives\n\n$$\\boxed{A = \\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A = [L]_E$ representing reflection across the line $y = -x$ in $\\mathbb{R}^2$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-operator-from-nonstandard-images-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Standard Matrix of an Operator Given on a Non-Standard Basis of R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $L : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the unique linear operator satisfying\n\n$$L(1, 2) = (5, 1) \\qquad \\text{and} \\qquad L(2, 3) = (8, 4).$$\n\nFind the matrix $A = [L]_E$ representing $L$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$.",
+    "hints": "Express $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$ as linear combinations of $u_1 = (1, 2)$ and $u_2 = (2, 3)$, then apply linearity of $L$ to compute $L(\\mathbf{e}_1)$ and $L(\\mathbf{e}_2)$.",
+    "solution": "Write $u_1 = (1, 2)$ and $u_2 = (2, 3)$. Express $\\mathbf{e}_1$ and $\\mathbf{e}_2$ in terms of $u_1$ and $u_2$ (equivalently, invert $M = \\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$, which has $\\det M = -1$):\n\n$$M^{-1} = \\begin{pmatrix} -3 & 2 \\\\ 2 & -1 \\end{pmatrix},$$\n\nso\n\n$$\\mathbf{e}_1 = -3u_1 + 2u_2, \\qquad \\mathbf{e}_2 = 2u_1 - u_2.$$\n\nBy linearity of $L$,\n\n$$L(\\mathbf{e}_1) = -3L(u_1) + 2L(u_2) = -3(5, 1) + 2(8, 4) = (-15 + 16,\\; -3 + 8) = (1, 5),$$\n\n$$L(\\mathbf{e}_2) = 2L(u_1) - L(u_2) = 2(5, 1) - (8, 4) = (10 - 8,\\; 2 - 4) = (2, -2).$$\n\nPlacing $L(\\mathbf{e}_1)$ and $L(\\mathbf{e}_2)$ as the columns yields\n\n$$\\boxed{A = \\begin{pmatrix} 1 & 2 \\\\ 5 & -2 \\end{pmatrix}}.$$\n\n*(Check: $A\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$ and $A\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 8 \\\\ 4 \\end{pmatrix}$.)*",
+    "quiz_prompt": "What is the standard matrix $A = [L]_E$ of the linear operator $L$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 5 & 8 \\\\ 1 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 5 \\\\ 2 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 \\\\ 5 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -1 & 2 \\\\ 5 & 2 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-usual-basis-change-of-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-operator-matrix-usual-basis-r3",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Linear Operator on R³ in the Usual Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be the linear operator defined by\n\n$$T(x, y, z) = (3x - 2y + z,\\; x + 4y - 5z,\\; -2x + y + 6z).$$\n\nFind the matrix $A = [T]_E$ representing $T$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2, \\mathbf{e}_3\\}$ of $\\mathbb{R}^3$.",
+    "hints": "Evaluate $T(\\mathbf{e}_1)$, $T(\\mathbf{e}_2)$, and $T(\\mathbf{e}_3)$ and write them as the columns of $A$ (equivalently, read the coefficients of each output component as a row of $A$).",
+    "solution": "Compute the images of the standard basis vectors $\\mathbf{e}_1 = (1, 0, 0)$, $\\mathbf{e}_2 = (0, 1, 0)$, and $\\mathbf{e}_3 = (0, 0, 1)$:\n\n$$T(\\mathbf{e}_1) = (3, 1, -2), \\qquad T(\\mathbf{e}_2) = (-2, 4, 1), \\qquad T(\\mathbf{e}_3) = (1, -5, 6).$$\n\nPlacing these three column vectors side by side gives\n\n$$\\boxed{A = \\begin{pmatrix} 3 & -2 & 1 \\\\ 1 & 4 & -5 \\\\ -2 & 1 & 6 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A = [T]_E$ representing $T$ relative to the usual basis of $\\mathbb{R}^3$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 3 & -2 & 1 \\\\ 1 & 4 & -5 \\\\ -2 & 1 & 6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 & -2 \\\\ -2 & 4 & 1 \\\\ 1 & -5 & 6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & -2 & 1 \\\\ 1 & 4 & 5 \\\\ -2 & 1 & 6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 2 & 1 \\\\ 1 & 4 & -5 \\\\ 2 & 1 & 6 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-operator-matrix-nonstandard-basis-r3",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Linear Operator on R³ in a Non-Standard Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be the linear operator defined by\n\n$$T(x, y, z) = (2x - y + z,\\; x + y + 2z,\\; y + 3z).$$\n\nLet $E = \\{\\mathbf{e}_1, \\mathbf{e}_2, \\mathbf{e}_3\\}$ be the usual basis of $\\mathbb{R}^3$, and let $S = \\{u_1, u_2, u_3\\}$ be the basis with\n\n$$u_1 = (1, 1, 0), \\qquad u_2 = (1, 2, 1), \\qquad u_3 = (0, 1, 2).$$\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$ ($[v]_S = P\\,[v]_E$, equivalently $\\mathbf{e}_j = \\sum_{k=1}^3 p_{kj}\\,u_k$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} & p_{13} \\\\ p_{21} & p_{22} & p_{23} \\\\ p_{31} & p_{32} & p_{33} \\end{pmatrix} = \\Big([\\mathbf{e}_1]_S \\;\\Big|\\; [\\mathbf{e}_2]_S \\;\\Big|\\; [\\mathbf{e}_3]_S\\Big).$$\n\nFind the matrix $B = [T]_S$ representing $T$ relative to $S$.",
+    "hints": "Either find $P = M^{-1}$ where $M = (u_1 \\mid u_2 \\mid u_3)$ and compute $B = P [T]_E P^{-1}$, or evaluate $T(u_1), T(u_2), T(u_3)$ and express each directly as a linear combination of $u_1, u_2, u_3$.",
+    "solution": "### Method 1: Direct computation of $[T(u_j)]_S$\n\nEvaluate $T$ on each vector of $S$:\n\n- $T(u_1) = T(1, 1, 0) = (1, 2, 1) = 0u_1 + 1u_2 + 0u_3$,\n- $T(u_2) = T(1, 2, 1) = (1, 5, 5) = -2u_1 + 3u_2 + 1u_3$,\n- $T(u_3) = T(0, 1, 2) = (1, 5, 7) = 0u_1 + 1u_2 + 3u_3$.\n\n*(Check: $-2(1, 1, 0) + 3(1, 2, 1) + 1(0, 1, 2) = (1, 5, 5)$, and $(1, 2, 1) + 3(0, 1, 2) = (1, 5, 7)$.)*\n\nPlacing $[T(u_1)]_S$, $[T(u_2)]_S$, and $[T(u_3)]_S$ as the columns gives\n\n$$\\boxed{B = \\begin{pmatrix} 0 & -2 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 3 \\end{pmatrix}}.$$\n\n### Method 2: Change-of-basis formula $B = P A P^{-1}$\n\nWe have $A = [T]_E = \\begin{pmatrix} 2 & -1 & 1 \\\\ 1 & 1 & 2 \\\\ 0 & 1 & 3 \\end{pmatrix}$ and $P^{-1} = \\begin{pmatrix} 1 & 1 & 0 \\\\ 1 & 2 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}$ (with $\\det = 1$), whose inverse is $P = \\begin{pmatrix} 3 & -2 & 1 \\\\ -2 & 2 & -1 \\\\ 1 & -1 & 1 \\end{pmatrix}$. Multiplying $P A P^{-1}$ yields the same matrix $B$.",
+    "quiz_prompt": "What is the matrix $B = [T]_S$ representing $T$ relative to $S = \\{u_1, u_2, u_3\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 0 & 1 & 0 \\\\ -2 & 3 & 1 \\\\ 0 & 1 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & -2 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -1 & 1 \\\\ 1 & 1 & 2 \\\\ 0 & 1 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & -2 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & -1 & 3 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-usual-basis-r3",
+      "la-lmm-mr-operator-matrix-under-change-of-basis"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-differential-operator-exp-basis",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of the Differentiation Operator on {e³ᵗ, te³ᵗ, t²e³ᵗ}",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V$ be the real vector space of functions with basis\n\n$$S = \\{e^{3t},\\; t e^{3t},\\; t^2 e^{3t}\\},$$\n\nand let $D : V \\to V$ be the differentiation operator $D(f) = f'(t)$. Find the matrix $[D]_S$ representing $D$ relative to $S$.",
+    "hints": "Differentiate each basis function in $S$ using the product rule, express each derivative as a linear combination of $e^{3t}, t e^{3t}, t^2 e^{3t}$, and place the coordinate vectors as the columns of $[D]_S$.",
+    "solution": "Differentiate each basis vector in $S = \\{u_1, u_2, u_3\\}$ where $u_1 = e^{3t}$, $u_2 = t e^{3t}$, $u_3 = t^2 e^{3t}$:\n\n- $D(e^{3t}) = 3e^{3t} = 3u_1 + 0u_2 + 0u_3$,\n- $D(t e^{3t}) = e^{3t} + 3t e^{3t} = 1u_1 + 3u_2 + 0u_3$,\n- $D(t^2 e^{3t}) = 2t e^{3t} + 3t^2 e^{3t} = 0u_1 + 2u_2 + 3u_3$.\n\nPlacing the coordinate columns $[D(u_1)]_S$, $[D(u_2)]_S$, and $[D(u_3)]_S$ side by side yields\n\n$$\\boxed{[D]_S = \\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 3 & 2 \\\\ 0 & 0 & 3 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $[D]_S$ of the differentiation operator relative to $S = \\{e^{3t},\\; t e^{3t},\\; t^2 e^{3t}\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 3 & 0 & 0 \\\\ 1 & 3 & 0 \\\\ 0 & 2 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 3 & 1 \\\\ 0 & 0 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 3 & 2 \\\\ 0 & 0 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-differential-operator-trig-basis",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of the Differentiation Operator on {1, t, sin 2t, cos 2t}",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V$ be the real vector space of functions with basis\n\n$$S = \\{1,\\; t,\\; \\sin 2t,\\; \\cos 2t\\},$$\n\nand let $D : V \\to V$ be the differentiation operator $D(f) = f'(t)$. Find the matrix $[D]_S$ representing $D$ relative to $S$.",
+    "hints": "Compute the derivative of each of the four basis functions, write each result in the basis $S$ (paying close attention to the sign in $D(\\cos 2t) = -2\\sin 2t$), and assemble the four coordinate columns.",
+    "solution": "Differentiate each vector in $S = \\{u_1, u_2, u_3, u_4\\} = \\{1,\\; t,\\; \\sin 2t,\\; \\cos 2t\\}$:\n\n- $D(1) = 0 = 0u_1 + 0u_2 + 0u_3 + 0u_4$,\n- $D(t) = 1 = 1u_1 + 0u_2 + 0u_3 + 0u_4$,\n- $D(\\sin 2t) = 2\\cos 2t = 0u_1 + 0u_2 + 0u_3 + 2u_4$,\n- $D(\\cos 2t) = -2\\sin 2t = 0u_1 + 0u_2 - 2u_3 + 0u_4$.\n\nPlacing these four coordinate vectors as columns gives the $4 \\times 4$ block matrix\n\n$$\\boxed{[D]_S = \\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & -2 \\\\ 0 & 0 & 2 & 0 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $[D]_S$ of the differentiation operator relative to $S = \\{1,\\; t,\\; \\sin 2t,\\; \\cos 2t\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 2 \\\\ 0 & 0 & -2 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & -2 \\\\ 0 & 0 & 2 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 0 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 2 \\\\ 0 & 0 & -2 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & -2 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-differential-operator-exp-basis"
+    ],
+    "archived": false
   }
 ]

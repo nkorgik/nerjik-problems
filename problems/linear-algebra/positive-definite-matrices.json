@@ -41,7 +41,10 @@
       "$A^2 = I_n$"
     ],
     "quiz_correct_index": 1,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-ips-ip-verify-nonstandard-r2"
+    ]
   },
   {
     "key": "la-ips-pd-matrix-representation-formula",
@@ -63,7 +66,11 @@
       "Any diagonal matrix with positive entries"
     ],
     "quiz_correct_index": 2,
-    "archived": false
+    "archived": false,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates",
+      "la-ips-ip-verify-nonstandard-r2"
+    ]
   },
   {
     "key": "la-ips-pd-representation-is-positive-definite",
