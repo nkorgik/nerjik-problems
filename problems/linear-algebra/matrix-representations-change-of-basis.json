@@ -619,5 +619,284 @@
       "la-lmm-mr-matrix-times-coordinates"
     ],
     "archived": false
+  },
+  {
+    "key": "la-lmm-mr-differential-operator-damped-oscillation",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Differentiation Matrix for Damped Oscillations and Its Annihilating Quadratic",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V = \\operatorname{span}\\{e^{-t}\\cos t,\\; e^{-t}\\sin t\\}$ be the $2$-dimensional real vector space of damped oscillations with ordered basis\n\n$$S = \\{e^{-t}\\cos t,\\; e^{-t}\\sin t\\},$$\n\nand let $D : V \\to V$ be the differentiation operator $D(g) = g'(t)$. Find the matrix $A = [D]_S$ representing $D$ relative to $S$, and determine the real constants $c_1, c_0$ such that $A^2 + c_1 A + c_0 I_2 = 0$ (meaning every $g \\in V$ solves $g'' + c_1 g' + c_0 g = 0$).",
+    "hints": "Apply the product rule to differentiate $e^{-t}\\cos t$ and $e^{-t}\\sin t$ to obtain the two columns of $A = [D]_S$, then compute $A^2$ and solve $A^2 + c_1 A + c_0 I_2 = 0$.",
+    "solution": "Let $u_1 = e^{-t}\\cos t$ and $u_2 = e^{-t}\\sin t$. Differentiating via the product rule:\n\n- $D(u_1) = -e^{-t}\\cos t - e^{-t}\\sin t = -1\\,u_1 - 1\\,u_2$,\n- $D(u_2) = -e^{-t}\\sin t + e^{-t}\\cos t = 1\\,u_1 - 1\\,u_2$.\n\nPlacing $[D(u_1)]_S$ and $[D(u_2)]_S$ as columns gives\n\n$$\\boxed{A = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}}.$$\n\nSquaring $A$ yields\n\n$$A^2 = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}\\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix} = \\begin{pmatrix} 0 & -2 \\\\ 2 & 0 \\end{pmatrix}.$$\n\nThen\n\n$$A^2 + 2A + 2I_2 = \\begin{pmatrix} 0 & -2 \\\\ 2 & 0 \\end{pmatrix} + \\begin{pmatrix} -2 & 2 \\\\ -2 & -2 \\end{pmatrix} + \\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix},$$\n\nso $\\boxed{c_1 = 2,\\; c_0 = 2}$ (every function in $V$ satisfies $g'' + 2g' + 2g = 0$).",
+    "quiz_prompt": "What are the matrix $A = [D]_S$ and the constants $(c_1, c_0)$ such that $A^2 + c_1 A + c_0 I_2 = 0$?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}$, $(c_1, c_0) = (2, 2)$",
+      "$A = \\begin{pmatrix} -1 & -1 \\\\ 1 & -1 \\end{pmatrix}$, $(c_1, c_0) = (-2, 2)$",
+      "$A = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}$, $(c_1, c_0) = (0, 2)$",
+      "$A = \\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$, $(c_1, c_0) = (2, 2)$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-differential-operator-trig-basis",
+      "la-lmm-mr-composition-is-matrix-product"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-left-mul-plus-transpose-m22",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of the Operator T(X) = AX + Xᵀ on M₂×₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V = M_{2 \\times 2}(\\mathbb{R})$ with its usual ordered basis\n\n$$E = \\left\\{E_{11} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix},\\; E_{12} = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix},\\; E_{21} = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix},\\; E_{22} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}\\right\\}.$$\n\nFix $A = \\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\end{pmatrix}$ and define the linear operator $T : V \\to V$ by\n\n$$T(X) = A X + X^T.$$\n\nFind the $4 \\times 4$ matrix $[T]_E$ representing $T$ relative to $E$.",
+    "hints": "Compute $T(E_{11}), T(E_{12}), T(E_{21}), T(E_{22})$ explicitly—remembering that $E_{12}^T = E_{21}$ and $E_{21}^T = E_{12}$—and place their coordinate vectors in the order $(E_{11}, E_{12}, E_{21}, E_{22})$ as the columns of $[T]_E$.",
+    "solution": "Evaluate $T(X) = AX + X^T$ on each standard matrix unit:\n\n- $T(E_{11}) = \\begin{pmatrix} 2 & 0 \\\\ 0 & 0 \\end{pmatrix} + \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} 3 & 0 \\\\ 0 & 0 \\end{pmatrix} = (3, 0, 0, 0)^T$ in $E$.\n- $T(E_{12}) = \\begin{pmatrix} 0 & 2 \\\\ 0 & 0 \\end{pmatrix} + \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 2 \\\\ 1 & 0 \\end{pmatrix} = (0, 2, 1, 0)^T$ in $E$.\n- $T(E_{21}) = \\begin{pmatrix} -1 & 0 \\\\ 3 & 0 \\end{pmatrix} + \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} -1 & 1 \\\\ 3 & 0 \\end{pmatrix} = (-1, 1, 3, 0)^T$ in $E$.\n- $T(E_{22}) = \\begin{pmatrix} 0 & -1 \\\\ 0 & 3 \\end{pmatrix} + \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & -1 \\\\ 0 & 4 \\end{pmatrix} = (0, -1, 0, 4)^T$ in $E$.\n\nAssembling these four coordinate columns gives\n\n$$\\boxed{[T]_E = \\begin{pmatrix} 3 & 0 & -1 & 0 \\\\ 0 & 2 & 1 & -1 \\\\ 0 & 1 & 3 & 0 \\\\ 0 & 0 & 0 & 4 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $4 \\times 4$ matrix $[T]_E$ representing $T(X) = AX + X^T$ relative to $E = \\{E_{11}, E_{12}, E_{21}, E_{22}\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 3 & 0 & -1 & 0 \\\\ 0 & 3 & 0 & -1 \\\\ 0 & 0 & 4 & 0 \\\\ 0 & 0 & 0 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 0 & -1 & 0 \\\\ 0 & 2 & 1 & -1 \\\\ 0 & 1 & 3 & 0 \\\\ 0 & 0 & 0 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 0 & 0 & 0 \\\\ 0 & 2 & 1 & 0 \\\\ -1 & 1 & 3 & 0 \\\\ 0 & -1 & 0 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 0 & -1 & 0 \\\\ 0 & 2 & 0 & -1 \\\\ 0 & 0 & 3 & 0 \\\\ 0 & 0 & 0 & 3 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-congruence-operator-sym2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of the Congruence Operator T(X) = BᵀXB on Symmetric 2×2 Matrices",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V = \\operatorname{Sym}_2(\\mathbb{R})$ be the $3$-dimensional vector space of real symmetric $2 \\times 2$ matrices with ordered basis\n\n$$S = \\left\\{U_1 = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix},\\; U_2 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix},\\; U_3 = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}\\right\\}.$$\n\nFix the shear matrix $B = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ and define the linear operator $T : V \\to V$ by $T(X) = B^T X B$. Find the $3 \\times 3$ matrix $[T]_S$ representing $T$ relative to $S$.",
+    "hints": "Compute $B^T U_1 B$, $B^T U_2 B$, and $B^T U_3 B$ (checking that each output is symmetric), express each as a linear combination of $U_1, U_2, U_3$, and place the coordinates as the three columns of $[T]_S$.",
+    "solution": "With $B^T = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}$ and $B = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$, evaluate $T(U_j) = B^T U_j B$ on each basis matrix:\n\n- $T(U_1) = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix} = 1\\,U_1 + 2\\,U_2 + 4\\,U_3$,\n- $T(U_2) = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ 1 & 4 \\end{pmatrix} = 0\\,U_1 + 1\\,U_2 + 4\\,U_3$,\n- $T(U_3) = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}\\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix} = 0\\,U_1 + 0\\,U_2 + 1\\,U_3$.\n\nPlacing $[T(U_1)]_S$, $[T(U_2)]_S$, and $[T(U_3)]_S$ as the columns yields\n\n$$\\boxed{[T]_S = \\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 4 & 1 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $3 \\times 3$ matrix $[T]_S$ representing $T(X) = B^T X B$ on $\\operatorname{Sym}_2(\\mathbb{R})$ relative to $S$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 1 & 2 & 4 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 4 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 2 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ 4 & 1 & 0 \\\\ 4 & 2 & 1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-left-mul-plus-transpose-m22"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-scalar-operator-matrix-in-any-basis",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Scalar Operator Is Invariant Across All Bases",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ and let $\\lambda \\in K$. Consider the scalar operator $T_\\lambda : V \\to V$ defined by $T_\\lambda(v) = \\lambda v$ (so $T_1 = I_V$ is the identity operator and $T_0 = 0_V$ is the zero operator). Prove that for **every** basis $S = \\{u_1, \\dots, u_n\\}$ of $V$,\n\n$$[T_\\lambda]_S = \\lambda I_n.$$",
+    "hints": "Recall that the $j$-th column of $[T_\\lambda]_S$ is $[T_\\lambda(u_j)]_S$. Expand $T_\\lambda(u_j) = \\lambda u_j$ in the basis $S$.",
+    "solution": "Let $S = \\{u_1, \\dots, u_n\\}$ be any basis of $V$. For each $j \\in \\{1, \\dots, n\\}$,\n\n$$T_\\lambda(u_j) = \\lambda u_j = 0\\,u_1 + \\cdots + 0\\,u_{j-1} + \\lambda\\,u_j + 0\\,u_{j+1} + \\cdots + 0\\,u_n = \\sum_{i=1}^n (\\lambda\\,\\delta_{ij})\\,u_i,$$\n\nwhere $\\delta_{ij} = 1$ if $i = j$ and $0$ if $i \\ne j$. Therefore the $(i, j)$-entry of $[T_\\lambda]_S$ is $\\lambda\\,\\delta_{ij}$, which means\n\n$$[T_\\lambda]_S = \\lambda I_n.$$\n\nIn particular, setting $\\lambda = 1$ gives $[I_V]_S = I_n$ and setting $\\lambda = 0$ gives $[0_V]_S = 0_{n \\times n}$ in every basis $S$. $\\square$",
+    "quiz_prompt": "Why is $[T_\\lambda]_S = \\lambda I_n$ the same in every basis $S$ of $V$?",
+    "quiz_options": [
+      "Because for every basis $S = \\{u_1, \\dots, u_n\\}$, $T_\\lambda(u_j) = \\lambda u_j$ has $S$-coordinate vector $\\lambda \\mathbf{e}_j$, giving columns $\\lambda \\mathbf{e}_1, \\dots, \\lambda \\mathbf{e}_n$",
+      "Because every change-of-coordinates matrix $P$ equals $I_n$",
+      "Because $\\lambda I_n$ is only unchanged when $\\lambda = 0$ or $\\lambda = 1$",
+      "Because $T_\\lambda$ maps every basis vector to $u_1$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-change-of-coordinates-taylor-basis-p2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Change of Coordinates from Monomials to a Shifted Taylor Basis in P₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In the polynomial space $P_2(\\mathbb{R})$, consider the standard monomial basis $E = \\{1,\\; t,\\; t^2\\}$ and the Taylor basis centered at $t = 2$,\n\n$$S = \\{u_1, u_2, u_3\\} = \\big\\{1,\\; t - 2,\\; (t - 2)^2\\big\\}.$$\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$, defined by $[q]_S = P\\,[q]_E$ for every $q \\in P_2(\\mathbb{R})$ (equivalently, $t^{j-1} = \\sum_{k=1}^3 p_{kj}\\,u_k$ for $j = 1, 2, 3$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} & p_{13} \\\\ p_{21} & p_{22} & p_{23} \\\\ p_{31} & p_{32} & p_{33} \\end{pmatrix} = \\Big([1]_S \\;\\Big|\\; [t]_S \\;\\Big|\\; [t^2]_S\\Big).$$\n\nFind $P$ (from $E$ to $S$), its inverse $P^{-1}$ (from $S$ to $E$), and the coordinate vector $[q]_S$ of $q(t) = 4 - 5t + 3t^2$.",
+    "hints": "Expand $1$, $t - 2$, and $(t - 2)^2$ in powers of $t$ to form $P^{-1}$ (from $S$ to $E$), or substitute $t = (t - 2) + 2$ into $1, t, t^2$ to read off the columns of $P$ directly. Then compute $[q]_S = P[q]_E$.",
+    "solution": "### 1. Matrix $P^{-1}$ (from $S$ to $E$)\n\nExpanding each vector of $S$ in the monomial basis $E = \\{1, t, t^2\\}$:\n\n- $1 = 1$,\n- $t - 2 = -2 + t$,\n- $(t - 2)^2 = 4 - 4t + t^2$.\n\nThus\n\n$$\\boxed{P^{-1} = \\begin{pmatrix} 1 & -2 & 4 \\\\ 0 & 1 & -4 \\\\ 0 & 0 & 1 \\end{pmatrix}}.$$\n\n### 2. Matrix $P$ (from $E$ to $S$)\n\nWrite $t = (t - 2) + 2$ and expand $1, t, t^2$ in powers of $(t - 2)$:\n\n- $1 = 1$,\n- $t = 2 + (t - 2)$,\n- $t^2 = \\big(2 + (t - 2)\\big)^2 = 4 + 4(t - 2) + (t - 2)^2$.\n\nHence\n\n$$\\boxed{P = \\begin{pmatrix} 1 & 2 & 4 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{pmatrix}}$$\n\n*(check: $P P^{-1} = I_3$).* \n\n### 3. Coordinates $[q]_S$ of $q(t) = 4 - 5t + 3t^2$\n\nSince $[q]_E = (4, -5, 3)^T$,\n\n$$[q]_S = P\\,[q]_E = \\begin{pmatrix} 1 & 2 & 4 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{pmatrix}\\begin{pmatrix} 4 \\\\ -5 \\\\ 3 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 6 \\\\ 7 \\\\ 3 \\end{pmatrix}}.$$\n\n*(Check: $6 + 7(t - 2) + 3(t - 2)^2 = 6 + 7t - 14 + 3t^2 - 12t + 12 = 4 - 5t + 3t^2$, matching Taylor's formula $q(2) = 6$, $q'(2) = 7$, $q''(2)/2 = 3$.)*",
+    "quiz_prompt": "What are $P$ (from $E$ to $S$) and $[q]_S$ for $q(t) = 4 - 5t + 3t^2$?",
+    "quiz_options": [
+      "$P = \\begin{pmatrix} 1 & -2 & 4 \\\\ 0 & 1 & -4 \\\\ 0 & 0 & 1 \\end{pmatrix}$, $[q]_S = \\begin{pmatrix} 26 \\\\ -17 \\\\ 3 \\end{pmatrix}$",
+      "$P = \\begin{pmatrix} 1 & 2 & 4 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{pmatrix}$, $[q]_S = \\begin{pmatrix} 6 \\\\ 7 \\\\ 3 \\end{pmatrix}$",
+      "$P = \\begin{pmatrix} 1 & 2 & 4 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 1 \\end{pmatrix}$, $[q]_S = \\begin{pmatrix} 6 \\\\ 1 \\\\ 3 \\end{pmatrix}$",
+      "$P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 4 & 1 \\end{pmatrix}$, $[q]_S = \\begin{pmatrix} 4 \\\\ 3 \\\\ -1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-usual-basis-change-of-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-change-of-coordinates-two-bases-p1",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Change-of-Coordinates Matrices Between Two Non-Standard Bases of P₁(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In the polynomial space $P_1(\\mathbb{R})$, consider the two bases\n\n$$S = \\{u_1, u_2\\} = \\{2 - t,\\; 1 - t\\} \\qquad \\text{and} \\qquad S' = \\{u'_1, u'_2\\} = \\{1 + t,\\; 2 + t\\}.$$\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $S$ to $S'$, defined by $[q]_{S'} = P\\,[q]_S$ for every $q \\in P_1(\\mathbb{R})$ (equivalently, $u_j = \\sum_{k=1}^2 p_{kj}\\,u'_k$ for $j = 1, 2$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix} = \\Big([u_1]_{S'} \\;\\Big|\\; [u_2]_{S'}\\Big).$$\n\nFind $P$ (from $S$ to $S'$) and its inverse $P^{-1}$ (from $S'$ to $S$).",
+    "hints": "Express $2 - t$ and $1 - t$ as linear combinations of $1 + t$ and $2 + t$ (or use the monomial basis $\\{1, t\\}$ as an intermediate basis: $P = M_{S'}^{-1} M_S$), then invert $P$ to get $P^{-1}$.",
+    "solution": "### 1. Finding $P$ (from $S$ to $S'$)\n\nRelative to the monomial basis $E = \\{1, t\\}$, the basis matrices are\n\n$$M_S = \\begin{pmatrix} 2 & 1 \\\\ -1 & -1 \\end{pmatrix}, \\qquad M_{S'} = \\begin{pmatrix} 1 & 2 \\\\ 1 & 1 \\end{pmatrix}.$$\n\nSince $\\det(M_{S'}) = 1 - 2 = -1$, we have $M_{S'}^{-1} = \\begin{pmatrix} -1 & 2 \\\\ 1 & -1 \\end{pmatrix}$. Therefore\n\n$$P = M_{S'}^{-1} M_S = \\begin{pmatrix} -1 & 2 \\\\ 1 & -1 \\end{pmatrix}\\begin{pmatrix} 2 & 1 \\\\ -1 & -1 \\end{pmatrix} = \\boxed{\\begin{pmatrix} -4 & -3 \\\\ 3 & 2 \\end{pmatrix}}.$$\n\n*(Check: $-4(1 + t) + 3(2 + t) = 2 - t = u_1$ and $-3(1 + t) + 2(2 + t) = 1 - t = u_2$.)*\n\n### 2. Finding $P^{-1}$ (from $S'$ to $S$)\n\nSince $\\det(P) = (-4)(2) - (-3)(3) = 1$,\n\n$$\\boxed{P^{-1} = \\begin{pmatrix} 2 & 3 \\\\ -3 & -4 \\end{pmatrix}}.$$\n\n*(Check: $2(2 - t) - 3(1 - t) = 1 + t = u'_1$ and $3(2 - t) - 4(1 - t) = 2 + t = u'_2$.)*",
+    "quiz_prompt": "What are $P$ (from $S$ to $S'$) and $P^{-1}$ (from $S'$ to $S$)?",
+    "quiz_options": [
+      "$P = \\begin{pmatrix} 2 & 3 \\\\ -3 & -4 \\end{pmatrix}$, $P^{-1} = \\begin{pmatrix} -4 & -3 \\\\ 3 & 2 \\end{pmatrix}$",
+      "$P = \\begin{pmatrix} -4 & -3 \\\\ 3 & 2 \\end{pmatrix}$, $P^{-1} = \\begin{pmatrix} 2 & 3 \\\\ -3 & -4 \\end{pmatrix}$",
+      "$P = \\begin{pmatrix} -4 & 3 \\\\ -3 & 2 \\end{pmatrix}$, $P^{-1} = \\begin{pmatrix} 2 & -3 \\\\ 3 & -4 \\end{pmatrix}$",
+      "$P = \\begin{pmatrix} 4 & 3 \\\\ -3 & -2 \\end{pmatrix}$, $P^{-1} = \\begin{pmatrix} -2 & -3 \\\\ 3 & 4 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-change-of-coordinates-formula"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-rotated-axes-pythagorean-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Change of Coordinates Under a 3–4–5 Rotation of Axes in R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Suppose the $x$- and $y$-axes in $\\mathbb{R}^2$ (with usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$) are rotated counterclockwise by the acute angle $\\varphi$ satisfying $\\cos\\varphi = \\frac{3}{5}$ and $\\sin\\varphi = \\frac{4}{5}$, producing new $x'$- and $y'$-axes with orthonormal basis $S = \\{u_1, u_2\\}$.\n\n```svg\n<svg viewBox=\"0 0 300 220\" width=\"300\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Coordinate axes rotated counterclockwise by angle phi with cos(phi)=3/5 and sin(phi)=4/5\">\n  <defs>\n    <marker id=\"ax345-gray\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"currentColor\" fill-opacity=\"0.45\"/>\n    </marker>\n    <marker id=\"ax345-em\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#10b981\"/>\n    </marker>\n  </defs>\n  <line x1=\"40\" y1=\"145\" x2=\"265\" y2=\"145\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\" marker-end=\"url(#ax345-gray)\"/>\n  <line x1=\"150\" y1=\"205\" x2=\"150\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\" marker-end=\"url(#ax345-gray)\"/>\n  <text x=\"269\" y=\"149\" font-size=\"12\" font-style=\"italic\" fill=\"currentColor\" fill-opacity=\"0.65\">x</text>\n  <text x=\"155\" y=\"22\" font-size=\"12\" font-style=\"italic\" fill=\"currentColor\" fill-opacity=\"0.65\">y</text>\n  <line x1=\"114.0\" y1=\"193.0\" x2=\"219.0\" y2=\"53.0\" stroke=\"#10b981\" stroke-opacity=\"0.55\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" marker-end=\"url(#ax345-em)\"/>\n  <line x1=\"198.0\" y1=\"181.0\" x2=\"58.0\" y2=\"76.0\" stroke=\"#10b981\" stroke-opacity=\"0.55\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" marker-end=\"url(#ax345-em)\"/>\n  <text x=\"223\" y=\"52\" font-size=\"12\" font-style=\"italic\" fill=\"#10b981\">x′</text>\n  <text x=\"44\" y=\"75\" font-size=\"12\" font-style=\"italic\" fill=\"#10b981\">y′</text>\n  <line x1=\"150\" y1=\"145\" x2=\"195.0\" y2=\"85.0\" stroke=\"#10b981\" stroke-width=\"2.2\" marker-end=\"url(#ax345-em)\"/>\n  <line x1=\"150\" y1=\"145\" x2=\"90.0\" y2=\"100.0\" stroke=\"#10b981\" stroke-width=\"2.2\" marker-end=\"url(#ax345-em)\"/>\n  <text x=\"200\" y=\"88\" font-size=\"12\" fill=\"#10b981\">u<tspan dy=\"3\" font-size=\"9\">1</tspan></text>\n  <text x=\"75\" y=\"103\" font-size=\"12\" fill=\"#10b981\">u<tspan dy=\"3\" font-size=\"9\">2</tspan></text>\n  <path d=\"M 186.0 145.0 A 36 36 0 0 0 171.6 116.2\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.4\"/>\n  <text x=\"190\" y=\"128\" font-size=\"12\" font-style=\"italic\" fill=\"#f59e0b\">φ</text>\n  <circle cx=\"150\" cy=\"145\" r=\"2.5\" fill=\"currentColor\"/>\n</svg>\n```\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$, defined by $[v]_S = P\\,[v]_E$ for every $v \\in \\mathbb{R}^2$ (equivalently, $\\mathbf{e}_j = \\sum_{k=1}^2 p_{kj}\\,u_k$ for $j = 1, 2$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix} = \\Big([\\mathbf{e}_1]_S \\;\\Big|\\; [\\mathbf{e}_2]_S\\Big).$$\n\nFind $u_1, u_2$, the change-of-coordinates matrix $P$ from $E$ to $S$, and the new coordinate vector $[v]_S$ of the point $v = (7, 1)$.",
+    "hints": "Rotate $\\mathbf{e}_1$ and $\\mathbf{e}_2$ counterclockwise by $\\varphi$ to get $u_1$ and $u_2$. Place them as the columns of $P^{-1}$ (from $S$ to $E$), invert $P^{-1}$ (which is orthogonal, so $P = (P^{-1})^T$), and multiply $[v]_S = P v$.",
+    "solution": "### 1. New unit basis vectors $u_1, u_2$\n\nRotating $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$ counterclockwise by $\\varphi$ gives\n\n$$u_1 = (\\cos\\varphi, \\sin\\varphi) = \\left(\\frac{3}{5},\\; \\frac{4}{5}\\right), \\qquad u_2 = (-\\sin\\varphi, \\cos\\varphi) = \\left(-\\frac{4}{5},\\; \\frac{3}{5}\\right).$$\n\n### 2. Change-of-coordinates matrix $P$ from $E$ to $S$\n\nThe matrix $P^{-1} = (u_1 \\mid u_2) = \\frac{1}{5}\\begin{pmatrix} 3 & -4 \\\\ 4 & 3 \\end{pmatrix}$ converts $S$-coordinates to $E$-coordinates. Because $P^{-1}$ is orthogonal, its inverse is its transpose:\n\n$$\\boxed{P = \\frac{1}{5}\\begin{pmatrix} 3 & 4 \\\\ -4 & 3 \\end{pmatrix}}.$$\n\n### 3. New coordinates $[v]_S$ of $v = (7, 1)$\n\n$$[v]_S = P\\,[v]_E = \\frac{1}{5}\\begin{pmatrix} 3 & 4 \\\\ -4 & 3 \\end{pmatrix}\\begin{pmatrix} 7 \\\\ 1 \\end{pmatrix} = \\frac{1}{5}\\begin{pmatrix} 25 \\\\ -25 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 5 \\\\ -5 \\end{pmatrix}}.$$\n\n*(Check: $5 u_1 - 5 u_2 = 5\\left(\\frac{3}{5}, \\frac{4}{5}\\right) - 5\\left(-\\frac{4}{5}, \\frac{3}{5}\\right) = (3 + 4,\\; 4 - 3) = (7, 1)$.)*",
+    "quiz_prompt": "What are $P$ (from $E$ to $S$) and $[v]_S$ for $v = (7, 1)$?",
+    "quiz_options": [
+      "$P = \\dfrac{1}{5}\\begin{pmatrix} 3 & -4 \\\\ 4 & 3 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 17/5 \\\\ 31/5 \\end{pmatrix}$",
+      "$P = \\dfrac{1}{5}\\begin{pmatrix} 3 & 4 \\\\ -4 & 3 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 5 \\\\ -5 \\end{pmatrix}$",
+      "$P = \\dfrac{1}{5}\\begin{pmatrix} 3 & 4 \\\\ -4 & 3 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} -5 \\\\ 5 \\end{pmatrix}$",
+      "$P = \\dfrac{1}{5}\\begin{pmatrix} 4 & 3 \\\\ -3 & 4 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 31/5 \\\\ -17/5 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-derivation-rotation-matrix-r2",
+      "la-lmm-mr-usual-basis-change-of-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-change-of-coordinates-mean-differences-r3",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Change of Coordinates to a Difference-and-Mean Basis of R³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In $\\mathbb{R}^3$ (with usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2, \\mathbf{e}_3\\}$), consider the basis $S = \\{u_1, u_2, u_3\\}$ consisting of two adjacent-difference vectors and the constant vector:\n\n$$u_1 = (1, -1, 0), \\qquad u_2 = (0, 1, -1), \\qquad u_3 = (1, 1, 1).$$\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$, defined by $[v]_S = P\\,[v]_E$ for every $v \\in \\mathbb{R}^3$ (equivalently, $\\mathbf{e}_j = \\sum_{k=1}^3 p_{kj}\\,u_k$ for $j = 1, 2, 3$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} & p_{13} \\\\ p_{21} & p_{22} & p_{23} \\\\ p_{31} & p_{32} & p_{33} \\end{pmatrix} = \\Big([\\mathbf{e}_1]_S \\;\\Big|\\; [\\mathbf{e}_2]_S \\;\\Big|\\; [\\mathbf{e}_3]_S\\Big).$$\n\nFind $P$ (from $E$ to $S$), its inverse $P^{-1}$ (from $S$ to $E$), and the coordinate vector $[v]_S$ of $v = (5, 2, -1)$.",
+    "hints": "Form $P^{-1} = (u_1 \\mid u_2 \\mid u_3)$ and invert it by row reduction (notice that adding all three rows of $P^{-1} x = v$ immediately reveals the third coordinate $x_3$ as the mean of the entries of $v$!).",
+    "solution": "### 1. Matrix $P^{-1}$ (from $S$ to $E$)\n\nPlacing $u_1, u_2, u_3$ as columns gives\n\n$$\\boxed{P^{-1} = \\begin{pmatrix} 1 & 0 & 1 \\\\ -1 & 1 & 1 \\\\ 0 & -1 & 1 \\end{pmatrix}}.$$\n\n### 2. Matrix $P$ (from $E$ to $S$)\n\nFor any $v = (x, y, z)^T = \\alpha_1 u_1 + \\alpha_2 u_2 + \\alpha_3 u_3$, we have the system\n\n$$\\alpha_1 + \\alpha_3 = x, \\qquad -\\alpha_1 + \\alpha_2 + \\alpha_3 = y, \\qquad -\\alpha_2 + \\alpha_3 = z.$$\n\nAdding all three equations cancels $\\alpha_1$ and $\\alpha_2$, giving $3\\alpha_3 = x + y + z$, so $\\alpha_3 = \\frac{1}{3}(x + y + z)$ (the mean of the coordinates!). Substituting back yields\n\n$$\\alpha_1 = x - \\alpha_3 = \\frac{2}{3}x - \\frac{1}{3}y - \\frac{1}{3}z, \\qquad \\alpha_2 = \\alpha_3 - z = \\frac{1}{3}x + \\frac{1}{3}y - \\frac{2}{3}z.$$\n\nReading off the coefficients gives\n\n$$\\boxed{P = \\frac{1}{3}\\begin{pmatrix} 2 & -1 & -1 \\\\ 1 & 1 & -2 \\\\ 1 & 1 & 1 \\end{pmatrix}}.$$\n\n### 3. Coordinates $[v]_S$ of $v = (5, 2, -1)$\n\n$$[v]_S = P\\,[v]_E = \\frac{1}{3}\\begin{pmatrix} 2 & -1 & -1 \\\\ 1 & 1 & -2 \\\\ 1 & 1 & 1 \\end{pmatrix}\\begin{pmatrix} 5 \\\\ 2 \\\\ -1 \\end{pmatrix} = \\frac{1}{3}\\begin{pmatrix} 9 \\\\ 9 \\\\ 6 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 3 \\\\ 3 \\\\ 2 \\end{pmatrix}}.$$\n\n*(Check: $3(1, -1, 0) + 3(0, 1, -1) + 2(1, 1, 1) = (5, 2, -1)$.)*",
+    "quiz_prompt": "What are $P$ (from $E$ to $S$) and $[v]_S$ for $v = (5, 2, -1)$?",
+    "quiz_options": [
+      "$P = \\dfrac{1}{3}\\begin{pmatrix} 2 & -1 & -1 \\\\ 1 & 1 & -2 \\\\ 1 & 1 & 1 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 3 \\\\ 3 \\\\ 2 \\end{pmatrix}$",
+      "$P = \\dfrac{1}{3}\\begin{pmatrix} 2 & 1 & 1 \\\\ -1 & 1 & 1 \\\\ -1 & -2 & 1 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 11/3 \\\\ -4/3 \\\\ -10/3 \\end{pmatrix}$",
+      "$P = \\begin{pmatrix} 1 & 0 & 1 \\\\ -1 & 1 & 1 \\\\ 0 & -1 & 1 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 4 \\\\ -4 \\\\ -3 \\end{pmatrix}$",
+      "$P = \\dfrac{1}{3}\\begin{pmatrix} 2 & -1 & -1 \\\\ 1 & 1 & -2 \\\\ 1 & 1 & 1 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 2 \\\\ 3 \\\\ 3 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-usual-basis-change-of-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-composition-of-change-of-coordinates",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Composition of Change-of-Coordinates Matrices",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$, and let $S_1 = \\{u_1, \\dots, u_n\\}$, $S_2 = \\{v_1, \\dots, v_n\\}$, and $S_3 = \\{w_1, \\dots, w_n\\}$ be bases of $V$.\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $S_1$ to $S_2$, defined by\n\n$$[x]_{S_2} = P\\,[x]_{S_1} \\quad \\text{for every } x \\in V \\qquad \\left(\\text{equivalently, } u_j = \\sum_{k=1}^n p_{kj}\\,v_k\\right),$$\n\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big([u_1]_{S_2} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S_2}\\Big).$$\n\nSimilarly, let $Q = [q_{ij}]$ be the change-of-coordinates matrix from $S_2$ to $S_3$, defined by $[x]_{S_3} = Q\\,[x]_{S_2}$ for every $x \\in V$ (so the $k$-th column of $Q$ is $[v_k]_{S_3}$).\n\nProve that $QP$ is the change-of-coordinates matrix from $S_1$ to $S_3$, and deduce that $P^{-1}Q^{-1}$ is the change-of-coordinates matrix from $S_3$ to $S_1$.",
+    "hints": "Substitute $[x]_{S_2} = P[x]_{S_1}$ into $[x]_{S_3} = Q[x]_{S_2}$ and use associativity of matrix multiplication. For the second part, invert $QP$.",
+    "solution": "### 1. From $S_1$ to $S_3$\n\nFor every $x \\in V$, applying the definition of $P$ and then $Q$ gives\n\n$$[x]_{S_3} = Q\\,[x]_{S_2} = Q\\big(P\\,[x]_{S_1}\\big) = (QP)\\,[x]_{S_1}.$$\n\nIn particular, setting $x = u_j$ (for $j = 1, \\dots, n$) gives $[u_j]_{S_1} = \\mathbf{e}_j$, so the $j$-th column of $QP$ is $(QP)\\mathbf{e}_j = [u_j]_{S_3}$. Therefore $QP$ is the change-of-coordinates matrix from $S_1$ to $S_3$.\n\n### 2. From $S_3$ back to $S_1$\n\nSince $P$ and $Q$ are invertible, their product $QP$ is invertible with $(QP)^{-1} = P^{-1}Q^{-1}$. Multiplying $[x]_{S_3} = (QP)[x]_{S_1}$ on the left by $P^{-1}Q^{-1}$ gives\n\n$$[x]_{S_1} = (P^{-1}Q^{-1})\\,[x]_{S_3} \\qquad \\text{for every } x \\in V,$$\n\nso $P^{-1}Q^{-1}$ is the change-of-coordinates matrix from $S_3$ to $S_1$. $\\square$",
+    "quiz_prompt": "Under $[x]_{S_2} = P[x]_{S_1}$ and $[x]_{S_3} = Q[x]_{S_2}$, why is the change-of-coordinates matrix from $S_1$ to $S_3$ equal to $QP$ (and its reverse $P^{-1}Q^{-1}$)?",
+    "quiz_options": [
+      "Because $[x]_{S_3} = Q[x]_{S_2} = Q(P[x]_{S_1}) = (QP)[x]_{S_1}$, and $(QP)^{-1} = P^{-1}Q^{-1}$",
+      "Because matrix multiplication is commutative, so $QP = PQ$ and $(QP)^{-1} = Q^{-1}P^{-1}$",
+      "Because $Q$ acts on $[x]_{S_1}$ before $P$ does",
+      "Because $P$ and $Q$ are always orthogonal matrices"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-change-of-coordinates-formula"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-operator-diagonal-vs-skewed-basis-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Comparing Diagonal and Skewed Basis Representations of an Operator on R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the symmetric linear operator $T : \\mathbb{R}^2 \\to \\mathbb{R}^2$ defined by $T(x, y) = (x + 2y,\\; 2x + y)$, together with the sum-and-difference basis $S = \\{u_1, u_2\\} = \\{(1, 1),\\; (1, -1)\\}$ and the skewed basis $S' = \\{u'_1, u'_2\\} = \\{(1, 0),\\; (1, 2)\\}$.\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $S$ to $S'$, defined by $[v]_{S'} = P\\,[v]_S$ for every $v \\in \\mathbb{R}^2$ (equivalently, $u_j = \\sum_{k=1}^2 p_{kj}\\,u'_k$ for $j = 1, 2$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix} = \\Big([u_1]_{S'} \\;\\Big|\\; [u_2]_{S'}\\Big).$$\n\nFind $A = [T]_S$, $B = [T]_{S'}$, and $P$, and verify that $B = P A P^{-1}$.",
+    "hints": "Evaluate $T$ on $u_1 = (1, 1)$ and $u_2 = (1, -1)$ first—notice that both are scaled by $T$, making $A = [T]_S$ diagonal! Then express $u_1, u_2$ in terms of $S'$ to get $P$, and compute $B = [T]_{S'}$ directly and via $P A P^{-1}$.",
+    "solution": "### 1. Matrix $A = [T]_S$\n\nEvaluate $T(x, y) = (x + 2y,\\; 2x + y)$ on $S = \\{(1, 1),\\; (1, -1)\\}$:\n\n- $T(1, 1) = (3, 3) = 3(1, 1) + 0(1, -1)$,\n- $T(1, -1) = (-1, 1) = 0(1, 1) - 1(1, -1)$.\n\nHence $A$ is diagonal:\n\n$$\\boxed{A = \\begin{pmatrix} 3 & 0 \\\\ 0 & -1 \\end{pmatrix}}.$$\n\n### 2. Matrix $B = [T]_{S'}$\n\nEvaluate $T$ on $S' = \\{(1, 0),\\; (1, 2)\\}$:\n\n- $T(1, 0) = (1, 2) = 0(1, 0) + 1(1, 2)$,\n- $T(1, 2) = (5, 4) = 3(1, 0) + 2(1, 2)$.\n\nHence\n\n$$\\boxed{B = \\begin{pmatrix} 0 & 3 \\\\ 1 & 2 \\end{pmatrix}}.$$\n\n### 3. Change-of-coordinates matrix $P$ (from $S$ to $S'$) and verification\n\nWrite $u_1, u_2$ in terms of $S' = \\{(1, 0),\\; (1, 2)\\}$:\n\n- $u_1 = (1, 1) = \\frac{1}{2}(1, 0) + \\frac{1}{2}(1, 2)$,\n- $u_2 = (1, -1) = \\frac{3}{2}(1, 0) - \\frac{1}{2}(1, 2)$.\n\nThus $\\boxed{P = \\frac{1}{2}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix}}$, with $\\det(P) = -\\frac{1}{4} - \\frac{3}{4} = -1$ and $P^{-1} = \\frac{1}{2}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix} = P$. Checking $P A P^{-1}$:\n\n$$P A P^{-1} = \\frac{1}{4}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix}\\begin{pmatrix} 3 & 0 \\\\ 0 & -1 \\end{pmatrix}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{4}\\begin{pmatrix} 3 & -3 \\\\ 3 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix} = \\frac{1}{4}\\begin{pmatrix} 0 & 12 \\\\ 4 & 8 \\end{pmatrix} = \\begin{pmatrix} 0 & 3 \\\\ 1 & 2 \\end{pmatrix} = B.$$",
+    "quiz_prompt": "What are $A = [T]_S$, $B = [T]_{S'}$, and $P$ (from $S$ to $S'$)?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} 3 & 0 \\\\ 0 & -1 \\end{pmatrix}$, $B = \\begin{pmatrix} 0 & 3 \\\\ 1 & 2 \\end{pmatrix}$, $P = \\dfrac{1}{2}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 0 & 3 \\\\ 1 & 2 \\end{pmatrix}$, $P = \\dfrac{1}{2}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 3 & 0 \\\\ 0 & -1 \\end{pmatrix}$, $B = \\begin{pmatrix} 0 & 1 \\\\ 3 & 2 \\end{pmatrix}$, $P = \\dfrac{1}{2}\\begin{pmatrix} 1 & 1 \\\\ 3 & -1 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 3 & 0 \\\\ 0 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 0 & 3 \\\\ 1 & 2 \\end{pmatrix}$, $P = \\dfrac{1}{2}\\begin{pmatrix} 1 & 3 \\\\ 1 & -1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-change-of-coordinates-two-bases-p1",
+      "la-lmm-mr-operator-matrix-under-change-of-basis"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-forward-difference-falling-factorial-p2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Forward Difference Operator on P₂(R) in the Falling-Factorial Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "On the polynomial space $P_2(\\mathbb{R})$, define the forward difference operator $\\Delta : P_2(\\mathbb{R}) \\to P_2(\\mathbb{R})$ by\n\n$$(\\Delta q)(t) = q(t + 1) - q(t).$$\n\nLet $E = \\{1,\\; t,\\; t^2\\}$ be the standard monomial basis and let $S = \\{u_1, u_2, u_3\\} = \\{1,\\; t,\\; t(t - 1)\\}$ be the falling-factorial basis. Let $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$ ($[q]_S = P\\,[q]_E$, equivalently $t^{j-1} = \\sum_{k=1}^3 p_{kj}\\,u_k$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} & p_{13} \\\\ p_{21} & p_{22} & p_{23} \\\\ p_{31} & p_{32} & p_{33} \\end{pmatrix} = \\Big([1]_S \\;\\Big|\\; [t]_S \\;\\Big|\\; [t^2]_S\\Big).$$\n\nFind $[\\Delta]_E$, $P$ (from $E$ to $S$), and $[\\Delta]_S$.",
+    "hints": "Compute $\\Delta(1), \\Delta(t), \\Delta(t^2)$ to get $[\\Delta]_E$. Write $t^2 = t(t - 1) + t$ to find $P$, and compute $[\\Delta]_S$ either directly on $S$ or via $P[\\Delta]_E P^{-1}$.",
+    "solution": "### 1. Matrix $[\\Delta]_E$ in the monomial basis $E = \\{1, t, t^2\\}$\n\n- $\\Delta(1) = 1 - 1 = 0$,\n- $\\Delta(t) = (t + 1) - t = 1$,\n- $\\Delta(t^2) = (t + 1)^2 - t^2 = 1 + 2t$.\n\nHence\n\n$$\\boxed{[\\Delta]_E = \\begin{pmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}}.$$\n\n### 2. Change-of-coordinates matrix $P$ (from $E$ to $S$)\n\nSince $1 = u_1$, $t = u_2$, and $t^2 = t(t - 1) + t = u_2 + u_3$,\n\n$$\\boxed{P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}}, \\qquad P^{-1} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix}.$$\n\n### 3. Matrix $[\\Delta]_S$ in the falling-factorial basis $S$\n\nUsing $[\\Delta]_S = P[\\Delta]_E P^{-1}$,\n\n$$[\\Delta]_S = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}\\begin{pmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}}.$$\n\n*(Check directly: $\\Delta(t(t - 1)) = (t + 1)t - t(t - 1) = 2t = 2u_2$, so in the falling-factorial basis $\\Delta$ has the exact same matrix as ordinary differentiation $D$ in the monomial basis!)*",
+    "quiz_prompt": "What are $[\\Delta]_E$, $P$ (from $E$ to $S$), and $[\\Delta]_S$?",
+    "quiz_options": [
+      "$[\\Delta]_E = \\begin{pmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$, $[\\Delta]_S = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$",
+      "$[\\Delta]_E = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix}$, $[\\Delta]_S = \\begin{pmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$",
+      "$[\\Delta]_E = \\begin{pmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix}$, $[\\Delta]_S = \\begin{pmatrix} 0 & 1 & 2 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$",
+      "$[\\Delta]_E = \\begin{pmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$, $[\\Delta]_S = \\begin{pmatrix} 0 & 0 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 2 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-under-change-of-basis",
+      "la-lmm-mr-change-of-coordinates-taylor-basis-p2"
+    ],
+    "archived": false
   }
 ]
