@@ -126,5 +126,56 @@
       "ma-crt-constructive-solution"
     ],
     "archived": false
+  },
+  {
+    "key": "ma-crt-unit-mod-pq-direct",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Invertibility Modulo pq (Direct Proof)",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $p$ and $q$ be distinct primes, and let $x \\in \\mathbb{Z}$. Prove that $x$ has a multiplicative inverse modulo $pq$ if and only if\n\n$$x \\not\\equiv 0 \\pmod{p} \\qquad \\text{and} \\qquad x \\not\\equiv 0 \\pmod{q}.$$",
+    "hints": "List all prime divisors of $pq$ to relate the conditions $p \\nmid x$ and $q \\nmid x$ to $\\gcd(x, pq) = 1$, then apply Bézout's identity.",
+    "solution": "Since $p$ and $q$ are distinct primes, the only prime divisors of $pq$ are $p$ and $q$. Therefore, an integer $x$ shares no prime factor with $pq$ if and only if neither $p$ nor $q$ divides $x$:\n\n$$x \\not\\equiv 0 \\pmod{p} \\;\\land\\; x \\not\\equiv 0 \\pmod{q} \\iff p \\nmid x \\;\\land\\; q \\nmid x \\iff \\gcd(x, pq) = 1.$$\n\nBy Bézout's identity (the unit criterion modulo $pq$):\n\n$$\\gcd(x, pq) = 1 \\iff \\exists y, k \\in \\mathbb{Z}:\\; xy + k(pq) = 1 \\iff \\exists y \\in \\mathbb{Z}:\\; xy \\equiv 1 \\pmod{pq}.$$\n\nCombining the two chains of equivalences shows that $x$ has a multiplicative inverse modulo $pq$ if and only if $x \\not\\equiv 0 \\pmod{p}$ and $x \\not\\equiv 0 \\pmod{q}$. $\\square$\n\n*Illustration:* For $p = 3$ and $q = 5$ ($pq = 15$), $x = 7$ satisfies $7 \\not\\equiv 0 \\pmod{3}$ and $7 \\not\\equiv 0 \\pmod{5}$, so $\\gcd(7, 15) = 1$ and $7 \\cdot 13 = 91 \\equiv 1 \\pmod{15}$. By contrast, $x = 6 \\equiv 0 \\pmod{3}$ has $\\gcd(6, 15) = 3 > 1$ and no inverse modulo $15$.",
+    "quiz_prompt": "Why does $x \\not\\equiv 0 \\pmod{p}$ and $x \\not\\equiv 0 \\pmod{q}$ imply $\\gcd(x, pq) = 1$?",
+    "quiz_options": [
+      "Because any two integers not divisible by $p$ are coprime",
+      "Because $p$ and $q$ are the only prime divisors of $pq$, so $p \\nmid x$ and $q \\nmid x$ means $x$ and $pq$ share no common prime factor",
+      "Because $x$ must itself be a prime number",
+      "Because $p + q$ divides $pq$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-lc-unit-iff-coprime"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-crt-unit-mod-pq-via-crt",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Invertibility Modulo pq via the CRT Isomorphism",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $p$ and $q$ be distinct primes, and let $\\Phi : \\mathbb{Z}/pq\\mathbb{Z} \\to \\mathbb{Z}/p\\mathbb{Z} \\times \\mathbb{Z}/q\\mathbb{Z}$ be the Chinese Remainder Theorem ring isomorphism defined by\n\n$$\\Phi([x]_{pq}) = ([x]_p, [x]_q).$$\n\nProve that for any $x \\in \\mathbb{Z}$, $x$ has a multiplicative inverse modulo $pq$ if and only if\n\n$$x \\not\\equiv 0 \\pmod{p} \\qquad \\text{and} \\qquad x \\not\\equiv 0 \\pmod{q},$$\n\nby lifting multiplicative inverses modulo $p$ and modulo $q$ through $\\Phi$.",
+    "hints": "For ($\\Leftarrow$), find inverses $a$ of $x$ modulo $p$ and $b$ of $x$ modulo $q$ via Bézout's identity, use surjectivity of $\\Phi$ to pick $y \\in \\mathbb{Z}$ with $\\Phi([y]_{pq}) = ([a]_p, [b]_q)$, and use injectivity of $\\Phi$ to conclude $[xy]_{pq} = [1]_{pq}$. For ($\\Rightarrow$), reduce $xy \\equiv 1 \\pmod{pq}$ modulo $p$ and modulo $q$.",
+    "solution": "Let $\\Phi : \\mathbb{Z}/pq\\mathbb{Z} \\to \\mathbb{Z}/p\\mathbb{Z} \\times \\mathbb{Z}/q\\mathbb{Z}$ be the CRT ring isomorphism $\\Phi([x]_{pq}) = ([x]_p, [x]_q)$.\n\n### ($\\Leftarrow$) Existence of an inverse\n\nSuppose $x \\not\\equiv 0 \\pmod{p}$ and $x \\not\\equiv 0 \\pmod{q}$.\n\nSince $p$ is prime and $p \\nmid x$, we have $\\gcd(x, p) = 1$. By Bézout's identity, there exist $a, k \\in \\mathbb{Z}$ such that $ax + kp = 1$, hence $ax \\equiv 1 \\pmod{p}$. Similarly, since $q$ is prime and $q \\nmid x$, we have $\\gcd(x, q) = 1$, so there exists $b \\in \\mathbb{Z}$ such that $bx \\equiv 1 \\pmod{q}$.\n\nBecause $\\Phi$ is **surjective**, there exists $y \\in \\mathbb{Z}$ such that $\\Phi([y]_{pq}) = ([a]_p, [b]_q)$, i.e.\n\n$$y \\equiv a \\pmod{p} \\qquad \\text{and} \\qquad y \\equiv b \\pmod{q}.$$\n\nThen\n\n$$xy \\equiv xa \\equiv 1 \\pmod{p} \\qquad \\text{and} \\qquad xy \\equiv xb \\equiv 1 \\pmod{q},$$\n\nso\n\n$$\\Phi([xy]_{pq}) = ([xy]_p, [xy]_q) = ([1]_p, [1]_q) = \\Phi([1]_{pq}).$$\n\nBecause $\\Phi$ is **injective**, it follows that $[xy]_{pq} = [1]_{pq}$, i.e. $xy \\equiv 1 \\pmod{pq}$.\n\n### ($\\Rightarrow$) Necessity\n\nSuppose there exists $y \\in \\mathbb{Z}$ such that $xy \\equiv 1 \\pmod{pq}$. Since $pq \\mid (xy - 1)$, both $p \\mid (xy - 1)$ and $q \\mid (xy - 1)$, so\n\n$$xy \\equiv 1 \\pmod{p} \\qquad \\text{and} \\qquad xy \\equiv 1 \\pmod{q}.$$\n\nIf $x \\equiv 0 \\pmod{p}$, then $0 \\equiv xy \\equiv 1 \\pmod{p}$, a contradiction (since $p \\ge 2$). Hence $x \\not\\equiv 0 \\pmod{p}$. By the same argument, $x \\not\\equiv 0 \\pmod{q}$. $\\square$\n\n*Illustration:* For $p = 3, q = 5$ and $x = 7$, we have $7 \\equiv 1 \\pmod{3}$ (inverse $a = 1$) and $7 \\equiv 2 \\pmod{5}$ (inverse $b = 3$). Lifting $([1]_3, [3]_5)$ via $\\Phi^{-1}$ gives $y = 13$, and indeed $7 \\cdot 13 = 91 \\equiv 1 \\pmod{15}$.",
+    "quiz_prompt": "In the ($\\Leftarrow$) direction of the CRT proof, how are surjectivity and injectivity of $\\Phi$ used?",
+    "quiz_options": [
+      "Surjectivity finds $y \\in \\mathbb{Z}$ lifting $([a]_p, [b]_q)$ across $\\Phi$, and injectivity deduces $[xy]_{pq} = [1]_{pq}$ from $\\Phi([xy]_{pq}) = \\Phi([1]_{pq})$",
+      "Injectivity finds $y \\in \\mathbb{Z}$ lifting $([a]_p, [b]_q)$, and surjectivity proves $p \\nmid x$",
+      "Surjectivity proves $\\gcd(x, p) = 1$, and injectivity proves $\\gcd(x, q) = 1$",
+      "Neither surjectivity nor injectivity of $\\Phi$ is needed; only well-definedness is used"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "ma-crt-unit-mod-pq-direct",
+      "ma-crt-chinese-remainder-theorem"
+    ],
+    "archived": false
   }
 ]
