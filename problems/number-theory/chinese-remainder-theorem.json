@@ -177,5 +177,55 @@
       "ma-crt-chinese-remainder-theorem"
     ],
     "archived": false
+  },
+  {
+    "key": "ma-crt-non-coprime-solution-count",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Why Solutions Modulo uv Split into gcd(u, v) Classes",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $u, v \\ge 2$ be integers with $g = \\gcd(u, v) > 1$, and let $L = \\operatorname{lcm}(u, v) = \\dfrac{uv}{g}$. Suppose the system of congruences\n\n$$x \\equiv s \\pmod{u}, \\qquad x \\equiv h \\pmod{v}$$\n\nhas at least one integer solution $x_0$. Prove that:\n\n1. An integer $x$ solves the system if and only if $x \\equiv x_0 \\pmod{L}$.\n2. The solutions form exactly $g$ distinct residue classes modulo $uv$, represented by\n\n$$x_0,\\quad x_0 + L,\\quad x_0 + 2L,\\quad \\dots,\\quad x_0 + (g - 1)L.$$\n\nIn particular, solutions are not unique modulo $uv$ whenever $\\gcd(u, v) > 1$.",
+    "hints": "For part 1, set $D = x - x_0$ and use the characterization $u \\mid D \\;\\land\\; v \\mid D \\iff \\operatorname{lcm}(u, v) \\mid D$. For part 2, write $uv = gL$, reduce any integer $k$ modulo $g$ to show every $x_0 + kL$ is congruent to one of the $g$ listed values modulo $uv$, and check when $uv \\mid (k_1 - k_2)L$ for $0 \\le k_1, k_2 < g$.",
+    "solution": "Recall two standard divisibility facts for any nonzero integers $u, v$ and any integer $D$:\n\n- $u \\mid D \\;\\land\\; v \\mid D \\iff \\operatorname{lcm}(u, v) \\mid D$, and\n- $L = \\operatorname{lcm}(u, v) = \\dfrac{uv}{g}$, so $uv = gL$.\n\n### 1. Characterization of all solutions modulo $L$\n\n- **($\\Rightarrow$)** Let $x$ be any solution to the system, and set $D = x - x_0$. Since both $x$ and $x_0$ satisfy $x \\equiv s \\pmod{u}$ and $x \\equiv h \\pmod{v}$, we have $u \\mid D$ and $v \\mid D$. Therefore $L = \\operatorname{lcm}(u, v) \\mid D$, i.e. $x \\equiv x_0 \\pmod{L}$.\n- **($\\Leftarrow$)** Conversely, if $x \\equiv x_0 \\pmod{L}$, write $x = x_0 + kL$ for some $k \\in \\mathbb{Z}$. Because $u \\mid L$ and $v \\mid L$, we have $x = x_0 + kL \\equiv x_0 \\equiv s \\pmod{u}$ and $x = x_0 + kL \\equiv x_0 \\equiv h \\pmod{v}$. Thus every integer $x \\equiv x_0 \\pmod{L}$ solves the system.\n\n### 2. Exactly $g$ distinct residue classes modulo $uv$\n\nBy part 1, the solutions are precisely the integers $x = x_0 + kL$ ($k \\in \\mathbb{Z}$).\n\n- **Every solution falls into one of the $g$ classes:** Divide $k$ by $g$ to write $k = qg + r$ with $q, r \\in \\mathbb{Z}$ and $0 \\le r < g$. Then\n\n$$x_0 + kL = x_0 + rL + q(gL) = x_0 + rL + q(uv) \\equiv x_0 + rL \\pmod{uv}.$$\n\n- **The $g$ classes are pairwise distinct modulo $uv$:** Suppose $x_0 + r_1 L \\equiv x_0 + r_2 L \\pmod{uv}$ with $0 \\le r_1, r_2 < g$. Then $uv \\mid (r_1 - r_2)L$, i.e. $gL \\mid (r_1 - r_2)L$. Canceling the nonzero factor $L$ gives $g \\mid (r_1 - r_2)$. Since $|r_1 - r_2| < g$, this forces $r_1 = r_2$.\n\nHence the solutions form exactly $g$ distinct residue classes modulo $uv$, represented by $x_0, x_0 + L, \\dots, x_0 + (g - 1)L$. (Setting $g = 1$ forces $L = uv$, recovering uniqueness modulo $uv$.) $\\square$\n\n*Illustration ($u = 4, v = 6$):* Here $g = \\gcd(4, 6) = 2$, $uv = 24$, and $L = 12$. For $x \\equiv 1 \\pmod{4}$ and $x \\equiv 1 \\pmod{6}$, both $x_1 = 1$ and $x_2 = 13$ solve the system ($13 - 1 = 12$ is divisible by both $4$ and $6$ while $24 \\nmid 12$), giving $g = 2$ distinct solutions modulo $24$.",
+    "quiz_prompt": "Why do the $g$ values $x_0, x_0 + L, \\dots, x_0 + (g - 1)L$ represent pairwise distinct residue classes modulo $uv = gL$?",
+    "quiz_options": [
+      "Because $x_0 + r_1 L \\equiv x_0 + r_2 L \\pmod{gL}$ implies $g \\mid (r_1 - r_2)$, which forces $r_1 = r_2$ since $0 \\le r_1, r_2 < g$",
+      "Because $L$ is always coprime to $uv$",
+      "Because $x_0$ is always equal to $1$",
+      "Because $g$ is always a prime number"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "ma-crt-chinese-remainder-theorem"
+    ],
+    "archived": false
+  },
+  {
+    "key": "ma-crt-solve-non-coprime-systems",
+    "area": "modular-arithmetic",
+    "topic": "Chinese Remainder Theorem",
+    "subtopic": "The Chinese Remainder Theorem",
+    "title": "Finding All Solutions Modulo uv for Non-Coprime Moduli",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "For each system of congruences $x \\equiv s \\pmod{u},\\; x \\equiv h \\pmod{v}$, find all solutions $x$ with $0 \\le x < uv$.\n\n- **(a)** $x \\equiv 1 \\pmod{4},\\quad x \\equiv 1 \\pmod{6}$ (find all solutions with $0 \\le x < 24$)\n- **(b)** $x \\equiv 3 \\pmod{6},\\quad x \\equiv 9 \\pmod{10}$ (find all solutions with $0 \\le x < 60$)\n- **(c)** $x \\equiv 2 \\pmod{6},\\quad x \\equiv 5 \\pmod{9}$ (find all solutions with $0 \\le x < 54$)",
+    "hints": "In each part, find one solution $x_0$ with $0 \\le x_0 < L = \\operatorname{lcm}(u, v)$ by substituting one congruence into the other, then list $x_0, x_0 + L, \\dots, x_0 + (g - 1)L$, where $g = \\gcd(u, v)$.",
+    "solution": "- **(a)** Here $g = \\gcd(4, 6) = 2$, $L = \\operatorname{lcm}(4, 6) = 12$, and $uv = 24$. Clearly $x_0 = 1$ satisfies both $x \\equiv 1 \\pmod{4}$ and $x \\equiv 1 \\pmod{6}$. The general solution is $x \\equiv 1 \\pmod{12}$, which splits into $g = 2$ solutions in $[0, 24)$:\n\n$$x \\in \\boxed{\\{1, 13\\}}.$$\n\n- **(b)** Here $g = \\gcd(6, 10) = 2$, $L = \\operatorname{lcm}(6, 10) = 30$, and $uv = 60$. From $x \\equiv 9 \\pmod{10}$, write $x = 9 + 10t$. Substituting into $x \\equiv 3 \\pmod{6}$ gives $3 + 4t \\equiv 3 \\pmod{6} \\implies 4t \\equiv 0 \\pmod{6} \\implies 2t \\equiv 0 \\pmod{3} \\implies t \\equiv 0 \\pmod{3}$. Taking $t = 0$ gives $x_0 = 9$, so $x \\equiv 9 \\pmod{30}$, which splits into $g = 2$ solutions in $[0, 60)$:\n\n$$x \\in \\boxed{\\{9, 39\\}}.$$\n\n- **(c)** Here $g = \\gcd(6, 9) = 3$, $L = \\operatorname{lcm}(6, 9) = 18$, and $uv = 54$. From $x \\equiv 5 \\pmod{9}$, write $x = 5 + 9t$. Substituting into $x \\equiv 2 \\pmod{6}$ gives $5 + 3t \\equiv 2 \\pmod{6} \\implies 3t \\equiv 3 \\pmod{6} \\implies t \\equiv 1 \\pmod{2}$. Taking $t = 1$ gives $x_0 = 14$, so $x \\equiv 14 \\pmod{18}$, which splits into $g = 3$ solutions in $[0, 54)$:\n\n$$x \\in \\boxed{\\{14, 32, 50\\}}.$$",
+    "quiz_prompt": "Which option lists all solutions in $[0, uv)$ for (a)–(c)?",
+    "quiz_options": [
+      "(a) $\\{1\\}$, (b) $\\{9\\}$, (c) $\\{14\\}$",
+      "(a) $\\{1, 13\\}$, (b) $\\{9, 39\\}$, (c) $\\{14, 32, 50\\}$",
+      "(a) $\\{1, 13\\}$, (b) $\\{9, 29, 49\\}$, (c) $\\{14, 32, 50\\}$",
+      "(a) $\\{1, 7, 13, 19\\}$, (b) $\\{9, 39\\}$, (c) $\\{14, 32\\}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "ma-crt-non-coprime-solution-count"
+    ],
+    "archived": false
   }
 ]
