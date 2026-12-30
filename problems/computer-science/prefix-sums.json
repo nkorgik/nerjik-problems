@@ -1,0 +1,84 @@
+[
+  {
+    "key": "cs-algo-longest-balanced-binary-subarray",
+    "area": "algorithms-and-data-structures",
+    "topic": "Arrays & Prefix Sums",
+    "subtopic": "Prefix Sums & Hash Maps",
+    "title": "Longest Balanced Binary Subarray",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a sequence `bits` of length $n$ whose entries lie in $\\{0, 1\\}$.\n\nReturn the length of the longest **contiguous subarray** of `bits` that contains an equal number of `0`s and `1`s. If no nonempty balanced subarray exists, return `0`.",
+    "hints": "Replace every `0` conceptually with `-1` and track the running prefix sum $S_k = \\sum_{j=0}^{k-1} (2\\,\\text{bits}[j] - 1)$. A subarray $[\\ell, r]$ is balanced if and only if $S_{r+1} = S_\\ell$. Record the **earliest** index at which each prefix sum appears.",
+    "solution": "Map each `0` to $-1$ and each `1` to $+1$, and define the prefix sum\n\n$$S_k = \\sum_{j=0}^{k-1} (2\\,\\text{bits}[j] - 1), \\qquad S_0 = 0.$$\n\nThen a contiguous subarray $\\text{bits}[\\ell \\dots r]$ has an equal number of `0`s and `1`s if and only if its transformed sum is zero:\n\n$$S_{r+1} - S_\\ell = 0 \\iff S_{r+1} = S_\\ell.$$\n\nTo maximize the length $(r + 1) - \\ell$ for a fixed right endpoint $r$, we want the **smallest** index $\\ell$ with the same prefix sum. Scanning once from left to right while storing the first position of each seen prefix sum in a dictionary (`first_seen = {0: -1}`) solves the problem in $O(n)$ time and $O(n)$ space:\n\n```python\ndef longest_balanced_subarray(bits: list[int]) -> int:\n    first_seen = {0: -1}\n    balance = 0\n    best = 0\n\n    for i, bit in enumerate(bits):\n        balance += 1 if bit == 1 else -1\n        if balance in first_seen:\n            best = max(best, i - first_seen[balance])\n        else:\n            first_seen[balance] = i\n\n    return best\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "longest_balanced_subarray",
+      "starter_code": "def longest_balanced_subarray(bits: list[int]) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(\\text{bits}) \\le 10^5$",
+        "$\\text{bits}[i] \\in \\{0, 1\\}$ for every $0 \\le i < n$",
+        "Target complexity: $O(n)$ time, $O(n)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [[0, 1]],
+          "expected": 2,
+          "explanation": "The entire array `[0, 1]` has one 0 and one 1.",
+          "is_sample": true
+        },
+        {
+          "input": [[1, 0, 1]],
+          "expected": 2,
+          "explanation": "Both `[1, 0]` and `[0, 1]` are balanced subarrays of length 2.",
+          "is_sample": true
+        },
+        {
+          "input": [[0, 0, 1, 0, 1, 1, 1, 0]],
+          "expected": 8,
+          "explanation": "The full array has four 0s and four 1s.",
+          "is_sample": true
+        },
+        {
+          "input": [[]],
+          "expected": 0,
+          "explanation": "An empty array has no nonempty balanced subarray.",
+          "is_sample": false
+        },
+        {
+          "input": [[1]],
+          "expected": 0,
+          "explanation": "Single element cannot be balanced.",
+          "is_sample": false
+        },
+        {
+          "input": [[0, 0, 0, 0]],
+          "expected": 0,
+          "explanation": "No 1s appear anywhere.",
+          "is_sample": false
+        },
+        {
+          "input": [[1, 1, 1, 0, 0, 1, 0, 0, 0]],
+          "expected": 8,
+          "explanation": "The prefix `[1, 1, 1, 0, 0, 1, 0, 0]` has four 1s and four 0s.",
+          "is_sample": false
+        },
+        {
+          "input": [[0, 1, 1, 1, 1, 1, 0, 0, 0]],
+          "expected": 6,
+          "explanation": "The suffix `[1, 1, 1, 0, 0, 0]` has three 1s and three 0s.",
+          "is_sample": false
+        },
+        {
+          "input": [[0, 1, 0, 1, 0, 1, 0, 1, 1, 1]],
+          "expected": 8,
+          "explanation": "The prefix `[0, 1, 0, 1, 0, 1, 0, 1]` has length 8.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [],
+    "archived": false
+  }
+]
