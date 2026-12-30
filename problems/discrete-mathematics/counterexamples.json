@@ -48,103 +48,27 @@
     "archived": false
   },
   {
-    "key": "dm-pt-no-prime-generating-polynomial",
+    "key": "dm-pt-disprove-false-universal-claims",
     "area": "discrete-mathematics",
     "topic": "Proof Techniques",
     "subtopic": "Counterexamples",
-    "title": "Why No Non-Constant Polynomial Always Outputs Primes",
+    "title": "Testing Subtle Universal Claims for Counterexamples",
     "difficulty": "Intermediate",
-    "problem_type": "Proof",
+    "problem_type": "Calculation",
     "source": "",
-    "statement": "Let $P(n) = a_d n^d + \\dots + a_1 n + a_0$ be a non-constant polynomial with integer coefficients ($d \\ge 1$, $a_d \\ne 0$). Prove that $P(n)$ cannot be prime for all $n \\in \\mathbb{N}$.",
-    "hints": "First handle the case where $P(0) = a_0$ is not prime. When $p = P(0)$ is prime, evaluate $P(kp)$ for positive integers $k$: notice that every term is divisible by $p$. Then explain why $P(kp)$ cannot equal $p$ for all $k \\ge 1$.",
-    "solution": "Consider $a_0 = P(0)$.\n\n**Case 1: $a_0$ is not prime.**\nThen $n = 0 \\in \\mathbb{N}$ already witnesses that $P(n)$ is not prime for all $n \\in \\mathbb{N}$.\n\n**Case 2: $a_0 = p$ is prime (so $p \\ge 2$).**\nFor every positive integer $k \\ge 1$, substitute $n = kp$ into $P$:\n\n$$P(kp) = a_d (kp)^d + \\dots + a_1 (kp) + p = p\\bigl(a_d k^d p^{d-1} + \\dots + a_1 k + 1\\bigr).$$\n\nHence $p \\mid P(kp)$ for every $k \\in \\mathbb{N}_{>0}$.\n\nBecause $P$ is a non-constant polynomial of degree $d \\ge 1$, the polynomial $P(x) - p$ is nonzero of degree $d$ and therefore has at most $d$ roots. Thus there exists $k \\in \\mathbb{N}_{>0}$ such that $P(kp) \\ne p$.\n\nFor this $k$:\n- if $P(kp) \\le 1$, then $P(kp)$ is not prime (primes are at least $2$);\n- if $P(kp) > 1$, then since $p \\mid P(kp)$ and $P(kp) \\ne p$, we have $P(kp) \\ge 2p > p \\ge 2$, so $p$ is a nontrivial divisor of $P(kp)$ and $P(kp)$ is composite.\n\nIn every case, there exists $n \\in \\mathbb{N}$ for which $P(n)$ is not prime. $\\square$\n\n*Illustration:* For Euler's polynomial $P(n) = n^2 + n + 41$, we have $P(0) = 41$ (prime), and $P(n)$ is prime for all $n = 0, 1, \\dots, 39$. Yet taking $n = 41$ immediately gives $P(41) = 41(41 + 1 + 1) = 41 \\cdot 43$ (and even $n = 40$ already gives $41^2$).",
-    "quiz_prompt": "In the proof when $p = P(0)$ is prime, why is $p \\mid P(kp)$ not by itself enough to conclude that $P(kp)$ is composite for a specific $k \\ge 1$?",
+    "statement": "Decide whether each universal statement is **true** or **false**. For each false statement, exhibit a concrete counterexample.\n\n- **(a)** For all integers $a, b, c$ with $c \\ge 2$, if $c \\mid ab$, then $c \\mid a$ or $c \\mid b$.\n- **(b)** For all sets $A, B, C$, if $A \\cup B = A \\cup C$, then $B = C$.\n- **(c)** For all functions $f : X \\to Y$ and subsets $A, B \\subseteq X$, $f(A \\cap B) = f(A) \\cap f(B)$.\n- **(d)** For all sets $A, B, C$, if $A \\cap B = A \\cap C$ and $A \\cup B = A \\cup C$, then $B = C$.",
+    "hints": "Try to break each claim with the smallest possible objects: a composite $c$ in (a), a one-element set $A$ in (b), and a non-injective function on two elements in (c). For (d), test whether an element $x \\in B$ can fail to be in $C$ by splitting on whether $x \\in A$ or $x \\notin A$.",
+    "solution": "- **(a) False.** Take $c = 6, a = 2, b = 3$ (or $c = 4, a = 2, b = 2$). Then $c \\mid ab$ ($6 \\mid 6$), yet $6 \\nmid 2$ and $6 \\nmid 3$. (The claim holds in general only when $c$ is prime.)\n- **(b) False.** Take $A = \\{1\\}$, $B = \\emptyset$, and $C = \\{1\\}$. Then $A \\cup B = \\{1\\} = A \\cup C$, yet $B \\ne C$.\n- **(c) False.** Take $X = \\{-1, 1\\}$, $Y = \\{1\\}$, $f(-1) = f(1) = 1$, $A = \\{-1\\}$, and $B = \\{1\\}$. Then $A \\cap B = \\emptyset$, so $f(A \\cap B) = \\emptyset$, whereas $f(A) \\cap f(B) = \\{1\\} \\cap \\{1\\} = \\{1\\}$.\n- **(d) True.** Suppose $A \\cap B = A \\cap C$ and $A \\cup B = A \\cup C$. For any $x \\in B$: if $x \\in A$, then $x \\in A \\cap B = A \\cap C \\subseteq C$; if $x \\notin A$, then $x \\in A \\cup B = A \\cup C$ together with $x \\notin A$ forces $x \\in C$. Hence $B \\subseteq C$, and by symmetry $C \\subseteq B$, so $B = C$.\n\nSummary: $\\boxed{\\text{(a) False, (b) False, (c) False, (d) True}}$.",
+    "quiz_prompt": "Which of the universal statements (a)–(d) are true?",
     "quiz_options": [
-      "Because $p$ might be $1$",
-      "Because $P(kp)$ could equal $p$ itself (which is prime), so we must choose $k \\ge 1$ with $P(kp) \\ne p$ using that $P(x) - p$ has at most $d$ roots",
-      "Because $P(kp)$ is only divisible by $p$ when $k$ is prime",
-      "Because $P(n)$ might have degree $0$"
-    ],
-    "quiz_correct_index": 1,
-    "prerequisites": [
-      "dm-pt-smallest-counterexamples"
-    ],
-    "archived": false
-  },
-  {
-    "key": "dm-pt-polynomial-eventually-not-prime",
-    "area": "discrete-mathematics",
-    "topic": "Proof Techniques",
-    "subtopic": "Counterexamples",
-    "title": "No Polynomial Outputs Primes for All n ≥ N",
-    "difficulty": "Intermediate",
-    "problem_type": "Proof",
-    "source": "",
-    "statement": "Let $P(n) = a_d n^d + \\dots + a_1 n + a_0$ be a non-constant polynomial with integer coefficients ($d \\ge 1$, $a_d \\ne 0$), and let $N \\in \\mathbb{N}$. Prove that $P(n)$ cannot be prime for all integers $n \\ge N$.",
-    "hints": "First handle the case where $P(N)$ is not prime. When $p = P(N)$ is prime, consider inputs of the form $n = N + kp$ ($k \\in \\mathbb{N}_{>0}$): since $N + kp \\equiv N \\pmod{p}$, what is $P(N + kp) \\bmod p$? Then rule out $P(N + kp) = p$.",
-    "solution": "Consider the value $P(N)$.\n\n**Case 1: $P(N)$ is not prime.**\nThen $n = N$ already satisfies $n \\ge N$ and $P(n)$ is not prime.\n\n**Case 2: $P(N) = p$ is prime (so $p \\ge 2$).**\nFor every positive integer $k \\ge 1$, set $n = N + kp \\ge N$. Because $N + kp \\equiv N \\pmod{p}$ and $P$ has integer coefficients,\n\n$$P(N + kp) \\equiv P(N) = p \\equiv 0 \\pmod{p},$$\n\nso $p \\mid P(N + kp)$ for every $k \\in \\mathbb{N}_{>0}$.\n\nSince $P$ is a non-constant polynomial of degree $d \\ge 1$, the polynomial $P(x) - p$ has degree $d$ and therefore has at most $d$ roots. Hence there exists $k \\in \\mathbb{N}_{>0}$ such that $P(N + kp) \\ne p$.\n\nFor this $k$:\n- if $P(N + kp) \\le 1$, then $P(N + kp)$ is not prime;\n- if $P(N + kp) > 1$, then $p \\mid P(N + kp)$ and $P(N + kp) \\ne p$ imply $P(N + kp) \\ge 2p > p \\ge 2$, so $P(N + kp)$ is composite.\n\nThus $P(n)$ cannot be prime for all $n \\ge N$. $\\square$\n\n*Remark:* One can also reduce directly to the $N = 0$ case by defining the shifted integer polynomial $Q(m) = P(N + m)$, which has the same degree $d \\ge 1$ and satisfies $Q(0) = P(N)$.",
-    "quiz_prompt": "In Case 2 (where $p = P(N)$ is prime), why does $p$ divide $P(N + kp)$ for every $k \\in \\mathbb{N}_{>0}$?",
-    "quiz_options": [
-      "Because $N + kp$ is always a multiple of $p$",
-      "Because $N + kp \\equiv N \\pmod{p}$ and $P$ has integer coefficients, so $P(N + kp) \\equiv P(N) = p \\equiv 0 \\pmod{p}$",
-      "Because every coefficient $a_i$ of $P$ is divisible by $p$",
-      "Because $k$ is chosen to be a multiple of $N$"
-    ],
-    "quiz_correct_index": 1,
-    "prerequisites": [
-      "dm-pt-no-prime-generating-polynomial"
-    ],
-    "archived": false
-  },
-  {
-    "key": "dm-pt-polynomial-infinitely-many-composites",
-    "area": "discrete-mathematics",
-    "topic": "Proof Techniques",
-    "subtopic": "Counterexamples",
-    "title": "Infinitely Many Composite Values of a Polynomial",
-    "difficulty": "Intermediate",
-    "problem_type": "Proof",
-    "source": "",
-    "statement": "Let $P(n) = a_d n^d + \\dots + a_1 n + a_0$ be a non-constant polynomial with integer coefficients ($d \\ge 1$) and positive leading coefficient $a_d > 0$. Prove that $P(n)$ is **composite** for infinitely many $n \\in \\mathbb{N}$.",
-    "hints": "Since $a_d > 0$, we have $P(n) \\to \\infty$ as $n \\to \\infty$. First pick $n_0 \\in \\mathbb{N}$ such that $m = P(n_0) \\ge 2$, then evaluate $P$ at $n = n_0 + km$ for all sufficiently large $k \\in \\mathbb{N}_{>0}$.",
-    "solution": "Because $d \\ge 1$ and $a_d > 0$, we have $\\lim_{n \\to \\infty} P(n) = +\\infty$.\n\nIn particular, there exists $n_0 \\in \\mathbb{N}$ such that $m = P(n_0) \\ge 2$.\n\nFor every positive integer $k \\ge 1$, since $n_0 + km \\equiv n_0 \\pmod{m}$ and $P$ has integer coefficients,\n\n$$P(n_0 + km) \\equiv P(n_0) = m \\equiv 0 \\pmod{m},$$\n\nso $m \\mid P(n_0 + km)$.\n\nAgain using $\\lim_{n \\to \\infty} P(n) = +\\infty$, there exists $K \\in \\mathbb{N}_{>0}$ such that $P(n_0 + km) > m$ for every integer $k \\ge K$.\n\nFor every $k \\ge K$, the integer $P(n_0 + km)$ is strictly greater than $m \\ge 2$ and divisible by $m$, so $m$ is a proper divisor of $P(n_0 + km)$ ($1 < m < P(n_0 + km)$). Hence $P(n_0 + km)$ is composite for every $k \\ge K$, yielding infinitely many $n \\in \\mathbb{N}$ for which $P(n)$ is composite. $\\square$\n\n*Illustration:* For $P(n) = n^2 + 1$, taking $n_0 = 2$ gives $m = P(2) = 5 \\ge 2$. Then for every $k \\ge 1$, $P(2 + 5k) = (2 + 5k)^2 + 1 = 5(5k^2 + 4k + 1) > 5$ is composite ($P(7) = 50$, $P(12) = 145$, $P(17) = 290$, $\\dots$).",
-    "quiz_prompt": "Why is the hypothesis $a_d > 0$ needed to guarantee infinitely many *composite* (not merely non-prime) values $P(n)$ for $n \\in \\mathbb{N}$?",
-    "quiz_options": [
-      "Because if $a_d < 0$, then $P(n) \\to -\\infty$, so $P(n)$ becomes negative for all large $n$ and may have only finitely many positive (hence composite) values",
-      "Because if $a_d < 0$, then $P(n_0 + km) \\equiv P(n_0) \\pmod{m}$ fails",
-      "Because $a_d > 0$ guarantees that $P(0)$ is prime",
-      "Because $a_d > 0$ guarantees that $P(n)$ has no roots"
+      "Only (d)",
+      "(a) and (d)",
+      "(c) and (d)",
+      "None of them"
     ],
     "quiz_correct_index": 0,
     "prerequisites": [
-      "dm-pt-polynomial-eventually-not-prime"
-    ],
-    "archived": false
-  },
-  {
-    "key": "dm-pt-exponential-not-always-prime",
-    "area": "discrete-mathematics",
-    "topic": "Proof Techniques",
-    "subtopic": "Counterexamples",
-    "title": "Why aⁿ + b Cannot Always Be Prime",
-    "difficulty": "Intermediate",
-    "problem_type": "Proof",
-    "source": "",
-    "statement": "Let $a \\ge 2$ and $b \\ge 1$ be integers. Prove that $f(n) = a^n + b$ cannot be prime for all positive integers $n \\in \\mathbb{N}_{>0}$.",
-    "hints": "Start by checking $n = 1$: if $p = f(1) = a + b$ is not prime, you are already done. Otherwise $p = a + b \\ge 3$ is prime—try evaluating $f(p) = a^p + b$ modulo $p$ using Fermat's Little Theorem ($a^p \\equiv a \\pmod{p}$), and compare $f(p)$ with $p$.",
-    "solution": "Consider $f(1) = a + b$. Since $a \\ge 2$ and $b \\ge 1$, we have $f(1) = a + b \\ge 3$.\n\n**Case 1: $f(1) = a + b$ is not prime.**\nThen $n = 1$ already witnesses that $f(n)$ is not prime for all $n \\in \\mathbb{N}_{>0}$.\n\n**Case 2: $p = f(1) = a + b$ is prime (so $p \\ge 3$).**\nEvaluate $f(n)$ at $n = p$. By Fermat's Little Theorem, $a^p \\equiv a \\pmod{p}$ holds for every integer $a$ (whether or not $p \\mid a$). Therefore\n\n$$f(p) = a^p + b \\equiv a + b = p \\equiv 0 \\pmod{p},$$\n\nso $p \\mid f(p)$.\n\nMoreover, since $a \\ge 2$ and $p \\ge 3$, we have $a^p > a$, and hence\n\n$$f(p) = a^p + b > a + b = p \\ge 3.$$\n\nThus $p$ is a proper divisor of $f(p)$ ($1 < p < f(p)$), which means $f(p)$ is composite. In both cases, $f(n)$ is not prime for all $n \\in \\mathbb{N}_{>0}$. $\\square$\n\n*Illustration:* For $f(n) = 2^n + 1$ ($a = 2, b = 1$), $p = f(1) = 3$ is prime, and $f(3) = 2^3 + 1 = 9 = 3^2$ is composite. For $f(n) = 2^n + 3$, $p = f(1) = 5$ is prime, and $f(5) = 2^5 + 3 = 35 = 5 \\cdot 7$ is composite.",
-    "quiz_prompt": "When $p = a + b \\ge 3$ is prime, why is $f(p) = a^p + b$ guaranteed to be composite rather than equal to $p$ itself?",
-    "quiz_options": [
-      "Because $a^p + b$ is always even",
-      "Because $p \\mid f(p)$ (via $a^p \\equiv a \\pmod{p}$) and $a \\ge 2, p \\ge 3$ ensure $a^p + b > a + b = p$",
-      "Because $b$ must be divisible by $p$",
-      "Because $a$ and $p$ are always coprime"
-    ],
-    "quiz_correct_index": 1,
-    "prerequisites": [
-      "dm-pt-no-prime-generating-polynomial",
-      "ma-fe-fermat-all-integers"
+      "dm-pt-smallest-counterexamples"
     ],
     "archived": false
   }
