@@ -898,5 +898,308 @@
       "la-lmm-mr-change-of-coordinates-taylor-basis-p2"
     ],
     "archived": false
+  },
+  {
+    "key": "la-lmm-mr-oblique-projection-nonstandard-basis-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of an Oblique Projection on R² in a Tilted Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the oblique projection $T : \\mathbb{R}^2 \\to \\mathbb{R}^2$ defined by $T(x, y) = (2x - 2y,\\; x - y)$, together with the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ and the tilted basis $S = \\{u_1, u_2\\} = \\{(1, 2),\\; (2, 1)\\}$.\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $E$ to $S$, defined by $[v]_S = P\\,[v]_E$ for every $v \\in \\mathbb{R}^2$ (equivalently, $\\mathbf{e}_j = \\sum_{k=1}^2 p_{kj}\\,u_k$ for $j = 1, 2$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix} = \\Big([\\mathbf{e}_1]_S \\;\\Big|\\; [\\mathbf{e}_2]_S\\Big).$$\n\nFind the matrix $B = [T]_S$ representing $T$ relative to $S$.",
+    "hints": "Either invert $P^{-1} = (u_1 \\mid u_2)$ (note $\\det(P^{-1}) = -3$) and compute $B = P [T]_E P^{-1}$, or evaluate $T(u_1)$ and $T(u_2)$ and write each directly as a linear combination of $u_1$ and $u_2$.",
+    "solution": "### Method 1: Direct computation on $S$\n\nEvaluate $T(x, y) = (2x - 2y,\\; x - y)$ on $u_1 = (1, 2)$ and $u_2 = (2, 1)$:\n\n- $T(1, 2) = (-2, -1) = 0(1, 2) - 1(2, 1) = -u_2$,\n- $T(2, 1) = (2, 1) = 0(1, 2) + 1(2, 1) = u_2$.\n\nPlacing $[T(u_1)]_S = (0, -1)^T$ and $[T(u_2)]_S = (0, 1)^T$ as columns yields\n\n$$\\boxed{B = \\begin{pmatrix} 0 & 0 \\\\ -1 & 1 \\end{pmatrix}}.$$\n\n### Method 2: Change-of-basis formula $B = P A P^{-1}$\n\nWe have $A = [T]_E = \\begin{pmatrix} 2 & -2 \\\\ 1 & -1 \\end{pmatrix}$, $P^{-1} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ ($\\det = -3$), and $P = \\frac{1}{3}\\begin{pmatrix} -1 & 2 \\\\ 2 & -1 \\end{pmatrix}$. Multiplying gives\n\n$$B = P A P^{-1} = \\frac{1}{3}\\begin{pmatrix} -1 & 2 \\\\ 2 & -1 \\end{pmatrix}\\begin{pmatrix} 2 & -2 \\\\ 1 & -1 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ -1 & 1 \\end{pmatrix}.$$\n\n*(Check: $B^2 = B$, confirming that $T$ is indeed a projection, with $\\operatorname{tr}(B) = 1 = \\operatorname{tr}(A)$ and $\\det(B) = 0 = \\det(A)$.)*",
+    "quiz_prompt": "What is the matrix $B = [T]_S$ representing $T$ relative to $S = \\{(1, 2),\\; (2, 1)\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 0 & -1 \\\\ 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 0 \\\\ -1 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ -1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -2 \\\\ 1 & -1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-change-of-basis-r2"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-circulant-operator-diagonal-basis-r3",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Symmetric Circulant Operator on R³ in a Mean-and-Difference Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be the linear operator defined by $T(v) = A v$ (relative to the usual basis $E$), where\n\n$$A = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}.$$\n\nLet $S = \\{u_1, u_2, u_3\\}$ be the basis of $\\mathbb{R}^3$ with $u_1 = (1, 1, 1)$, $u_2 = (1, -1, 0)$, and $u_3 = (1, 0, -1)$. Find the matrix $B = [T]_S$ representing $T$ relative to $S$.",
+    "hints": "Compute $A u_1$, $A u_2$, and $A u_3$ directly and express each output as a linear combination of $u_1, u_2, u_3$ (notice how each basis vector scales under $A$!).",
+    "solution": "Compute $T(u_j) = A u_j$ for each vector in $S$:\n\n- $A u_1 = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 2 \\\\ 2 \\end{pmatrix} = 2 u_1$,\n- $A u_2 = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ -1 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 1 \\\\ 0 \\end{pmatrix} = -u_2$,\n- $A u_3 = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 0 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix} = -u_3$.\n\nPlacing the coordinate vectors $[T(u_1)]_S = (2, 0, 0)^T$, $[T(u_2)]_S = (0, -1, 0)^T$, and $[T(u_3)]_S = (0, 0, -1)^T$ as columns yields the diagonal matrix\n\n$$\\boxed{B = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & -1 \\end{pmatrix}}.$$\n\n*(Check: $\\operatorname{tr}(B) = 2 - 1 - 1 = 0 = \\operatorname{tr}(A)$ and $\\det(B) = 2 = \\det(A)$.)*",
+    "quiz_prompt": "What is the matrix $B = [T]_S$ representing $T(v) = Av$ relative to $S = \\{(1, 1, 1),\\; (1, -1, 0),\\; (1, 0, -1)\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-nonstandard-basis-r3"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-similarity-trace-det-verification",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Computing a Similar Matrix B = PAP⁻¹ and Verifying Trace and Determinant",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the matrices\n\n$$A = \\begin{pmatrix} 3 & -2 \\\\ 5 & -1 \\end{pmatrix} \\qquad \\text{and} \\qquad P = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}.$$\n\nCompute the similar matrix $B = P A P^{-1}$, and verify directly that $\\operatorname{tr}(B) = \\operatorname{tr}(A)$ and $\\det(B) = \\det(A)$.",
+    "hints": "Invert $P$ (note $\\det(P) = 1$), multiply $P A P^{-1}$ carefully, and then compute the trace (sum of diagonal entries) and determinant of both $A$ and $B$.",
+    "solution": "### 1. Computing $B = P A P^{-1}$\n\nSince $\\det(P) = 2 \\cdot 2 - 3 \\cdot 1 = 1$, we have $P^{-1} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}$. Multiplying:\n\n$$P A = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 3 & -2 \\\\ 5 & -1 \\end{pmatrix} = \\begin{pmatrix} 21 & -7 \\\\ 13 & -4 \\end{pmatrix},$$\n\n$$B = (PA) P^{-1} = \\begin{pmatrix} 21 & -7 \\\\ 13 & -4 \\end{pmatrix}\\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 49 & -77 \\\\ 30 & -47 \\end{pmatrix}}.$$\n\n### 2. Verifying trace and determinant\n\n- **Trace:** $\\operatorname{tr}(A) = 3 + (-1) = \\boxed{2}$ and $\\operatorname{tr}(B) = 49 + (-47) = 2$, so $\\operatorname{tr}(B) = \\operatorname{tr}(A)$.\n- **Determinant:** $\\det(A) = 3(-1) - (-2)(5) = -3 + 10 = \\boxed{7}$ and $\\det(B) = 49(-47) - (-77)(30) = -2303 + 2310 = 7$, so $\\det(B) = \\det(A)$.",
+    "quiz_prompt": "What are the similar matrix $B = P A P^{-1}$ and the shared values of $\\operatorname{tr}$ and $\\det$?",
+    "quiz_options": [
+      "$B = \\begin{pmatrix} 49 & -77 \\\\ 30 & -47 \\end{pmatrix}$, $\\operatorname{tr} = 2$, $\\det = 7$",
+      "$B = \\begin{pmatrix} -47 & 77 \\\\ -30 & 49 \\end{pmatrix}$, $\\operatorname{tr} = 2$, $\\det = 7$",
+      "$B = \\begin{pmatrix} 49 & 30 \\\\ -77 & -47 \\end{pmatrix}$, $\\operatorname{tr} = 2$, $\\det = -7$",
+      "$B = \\begin{pmatrix} 21 & -7 \\\\ 13 & -4 \\end{pmatrix}$, $\\operatorname{tr} = 17$, $\\det = 7$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-trace-det-operator-p1",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Trace and Determinant of a Differential-Type Operator on P₁(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : P_1(\\mathbb{R}) \\to P_1(\\mathbb{R})$ be the linear operator defined by\n\n$$(Tq)(t) = 3q(t) + (2t - 1)q'(t).$$\n\nFind the trace $\\operatorname{tr}(T)$ and determinant $\\det(T)$ of $T$.",
+    "hints": "Because trace and determinant are similarity invariants, they can be computed from the matrix $[T]_E$ relative to any convenient basis—such as the standard monomial basis $E = \\{1, t\\}$ of $P_1(\\mathbb{R})$.",
+    "solution": "Compute the matrix $[T]_E$ relative to the standard basis $E = \\{1, t\\}$ of $P_1(\\mathbb{R})$:\n\n- $T(1) = 3(1) + (2t - 1)(0) = 3 = 3 \\cdot 1 + 0 \\cdot t$,\n- $T(t) = 3t + (2t - 1)(1) = -1 + 5t = (-1) \\cdot 1 + 5 \\cdot t$.\n\nThus\n\n$$[T]_E = \\begin{pmatrix} 3 & -1 \\\\ 0 & 5 \\end{pmatrix}.$$\n\nSince trace and determinant are independent of the chosen basis,\n\n$$\\operatorname{tr}(T) = \\operatorname{tr}([T]_E) = 3 + 5 = \\boxed{8}, \\qquad \\det(T) = \\det([T]_E) = 3 \\cdot 5 - (-1) \\cdot 0 = \\boxed{15}.$$",
+    "quiz_prompt": "What are $\\operatorname{tr}(T)$ and $\\det(T)$ for $(Tq)(t) = 3q(t) + (2t - 1)q'(t)$ on $P_1(\\mathbb{R})$?",
+    "quiz_options": [
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = 6$",
+      "$\\operatorname{tr}(T) = 8$, $\\det(T) = 15$",
+      "$\\operatorname{tr}(T) = 8$, $\\det(T) = -15$",
+      "$\\operatorname{tr}(T) = 6$, $\\det(T) = 9$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-similarity-trace-det-verification"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-trace-det-operator-r3",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Trace and Determinant of a Linear Operator on R³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be the linear operator defined by\n\n$$T(x, y, z) = (2x - y + 3z,\\; -x + 4y - 2z,\\; 3x + y - z).$$\n\nFind the trace $\\operatorname{tr}(T)$ and determinant $\\det(T)$ of $T$.",
+    "hints": "Write down the standard matrix $A = [T]_E$, sum its diagonal entries for $\\operatorname{tr}(T)$, and expand along the first row (or column) to compute $\\det(A)$.",
+    "solution": "Relative to the usual basis $E$ of $\\mathbb{R}^3$, the matrix of $T$ is\n\n$$A = [T]_E = \\begin{pmatrix} 2 & -1 & 3 \\\\ -1 & 4 & -2 \\\\ 3 & 1 & -1 \\end{pmatrix}.$$\n\n### 1. Trace\n\n$$\\operatorname{tr}(T) = 2 + 4 + (-1) = \\boxed{5}.$$\n\n### 2. Determinant\n\nExpanding along the first row:\n\n$$\\begin{aligned}\\det(T) &= 2\\begin{vmatrix} 4 & -2 \\\\ 1 & -1 \\end{vmatrix} - (-1)\\begin{vmatrix} -1 & -2 \\\\ 3 & -1 \\end{vmatrix} + 3\\begin{vmatrix} -1 & 4 \\\\ 3 & 1 \\end{vmatrix} \\\\ &= 2(-4 + 2) + 1(1 + 6) + 3(-1 - 12) \\\\ &= -4 + 7 - 39 = \\boxed{-36}.\\end{aligned}$$",
+    "quiz_prompt": "What are $\\operatorname{tr}(T)$ and $\\det(T)$?",
+    "quiz_options": [
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = -36$",
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = 36$",
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = -50$",
+      "$\\operatorname{tr}(T) = 7$, $\\det(T) = -36$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-usual-basis-r3",
+      "la-lmm-mr-similarity-trace-det-verification"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-abstract-basis-operator-change-of-basis",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Changing Basis for an Operator Defined on an Abstract Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V$ be a $2$-dimensional real vector space with basis $S = \\{u_1, u_2\\}$, and let $T : V \\to V$ be the linear operator defined by\n\n$$T(u_1) = 2u_1 + 3u_2, \\qquad T(u_2) = -u_1 + 5u_2.$$\n\nLet $S' = \\{w_1, w_2\\}$ be a second basis of $V$ defined by $w_1 = 2u_1 + u_2$ and $w_2 = u_1 + u_2$.\n\nLet $P = [p_{ij}]$ be the change-of-coordinates matrix from $S$ to $S'$, defined by $[v]_{S'} = P\\,[v]_S$ for every $v \\in V$ (equivalently, $u_j = \\sum_{k=1}^2 p_{kj}\\,w_k$ for $j = 1, 2$):\n\n$$P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix} = \\Big([u_1]_{S'} \\;\\Big|\\; [u_2]_{S'}\\Big).$$\n\nFind $A = [T]_S$, $P$ (from $S$ to $S'$), and $B = [T]_{S'}$.",
+    "hints": "Read $A = [T]_S$ directly from the definitions of $T(u_1)$ and $T(u_2)$. Note that the given formulas for $w_1, w_2$ in terms of $u_1, u_2$ give the columns of $P^{-1}$ (from $S'$ to $S$); invert $P^{-1}$ to obtain $P$, then compute $B = P A P^{-1}$.",
+    "solution": "### 1. Matrix $A = [T]_S$\n\nFrom $T(u_1) = 2u_1 + 3u_2$ and $T(u_2) = -u_1 + 5u_2$,\n\n$$\\boxed{A = \\begin{pmatrix} 2 & -1 \\\\ 3 & 5 \\end{pmatrix}}.$$\n\n### 2. Change-of-coordinates matrix $P$ (from $S$ to $S'$)\n\nSince $w_1 = 2u_1 + u_2$ and $w_2 = u_1 + u_2$, the matrix whose columns are $[w_1]_S$ and $[w_2]_S$ converts coordinates from $S'$ to $S$, so it is $P^{-1}$:\n\n$$P^{-1} = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}, \\qquad \\det(P^{-1}) = 2 - 1 = 1.$$\n\nInverting gives\n\n$$\\boxed{P = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}}.$$\n\n### 3. Matrix $B = [T]_{S'}$\n\nBy the change-of-basis formula $B = P A P^{-1}$,\n\n$$A P^{-1} = \\begin{pmatrix} 2 & -1 \\\\ 3 & 5 \\end{pmatrix}\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 3 & 1 \\\\ 11 & 8 \\end{pmatrix},$$\n\n$$B = P(A P^{-1}) = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}\\begin{pmatrix} 3 & 1 \\\\ 11 & 8 \\end{pmatrix} = \\boxed{\\begin{pmatrix} -8 & -7 \\\\ 19 & 15 \\end{pmatrix}}.$$\n\n*(Check: $\\operatorname{tr}(B) = -8 + 15 = 7 = \\operatorname{tr}(A)$ and $\\det(B) = -120 + 133 = 13 = \\det(A)$.)*",
+    "quiz_prompt": "What are $A = [T]_S$, $P$ (from $S$ to $S'$), and $B = [T]_{S'}$?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} 2 & -1 \\\\ 3 & 5 \\end{pmatrix}$, $P = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} -8 & -7 \\\\ 19 & 15 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 2 & -1 \\\\ 3 & 5 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$, $B = \\begin{pmatrix} -8 & -7 \\\\ 19 & 15 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 2 & 3 \\\\ -1 & 5 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$, $B = \\begin{pmatrix} -8 & 19 \\\\ -7 & 15 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 2 & -1 \\\\ 3 & 5 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$, $B = \\begin{pmatrix} 15 & 7 \\\\ -19 & -8 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-under-change-of-basis"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-matrix-similar-only-to-itself-is-scalar",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "A 2×2 Matrix Similar Only to Itself Must Be Scalar",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $K$ be a field and let $A = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}$ be a $2 \\times 2$ matrix over $K$ such that the **only** matrix similar to $A$ is $A$ itself (that is, $P A P^{-1} = A$ for every invertible $2 \\times 2$ matrix $P$ over $K$). Prove that $A$ is a scalar matrix, i.e.\n\n$$A = \\lambda I_2 = \\begin{pmatrix} \\lambda & 0 \\\\ 0 & \\lambda \\end{pmatrix}$$\n\nfor some $\\lambda \\in K$.",
+    "hints": "Rewrite $P A P^{-1} = A$ as $P A = A P$ for every invertible $P$, and test two simple invertible matrices—an elementary shear matrix such as $P_1 = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ and the permutation matrix $P_2 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$.",
+    "solution": "The condition $P A P^{-1} = A$ for every invertible $2 \\times 2$ matrix $P$ is equivalent to $P A = A P$ for every invertible $P \\in \\mathrm{GL}_2(K)$.\n\n### 1. Testing an elementary shear matrix\n\nTake $P_1 = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$, which is invertible over every field $K$ since $\\det(P_1) = 1$. Computing both products:\n\n$$P_1 A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix} = \\begin{pmatrix} a_{11} + a_{21} & a_{12} + a_{22} \\\\ a_{21} & a_{22} \\end{pmatrix},$$\n\n$$A P_1 = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} a_{11} & a_{11} + a_{12} \\\\ a_{21} & a_{21} + a_{22} \\end{pmatrix}.$$\n\nEquating entries of $P_1 A = A P_1$ gives:\n- From the $(1, 1)$-entry: $a_{11} + a_{21} = a_{11} \\implies a_{21} = 0$.\n- From the $(1, 2)$-entry: $a_{12} + a_{22} = a_{11} + a_{12} \\implies a_{11} = a_{22}$.\n\n### 2. Testing the permutation (swap) matrix\n\nNow take $P_2 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$, which is invertible since $\\det(P_2) = -1$ (and $P_2^2 = I_2$). Then\n\n$$P_2 A = \\begin{pmatrix} a_{21} & a_{22} \\\\ a_{11} & a_{12} \\end{pmatrix}, \\qquad A P_2 = \\begin{pmatrix} a_{12} & a_{11} \\\\ a_{22} & a_{21} \\end{pmatrix}.$$\n\nComparing the $(1, 1)$-entries of $P_2 A = A P_2$ gives $a_{12} = a_{21}$. Since we already know $a_{21} = 0$, it follows that $a_{12} = 0$.\n\n### 3. Conclusion\n\nSetting $\\lambda = a_{11} = a_{22}$, we obtain\n\n$$A = \\begin{pmatrix} \\lambda & 0 \\\\ 0 & \\lambda \\end{pmatrix} = \\lambda I_2. \\qquad \\square$$",
+    "quiz_prompt": "In the proof that $P A = A P$ for all invertible $P$ forces $A = \\lambda I_2$, what does commuting with the shear $P_1 = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ alone establish?",
+    "quiz_options": [
+      "$a_{21} = 0$ and $a_{11} = a_{22}$ (leaving only $a_{12} = 0$ to be deduced from another invertible matrix)",
+      "$a_{12} = 0$ and $a_{21} = 0$, with $a_{11}$ and $a_{22}$ arbitrary",
+      "$a_{11} = a_{22} = 0$",
+      "$A = I_2$ directly"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar",
+      "la-lmm-mr-scalar-operator-matrix-in-any-basis"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-similar-matrices-same-rank-and-invertibility",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Similar Matrices Have the Same Rank and Invertibility",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $A$ and $B$ be similar $n \\times n$ matrices over a field $K$ (so $B = P A P^{-1}$ for some invertible $n \\times n$ matrix $P$). Prove that $\\operatorname{rank}(B) = \\operatorname{rank}(A)$, and deduce that $B$ is invertible if and only if $A$ is invertible.",
+    "hints": "Either use the fact that multiplying a matrix on the left or right by an invertible matrix preserves rank (e.g. via $\\operatorname{rank}(XY) \\le \\min(\\operatorname{rank}(X), \\operatorname{rank}(Y))$ applied to $B = PAP^{-1}$ and $A = P^{-1}BP$), or interpret $A$ and $B$ as matrices of the same linear operator $T : K^n \\to K^n$ in two different bases.",
+    "solution": "Let $B = P A P^{-1}$ with $P$ invertible.\n\n### 1. Proof that $\\operatorname{rank}(B) = \\operatorname{rank}(A)$\n\nRecall that for any matrices whose product is defined, $\\operatorname{rank}(XY) \\le \\operatorname{rank}(X)$ and $\\operatorname{rank}(XY) \\le \\operatorname{rank}(Y)$ (since the column space of $XY$ is contained in the column space of $X$, and $\\dim\\operatorname{im}(XY) \\le \\dim\\operatorname{im}(Y)$).\n\nApplying this to $B = P A P^{-1}$ gives\n\n$$\\operatorname{rank}(B) = \\operatorname{rank}(P A P^{-1}) \\le \\operatorname{rank}(P A) \\le \\operatorname{rank}(A).$$\n\nConversely, rewriting $A = P^{-1} B P$ and applying the same inequality yields\n\n$$\\operatorname{rank}(A) = \\operatorname{rank}(P^{-1} B P) \\le \\operatorname{rank}(P^{-1} B) \\le \\operatorname{rank}(B).$$\n\nCombining both inequalities forces $\\operatorname{rank}(B) = \\operatorname{rank}(A)$.\n\n*(Conceptual alternative: $A$ and $B$ represent the same linear operator $T : K^n \\to K^n$ in two bases, so $\\operatorname{rank}(A) = \\dim(\\operatorname{im} T) = \\operatorname{rank}(B)$.)*\n\n### 2. Deduction for invertibility\n\nAn $n \\times n$ matrix is invertible if and only if its rank equals $n$. Since $\\operatorname{rank}(B) = \\operatorname{rank}(A)$,\n\n$$B \\text{ is invertible} \\iff \\operatorname{rank}(B) = n \\iff \\operatorname{rank}(A) = n \\iff A \\text{ is invertible}.$$\n\n*(Direct check: if $A$ is invertible, then $B = P A P^{-1}$ has explicit inverse $B^{-1} = P A^{-1} P^{-1}$.)* $\\square$",
+    "quiz_prompt": "How does the inequality $\\operatorname{rank}(XY) \\le \\min(\\operatorname{rank}(X), \\operatorname{rank}(Y))$ prove that $\\operatorname{rank}(P A P^{-1}) = \\operatorname{rank}(A)$?",
+    "quiz_options": [
+      "It gives $\\operatorname{rank}(B) \\le \\operatorname{rank}(A)$ from $B = P A P^{-1}$, and the reverse inequality $\\operatorname{rank}(A) \\le \\operatorname{rank}(B)$ from $A = P^{-1} B P$",
+      "It shows that $\\operatorname{rank}(P) = \\operatorname{rank}(A)$",
+      "It only works when $A$ is already invertible",
+      "It proves that $B$ and $A$ have the exact same column space"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-rectangular-matrix-evaluation-p2-to-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of an Evaluation-and-Derivative Linear Map from P₂(R) to R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $F : P_2(\\mathbb{R}) \\to \\mathbb{R}^2$ be the linear map defined by\n\n$$F(q) = \\big(q(1),\\; q'(-1)\\big).$$\n\nFind the $2 \\times 3$ matrix $[F]_{E, E'}$ representing $F$ relative to the standard monomial basis $E = \\{1,\\; t,\\; t^2\\}$ of $P_2(\\mathbb{R})$ and the usual basis $E' = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$.",
+    "hints": "Evaluate $F(1)$, $F(t)$, and $F(t^2)$ and place the resulting vectors in $\\mathbb{R}^2$ as the three columns of the $2 \\times 3$ matrix $[F]_{E, E'}$.",
+    "solution": "Evaluate $F(q) = \\big(q(1),\\; q'(-1)\\big)$ on each basis polynomial in $E = \\{1, t, t^2\\}$:\n\n- For $q(t) = 1$: $q(1) = 1$ and $q'(-1) = 0$, so $F(1) = (1, 0)$.\n- For $q(t) = t$: $q(1) = 1$ and $q'(-1) = 1$, so $F(t) = (1, 1)$.\n- For $q(t) = t^2$: $q(1) = 1$ and $q'(t) = 2t \\implies q'(-1) = -2$, so $F(t^2) = (1, -2)$.\n\nPlacing $[F(1)]_{E'}$, $[F(t)]_{E'}$, and $[F(t^2)]_{E'}$ as the columns gives the $2 \\times 3$ matrix\n\n$$\\boxed{[F]_{E, E'} = \\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & -2 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $2 \\times 3$ matrix $[F]_{E, E'}$ representing $F(q) = (q(1),\\; q'(-1))$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & -2 \\\\ 1 & 1 & 1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-rectangular-matrix-r2-to-r4",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Linear Map from R² to R⁴ in the Usual Bases",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $F : \\mathbb{R}^2 \\to \\mathbb{R}^4$ be the linear map defined by\n\n$$F(x, y) = (2x - y,\\; x + 3y,\\; -4x + 5y,\\; 3y).$$\n\nFind the $4 \\times 2$ matrix $[F]_{E, E'}$ representing $F$ relative to the usual bases $E$ of $\\mathbb{R}^2$ and $E'$ of $\\mathbb{R}^4$.",
+    "hints": "Compute $F(1, 0)$ and $F(0, 1)$ and place them as the two columns of the $4 \\times 2$ matrix.",
+    "solution": "Evaluate $F$ on the standard basis vectors of $\\mathbb{R}^2$:\n\n- $F(1, 0) = (2,\\; 1,\\; -4,\\; 0)$,\n- $F(0, 1) = (-1,\\; 3,\\; 5,\\; 3)$.\n\nPlacing these as the columns yields\n\n$$\\boxed{[F]_{E, E'} = \\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\\\ -4 & 5 \\\\ 0 & 3 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $4 \\times 2$ matrix $[F]_{E, E'}$ representing $F : \\mathbb{R}^2 \\to \\mathbb{R}^4$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 2 & 1 & -4 & 0 \\\\ -1 & 3 & 5 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\\\ -4 & 5 \\\\ 0 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\\\ -4 & 5 \\\\ 3 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -1 & 2 \\\\ 3 & 1 \\\\ 5 & -4 \\\\ 3 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-linear-map-r3-to-r2-nonstandard-bases",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Linear Map from R³ to R² Relative to Non-Standard Bases",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $G : \\mathbb{R}^3 \\to \\mathbb{R}^2$ be the linear map defined by\n\n$$G(x, y, z) = (x + 2y - z,\\; 3x - y + 2z),$$\n\nand consider the bases $S = \\{u_1, u_2, u_3\\} = \\{(1, 0, 1),\\; (0, 1, 1),\\; (1, 1, 0)\\}$ of $\\mathbb{R}^3$ and $S' = \\{w_1, w_2\\} = \\{(1, 2),\\; (2, 5)\\}$ of $\\mathbb{R}^2$.\n\nFind the $2 \\times 3$ matrix $A = [G]_{S, S'}$ representing $G$ relative to $S$ and $S'$, and for $v = (2, 4, 2)$ compute $[v]_S$ and $[G(v)]_{S'}$ (verifying $A[v]_S = [G(v)]_{S'}$).",
+    "hints": "Evaluate $G(u_1), G(u_2), G(u_3)$ and convert each output to $S'$-coordinates using $Q = (w_1 \\mid w_2)^{-1} = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}$. Then find $[v]_S$ and check $A[v]_S = [G(v)]_{S'}$.",
+    "solution": "### 1. Converting $\\mathbb{R}^2$ vectors to $S'$-coordinates\n\nSince $M_{S'} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 5 \\end{pmatrix}$ has $\\det(M_{S'}) = 1$, the change-of-coordinates matrix from the usual basis of $\\mathbb{R}^2$ to $S'$ is\n\n$$Q = M_{S'}^{-1} = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}.$$\n\n### 2. Matrix $A = [G]_{S, S'}$\n\nEvaluate $G$ on each vector of $S$:\n\n- $G(1, 0, 1) = (0, 5) \\implies [G(u_1)]_{S'} = Q\\begin{pmatrix} 0 \\\\ 5 \\end{pmatrix} = \\begin{pmatrix} -10 \\\\ 5 \\end{pmatrix}$,\n- $G(0, 1, 1) = (1, 1) \\implies [G(u_2)]_{S'} = Q\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}$,\n- $G(1, 1, 0) = (3, 2) \\implies [G(u_3)]_{S'} = Q\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 11 \\\\ -4 \\end{pmatrix}$.\n\nPlacing these three columns side by side yields\n\n$$\\boxed{A = [G]_{S, S'} = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}}.$$\n\n### 3. Coordinates $[v]_S$ and $[G(v)]_{S'}$ for $v = (2, 4, 2)$\n\nNotice that $v = (2, 4, 2) = 0(1, 0, 1) + 2(0, 1, 1) + 2(1, 1, 0)$, so $\\boxed{[v]_S = (0, 2, 2)^T}$.\n\nApplying $A$ gives\n\n$$[G(v)]_{S'} = A\\,[v]_S = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}\\begin{pmatrix} 0 \\\\ 2 \\\\ 2 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}}.$$\n\n*(Check directly: $G(2, 4, 2) = (2 + 8 - 2,\\; 6 - 4 + 4) = (8, 6)$, and $Q\\begin{pmatrix} 8 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} 40 - 12 \\\\ -16 + 6 \\end{pmatrix} = \\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}$.)*",
+    "quiz_prompt": "What are $A = [G]_{S, S'}$, $[v]_S$, and $[G(v)]_{S'}$ for $v = (2, 4, 2)$?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 0 \\\\ 2 \\\\ 2 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 0 & 1 & 3 \\\\ 5 & 1 & 2 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 0 \\\\ 2 \\\\ 2 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} 8 \\\\ 6 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} -10 & 5 \\\\ 3 & -1 \\\\ 11 & -4 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 2 \\\\ 0 \\\\ 2 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 2 \\\\ 2 \\\\ 0 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} -14 \\\\ 8 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-under-change-of-bases",
+      "la-lmm-mr-rectangular-matrix-evaluation-p2-to-r2"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-operator-two-different-bases-s-and-sprime-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-change-of-basis",
+    "title": "Matrix of a Linear Operator on R² Relative to Two Different Bases S and S'",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $H : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the linear operator defined by $H(x, y) = (3x - y,\\; 2x + 4y)$, and consider the two bases\n\n$$S = \\{u_1, u_2\\} = \\{(1, 2),\\; (1, 3)\\} \\qquad \\text{and} \\qquad S' = \\{w_1, w_2\\} = \\{(2, 1),\\; (3, 2)\\}$$\n\nof $\\mathbb{R}^2$. Find the $2 \\times 2$ matrix $A = [H]_{S, S'}$ representing $H$ from the domain basis $S$ to the codomain basis $S'$ (so its $j$-th column is $[H(u_j)]_{S'}$).",
+    "hints": "Evaluate $H(u_1)$ and $H(u_2)$, and convert both outputs to $S'$-coordinates by multiplying by $M_{S'}^{-1} = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}^{-1}$. (Equivalently, $[H]_{S, S'} = M_{S'}^{-1} [H]_E M_S$.)",
+    "solution": "### 1. Change-of-coordinates matrix from $E$ to $S'$\n\nFor $S' = \\{(2, 1),\\; (3, 2)\\}$, we have $M_{S'} = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}$ with $\\det(M_{S'}) = 4 - 3 = 1$, so\n\n$$M_{S'}^{-1} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}.$$\n\n### 2. Computing $[H(u_1)]_{S'}$ and $[H(u_2)]_{S'}$\n\nEvaluate $H(x, y) = (3x - y,\\; 2x + 4y)$ on $S$:\n\n- $H(1, 2) = (1, 10) \\implies [H(u_1)]_{S'} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 10 \\end{pmatrix} = \\begin{pmatrix} -28 \\\\ 19 \\end{pmatrix}$,\n- $H(1, 3) = (0, 14) \\implies [H(u_2)]_{S'} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}\\begin{pmatrix} 0 \\\\ 14 \\end{pmatrix} = \\begin{pmatrix} -42 \\\\ 28 \\end{pmatrix}$.\n\nTherefore\n\n$$\\boxed{A = [H]_{S, S'} = \\begin{pmatrix} -28 & -42 \\\\ 19 & 28 \\end{pmatrix}}.$$\n\n*(Check: $-28(2, 1) + 19(3, 2) = (-56 + 57,\\; -28 + 38) = (1, 10) = H(1, 2)$, and $-42(2, 1) + 28(3, 2) = (0, 14) = H(1, 3)$.)*",
+    "quiz_prompt": "What is the matrix $A = [H]_{S, S'}$ representing $H$ from basis $S$ to basis $S'$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} -28 & 19 \\\\ -42 & 28 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -28 & -42 \\\\ 19 & 28 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ 10 & 14 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 28 & 42 \\\\ -19 & -28 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-under-change-of-bases"
+    ],
+    "archived": false
   }
 ]
