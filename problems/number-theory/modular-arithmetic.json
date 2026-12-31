@@ -3,7 +3,7 @@
     "key": "ma-lc-product-of-units-inverse",
     "area": "modular-arithmetic",
     "topic": "linear-congruences",
-    "subtopic": "units-and-modular-inverses",
+    "subtopic": "Units and Modular Inverses",
     "title": "Product of Units Modulo m",
     "difficulty": "Easy",
     "problem_type": "Proof",
@@ -24,7 +24,7 @@
   {
     "area": "modular-arithmetic",
     "topic": "linear-congruences",
-    "subtopic": "units-and-modular-inverses",
+    "subtopic": "Units and Modular Inverses",
     "source": "",
     "archived": false,
     "key": "ma-lc-unit-iff-coprime",
@@ -46,7 +46,7 @@
   {
     "area": "modular-arithmetic",
     "topic": "linear-congruences",
-    "subtopic": "units-and-modular-inverses",
+    "subtopic": "Units and Modular Inverses",
     "source": "",
     "archived": false,
     "key": "ma-lc-list-units-and-inverses",
@@ -71,7 +71,7 @@
   {
     "area": "modular-arithmetic",
     "topic": "linear-congruences",
-    "subtopic": "units-and-modular-inverses",
+    "subtopic": "Units and Modular Inverses",
     "source": "",
     "archived": false,
     "key": "ma-lc-inverse-by-euclid",
@@ -96,7 +96,7 @@
   {
     "area": "modular-arithmetic",
     "topic": "linear-congruences",
-    "subtopic": "units-and-modular-inverses",
+    "subtopic": "Units and Modular Inverses",
     "source": "",
     "archived": false,
     "key": "ma-lc-inverse-exists-or-not",
@@ -121,7 +121,7 @@
   {
     "area": "modular-arithmetic",
     "topic": "linear-congruences",
-    "subtopic": "units-and-modular-inverses",
+    "subtopic": "Units and Modular Inverses",
     "source": "",
     "archived": false,
     "key": "ma-lc-decode-affine-map",

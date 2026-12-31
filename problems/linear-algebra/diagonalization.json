@@ -2,7 +2,7 @@
   {
     "area": "linear-algebra",
     "topic": "eigenvalues-eigenvectors",
-    "subtopic": "diagonalization",
+    "subtopic": "Diagonalization",
     "source": "",
     "archived": false,
     "key": "la-ev-diag-diagonalizable-iff-similar-to-diagonal",
