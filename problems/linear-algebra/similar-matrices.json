@@ -1,0 +1,154 @@
+[
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "similar-matrices",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-same-operator-iff-similar",
+    "title": "Matrices Represent the Same Operator Iff They Are Similar",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $K$ be a field and $A, B$ be $n \\times n$ matrices over $K$. Recall that $A$ and $B$ are **similar** if $B = R^{-1}AR$ for some invertible $n \\times n$ matrix $R$.\n\n**Coordinates.** If $S = \\{u_1, \\dots, u_n\\}$ is a basis of $V$, every $v \\in V$ can be written uniquely as $v = \\alpha_1 u_1 + \\dots + \\alpha_n u_n$; its coordinate vector is the column $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$ and a basis $S = \\{u_1, \\dots, u_n\\}$, write $T(u_j) = \\sum_{i=1}^n a_{ij} u_i$. Then\n$$[T]_{S} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{n1} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_{S} \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_{S} \\Big),$$\nso the $j$-th column of $[T]_{S}$ is $[T(u_j)]_{S}$.\n\n**Change of coordinates.** Let $S = \\{u_1, \\dots, u_n\\}$ and $S' = \\{u_1', \\dots, u_n'\\}$ be bases of $V$. The change-of-coordinates matrix from $S$ to $S'$ is the matrix $P = [p_{ij}]$ with\n$$[v]_{S'} = P\\,[v]_S \\quad \\text{for every } v \\in V, \\qquad \\text{equivalently} \\qquad u_j = \\sum_{k=1}^n p_{kj}\\, u_k', \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[u_j]_{S'}$, the old basis vector $u_j$ written in the new basis $S'$:\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [u_1]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S'} \\Big).$$\n$P$ is invertible, and $P^{-1}$ is the change-of-coordinates matrix from $S'$ to $S$: $[v]_S = P^{-1}[v]_{S'}$.\n\nSay that $A$ and $B$ **represent the same operator** if there exist an $n$-dimensional vector space $V$ over $K$, a linear operator $T: V \\to V$ and bases $S, S'$ of $V$ with $A = [T]_S$ and $B = [T]_{S'}$.\n\nProve that $A$ and $B$ represent the same operator if and only if they are similar.",
+    "hints": "($\\Rightarrow$) Use the change-of-basis formula $[T]_{S'} = P[T]_S P^{-1}$ and take $R = P^{-1}$. ($\\Leftarrow$) Take $V = K^n$, $T(x) = Ax$ and $S$ the usual basis, so $[T]_S = A$. Choose $S'$ to be the columns of $R$, and find the change-of-coordinates matrix from $S$ to $S'$.",
+    "solution": "We use the formula $[T]_{S'} = P\\,[T]_S\\,P^{-1}$, where $P$ is the change-of-coordinates matrix from $S$ to $S'$. It follows from $[T]_{S'}[v]_{S'} = [T(v)]_{S'} = P[T(v)]_S = P[T]_S[v]_S = P[T]_S P^{-1}[v]_{S'}$ for all $v$.\n\n### ($\\Rightarrow$)\n\nSuppose $A = [T]_S$ and $B = [T]_{S'}$. With $P$ the change-of-coordinates matrix from $S$ to $S'$,\n$$B = PAP^{-1} = R^{-1}AR \\qquad \\text{with } R = P^{-1},$$\nso $A$ and $B$ are similar.\n\n### ($\\Leftarrow$)\n\nSuppose $B = R^{-1}AR$ with $R$ invertible. Let $V = K^n$, $T(x) = Ax$, and $S = \\{\\mathbf{e}_1, \\dots, \\mathbf{e}_n\\}$ the usual basis. Since $T(\\mathbf{e}_j) = A\\mathbf{e}_j$ is the $j$-th column of $A$, we get $[T]_S = A$.\n\nLet $S' = \\{w_1, \\dots, w_n\\}$ be the columns of $R$; they form a basis of $K^n$ because $R$ is invertible. For $v \\in K^n$ with $[v]_{S'} = x = (\\alpha_1, \\dots, \\alpha_n)^T$, we have $v = \\sum_j \\alpha_j w_j = Rx$, and $[v]_S = v$. So $[v]_S = R[v]_{S'}$: $R$ is the change-of-coordinates matrix from $S'$ to $S$, and the one from $S$ to $S'$ is $P = R^{-1}$. Therefore\n$$[T]_{S'} = PAP^{-1} = R^{-1}AR = B.$$\nSo $A = [T]_S$ and $B = [T]_{S'}$ represent the same operator $T$.",
+    "quiz_prompt": "In the ($\\Leftarrow$) direction, with $S$ the usual basis of $K^n$ and $S'$ the columns of $R$, what is the change-of-coordinates matrix $P$ from $S$ to $S'$?",
+    "quiz_options": [
+      "$P = R$",
+      "$P = R^T$",
+      "$P = A$",
+      "$P = R^{-1}$, because $R$ converts $S'$-coordinates to $S$-coordinates"
+    ],
+    "quiz_correct_index": 3,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-under-change-of-basis"
+    ]
+  },
+  {
+    "key": "la-lmm-mr-similarity-trace-det-verification",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "similar-matrices",
+    "title": "Computing a Similar Matrix B = PAP⁻¹ and Verifying Trace and Determinant",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Consider the matrices\n\n$$A = \\begin{pmatrix} 3 & -2 \\\\ 5 & -1 \\end{pmatrix} \\qquad \\text{and} \\qquad P = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}.$$\n\nCompute the similar matrix $B = P A P^{-1}$, and verify directly that $\\operatorname{tr}(B) = \\operatorname{tr}(A)$ and $\\det(B) = \\det(A)$.",
+    "hints": "Invert $P$ (note $\\det(P) = 1$), multiply $P A P^{-1}$ carefully, and then compute the trace (sum of diagonal entries) and determinant of both $A$ and $B$.",
+    "solution": "### 1. Computing $B = P A P^{-1}$\n\nSince $\\det(P) = 2 \\cdot 2 - 3 \\cdot 1 = 1$, we have $P^{-1} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}$. Multiplying:\n\n$$P A = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 3 & -2 \\\\ 5 & -1 \\end{pmatrix} = \\begin{pmatrix} 21 & -7 \\\\ 13 & -4 \\end{pmatrix},$$\n\n$$B = (PA) P^{-1} = \\begin{pmatrix} 21 & -7 \\\\ 13 & -4 \\end{pmatrix}\\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 49 & -77 \\\\ 30 & -47 \\end{pmatrix}}.$$\n\n### 2. Verifying trace and determinant\n\n- **Trace:** $\\operatorname{tr}(A) = 3 + (-1) = \\boxed{2}$ and $\\operatorname{tr}(B) = 49 + (-47) = 2$, so $\\operatorname{tr}(B) = \\operatorname{tr}(A)$.\n- **Determinant:** $\\det(A) = 3(-1) - (-2)(5) = -3 + 10 = \\boxed{7}$ and $\\det(B) = 49(-47) - (-77)(30) = -2303 + 2310 = 7$, so $\\det(B) = \\det(A)$.",
+    "quiz_prompt": "What are the similar matrix $B = P A P^{-1}$ and the shared values of $\\operatorname{tr}$ and $\\det$?",
+    "quiz_options": [
+      "$B = \\begin{pmatrix} 49 & -77 \\\\ 30 & -47 \\end{pmatrix}$, $\\operatorname{tr} = 2$, $\\det = 7$",
+      "$B = \\begin{pmatrix} -47 & 77 \\\\ -30 & 49 \\end{pmatrix}$, $\\operatorname{tr} = 2$, $\\det = 7$",
+      "$B = \\begin{pmatrix} 49 & 30 \\\\ -77 & -47 \\end{pmatrix}$, $\\operatorname{tr} = 2$, $\\det = -7$",
+      "$B = \\begin{pmatrix} 21 & -7 \\\\ 13 & -4 \\end{pmatrix}$, $\\operatorname{tr} = 17$, $\\det = 7$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-trace-det-operator-p1",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "similar-matrices",
+    "title": "Trace and Determinant of a Differential-Type Operator on P₁(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : P_1(\\mathbb{R}) \\to P_1(\\mathbb{R})$ be the linear operator defined by\n\n$$(Tq)(t) = 3q(t) + (2t - 1)q'(t).$$\n\nFind the trace $\\operatorname{tr}(T)$ and determinant $\\det(T)$ of $T$.",
+    "hints": "Because trace and determinant are similarity invariants, they can be computed from the matrix $[T]_E$ relative to any convenient basis—such as the standard monomial basis $E = \\{1, t\\}$ of $P_1(\\mathbb{R})$.",
+    "solution": "Compute the matrix $[T]_E$ relative to the standard basis $E = \\{1, t\\}$ of $P_1(\\mathbb{R})$:\n\n- $T(1) = 3(1) + (2t - 1)(0) = 3 = 3 \\cdot 1 + 0 \\cdot t$,\n- $T(t) = 3t + (2t - 1)(1) = -1 + 5t = (-1) \\cdot 1 + 5 \\cdot t$.\n\nThus\n\n$$[T]_E = \\begin{pmatrix} 3 & -1 \\\\ 0 & 5 \\end{pmatrix}.$$\n\nSince trace and determinant are independent of the chosen basis,\n\n$$\\operatorname{tr}(T) = \\operatorname{tr}([T]_E) = 3 + 5 = \\boxed{8}, \\qquad \\det(T) = \\det([T]_E) = 3 \\cdot 5 - (-1) \\cdot 0 = \\boxed{15}.$$",
+    "quiz_prompt": "What are $\\operatorname{tr}(T)$ and $\\det(T)$ for $(Tq)(t) = 3q(t) + (2t - 1)q'(t)$ on $P_1(\\mathbb{R})$?",
+    "quiz_options": [
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = 6$",
+      "$\\operatorname{tr}(T) = 8$, $\\det(T) = 15$",
+      "$\\operatorname{tr}(T) = 8$, $\\det(T) = -15$",
+      "$\\operatorname{tr}(T) = 6$, $\\det(T) = 9$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-similarity-trace-det-verification"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-trace-det-operator-r3",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "similar-matrices",
+    "title": "Trace and Determinant of a Linear Operator on R³",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be the linear operator defined by\n\n$$T(x, y, z) = (2x - y + 3z,\\; -x + 4y - 2z,\\; 3x + y - z).$$\n\nFind the trace $\\operatorname{tr}(T)$ and determinant $\\det(T)$ of $T$.",
+    "hints": "Write down the standard matrix $A = [T]_E$, sum its diagonal entries for $\\operatorname{tr}(T)$, and expand along the first row (or column) to compute $\\det(A)$.",
+    "solution": "Relative to the usual basis $E$ of $\\mathbb{R}^3$, the matrix of $T$ is\n\n$$A = [T]_E = \\begin{pmatrix} 2 & -1 & 3 \\\\ -1 & 4 & -2 \\\\ 3 & 1 & -1 \\end{pmatrix}.$$\n\n### 1. Trace\n\n$$\\operatorname{tr}(T) = 2 + 4 + (-1) = \\boxed{5}.$$\n\n### 2. Determinant\n\nExpanding along the first row:\n\n$$\\begin{aligned}\\det(T) &= 2\\begin{vmatrix} 4 & -2 \\\\ 1 & -1 \\end{vmatrix} - (-1)\\begin{vmatrix} -1 & -2 \\\\ 3 & -1 \\end{vmatrix} + 3\\begin{vmatrix} -1 & 4 \\\\ 3 & 1 \\end{vmatrix} \\\\ &= 2(-4 + 2) + 1(1 + 6) + 3(-1 - 12) \\\\ &= -4 + 7 - 39 = \\boxed{-36}.\\end{aligned}$$",
+    "quiz_prompt": "What are $\\operatorname{tr}(T)$ and $\\det(T)$?",
+    "quiz_options": [
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = -36$",
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = 36$",
+      "$\\operatorname{tr}(T) = 5$, $\\det(T) = -50$",
+      "$\\operatorname{tr}(T) = 7$, $\\det(T) = -36$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-operator-matrix-usual-basis-r3",
+      "la-lmm-mr-similarity-trace-det-verification"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-matrix-similar-only-to-itself-is-scalar",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "similar-matrices",
+    "title": "A 2×2 Matrix Similar Only to Itself Must Be Scalar",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $K$ be a field and let $A = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}$ be a $2 \\times 2$ matrix over $K$ such that the **only** matrix similar to $A$ is $A$ itself (that is, $P A P^{-1} = A$ for every invertible $2 \\times 2$ matrix $P$ over $K$). Prove that $A$ is a scalar matrix, i.e.\n\n$$A = \\lambda I_2 = \\begin{pmatrix} \\lambda & 0 \\\\ 0 & \\lambda \\end{pmatrix}$$\n\nfor some $\\lambda \\in K$.",
+    "hints": "Rewrite $P A P^{-1} = A$ as $P A = A P$ for every invertible $P$, and test two simple invertible matrices—an elementary shear matrix such as $P_1 = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ and the permutation matrix $P_2 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$.",
+    "solution": "The condition $P A P^{-1} = A$ for every invertible $2 \\times 2$ matrix $P$ is equivalent to $P A = A P$ for every invertible $P \\in \\mathrm{GL}_2(K)$.\n\n### 1. Testing an elementary shear matrix\n\nTake $P_1 = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$, which is invertible over every field $K$ since $\\det(P_1) = 1$. Computing both products:\n\n$$P_1 A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix} = \\begin{pmatrix} a_{11} + a_{21} & a_{12} + a_{22} \\\\ a_{21} & a_{22} \\end{pmatrix},$$\n\n$$A P_1 = \\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} a_{11} & a_{11} + a_{12} \\\\ a_{21} & a_{21} + a_{22} \\end{pmatrix}.$$\n\nEquating entries of $P_1 A = A P_1$ gives:\n- From the $(1, 1)$-entry: $a_{11} + a_{21} = a_{11} \\implies a_{21} = 0$.\n- From the $(1, 2)$-entry: $a_{12} + a_{22} = a_{11} + a_{12} \\implies a_{11} = a_{22}$.\n\n### 2. Testing the permutation (swap) matrix\n\nNow take $P_2 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$, which is invertible since $\\det(P_2) = -1$ (and $P_2^2 = I_2$). Then\n\n$$P_2 A = \\begin{pmatrix} a_{21} & a_{22} \\\\ a_{11} & a_{12} \\end{pmatrix}, \\qquad A P_2 = \\begin{pmatrix} a_{12} & a_{11} \\\\ a_{22} & a_{21} \\end{pmatrix}.$$\n\nComparing the $(1, 1)$-entries of $P_2 A = A P_2$ gives $a_{12} = a_{21}$. Since we already know $a_{21} = 0$, it follows that $a_{12} = 0$.\n\n### 3. Conclusion\n\nSetting $\\lambda = a_{11} = a_{22}$, we obtain\n\n$$A = \\begin{pmatrix} \\lambda & 0 \\\\ 0 & \\lambda \\end{pmatrix} = \\lambda I_2. \\qquad \\square$$",
+    "quiz_prompt": "In the proof that $P A = A P$ for all invertible $P$ forces $A = \\lambda I_2$, what does commuting with the shear $P_1 = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ alone establish?",
+    "quiz_options": [
+      "$a_{21} = 0$ and $a_{11} = a_{22}$ (leaving only $a_{12} = 0$ to be deduced from another invertible matrix)",
+      "$a_{12} = 0$ and $a_{21} = 0$, with $a_{11}$ and $a_{22}$ arbitrary",
+      "$a_{11} = a_{22} = 0$",
+      "$A = I_2$ directly"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar",
+      "la-lmm-mr-scalar-operator-matrix-in-any-basis"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-similar-matrices-same-rank-and-invertibility",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "similar-matrices",
+    "title": "Similar Matrices Have the Same Rank and Invertibility",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $A$ and $B$ be similar $n \\times n$ matrices over a field $K$ (so $B = P A P^{-1}$ for some invertible $n \\times n$ matrix $P$). Prove that $\\operatorname{rank}(B) = \\operatorname{rank}(A)$, and deduce that $B$ is invertible if and only if $A$ is invertible.",
+    "hints": "Either use the fact that multiplying a matrix on the left or right by an invertible matrix preserves rank (e.g. via $\\operatorname{rank}(XY) \\le \\min(\\operatorname{rank}(X), \\operatorname{rank}(Y))$ applied to $B = PAP^{-1}$ and $A = P^{-1}BP$), or interpret $A$ and $B$ as matrices of the same linear operator $T : K^n \\to K^n$ in two different bases.",
+    "solution": "Let $B = P A P^{-1}$ with $P$ invertible.\n\n### 1. Proof that $\\operatorname{rank}(B) = \\operatorname{rank}(A)$\n\nRecall that for any matrices whose product is defined, $\\operatorname{rank}(XY) \\le \\operatorname{rank}(X)$ and $\\operatorname{rank}(XY) \\le \\operatorname{rank}(Y)$ (since the column space of $XY$ is contained in the column space of $X$, and $\\dim\\operatorname{im}(XY) \\le \\dim\\operatorname{im}(Y)$).\n\nApplying this to $B = P A P^{-1}$ gives\n\n$$\\operatorname{rank}(B) = \\operatorname{rank}(P A P^{-1}) \\le \\operatorname{rank}(P A) \\le \\operatorname{rank}(A).$$\n\nConversely, rewriting $A = P^{-1} B P$ and applying the same inequality yields\n\n$$\\operatorname{rank}(A) = \\operatorname{rank}(P^{-1} B P) \\le \\operatorname{rank}(P^{-1} B) \\le \\operatorname{rank}(B).$$\n\nCombining both inequalities forces $\\operatorname{rank}(B) = \\operatorname{rank}(A)$.\n\n*(Conceptual alternative: $A$ and $B$ represent the same linear operator $T : K^n \\to K^n$ in two bases, so $\\operatorname{rank}(A) = \\dim(\\operatorname{im} T) = \\operatorname{rank}(B)$.)*\n\n### 2. Deduction for invertibility\n\nAn $n \\times n$ matrix is invertible if and only if its rank equals $n$. Since $\\operatorname{rank}(B) = \\operatorname{rank}(A)$,\n\n$$B \\text{ is invertible} \\iff \\operatorname{rank}(B) = n \\iff \\operatorname{rank}(A) = n \\iff A \\text{ is invertible}.$$\n\n*(Direct check: if $A$ is invertible, then $B = P A P^{-1}$ has explicit inverse $B^{-1} = P A^{-1} P^{-1}$.)* $\\square$",
+    "quiz_prompt": "How does the inequality $\\operatorname{rank}(XY) \\le \\min(\\operatorname{rank}(X), \\operatorname{rank}(Y))$ prove that $\\operatorname{rank}(P A P^{-1}) = \\operatorname{rank}(A)$?",
+    "quiz_options": [
+      "It gives $\\operatorname{rank}(B) \\le \\operatorname{rank}(A)$ from $B = P A P^{-1}$, and the reverse inequality $\\operatorname{rank}(A) \\le \\operatorname{rank}(B)$ from $A = P^{-1} B P$",
+      "It shows that $\\operatorname{rank}(P) = \\operatorname{rank}(A)$",
+      "It only works when $A$ is already invertible",
+      "It proves that $B$ and $A$ have the exact same column space"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar"
+    ],
+    "archived": false
+  }
+]

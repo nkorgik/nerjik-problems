@@ -1,0 +1,350 @@
+[
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-matrix-times-coordinates",
+    "title": "The Matrix of an Operator Acts on Coordinates",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with basis $S = \\{u_1, u_2, \\dots, u_n\\}$.\n\n**Coordinates.** Every $v \\in V$ can be written uniquely as $v = \\alpha_1 u_1 + \\dots + \\alpha_n u_n$; its coordinate vector is the column $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T \\in K^n$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$, expand the image of each basis vector in the basis $S$:\n$$T(u_j) = a_{1j} u_1 + a_{2j} u_2 + \\dots + a_{nj} u_n = \\sum_{i=1}^n a_{ij} u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $T$ relative to $S$ is\n$$[T]_S = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} & a_{n2} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_S \\;\\Big|\\; [T(u_2)]_S \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_S \\Big),$$\nso the $j$-th **column** of $[T]_S$ is the coordinate vector of $T(u_j)$.\n\nProve that for every vector $v \\in V$,\n$$[T]_S\\,[v]_S = [T(v)]_S.$$",
+    "hints": "Write $v = \\sum_j \\alpha_j u_j$ and use linearity of $T$ to get $T(v) = \\sum_j \\alpha_j T(u_j)$. Substitute the expansion of each $T(u_j)$, collect the coefficient of each $u_i$, and compare it with the $i$-th entry of the product $[T]_S [v]_S$. Coordinates are unique.",
+    "solution": "Let $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T$, so $v = \\sum_{j=1}^n \\alpha_j u_j$, and let $[T]_S = [a_{ij}]$ as defined, so $T(u_j) = \\sum_{i=1}^n a_{ij} u_i$.\n\n### Expanding $T(v)$\n\nBy linearity of $T$,\n$$T(v) = T\\Big(\\sum_{j=1}^n \\alpha_j u_j\\Big) = \\sum_{j=1}^n \\alpha_j\\, T(u_j) = \\sum_{j=1}^n \\alpha_j \\sum_{i=1}^n a_{ij} u_i = \\sum_{i=1}^n \\Big(\\sum_{j=1}^n a_{ij} \\alpha_j\\Big) u_i.$$\n\n### Reading off coordinates\n\nSince coordinates relative to a basis are unique, the $i$-th coordinate of $T(v)$ is\n$$\\big([T(v)]_S\\big)_i = \\sum_{j=1}^n a_{ij} \\alpha_j.$$\nThis is exactly the $i$-th entry of the matrix product $[T]_S\\,[v]_S$ (row $i$ of $[T]_S$ times the column $[v]_S$). As this holds for every $i = 1, \\dots, n$,\n$$[T]_S\\,[v]_S = [T(v)]_S.$$\n\n*Illustration:* let $V$ be the polynomials of degree at most $2$, $S = \\{1, t, t^2\\}$ and $D$ the derivative. Then $D(1) = 0$, $D(t) = 1$, $D(t^2) = 2t$, so\n$$[D]_S = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}.$$\nFor $v = 3 + 5t + 4t^2$, $[D]_S [v]_S = [D]_S (3, 5, 4)^T = (5, 8, 0)^T$, and indeed $D(v) = 5 + 8t$.",
+    "quiz_prompt": "After writing $T(v) = \\sum_j \\alpha_j T(u_j) = \\sum_i \\big(\\sum_j a_{ij} \\alpha_j\\big) u_i$, why is $\\sum_j a_{ij} \\alpha_j$ the $i$-th coordinate of $T(v)$?",
+    "quiz_options": [
+      "Because $T$ is injective",
+      "Because coordinates relative to the basis $S$ are unique",
+      "Because $[T]_S$ is symmetric, so rows and columns can be swapped",
+      "Because $S$ is an orthonormal basis"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-operators-isomorphic-to-matrices",
+    "title": "Operators on V Are Isomorphic to n×n Matrices",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with basis $S = \\{u_1, u_2, \\dots, u_n\\}$.\n\n**Coordinates.** Every $v \\in V$ can be written uniquely as $v = \\alpha_1 u_1 + \\dots + \\alpha_n u_n$; its coordinate vector is the column $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T \\in K^n$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$, expand the image of each basis vector in the basis $S$:\n$$T(u_j) = a_{1j} u_1 + a_{2j} u_2 + \\dots + a_{nj} u_n = \\sum_{i=1}^n a_{ij} u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $T$ relative to $S$ is\n$$[T]_S = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} & a_{n2} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_S \\;\\Big|\\; [T(u_2)]_S \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_S \\Big),$$\nso the $j$-th **column** of $[T]_S$ is the coordinate vector of $T(u_j)$.\n\nLet $A(V)$ be the vector space of all linear operators on $V$ (with $(F + G)(v) = F(v) + G(v)$ and $(kF)(v) = kF(v)$), and let $\\mathbf{M}$ be the vector space of $n \\times n$ matrices over $K$. Define\n$$m: A(V) \\to \\mathbf{M}, \\qquad m(T) = [T]_S.$$\n\nProve that $m$ is a vector space isomorphism; that is, for all $F, G \\in A(V)$ and $k \\in K$:\n\n1. $m(F + G) = m(F) + m(G)$, i.e. $[F + G]_S = [F]_S + [G]_S$;\n2. $m(kF) = k\\,m(F)$, i.e. $[kF]_S = k[F]_S$;\n3. $m$ is bijective.",
+    "hints": "First check that the coordinate map $v \\mapsto [v]_S$ is linear. For (1) and (2), compare the $j$-th columns $[(F+G)(u_j)]_S$ and $[(kF)(u_j)]_S$. For injectivity, recall that a linear map is determined by its values on a basis. For surjectivity, given a matrix $A = [a_{ij}]$, define an operator by prescribing its values on the basis.",
+    "solution": "### The coordinate map is linear\n\nIf $v = \\sum_i \\alpha_i u_i$ and $w = \\sum_i \\beta_i u_i$, then $v + w = \\sum_i (\\alpha_i + \\beta_i) u_i$ and $kv = \\sum_i k \\alpha_i u_i$. By uniqueness of coordinates, $[v + w]_S = [v]_S + [w]_S$ and $[kv]_S = k[v]_S$.\n\n### 1. Additivity\n\nThe $j$-th column of $[F + G]_S$ is\n$$[(F + G)(u_j)]_S = [F(u_j) + G(u_j)]_S = [F(u_j)]_S + [G(u_j)]_S,$$\nwhich is the sum of the $j$-th columns of $[F]_S$ and $[G]_S$. As this holds for every $j$, $[F + G]_S = [F]_S + [G]_S$.\n\n### 2. Homogeneity\n\nSimilarly, the $j$-th column of $[kF]_S$ is\n$$[(kF)(u_j)]_S = [k\\,F(u_j)]_S = k\\,[F(u_j)]_S,$$\nwhich is $k$ times the $j$-th column of $[F]_S$. Hence $[kF]_S = k[F]_S$.\n\n### 3. Bijectivity\n\n**Injective.** Suppose $[F]_S = [G]_S$. Then their $j$-th columns agree, so $[F(u_j)]_S = [G(u_j)]_S$ and hence $F(u_j) = G(u_j)$ for every $j$. Two linear maps that agree on a basis agree everywhere: for $v = \\sum_j \\alpha_j u_j$,\n$$F(v) = \\sum_j \\alpha_j F(u_j) = \\sum_j \\alpha_j G(u_j) = G(v).$$\nSo $F = G$.\n\n**Surjective.** Let $A = [a_{ij}] \\in \\mathbf{M}$. Define $T: V \\to V$ by\n$$T\\Big(\\sum_{j=1}^n \\alpha_j u_j\\Big) = \\sum_{j=1}^n \\alpha_j \\Big(\\sum_{i=1}^n a_{ij} u_i\\Big).$$\nThis is well defined because coordinates are unique, and it is linear because the coordinate map is linear. By construction $T(u_j) = \\sum_i a_{ij} u_i$, so the $j$-th column of $[T]_S$ is $(a_{1j}, \\dots, a_{nj})^T$, the $j$-th column of $A$. Hence $m(T) = A$.\n\nTherefore $m$ is a linear bijection, i.e. an isomorphism $A(V) \\cong \\mathbf{M}$.\n\n*Remark:* in particular $\\dim A(V) = \\dim \\mathbf{M} = n^2$.",
+    "quiz_prompt": "Which fact is the key to proving that $m$ is surjective?",
+    "quiz_options": [
+      "Every square matrix is invertible",
+      "A linear operator can be defined by assigning arbitrary values to the basis vectors $u_1, \\dots, u_n$ and extending linearly",
+      "$\\dim V = n$ implies every operator on $V$ is injective",
+      "$[T]_S$ is always diagonal for a suitable basis $S$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ]
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-composition-is-matrix-product",
+    "title": "Composition of Operators Is Matrix Multiplication",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ with basis $S = \\{u_1, u_2, \\dots, u_n\\}$.\n\n**Coordinates.** Every $v \\in V$ can be written uniquely as $v = \\alpha_1 u_1 + \\dots + \\alpha_n u_n$; its coordinate vector is the column $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T \\in K^n$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$, expand the image of each basis vector in the basis $S$:\n$$T(u_j) = a_{1j} u_1 + a_{2j} u_2 + \\dots + a_{nj} u_n = \\sum_{i=1}^n a_{ij} u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $T$ relative to $S$ is\n$$[T]_S = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} & a_{n2} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_S \\;\\Big|\\; [T(u_2)]_S \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_S \\Big),$$\nso the $j$-th **column** of $[T]_S$ is the coordinate vector of $T(u_j)$.\n\nProve that for any linear operators $F, G: V \\to V$,\n$$[G \\circ F]_S = [G]_S\\,[F]_S,$$\nwhere $G \\circ F$ denotes the composition $v \\mapsto G(F(v))$.",
+    "hints": "Write $[F]_S = [f_{ij}]$ and $[G]_S = [g_{ij}]$. Compute $(G \\circ F)(u_j) = G\\big(\\sum_k f_{kj} u_k\\big)$, expand each $G(u_k)$, and identify the coefficient of $u_i$ with the $(i, j)$-entry of $[G]_S [F]_S$.",
+    "solution": "Write $[F]_S = [f_{ij}]$ and $[G]_S = [g_{ij}]$, so that\n$$F(u_j) = \\sum_{k=1}^n f_{kj} u_k, \\qquad G(u_k) = \\sum_{i=1}^n g_{ik} u_i.$$\n\n### The $j$-th column of $[G \\circ F]_S$\n\nUsing linearity of $G$,\n$$(G \\circ F)(u_j) = G\\Big(\\sum_{k=1}^n f_{kj} u_k\\Big) = \\sum_{k=1}^n f_{kj}\\, G(u_k) = \\sum_{k=1}^n f_{kj} \\sum_{i=1}^n g_{ik} u_i = \\sum_{i=1}^n \\Big(\\sum_{k=1}^n g_{ik} f_{kj}\\Big) u_i.$$\n\nBy uniqueness of coordinates, the $(i, j)$-entry of $[G \\circ F]_S$ is $\\sum_{k=1}^n g_{ik} f_{kj}$, which is exactly the $(i, j)$-entry of the product $[G]_S [F]_S$. Hence\n$$[G \\circ F]_S = [G]_S\\,[F]_S.$$\n\n*Alternative:* using $[T]_S [v]_S = [T(v)]_S$ twice, for every $v$,\n$$[G]_S [F]_S [v]_S = [G]_S [F(v)]_S = [G(F(v))]_S = [G \\circ F]_S [v]_S.$$\nTaking $v = u_j$, where $[u_j]_S$ is the $j$-th standard unit vector, shows the two matrices have the same $j$-th column for every $j$.",
+    "quiz_prompt": "In the expansion of $(G \\circ F)(u_j)$, what is the coefficient of $u_i$?",
+    "quiz_options": [
+      "$\\sum_k f_{ik}\\, g_{kj}$",
+      "$g_{ij}\\, f_{ij}$",
+      "$\\sum_k g_{ik}\\, f_{kj}$",
+      "$\\sum_k g_{ki}\\, f_{jk}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ]
+  },
+  {
+    "key": "la-lmm-mr-rotation-matrix-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of a 60° Counterclockwise Rotation in R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $L : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the counterclockwise rotation of the plane about the origin by $60^\\circ$ ($\\pi/3$ radians). Find the matrix $A = [L]_E$ representing $L$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$.",
+    "hints": "Find the images $L(1, 0)$ and $L(0, 1)$ geometrically using $\\cos 60^\\circ = \\frac{1}{2}$ and $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, and place them as the columns of $A$.",
+    "solution": "The columns of $A = [L]_E$ are the images of the standard basis vectors $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$:\n\n- Rotating $\\mathbf{e}_1 = (1, 0)$ counterclockwise by $60^\\circ$ yields\n  $$L(\\mathbf{e}_1) = (\\cos 60^\\circ,\\; \\sin 60^\\circ) = \\left(\\frac{1}{2},\\; \\frac{\\sqrt{3}}{2}\\right).$$\n- Rotating $\\mathbf{e}_2 = (0, 1)$ counterclockwise by $60^\\circ$ (to angle $150^\\circ$) yields\n  $$L(\\mathbf{e}_2) = (-\\sin 60^\\circ,\\; \\cos 60^\\circ) = \\left(-\\frac{\\sqrt{3}}{2},\\; \\frac{1}{2}\\right).$$\n\nPlacing $L(\\mathbf{e}_1)$ and $L(\\mathbf{e}_2)$ as the columns gives\n\n$$\\boxed{A = \\begin{pmatrix} \\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\[4pt] \\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A = [L]_E$ representing counterclockwise rotation by $60^\\circ$ in $\\mathbb{R}^2$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\\\[4pt] -\\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\end{pmatrix}$",
+      "$\\begin{pmatrix} \\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\[4pt] \\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\end{pmatrix}$",
+      "$\\begin{pmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\\\[4pt] \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{pmatrix}$",
+      "$\\begin{pmatrix} \\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\[4pt] -\\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-reflection-matrix-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of Reflection Across the Line y = −x in R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $L : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the reflection of the plane across the line $y = -x$. Find the matrix $A = [L]_E$ representing $L$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$.",
+    "hints": "Determine where the reflection sends $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$, and use those images as the columns of $A$.",
+    "solution": "Reflecting a point $(x, y)$ across the line $y = -x$ sends it to $(-y, -x)$:\n\n- $L(\\mathbf{e}_1) = L(1, 0) = (0, -1)$,\n- $L(\\mathbf{e}_2) = L(0, 1) = (-1, 0)$.\n\n*(Check: points $(t, -t)$ on the line $y = -x$ map to $(t, -t)$ and are fixed, while points $(t, t)$ on the perpendicular line $y = x$ map to $(-t, -t)$.)*\n\nPlacing $L(\\mathbf{e}_1)$ and $L(\\mathbf{e}_2)$ as the columns gives\n\n$$\\boxed{A = \\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A = [L]_E$ representing reflection across the line $y = -x$ in $\\mathbb{R}^2$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-operator-matrix-usual-basis-r3",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of a Linear Operator on R³ in the Usual Basis",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be the linear operator defined by\n\n$$T(x, y, z) = (3x - 2y + z,\\; x + 4y - 5z,\\; -2x + y + 6z).$$\n\nFind the matrix $A = [T]_E$ representing $T$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2, \\mathbf{e}_3\\}$ of $\\mathbb{R}^3$.",
+    "hints": "Evaluate $T(\\mathbf{e}_1)$, $T(\\mathbf{e}_2)$, and $T(\\mathbf{e}_3)$ and write them as the columns of $A$ (equivalently, read the coefficients of each output component as a row of $A$).",
+    "solution": "Compute the images of the standard basis vectors $\\mathbf{e}_1 = (1, 0, 0)$, $\\mathbf{e}_2 = (0, 1, 0)$, and $\\mathbf{e}_3 = (0, 0, 1)$:\n\n$$T(\\mathbf{e}_1) = (3, 1, -2), \\qquad T(\\mathbf{e}_2) = (-2, 4, 1), \\qquad T(\\mathbf{e}_3) = (1, -5, 6).$$\n\nPlacing these three column vectors side by side gives\n\n$$\\boxed{A = \\begin{pmatrix} 3 & -2 & 1 \\\\ 1 & 4 & -5 \\\\ -2 & 1 & 6 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $A = [T]_E$ representing $T$ relative to the usual basis of $\\mathbb{R}^3$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 3 & -2 & 1 \\\\ 1 & 4 & -5 \\\\ -2 & 1 & 6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 & -2 \\\\ -2 & 4 & 1 \\\\ 1 & -5 & 6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & -2 & 1 \\\\ 1 & 4 & 5 \\\\ -2 & 1 & 6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 2 & 1 \\\\ 1 & 4 & -5 \\\\ 2 & 1 & 6 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-differential-operator-exp-basis",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of the Differentiation Operator on {e³ᵗ, te³ᵗ, t²e³ᵗ}",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V$ be the real vector space of functions with basis\n\n$$S = \\{e^{3t},\\; t e^{3t},\\; t^2 e^{3t}\\},$$\n\nand let $D : V \\to V$ be the differentiation operator $D(f) = f'(t)$. Find the matrix $[D]_S$ representing $D$ relative to $S$.",
+    "hints": "Differentiate each basis function in $S$ using the product rule, express each derivative as a linear combination of $e^{3t}, t e^{3t}, t^2 e^{3t}$, and place the coordinate vectors as the columns of $[D]_S$.",
+    "solution": "Differentiate each basis vector in $S = \\{u_1, u_2, u_3\\}$ where $u_1 = e^{3t}$, $u_2 = t e^{3t}$, $u_3 = t^2 e^{3t}$:\n\n- $D(e^{3t}) = 3e^{3t} = 3u_1 + 0u_2 + 0u_3$,\n- $D(t e^{3t}) = e^{3t} + 3t e^{3t} = 1u_1 + 3u_2 + 0u_3$,\n- $D(t^2 e^{3t}) = 2t e^{3t} + 3t^2 e^{3t} = 0u_1 + 2u_2 + 3u_3$.\n\nPlacing the coordinate columns $[D(u_1)]_S$, $[D(u_2)]_S$, and $[D(u_3)]_S$ side by side yields\n\n$$\\boxed{[D]_S = \\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 3 & 2 \\\\ 0 & 0 & 3 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $[D]_S$ of the differentiation operator relative to $S = \\{e^{3t},\\; t e^{3t},\\; t^2 e^{3t}\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 3 & 0 & 0 \\\\ 1 & 3 & 0 \\\\ 0 & 2 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 3 & 1 \\\\ 0 & 0 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 3 & 2 \\\\ 0 & 0 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-differential-operator-trig-basis",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of the Differentiation Operator on {1, t, sin 2t, cos 2t}",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V$ be the real vector space of functions with basis\n\n$$S = \\{1,\\; t,\\; \\sin 2t,\\; \\cos 2t\\},$$\n\nand let $D : V \\to V$ be the differentiation operator $D(f) = f'(t)$. Find the matrix $[D]_S$ representing $D$ relative to $S$.",
+    "hints": "Compute the derivative of each of the four basis functions, write each result in the basis $S$ (paying close attention to the sign in $D(\\cos 2t) = -2\\sin 2t$), and assemble the four coordinate columns.",
+    "solution": "Differentiate each vector in $S = \\{u_1, u_2, u_3, u_4\\} = \\{1,\\; t,\\; \\sin 2t,\\; \\cos 2t\\}$:\n\n- $D(1) = 0 = 0u_1 + 0u_2 + 0u_3 + 0u_4$,\n- $D(t) = 1 = 1u_1 + 0u_2 + 0u_3 + 0u_4$,\n- $D(\\sin 2t) = 2\\cos 2t = 0u_1 + 0u_2 + 0u_3 + 2u_4$,\n- $D(\\cos 2t) = -2\\sin 2t = 0u_1 + 0u_2 - 2u_3 + 0u_4$.\n\nPlacing these four coordinate vectors as columns gives the $4 \\times 4$ block matrix\n\n$$\\boxed{[D]_S = \\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & -2 \\\\ 0 & 0 & 2 & 0 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the matrix $[D]_S$ of the differentiation operator relative to $S = \\{1,\\; t,\\; \\sin 2t,\\; \\cos 2t\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 2 \\\\ 0 & 0 & -2 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & -2 \\\\ 0 & 0 & 2 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 0 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 2 \\\\ 0 & 0 & -2 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & -2 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-differential-operator-exp-basis"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-derivation-rotation-matrix-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Deriving the General Rotation Matrix in R²",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $R_\\varphi : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the counterclockwise rotation of the plane about the origin by an angle $\\varphi \\in \\mathbb{R}$. Derive the $2 \\times 2$ matrix $[R_\\varphi]_E$ representing $R_\\varphi$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$:\n\n$$[R_\\varphi]_E = \\begin{pmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{pmatrix}.$$\n\n```svg\n<svg viewBox=\"0 0 320 220\" width=\"320\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Counterclockwise rotation of vector v by angle phi\">\n  <defs>\n    <marker id=\"rot-arrow-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"currentColor\" fill-opacity=\"0.45\"/>\n    </marker>\n    <marker id=\"rot-arrow-v\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#60a5fa\"/>\n    </marker>\n    <marker id=\"rot-arrow-rv\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#10b981\"/>\n    </marker>\n  </defs>\n  <line x1=\"40\" y1=\"155\" x2=\"285\" y2=\"155\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\" marker-end=\"url(#rot-arrow-axis)\"/>\n  <line x1=\"150\" y1=\"200\" x2=\"150\" y2=\"22\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\" marker-end=\"url(#rot-arrow-axis)\"/>\n  <text x=\"288\" y=\"159\" font-size=\"12\" font-style=\"italic\" fill=\"currentColor\" fill-opacity=\"0.65\">x</text>\n  <text x=\"155\" y=\"24\" font-size=\"12\" font-style=\"italic\" fill=\"currentColor\" fill-opacity=\"0.65\">y</text>\n  <path d=\"M 240.6 112.7 A 100 100 0 0 0 184.2 61.0\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n  <path d=\"M 184.0 155.0 A 34 34 0 0 0 180.8 140.6\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.4\"/>\n  <text x=\"190\" y=\"149\" font-size=\"12\" font-style=\"italic\" fill=\"#60a5fa\">θ</text>\n  <path d=\"M 197.1 133.0 A 52 52 0 0 0 167.8 106.1\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"1.4\"/>\n  <text x=\"190\" y=\"111\" font-size=\"12\" font-style=\"italic\" fill=\"#10b981\">φ</text>\n  <line x1=\"150\" y1=\"155\" x2=\"240.6\" y2=\"112.7\" stroke=\"#60a5fa\" stroke-width=\"2\" marker-end=\"url(#rot-arrow-v)\"/>\n  <line x1=\"150\" y1=\"155\" x2=\"184.2\" y2=\"61.0\" stroke=\"#10b981\" stroke-width=\"2\" marker-end=\"url(#rot-arrow-rv)\"/>\n  <circle cx=\"150\" cy=\"155\" r=\"2.5\" fill=\"currentColor\"/>\n  <text x=\"246\" y=\"110\" font-size=\"12\" fill=\"#60a5fa\">v = (x, y)</text>\n  <text x=\"189\" y=\"56\" font-size=\"12\" fill=\"#10b981\">R<tspan dy=\"3\" font-size=\"9\">φ</tspan><tspan dy=\"-3\">(v) = (x′, y′)</tspan></text>\n</svg>\n```",
+    "hints": "Write a nonzero vector $v = (x, y)$ in polar coordinates $x = r\\cos\\theta$, $y = r\\sin\\theta$, where $r = \\|v\\|$ and $\\theta$ is the original angle with the positive $x$-axis. Rotating counterclockwise by $\\varphi$ preserves $r$ and changes the angle to $\\theta + \\varphi$; expand $\\cos(\\theta + \\varphi)$ and $\\sin(\\theta + \\varphi)$ using the angle-addition identities.",
+    "solution": "Let $v = (x, y) \\in \\mathbb{R}^2$ and write $R_\\varphi(v) = (x', y')$.\n\n### 1. Polar coordinates of $v$ and $R_\\varphi(v)$\n\nIf $v = (0, 0)$, then $R_\\varphi(0, 0) = (0, 0)$, which trivially satisfies the matrix formula. Now assume $v \\ne 0$, and write $v$ in polar coordinates:\n\n$$x = r\\cos\\theta, \\qquad y = r\\sin\\theta,$$\n\nwhere $r = \\sqrt{x^2 + y^2} > 0$ is the length of $v$ and $\\theta$ is the angle from the positive $x$-axis to $v$.\n\nRotating $v$ counterclockwise about the origin by angle $\\varphi$ preserves its distance $r$ from the origin and increases its polar angle from $\\theta$ to $\\theta + \\varphi$. Therefore\n\n$$x' = r\\cos(\\theta + \\varphi), \\qquad y' = r\\sin(\\theta + \\varphi).$$\n\n### 2. Expanding via angle-addition identities\n\nApplying the cosine and sine addition formulas gives\n\n$$\\begin{aligned}x' &= r\\big(\\cos\\theta\\cos\\varphi - \\sin\\theta\\sin\\varphi\\big) = (r\\cos\\theta)\\cos\\varphi - (r\\sin\\theta)\\sin\\varphi = (\\cos\\varphi)\\,x + (-\\sin\\varphi)\\,y, \\\\ y' &= r\\big(\\sin\\theta\\cos\\varphi + \\cos\\theta\\sin\\varphi\\big) = (r\\cos\\theta)\\sin\\varphi + (r\\sin\\theta)\\cos\\varphi = (\\sin\\varphi)\\,x + (\\cos\\varphi)\\,y.\\end{aligned}$$\n\n### 3. Reading off the matrix\n\nWriting this linear system in matrix form $\\begin{pmatrix} x' \\\\ y' \\end{pmatrix} = [R_\\varphi]_E \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ yields\n\n$$[R_\\varphi]_E = \\begin{pmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{pmatrix}. \\qquad \\square$$\n\n*(Quick check on basis vectors: $\\mathbf{e}_1 = (1, 0)$ rotates to $(\\cos\\varphi, \\sin\\varphi)$ and $\\mathbf{e}_2 = (0, 1)$ rotates to $(-\\sin\\varphi, \\cos\\varphi)$, which are precisely the two columns of $[R_\\varphi]_E$.)*",
+    "quiz_prompt": "In the polar-coordinate derivation of $[R_\\varphi]_E$, where does the minus sign in the $(1, 2)$-entry $-\\sin\\varphi$ come from?",
+    "quiz_options": [
+      "From $\\cos(\\theta + \\varphi) = \\cos\\theta\\cos\\varphi - \\sin\\theta\\sin\\varphi$, which gives $x' = (\\cos\\varphi)x - (\\sin\\varphi)y$",
+      "From $\\sin(\\theta + \\varphi) = \\sin\\theta\\cos\\varphi - \\cos\\theta\\sin\\varphi$",
+      "From rotating clockwise instead of counterclockwise",
+      "Because $\\det([R_\\varphi]_E) = -1$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-derivation-reflection-matrix-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Deriving the General Reflection Matrix Across a Line Through the Origin in R²",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $\\ell \\subseteq \\mathbb{R}^2$ be the line through the origin making an angle $\\alpha \\in \\mathbb{R}$ with the positive $x$-axis, and let $S_\\alpha : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the reflection of the plane across $\\ell$. Derive the $2 \\times 2$ matrix $[S_\\alpha]_E$ representing $S_\\alpha$ relative to the usual basis $E = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$:\n\n$$[S_\\alpha]_E = \\begin{pmatrix} \\cos 2\\alpha & \\sin 2\\alpha \\\\ \\sin 2\\alpha & -\\cos 2\\alpha \\end{pmatrix}.$$\n\n```svg\n<svg viewBox=\"0 0 320 220\" width=\"320\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Reflection of vector v across line l at angle alpha\">\n  <defs>\n    <marker id=\"ref-arrow-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"currentColor\" fill-opacity=\"0.45\"/>\n    </marker>\n    <marker id=\"ref-arrow-v\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#60a5fa\"/>\n    </marker>\n    <marker id=\"ref-arrow-sv\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#10b981\"/>\n    </marker>\n  </defs>\n  <line x1=\"40\" y1=\"155\" x2=\"285\" y2=\"155\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\" marker-end=\"url(#ref-arrow-axis)\"/>\n  <line x1=\"150\" y1=\"205\" x2=\"150\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\" marker-end=\"url(#ref-arrow-axis)\"/>\n  <text x=\"288\" y=\"159\" font-size=\"12\" font-style=\"italic\" fill=\"currentColor\" fill-opacity=\"0.65\">x</text>\n  <text x=\"155\" y=\"22\" font-size=\"12\" font-style=\"italic\" fill=\"currentColor\" fill-opacity=\"0.65\">y</text>\n  <line x1=\"113.2\" y1=\"195.9\" x2=\"230.3\" y2=\"65.8\" stroke=\"#f59e0b\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/>\n  <text x=\"233\" y=\"64\" font-size=\"12\" font-style=\"italic\" fill=\"#f59e0b\">ℓ</text>\n  <line x1=\"245.1\" y1=\"124.1\" x2=\"170.8\" y2=\"57.2\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n  <path d=\"M 186.0 155.0 A 36 36 0 0 0 184.2 143.9\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.4\"/>\n  <text x=\"192\" y=\"151\" font-size=\"12\" font-style=\"italic\" fill=\"#60a5fa\">θ</text>\n  <path d=\"M 206.0 155.0 A 56 56 0 0 0 187.5 113.4\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.4\"/>\n  <text x=\"205\" y=\"128\" font-size=\"12\" font-style=\"italic\" fill=\"#f59e0b\">α</text>\n  <line x1=\"150\" y1=\"155\" x2=\"245.1\" y2=\"124.1\" stroke=\"#60a5fa\" stroke-width=\"2\" marker-end=\"url(#ref-arrow-v)\"/>\n  <line x1=\"150\" y1=\"155\" x2=\"170.8\" y2=\"57.2\" stroke=\"#10b981\" stroke-width=\"2\" marker-end=\"url(#ref-arrow-sv)\"/>\n  <circle cx=\"150\" cy=\"155\" r=\"2.5\" fill=\"currentColor\"/>\n  <text x=\"249\" y=\"125\" font-size=\"12\" fill=\"#60a5fa\">v = (x, y)</text>\n  <text x=\"175\" y=\"49\" font-size=\"12\" fill=\"#10b981\">S<tspan dy=\"3\" font-size=\"9\">α</tspan><tspan dy=\"-3\">(v) = (x′, y′)</tspan></text>\n</svg>\n```",
+    "hints": "Write a nonzero vector $v = (x, y)$ in polar coordinates $x = r\\cos\\theta$, $y = r\\sin\\theta$. Reflecting across the line at angle $\\alpha$ preserves the length $r$ and sends angle $\\theta$ to the symmetric angle $2\\alpha - \\theta$ on the other side of $\\ell$. Expand $\\cos(2\\alpha - \\theta)$ and $\\sin(2\\alpha - \\theta)$.",
+    "solution": "Let $v = (x, y) \\in \\mathbb{R}^2$ and write $S_\\alpha(v) = (x', y')$.\n\n### 1. Polar coordinates of $v$ and $S_\\alpha(v)$\n\nFor $v = (0, 0)$, $S_\\alpha(0, 0) = (0, 0)$ trivially satisfies the matrix formula. Now assume $v \\ne 0$ and write\n\n$$x = r\\cos\\theta, \\qquad y = r\\sin\\theta,$$\n\nwhere $r = \\sqrt{x^2 + y^2} > 0$ and $\\theta$ is the polar angle of $v$.\n\nReflection across the line $\\ell$ through the origin at angle $\\alpha$ preserves distance $r$ from the origin and mirrors the signed angle $\\alpha - \\theta$ to the opposite side of $\\ell$, so the reflected vector $S_\\alpha(v)$ has polar angle\n\n$$\\theta' = \\alpha + (\\alpha - \\theta) = 2\\alpha - \\theta.$$\n\nHence\n\n$$x' = r\\cos(2\\alpha - \\theta), \\qquad y' = r\\sin(2\\alpha - \\theta).$$\n\n### 2. Expanding via angle-difference identities\n\nApplying the cosine and sine difference formulas gives\n\n$$\\begin{aligned}x' &= r\\big(\\cos 2\\alpha\\cos\\theta + \\sin 2\\alpha\\sin\\theta\\big) = (\\cos 2\\alpha)(r\\cos\\theta) + (\\sin 2\\alpha)(r\\sin\\theta) = (\\cos 2\\alpha)\\,x + (\\sin 2\\alpha)\\,y, \\\\ y' &= r\\big(\\sin 2\\alpha\\cos\\theta - \\cos 2\\alpha\\sin\\theta\\big) = (\\sin 2\\alpha)(r\\cos\\theta) + (-\\cos 2\\alpha)(r\\sin\\theta) = (\\sin 2\\alpha)\\,x + (-\\cos 2\\alpha)\\,y.\\end{aligned}$$\n\nThis gives the linear system\n\n$$\\begin{cases} x' = (\\cos 2\\alpha)\\,x + (\\sin 2\\alpha)\\,y, \\\\ y' = (\\sin 2\\alpha)\\,x + (-\\cos 2\\alpha)\\,y. \\end{cases}$$\n\n### 3. Reading off the matrix\n\nWriting $\\begin{pmatrix} x' \\\\ y' \\end{pmatrix} = [S_\\alpha]_E \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ yields the general reflection matrix\n\n$$[S_\\alpha]_E = \\begin{pmatrix} \\cos 2\\alpha & \\sin 2\\alpha \\\\ \\sin 2\\alpha & -\\cos 2\\alpha \\end{pmatrix}. \\qquad \\square$$\n\n*(Check: for the line $y = -x$, we have $\\alpha = -\\pi/4$, so $2\\alpha = -\\pi/2$, $\\cos 2\\alpha = 0$, and $\\sin 2\\alpha = -1$, recovering $\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$.)*",
+    "quiz_prompt": "If a nonzero vector $v \\in \\mathbb{R}^2$ has polar angle $\\theta$, what is the polar angle of its reflection $S_\\alpha(v)$ across the line through the origin at angle $\\alpha$?",
+    "quiz_options": [
+      "$\\alpha + \\theta$",
+      "$\\alpha - \\theta$",
+      "$2\\alpha - \\theta$",
+      "$\\theta - 2\\alpha$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-differential-operator-damped-oscillation",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Differentiation Matrix for Damped Oscillations and Its Annihilating Quadratic",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V = \\operatorname{span}\\{e^{-t}\\cos t,\\; e^{-t}\\sin t\\}$ be the $2$-dimensional real vector space of damped oscillations with ordered basis\n\n$$S = \\{e^{-t}\\cos t,\\; e^{-t}\\sin t\\},$$\n\nand let $D : V \\to V$ be the differentiation operator $D(g) = g'(t)$. Find the matrix $A = [D]_S$ representing $D$ relative to $S$, and determine the real constants $c_1, c_0$ such that $A^2 + c_1 A + c_0 I_2 = 0$ (meaning every $g \\in V$ solves $g'' + c_1 g' + c_0 g = 0$).",
+    "hints": "Apply the product rule to differentiate $e^{-t}\\cos t$ and $e^{-t}\\sin t$ to obtain the two columns of $A = [D]_S$, then compute $A^2$ and solve $A^2 + c_1 A + c_0 I_2 = 0$.",
+    "solution": "Let $u_1 = e^{-t}\\cos t$ and $u_2 = e^{-t}\\sin t$. Differentiating via the product rule:\n\n- $D(u_1) = -e^{-t}\\cos t - e^{-t}\\sin t = -1\\,u_1 - 1\\,u_2$,\n- $D(u_2) = -e^{-t}\\sin t + e^{-t}\\cos t = 1\\,u_1 - 1\\,u_2$.\n\nPlacing $[D(u_1)]_S$ and $[D(u_2)]_S$ as columns gives\n\n$$\\boxed{A = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}}.$$\n\nSquaring $A$ yields\n\n$$A^2 = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}\\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix} = \\begin{pmatrix} 0 & -2 \\\\ 2 & 0 \\end{pmatrix}.$$\n\nThen\n\n$$A^2 + 2A + 2I_2 = \\begin{pmatrix} 0 & -2 \\\\ 2 & 0 \\end{pmatrix} + \\begin{pmatrix} -2 & 2 \\\\ -2 & -2 \\end{pmatrix} + \\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix},$$\n\nso $\\boxed{c_1 = 2,\\; c_0 = 2}$ (every function in $V$ satisfies $g'' + 2g' + 2g = 0$).",
+    "quiz_prompt": "What are the matrix $A = [D]_S$ and the constants $(c_1, c_0)$ such that $A^2 + c_1 A + c_0 I_2 = 0$?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}$, $(c_1, c_0) = (2, 2)$",
+      "$A = \\begin{pmatrix} -1 & -1 \\\\ 1 & -1 \\end{pmatrix}$, $(c_1, c_0) = (-2, 2)$",
+      "$A = \\begin{pmatrix} -1 & 1 \\\\ -1 & -1 \\end{pmatrix}$, $(c_1, c_0) = (0, 2)$",
+      "$A = \\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$, $(c_1, c_0) = (2, 2)$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-differential-operator-trig-basis",
+      "la-lmm-mr-composition-is-matrix-product"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-left-mul-plus-transpose-m22",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of the Operator T(X) = AX + Xᵀ on M₂×₂(R)",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V = M_{2 \\times 2}(\\mathbb{R})$ with its usual ordered basis\n\n$$E = \\left\\{E_{11} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix},\\; E_{12} = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix},\\; E_{21} = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix},\\; E_{22} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}\\right\\}.$$\n\nFix $A = \\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\end{pmatrix}$ and define the linear operator $T : V \\to V$ by\n\n$$T(X) = A X + X^T.$$\n\nFind the $4 \\times 4$ matrix $[T]_E$ representing $T$ relative to $E$.",
+    "hints": "Compute $T(E_{11}), T(E_{12}), T(E_{21}), T(E_{22})$ explicitly—remembering that $E_{12}^T = E_{21}$ and $E_{21}^T = E_{12}$—and place their coordinate vectors in the order $(E_{11}, E_{12}, E_{21}, E_{22})$ as the columns of $[T]_E$.",
+    "solution": "Evaluate $T(X) = AX + X^T$ on each standard matrix unit:\n\n- $T(E_{11}) = \\begin{pmatrix} 2 & 0 \\\\ 0 & 0 \\end{pmatrix} + \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} 3 & 0 \\\\ 0 & 0 \\end{pmatrix} = (3, 0, 0, 0)^T$ in $E$.\n- $T(E_{12}) = \\begin{pmatrix} 0 & 2 \\\\ 0 & 0 \\end{pmatrix} + \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 2 \\\\ 1 & 0 \\end{pmatrix} = (0, 2, 1, 0)^T$ in $E$.\n- $T(E_{21}) = \\begin{pmatrix} -1 & 0 \\\\ 3 & 0 \\end{pmatrix} + \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} -1 & 1 \\\\ 3 & 0 \\end{pmatrix} = (-1, 1, 3, 0)^T$ in $E$.\n- $T(E_{22}) = \\begin{pmatrix} 0 & -1 \\\\ 0 & 3 \\end{pmatrix} + \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & -1 \\\\ 0 & 4 \\end{pmatrix} = (0, -1, 0, 4)^T$ in $E$.\n\nAssembling these four coordinate columns gives\n\n$$\\boxed{[T]_E = \\begin{pmatrix} 3 & 0 & -1 & 0 \\\\ 0 & 2 & 1 & -1 \\\\ 0 & 1 & 3 & 0 \\\\ 0 & 0 & 0 & 4 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $4 \\times 4$ matrix $[T]_E$ representing $T(X) = AX + X^T$ relative to $E = \\{E_{11}, E_{12}, E_{21}, E_{22}\\}$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 3 & 0 & -1 & 0 \\\\ 0 & 3 & 0 & -1 \\\\ 0 & 0 & 4 & 0 \\\\ 0 & 0 & 0 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 0 & -1 & 0 \\\\ 0 & 2 & 1 & -1 \\\\ 0 & 1 & 3 & 0 \\\\ 0 & 0 & 0 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 0 & 0 & 0 \\\\ 0 & 2 & 1 & 0 \\\\ -1 & 1 & 3 & 0 \\\\ 0 & -1 & 0 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 0 & -1 & 0 \\\\ 0 & 2 & 0 & -1 \\\\ 0 & 0 & 3 & 0 \\\\ 0 & 0 & 0 & 3 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-congruence-operator-sym2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of the Congruence Operator T(X) = BᵀXB on Symmetric 2×2 Matrices",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $V = \\operatorname{Sym}_2(\\mathbb{R})$ be the $3$-dimensional vector space of real symmetric $2 \\times 2$ matrices with ordered basis\n\n$$S = \\left\\{U_1 = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix},\\; U_2 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix},\\; U_3 = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}\\right\\}.$$\n\nFix the shear matrix $B = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ and define the linear operator $T : V \\to V$ by $T(X) = B^T X B$. Find the $3 \\times 3$ matrix $[T]_S$ representing $T$ relative to $S$.",
+    "hints": "Compute $B^T U_1 B$, $B^T U_2 B$, and $B^T U_3 B$ (checking that each output is symmetric), express each as a linear combination of $U_1, U_2, U_3$, and place the coordinates as the three columns of $[T]_S$.",
+    "solution": "With $B^T = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}$ and $B = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$, evaluate $T(U_j) = B^T U_j B$ on each basis matrix:\n\n- $T(U_1) = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix} = 1\\,U_1 + 2\\,U_2 + 4\\,U_3$,\n- $T(U_2) = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ 1 & 4 \\end{pmatrix} = 0\\,U_1 + 1\\,U_2 + 4\\,U_3$,\n- $T(U_3) = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}\\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix} = 0\\,U_1 + 0\\,U_2 + 1\\,U_3$.\n\nPlacing $[T(U_1)]_S$, $[T(U_2)]_S$, and $[T(U_3)]_S$ as the columns yields\n\n$$\\boxed{[T]_S = \\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 4 & 1 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $3 \\times 3$ matrix $[T]_S$ representing $T(X) = B^T X B$ on $\\operatorname{Sym}_2(\\mathbb{R})$ relative to $S$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 1 & 2 & 4 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 4 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 2 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ 4 & 1 & 0 \\\\ 4 & 2 & 1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-left-mul-plus-transpose-m22"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-scalar-operator-matrix-in-any-basis",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrix-representations-of-linear-operators",
+    "title": "Matrix of a Scalar Operator Is Invariant Across All Bases",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$ and let $\\lambda \\in K$. Consider the scalar operator $T_\\lambda : V \\to V$ defined by $T_\\lambda(v) = \\lambda v$ (so $T_1 = I_V$ is the identity operator and $T_0 = 0_V$ is the zero operator). Prove that for **every** basis $S = \\{u_1, \\dots, u_n\\}$ of $V$,\n\n$$[T_\\lambda]_S = \\lambda I_n.$$",
+    "hints": "Recall that the $j$-th column of $[T_\\lambda]_S$ is $[T_\\lambda(u_j)]_S$. Expand $T_\\lambda(u_j) = \\lambda u_j$ in the basis $S$.",
+    "solution": "Let $S = \\{u_1, \\dots, u_n\\}$ be any basis of $V$. For each $j \\in \\{1, \\dots, n\\}$,\n\n$$T_\\lambda(u_j) = \\lambda u_j = 0\\,u_1 + \\cdots + 0\\,u_{j-1} + \\lambda\\,u_j + 0\\,u_{j+1} + \\cdots + 0\\,u_n = \\sum_{i=1}^n (\\lambda\\,\\delta_{ij})\\,u_i,$$\n\nwhere $\\delta_{ij} = 1$ if $i = j$ and $0$ if $i \\ne j$. Therefore the $(i, j)$-entry of $[T_\\lambda]_S$ is $\\lambda\\,\\delta_{ij}$, which means\n\n$$[T_\\lambda]_S = \\lambda I_n.$$\n\nIn particular, setting $\\lambda = 1$ gives $[I_V]_S = I_n$ and setting $\\lambda = 0$ gives $[0_V]_S = 0_{n \\times n}$ in every basis $S$. $\\square$",
+    "quiz_prompt": "Why is $[T_\\lambda]_S = \\lambda I_n$ the same in every basis $S$ of $V$?",
+    "quiz_options": [
+      "Because for every basis $S = \\{u_1, \\dots, u_n\\}$, $T_\\lambda(u_j) = \\lambda u_j$ has $S$-coordinate vector $\\lambda \\mathbf{e}_j$, giving columns $\\lambda \\mathbf{e}_1, \\dots, \\lambda \\mathbf{e}_n$",
+      "Because every change-of-coordinates matrix $P$ equals $I_n$",
+      "Because $\\lambda I_n$ is only unchanged when $\\lambda = 0$ or $\\lambda = 1$",
+      "Because $T_\\lambda$ maps every basis vector to $u_1$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-matrix-times-coordinates"
+    ],
+    "archived": false
+  }
+]

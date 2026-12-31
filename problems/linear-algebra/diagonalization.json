@@ -1,0 +1,28 @@
+[
+  {
+    "area": "linear-algebra",
+    "topic": "eigenvalues-eigenvectors",
+    "subtopic": "diagonalization",
+    "source": "",
+    "archived": false,
+    "key": "la-ev-diag-diagonalizable-iff-similar-to-diagonal",
+    "title": "Diagonalizable Operators and Similarity to a Diagonal Matrix",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ be an $n$-dimensional vector space over a field $K$, let $T: V \\to V$ be a linear operator, and let $S = \\{u_1, \\dots, u_n\\}$ be a basis of $V$.\n\n**Coordinates.** If $S = \\{u_1, \\dots, u_n\\}$ is a basis of $V$, every $v \\in V$ can be written uniquely as $v = \\alpha_1 u_1 + \\dots + \\alpha_n u_n$; its coordinate vector is the column $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T$.\n\n**Matrix of an operator.** For a linear operator $T: V \\to V$ and a basis $S = \\{u_1, \\dots, u_n\\}$, write $T(u_j) = \\sum_{i=1}^n a_{ij} u_i$. Then\n$$[T]_{S} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{n1} & \\cdots & a_{nn} \\end{pmatrix} = \\Big( [T(u_1)]_{S} \\;\\Big|\\; \\cdots \\;\\Big|\\; [T(u_n)]_{S} \\Big),$$\nso the $j$-th column of $[T]_{S}$ is $[T(u_j)]_{S}$.\n\n**Change of coordinates.** Let $S = \\{u_1, \\dots, u_n\\}$ and $S' = \\{u_1', \\dots, u_n'\\}$ be bases of $V$. The change-of-coordinates matrix from $S$ to $S'$ is the matrix $P = [p_{ij}]$ with\n$$[v]_{S'} = P\\,[v]_S \\quad \\text{for every } v \\in V, \\qquad \\text{equivalently} \\qquad u_j = \\sum_{k=1}^n p_{kj}\\, u_k', \\quad j = 1, \\dots, n.$$\nIts $j$-th column is $[u_j]_{S'}$, the old basis vector $u_j$ written in the new basis $S'$:\n$$P = \\begin{pmatrix} p_{11} & \\cdots & p_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ p_{n1} & \\cdots & p_{nn} \\end{pmatrix} = \\Big( [u_1]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_n]_{S'} \\Big).$$\n$P$ is invertible, and $P^{-1}$ is the change-of-coordinates matrix from $S'$ to $S$: $[v]_S = P^{-1}[v]_{S'}$.\n\nCall $T$ **diagonalizable** if there is a basis $S'$ of $V$ for which $[T]_{S'}$ is diagonal. Let $A = [T]_S$.\n\nProve that $T$ is diagonalizable if and only if there is an invertible $n \\times n$ matrix $R$ such that $R^{-1}AR$ is diagonal.",
+    "hints": "Use $[T]_{S'} = P[T]_S P^{-1}$, where $P$ is the change-of-coordinates matrix from $S$ to $S'$. For ($\\Leftarrow$), build the new basis from $R$: let $u_j' = \\sum_k r_{kj} u_k$, so the $j$-th column of $R$ is $[u_j']_S$. Which change of coordinates is $R$?",
+    "solution": "We use the formula $[T]_{S'} = P\\,[T]_S\\,P^{-1}$ for the change-of-coordinates matrix $P$ from $S$ to $S'$. It follows from $[T]_{S'}[v]_{S'} = [T(v)]_{S'} = P[T]_S[v]_S = P[T]_S P^{-1}[v]_{S'}$ for all $v$.\n\n### ($\\Rightarrow$)\n\nIf $[T]_{S'} = D$ is diagonal and $P$ is the change-of-coordinates matrix from $S$ to $S'$, then $D = PAP^{-1}$. With $R = P^{-1}$, this reads $R^{-1}AR = D$.\n\n### ($\\Leftarrow$)\n\nLet $R = [r_{ij}]$ be invertible with $R^{-1}AR = D$ diagonal. Define\n$$u_j' = \\sum_{k=1}^n r_{kj}\\, u_k, \\qquad j = 1, \\dots, n,$$\nso that $[u_j']_S$ is the $j$-th column of $R$. These $n$ vectors are linearly independent: if $\\sum_j \\gamma_j u_j' = 0$, then $R\\gamma = [0]_S = 0$ for $\\gamma = (\\gamma_1, \\dots, \\gamma_n)^T$, so $\\gamma = 0$. Hence $S' = \\{u_1', \\dots, u_n'\\}$ is a basis.\n\nFor $v = \\sum_j \\beta_j u_j'$, we get $v = \\sum_k \\big(\\sum_j r_{kj} \\beta_j\\big) u_k$, so $[v]_S = R[v]_{S'}$. Thus $R$ is the change-of-coordinates matrix from $S'$ to $S$, and the one from $S$ to $S'$ is $P = R^{-1}$. Therefore\n$$[T]_{S'} = PAP^{-1} = R^{-1}AR = D,$$\nwhich is diagonal, so $T$ is diagonalizable.\n\n*Remark:* if $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, then $T(u_j') = \\lambda_j u_j'$. So the columns of $R$ are the $S$-coordinates of a basis of eigenvectors of $T$.",
+    "quiz_prompt": "In the ($\\Leftarrow$) direction, the new basis vectors satisfy $[u_j']_S = $ column $j$ of $R$. Which change of coordinates is $R$?",
+    "quiz_options": [
+      "$R$ converts coordinates from $S'$ to $S$, i.e. $[v]_S = R[v]_{S'}$, so $P = R^{-1}$",
+      "$R$ converts coordinates from $S$ to $S'$, i.e. $[v]_{S'} = R[v]_S$",
+      "$R$ is the matrix of $T$ relative to $S'$",
+      "$R$ is the identity, because $S'$ is a basis of eigenvectors"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-same-operator-iff-similar",
+      "la-ips-gs-triangular-orthonormal-basis"
+    ]
+  }
+]

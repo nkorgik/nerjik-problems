@@ -1,0 +1,226 @@
+[
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-linear-map-matrix-times-coordinates",
+    "title": "The Matrix of a Linear Map Acts on Coordinates",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$.\n\n**Coordinates.** For a basis $S = \\{v_1, \\dots, v_n\\}$ of $V$, write $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T$ when $v = \\sum_j \\alpha_j v_j$; similarly $[u]_{S'} \\in K^m$ for a basis $S' = \\{u_1, \\dots, u_m\\}$ of $U$.\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$, expand the image of each basis vector of $V$ in the basis of $U$:\n$$F(v_j) = \\sum_{i=1}^m a_{ij}\\, u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $F$ relative to $S$ and $S'$ is the $m \\times n$ matrix\n$$[F]_{S,S'} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{m1} & \\cdots & a_{mn} \\end{pmatrix} = \\Big( [F(v_1)]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [F(v_n)]_{S'} \\Big),$$\nso its $j$-th column is $[F(v_j)]_{S'}$.\n\nProve that for every linear map $F: V \\to U$ and every $v \\in V$,\n$$[F]_{S,S'}\\,[v]_S = [F(v)]_{S'}.$$",
+    "hints": "Write $v = \\sum_j \\alpha_j v_j$, apply linearity of $F$, substitute $F(v_j) = \\sum_i a_{ij} u_i$, and read off the coefficient of each $u_i$.",
+    "solution": "Let $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T$, so $v = \\sum_{j=1}^n \\alpha_j v_j$. By linearity of $F$,\n$$F(v) = \\sum_{j=1}^n \\alpha_j F(v_j) = \\sum_{j=1}^n \\alpha_j \\sum_{i=1}^m a_{ij} u_i = \\sum_{i=1}^m \\Big(\\sum_{j=1}^n a_{ij} \\alpha_j\\Big) u_i.$$\nBy uniqueness of coordinates in the basis $S'$ of $U$, the $i$-th coordinate of $F(v)$ is $\\sum_j a_{ij} \\alpha_j$, which is the $i$-th entry of the product of the $m \\times n$ matrix $[F]_{S,S'}$ with the $n \\times 1$ column $[v]_S$. Hence\n$$[F]_{S,S'}\\,[v]_S = [F(v)]_{S'}.$$\n\n*Illustration:* let $F: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $F(x, y, z) = (x + 2z, y - z)$, with the usual bases. Then $F(\\mathbf{e}_1) = (1, 0)$, $F(\\mathbf{e}_2) = (0, 1)$, $F(\\mathbf{e}_3) = (2, -1)$, so\n$$[F] = \\begin{pmatrix} 1 & 0 & 2 \\\\ 0 & 1 & -1 \\end{pmatrix}, \\qquad [F](1, 2, 3)^T = (7, -1)^T = F(1, 2, 3).$$",
+    "quiz_prompt": "What is the size of $[F]_{S,S'}$, and what is its $j$-th column?",
+    "quiz_options": [
+      "$n \\times m$; its $j$-th column is $[v_j]_S$",
+      "$m \\times n$; its $j$-th column is $[F(v_j)]_{S'}$",
+      "$m \\times n$; its $j$-th column is $[u_j]_{S'}$",
+      "$n \\times n$; its $j$-th column is $[F(v_j)]_S$"
+    ],
+    "quiz_correct_index": 1
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-hom-isomorphic-to-matrices",
+    "title": "Hom(V, U) Is Isomorphic to m×n Matrices",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$.\n\n**Coordinates.** For a basis $S = \\{v_1, \\dots, v_n\\}$ of $V$, write $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T$ when $v = \\sum_j \\alpha_j v_j$; similarly $[u]_{S'} \\in K^m$ for a basis $S' = \\{u_1, \\dots, u_m\\}$ of $U$.\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$, expand the image of each basis vector of $V$ in the basis of $U$:\n$$F(v_j) = \\sum_{i=1}^m a_{ij}\\, u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $F$ relative to $S$ and $S'$ is the $m \\times n$ matrix\n$$[F]_{S,S'} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{m1} & \\cdots & a_{mn} \\end{pmatrix} = \\Big( [F(v_1)]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [F(v_n)]_{S'} \\Big),$$\nso its $j$-th column is $[F(v_j)]_{S'}$.\n\nLet $\\operatorname{Hom}(V, U)$ be the vector space of linear maps $V \\to U$ (with $(F + G)(v) = F(v) + G(v)$ and $(kF)(v) = kF(v)$), and let $\\mathbf{M}$ be the vector space of $m \\times n$ matrices over $K$. Fix bases $S$ of $V$ and $S'$ of $U$, and define\n$$m: \\operatorname{Hom}(V, U) \\to \\mathbf{M}, \\qquad m(F) = [F]_{S,S'}.$$\n\nProve that $m$ is a vector space isomorphism; that is, for all $F, G \\in \\operatorname{Hom}(V, U)$ and $k \\in K$:\n\n1. $[F + G]_{S,S'} = [F]_{S,S'} + [G]_{S,S'}$;\n2. $[kF]_{S,S'} = k[F]_{S,S'}$;\n3. $m$ is bijective.",
+    "hints": "The coordinate map $u \\mapsto [u]_{S'}$ is linear. Compare $j$-th columns for (1) and (2). For (3), use that a linear map is determined by its values on a basis, and that these values can be prescribed arbitrarily.",
+    "solution": "### The coordinate map is linear\n\nIf $u = \\sum_i \\beta_i u_i$ and $w = \\sum_i \\gamma_i u_i$, then $u + w = \\sum_i (\\beta_i + \\gamma_i) u_i$ and $ku = \\sum_i k \\beta_i u_i$, so by uniqueness of coordinates $[u + w]_{S'} = [u]_{S'} + [w]_{S'}$ and $[ku]_{S'} = k[u]_{S'}$.\n\n### 1. Additivity\n\nThe $j$-th column of $[F + G]_{S,S'}$ is\n$$[(F + G)(v_j)]_{S'} = [F(v_j) + G(v_j)]_{S'} = [F(v_j)]_{S'} + [G(v_j)]_{S'},$$\nthe sum of the $j$-th columns of $[F]_{S,S'}$ and $[G]_{S,S'}$.\n\n### 2. Homogeneity\n\nThe $j$-th column of $[kF]_{S,S'}$ is $[kF(v_j)]_{S'} = k[F(v_j)]_{S'}$, which is $k$ times the $j$-th column of $[F]_{S,S'}$.\n\n### 3. Bijectivity\n\n**Injective.** If $[F]_{S,S'} = [G]_{S,S'}$, then $[F(v_j)]_{S'} = [G(v_j)]_{S'}$, so $F(v_j) = G(v_j)$ for every $j$. For $v = \\sum_j \\alpha_j v_j$, linearity gives $F(v) = \\sum_j \\alpha_j F(v_j) = \\sum_j \\alpha_j G(v_j) = G(v)$, so $F = G$.\n\n**Surjective.** Given $A = [a_{ij}] \\in \\mathbf{M}$, define $F: V \\to U$ by\n$$F\\Big(\\sum_{j=1}^n \\alpha_j v_j\\Big) = \\sum_{j=1}^n \\alpha_j \\Big(\\sum_{i=1}^m a_{ij} u_i\\Big).$$\nIt is well defined by uniqueness of coordinates and linear because the coordinate map is linear. Since $F(v_j) = \\sum_i a_{ij} u_i$, the $j$-th column of $[F]_{S,S'}$ is the $j$-th column of $A$, so $m(F) = A$.\n\nHence $m$ is a linear bijection, i.e. an isomorphism.\n\n*Remark:* in particular $\\dim \\operatorname{Hom}(V, U) = mn$.",
+    "quiz_prompt": "Which consequence of this isomorphism is correct?",
+    "quiz_options": [
+      "$\\dim \\operatorname{Hom}(V, U) = m + n$",
+      "$\\dim \\operatorname{Hom}(V, U) = \\max(m, n)$",
+      "$\\dim \\operatorname{Hom}(V, U) = n^2$",
+      "$\\dim \\operatorname{Hom}(V, U) = mn$"
+    ],
+    "quiz_correct_index": 3,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ]
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-composition-of-maps-matrix-product",
+    "title": "Composition of Linear Maps Is Matrix Multiplication",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "statement": "Let $V, U, W$ be finite-dimensional vector spaces over a field $K$ with bases\n$$S = \\{v_1, \\dots, v_n\\} \\text{ of } V, \\qquad S' = \\{u_1, \\dots, u_m\\} \\text{ of } U, \\qquad S'' = \\{w_1, \\dots, w_p\\} \\text{ of } W.$$\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$ with $F(v_j) = \\sum_{k=1}^m f_{kj}\\, u_k$, the $m \\times n$ matrix $[F]_{S,S'} = [f_{kj}]$ has $j$-th column $[F(v_j)]_{S'}$. Likewise, for $G: U \\to W$ with $G(u_k) = \\sum_{i=1}^p g_{ik}\\, w_i$, the $p \\times m$ matrix $[G]_{S',S''} = [g_{ik}]$ has $k$-th column $[G(u_k)]_{S''}$.\n\nProve that for linear maps $F: V \\to U$ and $G: U \\to W$,\n$$[G \\circ F]_{S,S''} = [G]_{S',S''}\\,[F]_{S,S'}.$$",
+    "hints": "Compute $(G \\circ F)(v_j) = G\\big(\\sum_k f_{kj} u_k\\big)$, expand each $G(u_k)$ in $S''$, and identify the coefficient of $w_i$ with an entry of the product.",
+    "solution": "Using linearity of $G$,\n$$(G \\circ F)(v_j) = G\\Big(\\sum_{k=1}^m f_{kj}\\, u_k\\Big) = \\sum_{k=1}^m f_{kj}\\, G(u_k) = \\sum_{k=1}^m f_{kj} \\sum_{i=1}^p g_{ik}\\, w_i = \\sum_{i=1}^p \\Big(\\sum_{k=1}^m g_{ik} f_{kj}\\Big) w_i.$$\n\nBy uniqueness of coordinates in $S''$, the $(i, j)$-entry of the $p \\times n$ matrix $[G \\circ F]_{S,S''}$ is $\\sum_{k=1}^m g_{ik} f_{kj}$, which is the $(i, j)$-entry of the product of the $p \\times m$ matrix $[G]_{S',S''}$ and the $m \\times n$ matrix $[F]_{S,S'}$. Hence\n$$[G \\circ F]_{S,S''} = [G]_{S',S''}\\,[F]_{S,S'}.$$\n\n*Alternative:* using $[F]_{S,S'}[v]_S = [F(v)]_{S'}$ twice, $[G]_{S',S''}[F]_{S,S'}[v]_S = [G(F(v))]_{S''} = [G \\circ F]_{S,S''}[v]_S$ for every $v$. Taking $v = v_j$ compares $j$-th columns.",
+    "quiz_prompt": "Why must the middle basis $S'$ of $U$ be the same in $[G]_{S',S''}$ and $[F]_{S,S'}$?",
+    "quiz_options": [
+      "Because $[F]_{S,S'}$ outputs $S'$-coordinates of $F(v)$, which $[G]_{S',S''}$ must take as input",
+      "Because matrix multiplication is commutative only when the bases agree",
+      "Because $U$ must equal $V$",
+      "Because otherwise $G \\circ F$ would not be linear"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ]
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-linear-map-matrix-under-change-of-bases",
+    "title": "How the Matrix of a Linear Map Changes with Both Bases",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$. Let\n$$E = \\{e_1, \\dots, e_n\\},\\ E' = \\{e_1', \\dots, e_n'\\} \\text{ be bases of } V, \\qquad B = \\{u_1, \\dots, u_m\\},\\ B' = \\{u_1', \\dots, u_m'\\} \\text{ be bases of } U.$$\n\n**Matrix of a linear map.** For $F: V \\to U$, $[F]_{E,B}$ is the $m \\times n$ matrix whose $j$-th column is $[F(e_j)]_B$; similarly $[F]_{E',B'}$ has $j$-th column $[F(e_j')]_{B'}$. It satisfies $[F]_{E,B}[v]_E = [F(v)]_B$.\n\n**The matrix $P$ (from $E$ to $E'$, in $V$).** $P = [p_{ij}]$ is the $n \\times n$ change-of-coordinates matrix from $E$ to $E'$:\n$$[v]_{E'} = P\\,[v]_E \\ \\text{ for all } v \\in V, \\qquad e_j = \\sum_{k=1}^n p_{kj}\\, e_k', \\qquad P = \\Big( [e_1]_{E'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [e_n]_{E'} \\Big).$$\n\n**The matrix $Q$ (from $B$ to $B'$, in $U$).** $Q = [q_{ij}]$ is the $m \\times m$ change-of-coordinates matrix from $B$ to $B'$:\n$$[u]_{B'} = Q\\,[u]_B \\ \\text{ for all } u \\in U, \\qquad u_j = \\sum_{k=1}^m q_{kj}\\, u_k', \\qquad Q = \\Big( [u_1]_{B'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [u_m]_{B'} \\Big).$$\n\nProve that for every linear map $F: V \\to U$,\n$$[F]_{E',B'} = Q\\,[F]_{E,B}\\,P^{-1}.$$",
+    "hints": "Start from $[F]_{E',B'}[v]_{E'} = [F(v)]_{B'}$. Convert $[F(v)]_{B'}$ to $B$-coordinates with $Q$, use $[F]_{E,B}$, then express $[v]_E$ through $[v]_{E'}$ using $P^{-1}$.",
+    "solution": "Recall that $P^{-1}$ is the change-of-coordinates matrix from $E'$ to $E$: $[v]_E = P^{-1}[v]_{E'}$.\n\n### Following a vector through both routes\n\nFor every $v \\in V$,\n$$[F]_{E',B'}\\,[v]_{E'} = [F(v)]_{B'} = Q\\,[F(v)]_B = Q\\,[F]_{E,B}\\,[v]_E = Q\\,[F]_{E,B}\\,P^{-1}\\,[v]_{E'}.$$\nIn words: convert input coordinates from $E'$ to $E$ ($P^{-1}$), apply $F$ in the old bases ($[F]_{E,B}$), then convert output coordinates from $B$ to $B'$ ($Q$).\n\n### Comparing matrices\n\nEvery $x = (\\alpha_1, \\dots, \\alpha_n)^T \\in K^n$ is $[v]_{E'}$ for $v = \\sum_j \\alpha_j e_j'$, so the two $m \\times n$ matrices agree on every column vector, in particular on the standard unit vectors. Hence\n$$[F]_{E',B'} = Q\\,[F]_{E,B}\\,P^{-1}.$$\n\n*Remark:* when $U = V$, $B = E$ and $B' = E'$, we get $Q = P$ and recover $[T]_{E'} = P[T]_E P^{-1}$ for operators.",
+    "quiz_prompt": "With $[v]_{E'} = P[v]_E$ in $V$ and $[u]_{B'} = Q[u]_B$ in $U$, which formula is correct?",
+    "quiz_options": [
+      "$[F]_{E',B'} = Q^{-1}[F]_{E,B}P$",
+      "$[F]_{E',B'} = P[F]_{E,B}Q^{-1}$",
+      "$[F]_{E',B'} = Q[F]_{E,B}P^{-1}$",
+      "$[F]_{E',B'} = Q[F]_{E,B}P$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates",
+      "la-lmm-mr-change-of-coordinates-formula"
+    ]
+  },
+  {
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "source": "",
+    "archived": false,
+    "key": "la-lmm-mr-rank-normal-form",
+    "title": "Normal Form of a Linear Map of Rank r",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "statement": "Let $V$ and $U$ be vector spaces over a field $K$ with $\\dim V = n$ and $\\dim U = m$.\n\n**Coordinates.** For a basis $S = \\{v_1, \\dots, v_n\\}$ of $V$, write $[v]_S = (\\alpha_1, \\dots, \\alpha_n)^T$ when $v = \\sum_j \\alpha_j v_j$; similarly $[u]_{S'} \\in K^m$ for a basis $S' = \\{u_1, \\dots, u_m\\}$ of $U$.\n\n**Matrix of a linear map.** For a linear map $F: V \\to U$, expand the image of each basis vector of $V$ in the basis of $U$:\n$$F(v_j) = \\sum_{i=1}^m a_{ij}\\, u_i, \\qquad j = 1, \\dots, n.$$\nThe matrix of $F$ relative to $S$ and $S'$ is the $m \\times n$ matrix\n$$[F]_{S,S'} = \\begin{pmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{m1} & \\cdots & a_{mn} \\end{pmatrix} = \\Big( [F(v_1)]_{S'} \\;\\Big|\\; \\cdots \\;\\Big|\\; [F(v_n)]_{S'} \\Big),$$\nso its $j$-th column is $[F(v_j)]_{S'}$.\n\nLet $F: V \\to U$ be linear with $\\operatorname{rank}(F) = \\dim F(V) = r$. Prove that there exist bases $S$ of $V$ and $S'$ of $U$ such that\n$$[F]_{S,S'} = \\begin{pmatrix} I_r & 0 \\\\ 0 & 0 \\end{pmatrix},$$\nwhere $I_r$ is the $r \\times r$ identity matrix and the zeros are blocks of the appropriate sizes (the matrix is $m \\times n$). This matrix is called the **normal** (or **canonical**) form of $F$.",
+    "hints": "By rank–nullity, $\\dim \\ker F = n - r$. Choose a basis $w_1, \\dots, w_{n-r}$ of $\\ker F$ and extend it to a basis $v_1, \\dots, v_r, w_1, \\dots, w_{n-r}$ of $V$. Show that $F(v_1), \\dots, F(v_r)$ is a basis of $F(V)$, and extend it to a basis of $U$.",
+    "solution": "### Choosing the basis of $V$\n\nBy the rank–nullity theorem, $\\dim \\ker F = n - r$. Let $w_1, \\dots, w_{n-r}$ be a basis of $\\ker F$ and extend it to a basis of $V$:\n$$S = \\{v_1, \\dots, v_r, w_1, \\dots, w_{n-r}\\}.$$\n\n### The images $F(v_1), \\dots, F(v_r)$ form a basis of $F(V)$\n\n**Spanning.** Every $v \\in V$ is $v = \\sum_i \\alpha_i v_i + \\sum_j \\beta_j w_j$, and $F(w_j) = 0$, so $F(v) = \\sum_i \\alpha_i F(v_i)$.\n\n**Independence.** If $\\sum_i \\alpha_i F(v_i) = 0$, then $F\\big(\\sum_i \\alpha_i v_i\\big) = 0$, so $\\sum_i \\alpha_i v_i \\in \\ker F$ and $\\sum_i \\alpha_i v_i = \\sum_j \\beta_j w_j$ for some scalars $\\beta_j$. Since $S$ is linearly independent, all $\\alpha_i$ (and $\\beta_j$) are $0$.\n\n### Choosing the basis of $U$\n\nPut $u_i = F(v_i)$ for $i = 1, \\dots, r$. These are linearly independent in $U$, so extend them to a basis\n$$S' = \\{u_1, \\dots, u_r, u_{r+1}, \\dots, u_m\\}.$$\n\n### Reading off the matrix\n\nThe columns of $[F]_{S,S'}$ are the $S'$-coordinates of the images of the vectors of $S$:\n- for $i \\le r$: $F(v_i) = u_i$, so the $i$-th column is the $i$-th standard unit vector of $K^m$;\n- for the last $n - r$ vectors: $F(w_j) = 0$, so those columns are zero.\n\nTherefore\n$$[F]_{S,S'} = \\begin{pmatrix} I_r & 0 \\\\ 0 & 0 \\end{pmatrix}.$$",
+    "quiz_prompt": "Why are $F(v_1), \\dots, F(v_r)$ linearly independent?",
+    "quiz_options": [
+      "Because $F$ is injective on all of $V$",
+      "Because a relation $\\sum \\alpha_i F(v_i) = 0$ puts $\\sum \\alpha_i v_i$ in $\\ker F = \\operatorname{span}\\{w_j\\}$, and $S$ is linearly independent",
+      "Because $r \\le m$",
+      "Because the $v_i$ are orthonormal"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-under-change-of-bases"
+    ]
+  },
+  {
+    "key": "la-lmm-mr-rectangular-matrix-evaluation-p2-to-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "title": "Matrix of an Evaluation-and-Derivative Linear Map from P₂(R) to R²",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $F : P_2(\\mathbb{R}) \\to \\mathbb{R}^2$ be the linear map defined by\n\n$$F(q) = \\big(q(1),\\; q'(-1)\\big).$$\n\nFind the $2 \\times 3$ matrix $[F]_{E, E'}$ representing $F$ relative to the standard monomial basis $E = \\{1,\\; t,\\; t^2\\}$ of $P_2(\\mathbb{R})$ and the usual basis $E' = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ of $\\mathbb{R}^2$.",
+    "hints": "Evaluate $F(1)$, $F(t)$, and $F(t^2)$ and place the resulting vectors in $\\mathbb{R}^2$ as the three columns of the $2 \\times 3$ matrix $[F]_{E, E'}$.",
+    "solution": "Evaluate $F(q) = \\big(q(1),\\; q'(-1)\\big)$ on each basis polynomial in $E = \\{1, t, t^2\\}$:\n\n- For $q(t) = 1$: $q(1) = 1$ and $q'(-1) = 0$, so $F(1) = (1, 0)$.\n- For $q(t) = t$: $q(1) = 1$ and $q'(-1) = 1$, so $F(t) = (1, 1)$.\n- For $q(t) = t^2$: $q(1) = 1$ and $q'(t) = 2t \\implies q'(-1) = -2$, so $F(t^2) = (1, -2)$.\n\nPlacing $[F(1)]_{E'}$, $[F(t)]_{E'}$, and $[F(t^2)]_{E'}$ as the columns gives the $2 \\times 3$ matrix\n\n$$\\boxed{[F]_{E, E'} = \\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & -2 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $2 \\times 3$ matrix $[F]_{E, E'}$ representing $F(q) = (q(1),\\; q'(-1))$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & -2 \\\\ 1 & 1 & 1 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-rectangular-matrix-r2-to-r4",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "title": "Matrix of a Linear Map from R² to R⁴ in the Usual Bases",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $F : \\mathbb{R}^2 \\to \\mathbb{R}^4$ be the linear map defined by\n\n$$F(x, y) = (2x - y,\\; x + 3y,\\; -4x + 5y,\\; 3y).$$\n\nFind the $4 \\times 2$ matrix $[F]_{E, E'}$ representing $F$ relative to the usual bases $E$ of $\\mathbb{R}^2$ and $E'$ of $\\mathbb{R}^4$.",
+    "hints": "Compute $F(1, 0)$ and $F(0, 1)$ and place them as the two columns of the $4 \\times 2$ matrix.",
+    "solution": "Evaluate $F$ on the standard basis vectors of $\\mathbb{R}^2$:\n\n- $F(1, 0) = (2,\\; 1,\\; -4,\\; 0)$,\n- $F(0, 1) = (-1,\\; 3,\\; 5,\\; 3)$.\n\nPlacing these as the columns yields\n\n$$\\boxed{[F]_{E, E'} = \\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\\\ -4 & 5 \\\\ 0 & 3 \\end{pmatrix}}.$$",
+    "quiz_prompt": "What is the $4 \\times 2$ matrix $[F]_{E, E'}$ representing $F : \\mathbb{R}^2 \\to \\mathbb{R}^4$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} 2 & 1 & -4 & 0 \\\\ -1 & 3 & 5 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\\\ -4 & 5 \\\\ 0 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\\\ -4 & 5 \\\\ 3 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -1 & 2 \\\\ 3 & 1 \\\\ 5 & -4 \\\\ 3 & 0 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-times-coordinates"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-linear-map-r3-to-r2-nonstandard-bases",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "title": "Matrix of a Linear Map from R³ to R² Relative to Non-Standard Bases",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $G : \\mathbb{R}^3 \\to \\mathbb{R}^2$ be the linear map defined by\n\n$$G(x, y, z) = (x + 2y - z,\\; 3x - y + 2z),$$\n\nand consider the bases $S = \\{u_1, u_2, u_3\\} = \\{(1, 0, 1),\\; (0, 1, 1),\\; (1, 1, 0)\\}$ of $\\mathbb{R}^3$ and $S' = \\{w_1, w_2\\} = \\{(1, 2),\\; (2, 5)\\}$ of $\\mathbb{R}^2$.\n\nFind the $2 \\times 3$ matrix $A = [G]_{S, S'}$ representing $G$ relative to $S$ and $S'$, and for $v = (2, 4, 2)$ compute $[v]_S$ and $[G(v)]_{S'}$ (verifying $A[v]_S = [G(v)]_{S'}$).",
+    "hints": "Evaluate $G(u_1), G(u_2), G(u_3)$ and convert each output to $S'$-coordinates using $Q = (w_1 \\mid w_2)^{-1} = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}$. Then find $[v]_S$ and check $A[v]_S = [G(v)]_{S'}$.",
+    "solution": "### 1. Converting $\\mathbb{R}^2$ vectors to $S'$-coordinates\n\nSince $M_{S'} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 5 \\end{pmatrix}$ has $\\det(M_{S'}) = 1$, the change-of-coordinates matrix from the usual basis of $\\mathbb{R}^2$ to $S'$ is\n\n$$Q = M_{S'}^{-1} = \\begin{pmatrix} 5 & -2 \\\\ -2 & 1 \\end{pmatrix}.$$\n\n### 2. Matrix $A = [G]_{S, S'}$\n\nEvaluate $G$ on each vector of $S$:\n\n- $G(1, 0, 1) = (0, 5) \\implies [G(u_1)]_{S'} = Q\\begin{pmatrix} 0 \\\\ 5 \\end{pmatrix} = \\begin{pmatrix} -10 \\\\ 5 \\end{pmatrix}$,\n- $G(0, 1, 1) = (1, 1) \\implies [G(u_2)]_{S'} = Q\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}$,\n- $G(1, 1, 0) = (3, 2) \\implies [G(u_3)]_{S'} = Q\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 11 \\\\ -4 \\end{pmatrix}$.\n\nPlacing these three columns side by side yields\n\n$$\\boxed{A = [G]_{S, S'} = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}}.$$\n\n### 3. Coordinates $[v]_S$ and $[G(v)]_{S'}$ for $v = (2, 4, 2)$\n\nNotice that $v = (2, 4, 2) = 0(1, 0, 1) + 2(0, 1, 1) + 2(1, 1, 0)$, so $\\boxed{[v]_S = (0, 2, 2)^T}$.\n\nApplying $A$ gives\n\n$$[G(v)]_{S'} = A\\,[v]_S = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}\\begin{pmatrix} 0 \\\\ 2 \\\\ 2 \\end{pmatrix} = \\boxed{\\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}}.$$\n\n*(Check directly: $G(2, 4, 2) = (2 + 8 - 2,\\; 6 - 4 + 4) = (8, 6)$, and $Q\\begin{pmatrix} 8 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} 40 - 12 \\\\ -16 + 6 \\end{pmatrix} = \\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}$.)*",
+    "quiz_prompt": "What are $A = [G]_{S, S'}$, $[v]_S$, and $[G(v)]_{S'}$ for $v = (2, 4, 2)$?",
+    "quiz_options": [
+      "$A = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 0 \\\\ 2 \\\\ 2 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} 0 & 1 & 3 \\\\ 5 & 1 & 2 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 0 \\\\ 2 \\\\ 2 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} 8 \\\\ 6 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} -10 & 5 \\\\ 3 & -1 \\\\ 11 & -4 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 2 \\\\ 0 \\\\ 2 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} 28 \\\\ -10 \\end{pmatrix}$",
+      "$A = \\begin{pmatrix} -10 & 3 & 11 \\\\ 5 & -1 & -4 \\end{pmatrix}$, $[v]_S = \\begin{pmatrix} 2 \\\\ 2 \\\\ 0 \\end{pmatrix}$, $[G(v)]_{S'} = \\begin{pmatrix} -14 \\\\ 8 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-under-change-of-bases",
+      "la-lmm-mr-rectangular-matrix-evaluation-p2-to-r2"
+    ],
+    "archived": false
+  },
+  {
+    "key": "la-lmm-mr-operator-two-different-bases-s-and-sprime-r2",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "matrices-of-general-linear-maps",
+    "title": "Matrix of a Linear Operator on R² Relative to Two Different Bases S and S'",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $H : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be the linear operator defined by $H(x, y) = (3x - y,\\; 2x + 4y)$, and consider the two bases\n\n$$S = \\{u_1, u_2\\} = \\{(1, 2),\\; (1, 3)\\} \\qquad \\text{and} \\qquad S' = \\{w_1, w_2\\} = \\{(2, 1),\\; (3, 2)\\}$$\n\nof $\\mathbb{R}^2$. Find the $2 \\times 2$ matrix $A = [H]_{S, S'}$ representing $H$ from the domain basis $S$ to the codomain basis $S'$ (so its $j$-th column is $[H(u_j)]_{S'}$).",
+    "hints": "Evaluate $H(u_1)$ and $H(u_2)$, and convert both outputs to $S'$-coordinates by multiplying by $M_{S'}^{-1} = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}^{-1}$. (Equivalently, $[H]_{S, S'} = M_{S'}^{-1} [H]_E M_S$.)",
+    "solution": "### 1. Change-of-coordinates matrix from $E$ to $S'$\n\nFor $S' = \\{(2, 1),\\; (3, 2)\\}$, we have $M_{S'} = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix}$ with $\\det(M_{S'}) = 4 - 3 = 1$, so\n\n$$M_{S'}^{-1} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}.$$\n\n### 2. Computing $[H(u_1)]_{S'}$ and $[H(u_2)]_{S'}$\n\nEvaluate $H(x, y) = (3x - y,\\; 2x + 4y)$ on $S$:\n\n- $H(1, 2) = (1, 10) \\implies [H(u_1)]_{S'} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 10 \\end{pmatrix} = \\begin{pmatrix} -28 \\\\ 19 \\end{pmatrix}$,\n- $H(1, 3) = (0, 14) \\implies [H(u_2)]_{S'} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}\\begin{pmatrix} 0 \\\\ 14 \\end{pmatrix} = \\begin{pmatrix} -42 \\\\ 28 \\end{pmatrix}$.\n\nTherefore\n\n$$\\boxed{A = [H]_{S, S'} = \\begin{pmatrix} -28 & -42 \\\\ 19 & 28 \\end{pmatrix}}.$$\n\n*(Check: $-28(2, 1) + 19(3, 2) = (-56 + 57,\\; -28 + 38) = (1, 10) = H(1, 2)$, and $-42(2, 1) + 28(3, 2) = (0, 14) = H(1, 3)$.)*",
+    "quiz_prompt": "What is the matrix $A = [H]_{S, S'}$ representing $H$ from basis $S$ to basis $S'$?",
+    "quiz_options": [
+      "$\\begin{pmatrix} -28 & 19 \\\\ -42 & 28 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -28 & -42 \\\\ 19 & 28 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ 10 & 14 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 28 & 42 \\\\ -19 & -28 \\end{pmatrix}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "la-lmm-mr-linear-map-matrix-under-change-of-bases"
+    ],
+    "archived": false
+  }
+]
