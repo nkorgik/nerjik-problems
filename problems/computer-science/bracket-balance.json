@@ -1,0 +1,420 @@
+[
+  {
+    "key": "cs-algo-min-insertions-balance-parens",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Bracket Balance & Dyck Paths",
+    "title": "Minimum Insertions to Balance Parentheses",
+    "difficulty": "Easy",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` consisting only of `'('` and `')'`.\n\nA parentheses string is **balanced** if every prefix has at least as many `'('` as `')'` and the total counts of `'('` and `')'` are equal. Return the minimum number of parentheses (`'('` or `')'`) that must be inserted anywhere in `s` to make it balanced.",
+    "hints": "Scan `s` from left to right tracking the number of currently unmatched `'('` (`open_count`). Whenever a `')'` arrives with `open_count == 0`, you must insert a `'('` before it. Any remaining `open_count` at the end requires that many `')'` insertions.",
+    "solution": "Walk through `s` from left to right maintaining two counters:\n- `open_count`: currently unmatched `'('` characters.\n- `insertions`: number of `'('` characters that had to be inserted immediately to match an excess `')'`.\n\nWhenever `'('` appears, increment `open_count`. Whenever `')'` appears, match it against an open bracket if `open_count > 0`; otherwise increment `insertions`. After scanning all characters, every remaining unmatched `'('` requires one closing `')'`, giving `insertions + open_count` in $O(n)$ time and $O(1)$ space.\n\n```python\ndef min_insertions_to_balance(s: str) -> int:\n    open_count = 0\n    insertions = 0\n\n    for ch in s:\n        if ch == \"(\":\n            open_count += 1\n        elif open_count > 0:\n            open_count -= 1\n        else:\n            insertions += 1\n\n    return insertions + open_count\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_insertions_to_balance",
+      "starter_code": "def min_insertions_to_balance(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$",
+        "Every character of `s` is `'('` or `')'`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": ["())"],
+          "expected": 1,
+          "explanation": "Insert one `'('` at the start to get `\"(())\"`.",
+          "is_sample": true
+        },
+        {
+          "input": ["((("],
+          "expected": 3,
+          "explanation": "Append three `')'` characters to close all three openings.",
+          "is_sample": true
+        },
+        {
+          "input": ["))(("],
+          "expected": 4,
+          "explanation": "Insert two `'('` on the left and two `')'` on the right.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "The empty string is already balanced.",
+          "is_sample": false
+        },
+        {
+          "input": ["(())()"],
+          "expected": 0,
+          "explanation": "Already balanced.",
+          "is_sample": false
+        },
+        {
+          "input": [")"],
+          "expected": 1,
+          "explanation": "One `'('` is needed.",
+          "is_sample": false
+        },
+        {
+          "input": ["(()))("],
+          "expected": 2,
+          "explanation": "One unmatched `')'` in the middle and one unmatched `'('` at the end.",
+          "is_sample": false
+        },
+        {
+          "input": [")))((("],
+          "expected": 6,
+          "explanation": "Three unmatched `')'` and three unmatched `'('`.",
+          "is_sample": false
+        },
+        {
+          "input": ["()())(())(("],
+          "expected": 3,
+          "explanation": "One excess `')'` at index 4 and two unmatched `'('` at the end.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-min-flips-balance-parens",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Bracket Balance & Dyck Paths",
+    "title": "Minimum Flips to Balance Parentheses",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given an **even-length** string `s` consisting only of `'('` and `')'` (not necessarily in equal numbers).\n\nIn a single move, you may **flip** any one character from `'('` to `')'` or from `')'` to `'('`. Return the minimum number of flips required to make `s` balanced.",
+    "hints": "Track the running balance `open_count`. Whenever a `')'` arrives with `open_count == 0`, you must flip a closing bracket into `'('` (so `flips += 1` and `open_count += 1`). At the end, an even number of excess `'('` remains — flipping half of them balances the rest.",
+    "solution": "Scan `s` from left to right keeping `open_count` (the current excess of `'('`) and `flips`.\n\n1. If `ch == '('`, increment `open_count`.\n2. If `ch == ')'` and `open_count > 0`, decrement `open_count`.\n3. If `ch == ')'` and `open_count == 0`, the prefix has more `')'` than `'('`, so some `')'` in this prefix must be flipped to `'('`. Flipping immediately costs `1` move and increases `open_count` by `1`.\n\nAfter the scan, `open_count` is guaranteed to be even (because `len(s)` is even and every matched pair removes 2 characters). Turning the last `open_count // 2` unmatched openings into `')'` balances the string with minimum total flips `flips + open_count // 2` in $O(n)$ time and $O(1)$ space.\n\n```python\ndef min_flips_to_balance(s: str) -> int:\n    open_count = 0\n    flips = 0\n\n    for ch in s:\n        if ch == \"(\":\n            open_count += 1\n        elif open_count > 0:\n            open_count -= 1\n        else:\n            flips += 1\n            open_count += 1\n\n    return flips + open_count // 2\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_flips_to_balance",
+      "starter_code": "def min_flips_to_balance(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$ and $\\operatorname{len}(s)$ is even",
+        "Every character of `s` is `'('` or `')'`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [")("],
+          "expected": 2,
+          "explanation": "Flip both characters to get `\"()\"`.",
+          "is_sample": true
+        },
+        {
+          "input": ["(((("],
+          "expected": 2,
+          "explanation": "Flip the last two `'('` to get `\"(())\"`.",
+          "is_sample": true
+        },
+        {
+          "input": ["))((()"],
+          "expected": 2,
+          "explanation": "Flip index 0 to `'('` and index 3 to `')'` to get `\"()()()\"`.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "Empty string needs 0 flips.",
+          "is_sample": false
+        },
+        {
+          "input": ["(())"],
+          "expected": 0,
+          "explanation": "Already balanced.",
+          "is_sample": false
+        },
+        {
+          "input": ["))))"],
+          "expected": 2,
+          "explanation": "Flip indices 0 and 2 (or 0 and 1) to balance.",
+          "is_sample": false
+        },
+        {
+          "input": [")))((("],
+          "expected": 4,
+          "explanation": "Requires 2 flips on the closing prefix and 2 on the opening suffix.",
+          "is_sample": false
+        },
+        {
+          "input": ["))(()("],
+          "expected": 2,
+          "explanation": "Flip index 0 to `'('` and index 5 to `')'`.",
+          "is_sample": false
+        },
+        {
+          "input": [")()())(("],
+          "expected": 2,
+          "explanation": "Flip index 0 to `'('` and index 7 to `')'` to get `\"(())()()\"`.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-insertions-balance-parens"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-min-swaps-balance-parens",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Bracket Balance & Dyck Paths",
+    "title": "Minimum Swaps to Balance Parentheses",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` of even length $2m$ consisting of exactly $m$ opening parentheses `'('` and $m$ closing parentheses `')'`.\n\nIn a single move, you may **swap** the characters at any two indices $i$ and $j$. Return the minimum number of swaps needed so that `s` becomes balanced.",
+    "hints": "After removing all already-matched pairs, the remaining unmatched characters always have the form `)))...(((` with $k$ closings followed by $k$ openings. One swap between a `')'` on the left and a `'('` on the right can resolve **two** unmatched pairs at once — so how many swaps are needed for $k$ unmatched pairs?",
+    "solution": "Scan `s` from left to right tracking the running open balance `open_count` and counting unmatched closing brackets `unmatched`:\n- If `ch == '('`, increment `open_count`.\n- If `ch == ')'`, decrement `open_count` if `open_count > 0`; otherwise increment `unmatched`.\n\nEquivalently, `unmatched` equals the maximum deficit $D = -\\min_{0 \\le r \\le 2m} S_r$ of the prefix balance. Because deleting every matched `\"()\"` leaves the reduced string `\")\" * D + \"(\" * D`, swapping the second `')'` with the second-to-last `'('` resolves two unmatched pairs simultaneously (`\")) ((\" -> \"()()\"`), reducing $D$ by $2$.\n\nTherefore, the minimum number of swaps is\n\n$$\\left\\lceil \\frac{D}{2} \\right\\rceil = \\frac{D + 1}{2} \\quad (\\text{integer division}),$$\n\ncomputed in $O(n)$ time and $O(1)$ space.\n\n```python\ndef min_swaps_to_balance(s: str) -> int:\n    open_count = 0\n    unmatched = 0\n\n    for ch in s:\n        if ch == \"(\":\n            open_count += 1\n        elif open_count > 0:\n            open_count -= 1\n        else:\n            unmatched += 1\n\n    return (unmatched + 1) // 2\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_swaps_to_balance",
+      "starter_code": "def min_swaps_to_balance(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$ and $\\operatorname{len}(s) = 2m$",
+        "`s` contains exactly $m$ `'('` and $m$ `')'` characters.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [")()("],
+          "expected": 1,
+          "explanation": "Swap index 0 and index 3 to obtain `\"(())\"`.",
+          "is_sample": true
+        },
+        {
+          "input": [")))((("],
+          "expected": 2,
+          "explanation": "There are 3 unmatched pairs; $\\lceil 3 / 2 \\rceil = 2$ swaps suffice (e.g. `\"()()()\"`).",
+          "is_sample": true
+        },
+        {
+          "input": ["(())()"],
+          "expected": 0,
+          "explanation": "The string is already balanced.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "Empty string needs 0 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": [")("],
+          "expected": 1,
+          "explanation": "Swap the two characters.",
+          "is_sample": false
+        },
+        {
+          "input": ["))(("],
+          "expected": 1,
+          "explanation": "Swap index 0 and index 3 to obtain `\"()()\"`.",
+          "is_sample": false
+        },
+        {
+          "input": ["))))(((("],
+          "expected": 2,
+          "explanation": "Four unmatched pairs take ceil(4/2) = 2 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": [")))))((((("],
+          "expected": 3,
+          "explanation": "Five unmatched pairs take ceil(5/2) = 3 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["())())(("],
+          "expected": 1,
+          "explanation": "Maximum deficit is 2, so 1 swap balances the entire string.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-insertions-balance-parens"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-min-adjacent-swaps-balance-parens",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Bracket Balance & Dyck Paths",
+    "title": "Minimum Adjacent Swaps to Balance Parentheses",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` of even length $2m$ consisting of exactly $m$ opening parentheses `'('` and $m$ closing parentheses `')'`.\n\nIn a single move, you may swap two **adjacent** characters ($s[i]$ and $s[i+1]$). Return the minimum number of adjacent swaps needed to make `s` balanced.",
+    "hints": "Track the signed prefix balance `balance` (`+1` for `'('`, `-1` for `')'`). Whenever a `'('` arrives while `balance < 0`, there are `-balance` unmatched `')'` characters sitting strictly to its left — moving this `'('` across all of them costs `-balance` adjacent swaps.",
+    "solution": "Maintain the signed prefix balance $S_k = \\#(\\text{'('}) - \\#(\\text{')'})$ as we scan from left to right.\n\nWhenever `balance < 0`, there are `-balance` unmatched closing parentheses waiting to be preceded by an opening parenthesis. When the next `'('` arrives, shifting it left past those `-balance` unmatched closings costs exactly `-balance` adjacent swaps (which is the minimum possible, since every unmatched `')'` must cross some `'('` to its right). Incrementing `balance` by `1` records that one deficit has been resolved.\n\nTotal complexity: $O(n)$ time and $O(1)$ space.\n\n```python\ndef min_adjacent_swaps_to_balance(s: str) -> int:\n    balance = 0\n    swaps = 0\n\n    for ch in s:\n        if ch == \"(\":\n            if balance < 0:\n                swaps += -balance\n            balance += 1\n        else:\n            balance -= 1\n\n    return swaps\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_adjacent_swaps_to_balance",
+      "starter_code": "def min_adjacent_swaps_to_balance(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$ and $\\operatorname{len}(s) = 2m$",
+        "`s` contains exactly $m$ `'('` and $m$ `')'` characters.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [")()("],
+          "expected": 2,
+          "explanation": "Shift each `'('` one step left: `\")()(\" -> \"()()\"` takes 2 adjacent swaps.",
+          "is_sample": true
+        },
+        {
+          "input": ["))(("],
+          "expected": 3,
+          "explanation": "The first `'('` crosses 2 closings and the second crosses 1 closing: $2 + 1 = 3$ adjacent swaps.",
+          "is_sample": true
+        },
+        {
+          "input": ["(())"],
+          "expected": 0,
+          "explanation": "Already balanced.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "Empty string requires 0 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": [")("],
+          "expected": 1,
+          "explanation": "One adjacent swap produces `\"()\"`.",
+          "is_sample": false
+        },
+        {
+          "input": [")))((("],
+          "expected": 6,
+          "explanation": "3 + 2 + 1 = 6 adjacent swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["())()("],
+          "expected": 2,
+          "explanation": "Each of the last two openings crosses 1 unmatched closing.",
+          "is_sample": false
+        },
+        {
+          "input": ["())())(("],
+          "expected": 4,
+          "explanation": "Deficits when `'('` arrives: 1 + 2 + 1 = 4 adjacent swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["))(()("],
+          "expected": 4,
+          "explanation": "Deficits at openings: 2 + 1 + 1 = 4.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-swaps-balance-parens"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-count-valid-cyclic-shifts",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Bracket Balance & Dyck Paths",
+    "title": "Valid Cyclic Rotations of a Bracket String",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` of length $n$ consisting only of `'('` and `')'`.\n\nA **cyclic rotation** of `s` by $k$ positions ($0 \\le k < n$) is the string `s[k:] + s[:k]`. Return the number of distinct rotation offsets $k \\in \\{0, 1, \\dots, n - 1\\}$ for which the rotated string is balanced. (For the empty string, return `0`.)",
+    "hints": "First, if the total number of `'('` and `')'` differs, no rotation can be balanced. Otherwise, plot the running prefix balance $S_1, S_2, \\dots, S_n$. Rotating the string to start right after position $k$ shifts the entire prefix-balance curve vertically by $-S_k$ — so which starting positions keep the entire curve $\\ge 0$?",
+    "solution": "Let $S_0 = 0$ and $S_m = \\sum_{j=0}^{m-1} w(s[j])$, where $w(\\text{'('}) = +1$ and $w(\\text{')'}) = -1$.\n\nIf $S_n \\ne 0$, no cyclic rotation has equal numbers of `'('` and `')'`, so the answer is `0`.\n\nWhen $S_n = 0$, the cyclic rotation starting at index $k$ has prefix balances equal to\n\n$$S_j - S_k \\qquad (j = 1, 2, \\dots, n)$$\n\nin cyclic order. Every prefix balance of the rotated string is $\\ge 0$ if and only if\n\n$$S_k \\le S_j \\quad \\text{for all } j \\iff S_k = \\min_{1 \\le j \\le n} S_j.$$\n\nThus the number of valid cyclic rotations is simply the **number of indices $j \\in \\{1, \\dots, n\\}$ where the running balance attains its global minimum**, computed in $O(n)$ time and $O(1)$ space.\n\n```python\ndef count_valid_cyclic_shifts(s: str) -> int:\n    if not s:\n        return 0\n\n    balance = 0\n    min_balance = 0\n    min_count = 0\n\n    for ch in s:\n        balance += 1 if ch == \"(\" else -1\n        if balance < min_balance:\n            min_balance = balance\n            min_count = 1\n        elif balance == min_balance:\n            min_count += 1\n\n    return min_count if balance == 0 else 0\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "count_valid_cyclic_shifts",
+      "starter_code": "def count_valid_cyclic_shifts(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$",
+        "Every character of `s` is `'('` or `')'`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": ["()()"],
+          "expected": 2,
+          "explanation": "Rotations $k = 0$ and $k = 2$ both produce `\"()()\"`.",
+          "is_sample": true
+        },
+        {
+          "input": ["))(("],
+          "expected": 1,
+          "explanation": "Only rotation $k = 2$ produces the balanced string `\"(())\"`.",
+          "is_sample": true
+        },
+        {
+          "input": ["(()"],
+          "expected": 0,
+          "explanation": "Unequal numbers of `'('` and `')'`, so no rotation is balanced.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "Empty string has no rotation offsets.",
+          "is_sample": false
+        },
+        {
+          "input": ["(())"],
+          "expected": 1,
+          "explanation": "Only k = 0 is balanced.",
+          "is_sample": false
+        },
+        {
+          "input": [")()("],
+          "expected": 2,
+          "explanation": "Rotations k = 1 and k = 3 both give `\"()()\"`.",
+          "is_sample": false
+        },
+        {
+          "input": ["())(()"],
+          "expected": 1,
+          "explanation": "Only rotation $k = 3$ produces the balanced string `\"(()())\"`.",
+          "is_sample": false
+        },
+        {
+          "input": ["((()))()()"],
+          "expected": 3,
+          "explanation": "Three top-level primitive Dyck blocks give 3 valid rotations.",
+          "is_sample": false
+        },
+        {
+          "input": ["))(()("],
+          "expected": 1,
+          "explanation": "Global minimum -2 is attained once.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-insertions-balance-parens"
+    ],
+    "archived": false
+  }
+]
