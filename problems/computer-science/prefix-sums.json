@@ -332,5 +332,343 @@
       "cs-algo-longest-zero-sum-subarray"
     ],
     "archived": false
+  },
+  {
+    "key": "cs-algo-longest-equal-odd-even-subarray",
+    "area": "algorithms-and-data-structures",
+    "topic": "Arrays & Prefix Sums",
+    "subtopic": "Prefix Sums & Hash Maps",
+    "title": "Longest Equal Odd-Even Subarray",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given an integer array `nums` of length $n$.\n\nReturn the length of the longest **contiguous subarray** of `nums` that contains an equal number of **even** and **odd** integers. If no such nonempty subarray exists, return `0`.",
+    "hints": "Map each even integer to $+1$ and each odd integer to $-1$. Track the running balance $S_k$ and store the **earliest** index at which each balance appears (starting from `{0: -1}`).",
+    "solution": "Assign weight $+1$ to every even integer and $-1$ to every odd integer, and form the prefix sum\n\n$$S_0 = 0, \\qquad S_k = \\sum_{j=0}^{k-1} (-1)^{\\text{nums}[j] \\bmod 2}.$$\n\nA contiguous subarray $\\text{nums}[\\ell \\dots r]$ contains an equal number of even and odd integers if and only if $S_{r+1} = S_\\ell$. Recording only the earliest index of each seen balance yields an $O(n)$ time, $O(n)$ space solution.\n\n```python\ndef longest_equal_odd_even(nums: list[int]) -> int:\n    first_seen = {0: -1}\n    balance = 0\n    best = 0\n\n    for i, x in enumerate(nums):\n        balance += 1 if x % 2 == 0 else -1\n        if balance in first_seen:\n            best = max(best, i - first_seen[balance])\n        else:\n            first_seen[balance] = i\n\n    return best\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "longest_equal_odd_even",
+      "starter_code": "def longest_equal_odd_even(nums: list[int]) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(\\text{nums}) \\le 10^5$",
+        "$-10^9 \\le \\text{nums}[i] \\le 10^9$",
+        "Target complexity: $O(n)$ time, $O(n)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [[2, 3, 4, 5]],
+          "expected": 4,
+          "explanation": "The full array has two even numbers (`2, 4`) and two odd numbers (`3, 5`).",
+          "is_sample": true
+        },
+        {
+          "input": [[1, 3, 2, 4, 7]],
+          "expected": 4,
+          "explanation": "The prefix `[1, 3, 2, 4]` has two odds and two evens.",
+          "is_sample": true
+        },
+        {
+          "input": [[2, 4, 6]],
+          "expected": 0,
+          "explanation": "There are no odd integers.",
+          "is_sample": true
+        },
+        {
+          "input": [[]],
+          "expected": 0,
+          "explanation": "Empty array has no nonempty subarray.",
+          "is_sample": false
+        },
+        {
+          "input": [[7]],
+          "expected": 0,
+          "explanation": "Single element cannot have equal even and odd counts.",
+          "is_sample": false
+        },
+        {
+          "input": [[-2, -3, 0, 5, 8, -1]],
+          "expected": 6,
+          "explanation": "Negative integers and zero follow standard parity; the full array has 3 evens and 3 odds.",
+          "is_sample": false
+        },
+        {
+          "input": [[1, 1, 2, 3, 4, 6, 8, 9]],
+          "expected": 8,
+          "explanation": "The full array has four evens and four odds.",
+          "is_sample": false
+        },
+        {
+          "input": [[0, 0, 1, 1, 1, 2, 3, 4, 5]],
+          "expected": 8,
+          "explanation": "The subarray `[0, 0, 1, 1, 1, 2, 3, 4]` has four evens and four odds.",
+          "is_sample": false
+        },
+        {
+          "input": [[3, 5, 7, 2, 4, 6, 8, 10, 1]],
+          "expected": 6,
+          "explanation": "The prefix `[3, 5, 7, 2, 4, 6]` has three odds and three evens.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-longest-balanced-binary-subarray"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-longest-balanced-letters",
+    "area": "algorithms-and-data-structures",
+    "topic": "Arrays & Prefix Sums",
+    "subtopic": "Prefix Sums & Hash Maps",
+    "title": "Longest Substring with Equal Vowels and Consonants",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` of length $n$ consisting only of lowercase English letters (`'a'` through `'z'`).\n\nReturn the length of the longest **contiguous substring** of `s` containing an equal number of **vowels** (`a, e, i, o, u`) and **consonants**. If no such nonempty substring exists, return `0`.",
+    "hints": "Treat each vowel in `{'a', 'e', 'i', 'o', 'u'}` as $+1$ and each consonant as $-1$. Track the running prefix balance and keep only the **earliest** index for each seen balance.",
+    "solution": "Define $w(c) = +1$ if $c \\in \\{\\text{a}, \\text{e}, \\text{i}, \\text{o}, \\text{u}\\}$ and $w(c) = -1$ otherwise, with prefix sum $S_k = \\sum_{j=0}^{k-1} w(s[j])$.\n\nA substring $s[\\ell \\dots r]$ has an equal number of vowels and consonants if and only if $S_{r+1} = S_\\ell$. Storing the first position of each balance in `first_seen = {0: -1}` finds the maximum length in a single $O(n)$ pass.\n\n```python\ndef longest_balanced_letters(s: str) -> int:\n    vowels = {\"a\", \"e\", \"i\", \"o\", \"u\"}\n    first_seen = {0: -1}\n    balance = 0\n    best = 0\n\n    for i, ch in enumerate(s):\n        balance += 1 if ch in vowels else -1\n        if balance in first_seen:\n            best = max(best, i - first_seen[balance])\n        else:\n            first_seen[balance] = i\n\n    return best\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "longest_balanced_letters",
+      "starter_code": "def longest_balanced_letters(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$",
+        "Every character of `s` is a lowercase English letter (`'a'`–`'z'`).",
+        "Target complexity: $O(n)$ time, $O(n)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": ["abec"],
+          "expected": 4,
+          "explanation": "`\"abec\"` has two vowels (`a, e`) and two consonants (`b, c`).",
+          "is_sample": true
+        },
+        {
+          "input": ["aaab"],
+          "expected": 2,
+          "explanation": "The suffix `\"ab\"` has one vowel and one consonant.",
+          "is_sample": true
+        },
+        {
+          "input": ["rhythm"],
+          "expected": 0,
+          "explanation": "There are no vowels (`a, e, i, o, u`) in `\"rhythm\"`.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "Empty string has no nonempty substring.",
+          "is_sample": false
+        },
+        {
+          "input": ["a"],
+          "expected": 0,
+          "explanation": "Single character cannot be balanced.",
+          "is_sample": false
+        },
+        {
+          "input": ["aeioubcdfg"],
+          "expected": 10,
+          "explanation": "Five vowels followed by five consonants.",
+          "is_sample": false
+        },
+        {
+          "input": ["algorithm"],
+          "expected": 6,
+          "explanation": "The prefix `\"algori\"` has 3 vowels (`a, o, i`) and 3 consonants (`l, g, r`).",
+          "is_sample": false
+        },
+        {
+          "input": ["bananaee"],
+          "expected": 6,
+          "explanation": "The prefix `\"banana\"` has 3 vowels and 3 consonants.",
+          "is_sample": false
+        },
+        {
+          "input": ["bcdaeiouxyz"],
+          "expected": 10,
+          "explanation": "The prefix `\"bcdaeiouxy\"` (or suffix `\"cdaeiouxyz\"`) has 5 vowels and 5 consonants.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-longest-balanced-binary-subarray"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-longest-subarray-remainder-mod-k",
+    "area": "algorithms-and-data-structures",
+    "topic": "Arrays & Prefix Sums",
+    "subtopic": "Prefix Sums & Hash Maps",
+    "title": "Longest Subarray with Fixed Remainder Modulo k",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given an integer array `nums` (which may contain negative integers), a positive integer `k`, and an integer `rem` with $0 \\le \\text{rem} < k$.\n\nReturn the length of the longest **contiguous subarray** of `nums` whose sum satisfies $\\text{sum} \\equiv \\text{rem} \\pmod{k}$ (equivalently, `sum % k == rem` in Python). If no such nonempty subarray exists, return `0`.",
+    "hints": "For a subarray $[\\ell, r]$ to satisfy $S_{r+1} - S_\\ell \\equiv \\text{rem} \\pmod{k}$, we need $S_\\ell \\equiv (S_{r+1} - \\text{rem}) \\pmod{k}$. Look up `(prefix - rem) % k` in `first_seen`, and insert `prefix % k` only if it is not already recorded.",
+    "solution": "Let $S_0 = 0$ and $S_m = \\sum_{j=0}^{m-1} \\text{nums}[j]$. Then the subarray $\\text{nums}[\\ell \\dots r]$ has remainder `rem` modulo $k$ if and only if\n\n$$S_{r+1} - S_\\ell \\equiv \\text{rem} \\pmod{k} \\iff S_\\ell \\bmod k = (S_{r+1} - \\text{rem}) \\bmod k.$$\n\nIn Python, `% k` always produces a canonical residue in $\\{0, 1, \\dots, k - 1\\}$ even for negative numbers. Checking `(prefix - rem) % k` in `first_seen` before recording `prefix % k` (only on first occurrence) solves the problem in $O(n)$ time and $O(\\min(n, k))$ space.\n\n```python\ndef longest_subarray_mod_remainder(nums: list[int], k: int, rem: int) -> int:\n    first_seen = {0: -1}\n    prefix = 0\n    best = 0\n\n    for i, x in enumerate(nums):\n        prefix += x\n        needed = (prefix - rem) % k\n        if needed in first_seen:\n            best = max(best, i - first_seen[needed])\n        cur = prefix % k\n        if cur not in first_seen:\n            first_seen[cur] = i\n\n    return best\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "longest_subarray_mod_remainder",
+      "starter_code": "def longest_subarray_mod_remainder(nums: list[int], k: int, rem: int) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(\\text{nums}) \\le 10^5$",
+        "$-10^9 \\le \\text{nums}[i] \\le 10^9$",
+        "$1 \\le k \\le 10^9$ and $0 \\le \\text{rem} < k$",
+        "Target complexity: $O(n)$ time, $O(\\min(n, k))$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [[2, 7, 6, 1, 4, 5], 3, 1],
+          "expected": 6,
+          "explanation": "The full array sums to `25`, and $25 \\equiv 1 \\pmod{3}$.",
+          "is_sample": true
+        },
+        {
+          "input": [[4, 2, 1, 5], 4, 3],
+          "expected": 3,
+          "explanation": "The prefix `[4, 2, 1]` sums to `7`, and $7 \\equiv 3 \\pmod{4}$.",
+          "is_sample": true
+        },
+        {
+          "input": [[3, 6, 9], 3, 2],
+          "expected": 0,
+          "explanation": "Every subarray sum is divisible by `3`, so none has remainder `2`.",
+          "is_sample": true
+        },
+        {
+          "input": [[], 5, 2],
+          "expected": 0,
+          "explanation": "Empty array has no nonempty subarray.",
+          "is_sample": false
+        },
+        {
+          "input": [[7], 5, 2],
+          "expected": 1,
+          "explanation": "Single element 7 satisfies 7 % 5 == 2.",
+          "is_sample": false
+        },
+        {
+          "input": [[-1, -2, 4, 1, 3], 4, 1],
+          "expected": 5,
+          "explanation": "Total sum is 5, and 5 % 4 == 1.",
+          "is_sample": false
+        },
+        {
+          "input": [[5, 2, 3, 1, 6, 4], 5, 0],
+          "expected": 3,
+          "explanation": "The prefix `[5, 2, 3]` sums to 10 (remainder 0 mod 5).",
+          "is_sample": false
+        },
+        {
+          "input": [[-3, 8, -5, 2, 7, -4], 6, 5],
+          "expected": 6,
+          "explanation": "Total sum is 5, and 5 % 6 == 5.",
+          "is_sample": false
+        },
+        {
+          "input": [[1, 1, 1, 1, 1], 4, 3],
+          "expected": 3,
+          "explanation": "Any subarray of length 3 sums to 3 (remainder 3 mod 4).",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-longest-divisible-subarray",
+      "cs-algo-longest-subarray-target-sum"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-longest-two-to-one-binary-subarray",
+    "area": "algorithms-and-data-structures",
+    "topic": "Arrays & Prefix Sums",
+    "subtopic": "Prefix Sums & Hash Maps",
+    "title": "Longest Subarray with 2:1 Ratio of Ones to Zeros",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a binary array `bits` of length $n$ whose entries lie in $\\{0, 1\\}$.\n\nReturn the length of the longest **contiguous subarray** of `bits` in which the number of `1`s is **exactly twice** the number of `0`s. If no such nonempty subarray exists, return `0`.",
+    "hints": "Choose weights so that the condition $\\#1 = 2 \\cdot \\#0$ becomes a zero-sum condition: map every `1` to $+1$ and every `0` to $-2$. Then a subarray satisfies $\\#1 - 2\\cdot\\#0 = 0$ if and only if its prefix sums at both endpoints match.",
+    "solution": "Map each `1` to $+1$ and each `0` to $-2$, and define\n\n$$S_0 = 0, \\qquad S_k = \\sum_{j=0}^{k-1} \\begin{cases} +1 & \\text{if } \\text{bits}[j] = 1, \\\\ -2 & \\text{if } \\text{bits}[j] = 0. \\end{cases}$$\n\nFor any nonempty contiguous subarray $\\text{bits}[\\ell \\dots r]$ with $c_1$ ones and $c_0$ zeros,\n\n$$S_{r+1} - S_\\ell = c_1 - 2c_0 = 0 \\iff c_1 = 2c_0.$$\n\nHence finding the longest valid subarray reduces directly to finding the maximum $i - \\text{first\\_seen}[S_{i+1}]$ in $O(n)$ time and $O(n)$ space.\n\n```python\ndef longest_two_to_one_subarray(bits: list[int]) -> int:\n    first_seen = {0: -1}\n    balance = 0\n    best = 0\n\n    for i, bit in enumerate(bits):\n        balance += 1 if bit == 1 else -2\n        if balance in first_seen:\n            best = max(best, i - first_seen[balance])\n        else:\n            first_seen[balance] = i\n\n    return best\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "longest_two_to_one_subarray",
+      "starter_code": "def longest_two_to_one_subarray(bits: list[int]) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(\\text{bits}) \\le 10^5$",
+        "$\\text{bits}[i] \\in \\{0, 1\\}$ for every $0 \\le i < n$",
+        "Target complexity: $O(n)$ time, $O(n)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [[1, 0, 1]],
+          "expected": 3,
+          "explanation": "`[1, 0, 1]` has two `1`s and one `0`.",
+          "is_sample": true
+        },
+        {
+          "input": [[0, 1, 1, 0, 1, 1]],
+          "expected": 6,
+          "explanation": "The full array has four `1`s and two `0`s.",
+          "is_sample": true
+        },
+        {
+          "input": [[1, 1, 1]],
+          "expected": 0,
+          "explanation": "There are no `0`s, so the ratio is never 2:1.",
+          "is_sample": true
+        },
+        {
+          "input": [[]],
+          "expected": 0,
+          "explanation": "Empty array has no nonempty subarray.",
+          "is_sample": false
+        },
+        {
+          "input": [[0]],
+          "expected": 0,
+          "explanation": "Single zero cannot satisfy 2:1 ratio.",
+          "is_sample": false
+        },
+        {
+          "input": [[1, 0, 0, 1, 1, 0, 1]],
+          "expected": 3,
+          "explanation": "Subarrays `[0, 1, 1]` and `[1, 0, 1]` have length 3.",
+          "is_sample": false
+        },
+        {
+          "input": [[0, 1, 1, 1, 0, 1, 0, 1, 1]],
+          "expected": 9,
+          "explanation": "The full array has six 1s and three 0s.",
+          "is_sample": false
+        },
+        {
+          "input": [[1, 1, 0, 1, 0, 1, 1, 0, 1]],
+          "expected": 9,
+          "explanation": "The full array has six 1s and three 0s.",
+          "is_sample": false
+        },
+        {
+          "input": [[0, 0, 1, 1, 1, 1, 0, 1, 1]],
+          "expected": 9,
+          "explanation": "The full array has six 1s and three 0s.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-longest-balanced-binary-subarray"
+    ],
+    "archived": false
   }
 ]
