@@ -1,0 +1,253 @@
+[
+  {
+    "key": "cs-algo-min-adjacent-swaps-separate-binary",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Adjacent Swaps & Crossing Counts",
+    "title": "Minimum Adjacent Swaps to Separate Zeros and Ones",
+    "difficulty": "Easy",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a binary string `s` consisting only of `'0'` and `'1'`.\n\nIn a single move, you may swap two **adjacent** characters (`s[i]` and `s[i + 1]`). Return the minimum number of adjacent swaps needed so that all `'0'` characters appear together on one side and all `'1'` characters appear together on the other (that is, either all `'0'`s come before all `'1'`s, or all `'1'`s come before all `'0'`s).",
+    "hints": "Consider the two target layouts separately (`\"00...011...1\"` and `\"11...100...0\"`). For `\"11...100...0\"`, scan left to right counting how many `'0'`s have appeared so far: every `'1'` must cross every `'0'` strictly to its left, contributing that count of adjacent swaps. Do the symmetric count for `\"00...011...1\"` and take the minimum.",
+    "solution": "There are only two valid target layouts: all `'0'`s followed by all `'1'`s (`\"0...01...1\"`), or all `'1'`s followed by all `'0'`s (`\"1...10...0\"`).\n\nBecause swapping two identical characters never helps, the minimum number of adjacent swaps to reach `\"0...01...1\"` equals the number of out-of-order `('1', '0')` pairs (inversions): as we scan left to right tracking `ones`, each `'0'` must cross all `ones` currently to its left, costing `ones` adjacent swaps. Symmetrically, to reach `\"1...10...0\"`, each `'1'` must cross all `zeros` currently to its left, costing `zeros` adjacent swaps.\n\nBoth totals are accumulated in a single $O(n)$-time, $O(1)$-space pass:\n\n```python\ndef min_adjacent_swaps_to_separate(s: str) -> int:\n    zeros = 0\n    ones = 0\n    swaps_01 = 0\n    swaps_10 = 0\n\n    for ch in s:\n        if ch == \"0\":\n            swaps_01 += ones\n            zeros += 1\n        else:\n            swaps_10 += zeros\n            ones += 1\n\n    return min(swaps_01, swaps_10)\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_adjacent_swaps_to_separate",
+      "starter_code": "def min_adjacent_swaps_to_separate(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$",
+        "Every character of `s` is `'0'` or `'1'`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": ["101"],
+          "expected": 1,
+          "explanation": "Swap indices 0 and 1 to get `\"011\"` (or indices 1 and 2 to get `\"110\"`), taking 1 adjacent swap.",
+          "is_sample": true
+        },
+        {
+          "input": ["10010"],
+          "expected": 2,
+          "explanation": "Moving all `'1'`s left to `\"11000\"` takes $0 + 2 = 2$ adjacent swaps, while moving all `'0'`s left to `\"00011\"` takes $1 + 1 + 2 = 4$; the minimum is $2$.",
+          "is_sample": true
+        },
+        {
+          "input": ["00111"],
+          "expected": 0,
+          "explanation": "Already separated.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "Empty string needs 0 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["1"],
+          "expected": 0,
+          "explanation": "Single character is already separated.",
+          "is_sample": false
+        },
+        {
+          "input": ["0000"],
+          "expected": 0,
+          "explanation": "All characters are identical.",
+          "is_sample": false
+        },
+        {
+          "input": ["010101"],
+          "expected": 3,
+          "explanation": "Both `\"000111\"` (1 + 2 = 3) and `\"111000\"` (1 + 2 = 3) require 3 adjacent swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["1100110"],
+          "expected": 4,
+          "explanation": "Moving `'1'`s left takes 2 + 2 = 4 swaps (`\"1111000\"`), while moving `'0'`s left takes 2 + 2 + 4 = 8 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["0010010"],
+          "expected": 4,
+          "explanation": "Moving `'0'`s left takes $0 + 0 + 1 + 1 + 2 = 4$ swaps (`\"0000011\"`), while moving `'1'`s left takes $2 + 4 = 6$ swaps.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-min-adjacent-swaps-alternating-binary",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Adjacent Swaps & Crossing Counts",
+    "title": "Minimum Adjacent Swaps to Make a Binary String Alternating",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a binary string `s` consisting only of `'0'` and `'1'`.\n\nIn a single move, you may swap two **adjacent** characters (`s[i]` and `s[i + 1]`). Return the minimum number of adjacent swaps needed to make `s` **alternating** (no two adjacent characters are equal), or return `-1` if it is impossible.",
+    "hints": "An alternating arrangement exists if and only if the counts of `'0'` and `'1'` differ by at most `1`. For each feasible target pattern (`\"0101...\"` when `#0 >= #1`, `\"1010...\"` when `#1 >= #0`), scan left to right maintaining the signed prefix imbalance `balance = (# of '1' seen in s) - (# of '1' required in target)`. Across each boundary between adjacent indices, `abs(balance)` `'1'`s must cross — sum `abs(balance)` over all positions.",
+    "solution": "Let $c_0$ and $c_1$ be the counts of `'0'` and `'1'` in `s`. An alternating string has $|c_0 - c_1| \\le 1$, so if $|c_0 - c_1| > 1$ return `-1`.\n\nOtherwise, at most two target alternating strings match the character counts: `\"0101...\"` (valid when $c_0 \\ge c_1$) and `\"1010...\"` (valid when $c_1 \\ge c_0$).\n\nFor a fixed target string $t$, scan left to right tracking the running prefix imbalance\n\n$$\\text{balance}_k = \\#\\{j \\le k : s[j] = \\text{'1'}\\} - \\#\\{j \\le k : t[j] = \\text{'1'}\\}.$$\n\nAcross the boundary between index $k$ and $k + 1$, exactly $|\\text{balance}_k|$ `'1'` characters must cross (left-to-right if $\\text{balance}_k > 0$, right-to-left if $\\text{balance}_k < 0$). Because matching the $r$-th `'1'` in `s` to the $r$-th `'1'` in `t` never sends two `'1'`s across the same boundary in opposite directions, the minimum number of adjacent swaps for target $t$ is exactly $\\sum_k |\\text{balance}_k|$ in $O(n)$ time and $O(1)$ space.\n\n```python\ndef min_adjacent_swaps_to_alternate(s: str) -> int:\n    c0 = s.count(\"0\")\n    c1 = len(s) - c0\n    if abs(c0 - c1) > 1:\n        return -1\n\n    def swaps_for(first: str) -> int:\n        balance = 0\n        swaps = 0\n        for i, ch in enumerate(s):\n            expected = first if i % 2 == 0 else (\"1\" if first == \"0\" else \"0\")\n            if ch == \"1\":\n                balance += 1\n            if expected == \"1\":\n                balance -= 1\n            swaps += abs(balance)\n        return swaps\n\n    candidates = []\n    if c0 >= c1:\n        candidates.append(swaps_for(\"0\"))\n    if c1 >= c0:\n        candidates.append(swaps_for(\"1\"))\n    return min(candidates)\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_adjacent_swaps_to_alternate",
+      "starter_code": "def min_adjacent_swaps_to_alternate(s: str) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$",
+        "Every character of `s` is `'0'` or `'1'`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": ["1100"],
+          "expected": 1,
+          "explanation": "Swap indices 1 and 2 to get `\"1010\"` in 1 adjacent swap.",
+          "is_sample": true
+        },
+        {
+          "input": ["000111"],
+          "expected": 3,
+          "explanation": "Reaching `\"010101\"` takes $1 + 2 = 3$ adjacent swaps (while `\"101010\"` takes $3 + 3 = 6$).",
+          "is_sample": true
+        },
+        {
+          "input": ["1110"],
+          "expected": -1,
+          "explanation": "Three `'1'`s and one `'0'` cannot alternate.",
+          "is_sample": true
+        },
+        {
+          "input": [""],
+          "expected": 0,
+          "explanation": "Empty string is vacuously alternating.",
+          "is_sample": false
+        },
+        {
+          "input": ["0"],
+          "expected": 0,
+          "explanation": "Single character needs 0 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["10101"],
+          "expected": 0,
+          "explanation": "Already alternating.",
+          "is_sample": false
+        },
+        {
+          "input": ["00110"],
+          "expected": 1,
+          "explanation": "Swap indices 1 and 2 to get `\"01010\"`.",
+          "is_sample": false
+        },
+        {
+          "input": ["11100"],
+          "expected": 3,
+          "explanation": "Only `\"10101\"` is feasible; `'1'`s at 0, 1, 2 move to 0, 2, 4 for $0 + 1 + 2 = 3$ swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["10011001"],
+          "expected": 2,
+          "explanation": "Target `\"10101010\"` requires 2 adjacent swaps.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-adjacent-swaps-separate-binary"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-min-adjacent-swaps-k-balanced-parens",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Adjacent Swaps & Crossing Counts",
+    "title": "Minimum Adjacent Swaps for k-Balanced Parentheses",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` consisting only of `'('` and `')'`, and a positive integer `k`.\n\nCall `s` **$k$-balanced** if every prefix of `s` has at least $k$ times as many `'('` as `')'`; that is,\n\n$$\\#(\\text{'('}) \\ge k \\cdot \\#(\\text{')'})$$\n\nin every prefix of `s`. You are guaranteed that `s` contains at least $k$ times as many `'('` as `')'` in total, so a $k$-balanced arrangement always exists.\n\nIn a single move, you may swap two **adjacent** characters (`s[i]` and `s[i + 1]`). Return the minimum number of adjacent swaps needed to make `s` $k$-balanced.",
+    "hints": "Track the weighted prefix balance `balance` (`+1` for `'('`, `-k` for `')'`). Whenever a `'('` arrives while `balance < 0`, a deficit of `-balance` means there are `ceil(-balance / k)` premature `')'` characters sitting to its left that this `'('` must cross.",
+    "solution": "Maintain the weighted prefix balance $S = \\#(\\text{'('}) - k \\cdot \\#(\\text{')'})$ as we scan from left to right.\n\nA string is $k$-balanced if and only if the $r$-th `'('` appears before the $j$-th `')'` whenever $j \\ge \\lceil r / k \\rceil$. When the $r$-th `'('` arrives after $c$ closing brackets, the current balance is `balance = (r - 1) - k * c`. Whenever `balance < 0`, we have $c \\ge \\lceil r / k \\rceil$, and the exact number of premature `')'` characters that this `'('` must cross to its left is\n\n$$c - \\left\\lfloor \\frac{r - 1}{k} \\right\\rfloor = \\left\\lceil \\frac{kc - (r - 1)}{k} \\right\\rceil = \\left\\lceil \\frac{-\\text{balance}}{k} \\right\\rceil = \\frac{-\\text{balance} + k - 1}{k}.$$\n\nSumming this crossing count over every `'('` arriving during a negative balance gives the exact minimum number of adjacent swaps in $O(n)$ time and $O(1)$ space (reducing to the standard balanced parentheses problem when $k = 1$).\n\n```python\ndef min_adjacent_swaps_k_balanced(s: str, k: int) -> int:\n    balance = 0\n    swaps = 0\n\n    for ch in s:\n        if ch == \"(\":\n            if balance < 0:\n                swaps += (-balance + k - 1) // k\n            balance += 1\n        else:\n            balance -= k\n\n    return swaps\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_adjacent_swaps_k_balanced",
+      "starter_code": "def min_adjacent_swaps_k_balanced(s: str, k: int) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$ and $1 \\le k \\le 10^5$",
+        "Every character of `s` is `'('` or `')'`, and `s.count('(') >= k * s.count(')')`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": [")((", 2],
+          "expected": 2,
+          "explanation": "Both `'('` characters must cross the single `')'` to form `\"(()\"`, taking $1 + 1 = 2$ adjacent swaps.",
+          "is_sample": true
+        },
+        {
+          "input": ["))((((", 2],
+          "expected": 6,
+          "explanation": "The first two `'('` each cross both `')'` ($2 + 2$), and the next two `'('` each cross the second `')'` ($1 + 1$), giving `\"(()(()\"` in $2 + 2 + 1 + 1 = 6$ swaps.",
+          "is_sample": true
+        },
+        {
+          "input": ["(()(()", 2],
+          "expected": 0,
+          "explanation": "Already $2$-balanced.",
+          "is_sample": true
+        },
+        {
+          "input": ["", 3],
+          "expected": 0,
+          "explanation": "Empty string requires 0 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": [")()(", 1],
+          "expected": 2,
+          "explanation": "When $k = 1$, reduces to standard parentheses balancing (`\")()(\" -> \"()()\"`).",
+          "is_sample": false
+        },
+        {
+          "input": ["()((", 2],
+          "expected": 1,
+          "explanation": "Swap indices 1 and 2 to get `\"(()(\"` in 1 swap.",
+          "is_sample": false
+        },
+        {
+          "input": [")(((", 3],
+          "expected": 3,
+          "explanation": "All three `'('` must cross the single `')'` to form `\"((()\"`.",
+          "is_sample": false
+        },
+        {
+          "input": ["()()(((", 2],
+          "expected": 3,
+          "explanation": "Deficits at openings give $0 + 1 + 1 + 1 = 3$ adjacent swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["))(()((((", 2],
+          "expected": 10,
+          "explanation": "Six `'('` and three `')'` with $k = 2$; deficits at each `'('` give $2 + 2 + 2 + 2 + 1 + 1 = 10$ adjacent swaps.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-adjacent-swaps-balance-parens",
+      "cs-algo-min-adjacent-swaps-separate-binary"
+    ],
+    "archived": false
+  }
+]
