@@ -416,5 +416,173 @@
       "cs-algo-min-insertions-balance-parens"
     ],
     "archived": false
+  },
+  {
+    "key": "cs-algo-min-swaps-balance-with-prefix",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Bracket Balance & Dyck Paths",
+    "title": "Minimum Swaps to Balance Parentheses with Fixed Open Prefix",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` consisting only of `'('` and `')'`, and a non-negative integer `open_prefix` representing `open_prefix` already-open `'('` characters fixed immediately before `s` (forming the full string `'(' * open_prefix + s`).\n\nIn a single move, you may **swap** the characters at any two indices $i$ and $j$ **inside `s`** (you cannot modify the fixed prefix). Return the minimum number of swaps needed so that `'(' * open_prefix + s` is balanced, or `-1` if no rearrangement of `s` can balance it.",
+    "hints": "Start the running balance at `balance = open_prefix` instead of `0`. First check whether the final balance reaches `0` (swapping inside `s` never changes total counts). Otherwise track the worst negative dip `deficit = max(deficit, -balance)`: swapping the leftmost `')'` in `s` with the rightmost `'('` in `s` lifts every negative prefix simultaneously by `2`.",
+    "solution": "Swapping characters inside `s` preserves the total counts of `'('` and `')'`, so the final balance `open_prefix + #('(') - #(')')` must equal `0`; otherwise balancing is impossible and we return `-1`.\n\nWhen the final balance is `0`, start `balance = open_prefix` and scan `s` left to right, recording `deficit = max(deficit, -balance)`. Any single swap of two characters inside `s` can increase a prefix's balance by at most `2` (turning a `')'` into `'('` on the left and a `'('` into `')'` on the right), giving the lower bound $\\lceil \\text{deficit} / 2 \\rceil$.\n\nConversely, whenever `deficit > 0`, every negative prefix must contain at least one `')'` in `s` at or before it and at least one `'('` in `s` strictly after it (otherwise the final balance could not return to `0`). Thus swapping the leftmost `')'` in `s` with the rightmost `'('` in `s` brackets every negative prefix at once, reducing `deficit` by `2` (down to `0` if `deficit == 1`). Hence the exact minimum number of swaps is `(deficit + 1) // 2` in $O(n)$ time and $O(1)$ space.\n\n```python\ndef min_swaps_with_open_prefix(s: str, open_prefix: int) -> int:\n    balance = open_prefix\n    deficit = 0\n\n    for ch in s:\n        if ch == \"(\":\n            balance += 1\n        else:\n            balance -= 1\n        if -balance > deficit:\n            deficit = -balance\n\n    if balance != 0:\n        return -1\n    return (deficit + 1) // 2\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_swaps_with_open_prefix",
+      "starter_code": "def min_swaps_with_open_prefix(s: str, open_prefix: int) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$ and $0 \\le \\text{open\\_prefix} \\le 10^5$",
+        "Every character of `s` is `'('` or `')'`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": ["))))((", 2],
+          "expected": 1,
+          "explanation": "Starting at balance 2, the minimum balance is $-2$; swapping index 0 and index 5 gives `\"()))()\"`, which balances `\"((\" + \"()))()\"` in 1 swap.",
+          "is_sample": true
+        },
+        {
+          "input": ["))", 2],
+          "expected": 0,
+          "explanation": "`\"(())\"` is already balanced with 0 swaps.",
+          "is_sample": true
+        },
+        {
+          "input": [")))", 2],
+          "expected": -1,
+          "explanation": "Final balance is $2 - 3 = -1 \\ne 0$, so no swap inside `s` can balance it.",
+          "is_sample": true
+        },
+        {
+          "input": ["", 0],
+          "expected": 0,
+          "explanation": "Empty string with 0 open prefix is already balanced.",
+          "is_sample": false
+        },
+        {
+          "input": ["", 1],
+          "expected": -1,
+          "explanation": "One unclosed `'('` with no characters in `s` cannot be closed.",
+          "is_sample": false
+        },
+        {
+          "input": [")))(((", 0],
+          "expected": 2,
+          "explanation": "With `open_prefix = 0`, reduces to standard minimum swaps: ceil(3 / 2) = 2.",
+          "is_sample": false
+        },
+        {
+          "input": [")))))(((", 2],
+          "expected": 2,
+          "explanation": "Minimum balance reaches $-3$, requiring ceil(3 / 2) = 2 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["))))()((", 2],
+          "expected": 1,
+          "explanation": "Minimum balance is $-2$, so 1 swap suffices.",
+          "is_sample": false
+        },
+        {
+          "input": ["))))))((((", 2],
+          "expected": 2,
+          "explanation": "Minimum balance reaches $-4$, requiring ceil(4 / 2) = 2 swaps.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-swaps-balance-parens"
+    ],
+    "archived": false
+  },
+  {
+    "key": "cs-algo-min-swaps-weighted-balance",
+    "area": "algorithms-and-data-structures",
+    "topic": "Stacks & Greedy",
+    "subtopic": "Bracket Balance & Dyck Paths",
+    "title": "Minimum Swaps to Keep a Weighted Balance Non-Negative",
+    "difficulty": "Intermediate",
+    "problem_type": "Coding",
+    "source": "",
+    "statement": "You are given a string `s` consisting only of `'+'` and `'-'`, along with two positive integers `a` and `b`. Starting from balance `0`, each `'+'` adds `a` to the running balance and each `'-'` subtracts `b` from the running balance.\n\nIn a single move, you may **swap** the characters at any two indices $i$ and $j$. Return the minimum number of swaps needed so that the running balance is **never negative** at any prefix of `s`, or `-1` if no rearrangement can keep every prefix non-negative.",
+    "hints": "First check whether the final balance is non-negative (swapping never changes the total sum). Otherwise track the running weighted balance (`+a` for `'+'`, `-b` for `'-'`) and its maximum deficit `deficit = max(deficit, -balance)`. How much does swapping a `'-'` on the left with a `'+'` on the right lift every prefix between them?",
+    "solution": "Scan `s` left to right maintaining the weighted prefix balance `balance` (`+a` for `'+'`, `-b` for `'-'`) and the maximum deficit `deficit = max(deficit, -balance)`.\n\nIf the final `balance < 0`, no rearrangement can avoid a negative prefix, so return `-1`.\n\nOtherwise, any single swap of two indices $i < j$ changes any intermediate prefix by at most `a + b` (when swapping `s[i] = '-'` with `s[j] = '+'`), giving the lower bound\n\n$$\\left\\lceil \\frac{\\text{deficit}}{a + b} \\right\\rceil = \\frac{\\text{deficit} + a + b - 1}{a + b}.$$\n\nConversely, whenever `deficit > 0`, every negative prefix must have at least one `'-'` at or before it and at least one `'+'` strictly after it (otherwise the final balance would also be negative). Therefore swapping the leftmost `'-'` with the rightmost `'+'` simultaneously lifts every negative prefix by `a + b`, decreasing `deficit` by at least `a + b` in one move. Thus the bound is exact and runs in $O(n)$ time and $O(1)$ space.\n\n```python\ndef min_swaps_weighted_balance(s: str, a: int, b: int) -> int:\n    balance = 0\n    deficit = 0\n\n    for ch in s:\n        if ch == \"+\":\n            balance += a\n        else:\n            balance -= b\n        if -balance > deficit:\n            deficit = -balance\n\n    if balance < 0:\n        return -1\n    return (deficit + a + b - 1) // (a + b)\n```",
+    "coding_config": {
+      "language": "python",
+      "function_name": "min_swaps_weighted_balance",
+      "starter_code": "def min_swaps_weighted_balance(s: str, a: int, b: int) -> int:\n    pass\n",
+      "constraints": [
+        "$0 \\le \\operatorname{len}(s) \\le 10^5$ and $1 \\le a, b \\le 10^4$",
+        "Every character of `s` is `'+'` or `'-'`.",
+        "Target complexity: $O(n)$ time, $O(1)$ space"
+      ],
+      "time_limit_ms": 3000,
+      "test_cases": [
+        {
+          "input": ["-++", 1, 2],
+          "expected": 1,
+          "explanation": "Deficit is 2 and each swap lifts by $a + b = 3$, so $\\lceil 2 / 3 \\rceil = 1$ swap (`\"++-\"`).",
+          "is_sample": true
+        },
+        {
+          "input": ["--++++", 1, 2],
+          "expected": 2,
+          "explanation": "Deficit reaches 4 and each swap lifts by $1 + 2 = 3$, so $\\lceil 4 / 3 \\rceil = 2$ swaps (`\"++++--\"`).",
+          "is_sample": true
+        },
+        {
+          "input": ["--+++", 1, 2],
+          "expected": -1,
+          "explanation": "Total sum is $3(1) - 2(2) = -1 < 0$, so every arrangement has a negative prefix.",
+          "is_sample": true
+        },
+        {
+          "input": ["", 3, 5],
+          "expected": 0,
+          "explanation": "Empty string has no negative prefixes.",
+          "is_sample": false
+        },
+        {
+          "input": ["++-++-", 1, 2],
+          "expected": 0,
+          "explanation": "Already non-negative at every prefix.",
+          "is_sample": false
+        },
+        {
+          "input": ["---+++", 1, 1],
+          "expected": 2,
+          "explanation": "With $a = b = 1$, deficit is 3 and lift is 2, giving ceil(3 / 2) = 2.",
+          "is_sample": false
+        },
+        {
+          "input": ["--+++", 2, 3],
+          "expected": 2,
+          "explanation": "Deficit is 6 and lift is $2 + 3 = 5$, so ceil(6 / 5) = 2 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["-+--++++", 2, 3],
+          "expected": 2,
+          "explanation": "Balances: -3, -1, -4, -7, -5, -3, -1, +1; deficit is 7, lift is 5, so ceil(7 / 5) = 2 swaps.",
+          "is_sample": false
+        },
+        {
+          "input": ["---++++++", 2, 3],
+          "expected": 2,
+          "explanation": "Deficit is 9 and lift is $2 + 3 = 5$, so ceil(9 / 5) = 2 swaps.",
+          "is_sample": false
+        }
+      ]
+    },
+    "prerequisites": [
+      "cs-algo-min-swaps-balance-parens"
+    ],
+    "archived": false
   }
 ]
