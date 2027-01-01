@@ -676,5 +676,31 @@
       "lg-tl-semantic-entailment-check"
     ],
     "archived": false
+  },
+  {
+    "key": "lg-tl-substitution-theorem",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Logical Laws",
+    "title": "Substitution Theorem for Tautologies",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $\\varphi[p_1, \\dots, p_n]$ be a propositional formula whose propositional variables are among $p_1, \\dots, p_n$, and let $\\psi_1, \\dots, \\psi_n$ be arbitrary propositional formulas. Denote by $\\varphi[\\psi_1, \\dots, \\psi_n]$ the formula obtained from $\\varphi[p_1, \\dots, p_n]$ by simultaneously replacing every occurrence of $p_i$ with $\\psi_i$ (for each $i = 1, \\dots, n$).\n\nProve that if $\\varphi[p_1, \\dots, p_n]$ is a tautology ($\\models \\varphi[p_1, \\dots, p_n]$), then $\\varphi[\\psi_1, \\dots, \\psi_n]$ is also a tautology ($\\models \\varphi[\\psi_1, \\dots, \\psi_n]$).",
+    "hints": "Fix an arbitrary valuation $v$ and define an auxiliary valuation $v'$ on variables by $v'(p_i) := v(\\psi_i)$ for $i = 1, \\dots, n$ (and $v'(q) := v(q)$ for every other variable $q$). Prove by structural induction on every formula $\\chi[p_1, \\dots, p_n]$ built from $p_1, \\dots, p_n$ that $v(\\chi[\\psi_1, \\dots, \\psi_n]) = v'(\\chi[p_1, \\dots, p_n])$, then specialize to $\\chi = \\varphi$.",
+    "solution": "Let $v$ be an arbitrary valuation. Define a new valuation $v'$ on all propositional variables by\n\n$$v'(p_i) := v(\\psi_i) \\quad (i = 1, \\dots, n), \\qquad v'(q) := v(q) \\quad \\text{for every other variable } q.$$\n\n### 1. Claim\n\nFor every propositional formula $\\chi[p_1, \\dots, p_n]$ whose variables are among $p_1, \\dots, p_n$,\n\n$$v\\bigl(\\chi[\\psi_1, \\dots, \\psi_n]\\bigr) = v'\\bigl(\\chi[p_1, \\dots, p_n]\\bigr).$$\n\nWe prove this claim by **structural induction** on $\\chi[p_1, \\dots, p_n]$.\n\n- **Base case ($\\chi[p_1, \\dots, p_n] = p_i$):** Substituting $\\psi_1, \\dots, \\psi_n$ for $p_1, \\dots, p_n$ turns $p_i$ into $\\psi_i$, so\n\n$$v\\bigl(p_i[\\psi_1, \\dots, \\psi_n]\\bigr) = v(\\psi_i) = v'(p_i).$$\n\n- **Inductive step 1 ($\\chi[p_1, \\dots, p_n] = \\neg\\theta[p_1, \\dots, p_n]$):** Suppose the claim holds for $\\theta[p_1, \\dots, p_n]$. Since $(\\neg\\theta)[\\psi_1, \\dots, \\psi_n] = \\neg\\bigl(\\theta[\\psi_1, \\dots, \\psi_n]\\bigr)$,\n\n$$\\begin{aligned} v\\bigl((\\neg\\theta)[\\psi_1, \\dots, \\psi_n]\\bigr) &= v\\bigl(\\neg(\\theta[\\psi_1, \\dots, \\psi_n])\\bigr) \\\\ &= \\neg\\, v\\bigl(\\theta[\\psi_1, \\dots, \\psi_n]\\bigr) \\\\ &= \\neg\\, v'\\bigl(\\theta[p_1, \\dots, p_n]\\bigr) &&\\text{(inductive hypothesis)} \\\\ &= v'\\bigl(\\neg\\theta[p_1, \\dots, p_n]\\bigr). \\end{aligned}$$\n\n- **Inductive step 2 ($\\chi[p_1, \\dots, p_n] = (\\theta[p_1, \\dots, p_n] * \\theta'[p_1, \\dots, p_n])$ for any binary connective $*$):** Suppose the claim holds for both $\\theta[p_1, \\dots, p_n]$ and $\\theta'[p_1, \\dots, p_n]$. Since $(\\theta * \\theta')[\\psi_1, \\dots, \\psi_n] = \\bigl(\\theta[\\psi_1, \\dots, \\psi_n] * \\theta'[\\psi_1, \\dots, \\psi_n]\\bigr)$,\n\n$$\\begin{aligned} v\\bigl((\\theta * \\theta')[\\psi_1, \\dots, \\psi_n]\\bigr) &= v\\bigl(\\theta[\\psi_1, \\dots, \\psi_n]\\bigr) * v\\bigl(\\theta'[\\psi_1, \\dots, \\psi_n]\\bigr) \\\\ &= v'\\bigl(\\theta[p_1, \\dots, p_n]\\bigr) * v'\\bigl(\\theta'[p_1, \\dots, p_n]\\bigr) &&\\text{(inductive hypothesis)} \\\\ &= v'\\bigl((\\theta * \\theta')[p_1, \\dots, p_n]\\bigr). \\end{aligned}$$\n\nBy structural induction, the claim holds for every formula $\\chi[p_1, \\dots, p_n]$.\n\n### 2. Conclusion\n\nApplying the claim to $\\chi[p_1, \\dots, p_n] = \\varphi[p_1, \\dots, p_n]$ and using that $\\varphi[p_1, \\dots, p_n]$ is a tautology (so every valuation, including $v'$, evaluates it to $\\mathsf{T}$):\n\n$$v\\bigl(\\varphi[\\psi_1, \\dots, \\psi_n]\\bigr) = v'\\bigl(\\varphi[p_1, \\dots, p_n]\\bigr) = \\mathsf{T}.$$\n\nSince $v$ was arbitrary, $\\models \\varphi[\\psi_1, \\dots, \\psi_n]$. $\\square$\n\n### Illustration\n\nFor a concrete formula such as $\\chi[p_1, p_2] = p_1 \\wedge \\neg p_2$, the definition $v'(p_i) := v(\\psi_i)$ only fixes equality on the individual variables $p_1$ and $p_2$. The induction extends it step by step to the whole formula:\n\n$$\\begin{aligned} v'\\bigl(\\chi[p_1, p_2]\\bigr) = v'(p_1 \\wedge \\neg p_2) &= v'(p_1) \\wedge \\neg v'(p_2) \\\\ &= v(\\psi_1) \\wedge \\neg v(\\psi_2) \\\\ &= v(\\psi_1 \\wedge \\neg\\psi_2) = v\\bigl(\\chi[\\psi_1, \\psi_2]\\bigr). \\end{aligned}$$",
+    "quiz_prompt": "Given an arbitrary valuation $v$, how is the auxiliary valuation $v'$ defined so that structural induction yields $v(\\chi[\\psi_1, \\dots, \\psi_n]) = v'(\\chi[p_1, \\dots, p_n])$?",
+    "quiz_options": [
+      "Set $v'(p_i) := v(\\psi_i)$ for each $i = 1, \\dots, n$ (and $v'(q) := v(q)$ for other variables $q$), so $v'$ evaluates $\\varphi[p_1, \\dots, p_n]$ using the truth values $v$ gives to $\\psi_1, \\dots, \\psi_n$",
+      "Set $v'(p_i) := \\mathsf{T}$ for every $i = 1, \\dots, n$, because $\\varphi[p_1, \\dots, p_n]$ is a tautology",
+      "Set $v'(\\psi_i) := v(p_i)$ for each $i = 1, \\dots, n$, reversing the roles of $\\psi_i$ and $p_i$",
+      "Set $v'(p_i) := \\neg v(\\psi_i)$ for each $i = 1, \\dots, n$ to obtain a contradiction"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-vt-coincidence-lemma",
+      "lg-tl-zero-premise-iff-tautology"
+    ],
+    "archived": false
   }
 ]
