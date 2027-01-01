@@ -127,6 +127,29 @@
     "archived": false
   },
   {
+    "key": "la-lmm-mr-rank-of-matrix-product-bound",
+    "area": "linear-algebra",
+    "topic": "linear-maps-matrices",
+    "subtopic": "Similar Matrices",
+    "title": "Rank of a Matrix Product Is Bounded by the Minimum Rank",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $K$ be a field, let $A$ be an $m \\times n$ matrix over $K$, and let $B$ be an $n \\times p$ matrix over $K$. Prove that\n\n$$\\operatorname{rank}(AB) \\le \\min\\big(\\operatorname{rank}(A),\\, \\operatorname{rank}(B)\\big).$$",
+    "hints": "Prove the two inequalities $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A)$ and $\\operatorname{rank}(AB) \\le \\operatorname{rank}(B)$ separately. For the first, compare the column space (image) of $AB$ with that of $A$. For the second, either show that $A$ maps a basis of $\\operatorname{im}(B)$ onto a spanning set of $\\operatorname{im}(AB)$ (or use $\\ker(B) \\subseteq \\ker(AB)$ and rank–nullity), or apply the first inequality to $(AB)^T = B^T A^T$ / row spaces.",
+    "solution": "We prove $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A)$ and $\\operatorname{rank}(AB) \\le \\operatorname{rank}(B)$ separately. Identify $A$ and $B$ with the left-multiplication linear maps $u \\mapsto Au$ ($K^n \\to K^m$) and $v \\mapsto Bv$ ($K^p \\to K^n$), so $\\operatorname{im}(A) = \\operatorname{col}(A)$ and $\\operatorname{rank}(M) = \\dim\\operatorname{im}(M)$.\n\n### 1. Proof that $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A)$\n\nFor every $v \\in K^p$,\n\n$$(AB)v = A(Bv) \\in \\operatorname{im}(A).$$\n\n(Equivalently, every column of $AB$ is a linear combination of the columns of $A$.) Therefore $\\operatorname{im}(AB) \\subseteq \\operatorname{im}(A)$, i.e. $\\operatorname{col}(AB) \\subseteq \\operatorname{col}(A)$. Taking dimensions yields\n\n$$\\operatorname{rank}(AB) = \\dim\\operatorname{im}(AB) \\le \\dim\\operatorname{im}(A) = \\operatorname{rank}(A).$$\n\n### 2. Proof that $\\operatorname{rank}(AB) \\le \\operatorname{rank}(B)$\n\nLet $r = \\operatorname{rank}(B) = \\dim\\operatorname{im}(B)$. If $r = 0$, then $B = 0$, so $AB = 0$ and $\\operatorname{rank}(AB) = 0 = r$.\n\nOtherwise, let $\\{w_1, \\dots, w_r\\}$ be a basis of $\\operatorname{im}(B)$. For any $v \\in K^p$, we have $Bv \\in \\operatorname{im}(B)$, so there exist scalars $\\alpha_1, \\dots, \\alpha_r \\in K$ with\n\n$$Bv = \\alpha_1 w_1 + \\dots + \\alpha_r w_r.$$\n\nMultiplying on the left by $A$ gives\n\n$$(AB)v = A(Bv) = \\alpha_1 (A w_1) + \\dots + \\alpha_r (A w_r).$$\n\nThus the $r$ vectors $Aw_1, \\dots, Aw_r$ span $\\operatorname{im}(AB)$, which implies\n\n$$\\operatorname{rank}(AB) = \\dim\\operatorname{im}(AB) \\le r = \\operatorname{rank}(B).$$\n\n*(Equivalent alternatives: since $\\operatorname{rank}(M^T) = \\operatorname{rank}(M)$ and $(AB)^T = B^T A^T$, applying Part 1 gives $\\operatorname{rank}(AB) = \\operatorname{rank}(B^T A^T) \\le \\operatorname{rank}(B^T) = \\operatorname{rank}(B)$; equivalently, every row of $AB$ is a linear combination of the rows of $B$, so $\\operatorname{row}(AB) \\subseteq \\operatorname{row}(B)$.)*\n\n### 3. Conclusion\n\nSince $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A)$ and $\\operatorname{rank}(AB) \\le \\operatorname{rank}(B)$, we conclude that\n\n$$\\operatorname{rank}(AB) \\le \\min\\big(\\operatorname{rank}(A),\\, \\operatorname{rank}(B)\\big). \\qquad \\square$$",
+    "quiz_prompt": "Which pair of facts directly establishes both halves of $\\operatorname{rank}(AB) \\le \\min(\\operatorname{rank}(A), \\operatorname{rank}(B))$?",
+    "quiz_options": [
+      "$\\operatorname{col}(AB) \\subseteq \\operatorname{col}(A)$ gives $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A)$, and $\\operatorname{row}(AB) \\subseteq \\operatorname{row}(B)$ (or $\\operatorname{im}(AB) = A(\\operatorname{im}(B))$) gives $\\operatorname{rank}(AB) \\le \\operatorname{rank}(B)$",
+      "$\\operatorname{col}(AB) \\subseteq \\operatorname{col}(B)$ gives $\\operatorname{rank}(AB) \\le \\operatorname{rank}(B)$, and $\\operatorname{row}(AB) \\subseteq \\operatorname{row}(A)$ gives $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A)$",
+      "$\\ker(AB) \\subseteq \\ker(A)$ and $\\ker(AB) \\subseteq \\ker(B)$, which imply both bounds by rank–nullity",
+      "$\\operatorname{col}(AB) = \\operatorname{col}(A) \\cap \\operatorname{col}(B)$, so its dimension is at most $\\min(\\operatorname{rank}(A), \\operatorname{rank}(B))$"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [],
+    "archived": false
+  },
+  {
     "key": "la-lmm-mr-similar-matrices-same-rank-and-invertibility",
     "area": "linear-algebra",
     "topic": "linear-maps-matrices",
@@ -147,7 +170,8 @@
     ],
     "quiz_correct_index": 0,
     "prerequisites": [
-      "la-lmm-mr-same-operator-iff-similar"
+      "la-lmm-mr-same-operator-iff-similar",
+      "la-lmm-mr-rank-of-matrix-product-bound"
     ],
     "archived": false
   }
