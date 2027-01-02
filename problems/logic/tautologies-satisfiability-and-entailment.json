@@ -1,0 +1,178 @@
+[
+  {
+    "key": "lg-tl-semantic-entailment-check",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Entailment",
+    "title": "Checking Semantic Entailment Γ ⊨ φ",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "In propositional logic, **semantic entailment** $\\Gamma \\models \\varphi$ means: for every valuation $v$, if $v(\\gamma) = \\mathsf{T}$ for every premise $\\gamma \\in \\Gamma$, then $v(\\varphi) = \\mathsf{T}$.\n\nDetermine whether each semantic entailment holds (Yes or No). Whenever it fails, give a counterexample valuation.\n\n- **(a)** $\\{p \\wedge q\\} \\models p$\n- **(b)** $\\{p \\vee q\\} \\models p$\n- **(c)** $\\{p,\\; p \\to q\\} \\models q$\n- **(d)** $\\{p \\to q,\\; q\\} \\models p$",
+    "hints": "To show $\\Gamma \\models \\varphi$ fails, look for a valuation that makes every premise in $\\Gamma$ true and the conclusion $\\varphi$ false. If no such valuation exists, the entailment holds.",
+    "solution": "- **(a) Yes.** If $v(p \\wedge q) = \\mathsf{T}$, then both $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{T}$, so in particular $v(p) = \\mathsf{T}$.\n- **(b) No.** Take $v(p) = \\mathsf{F}$ and $v(q) = \\mathsf{T}$. Then $v(p \\vee q) = \\mathsf{T}$, while $v(p) = \\mathsf{F}$.\n- **(c) Yes.** If $v(p) = \\mathsf{T}$ and $v(p \\to q) = \\mathsf{T}$, then $v(q)$ cannot be $\\mathsf{F}$ (otherwise $v(p \\to q) = \\mathsf{F}$), so $v(q) = \\mathsf{T}$.\n- **(d) No.** Take $v(p) = \\mathsf{F}$ and $v(q) = \\mathsf{T}$. Then $v(p \\to q) = \\mathsf{T}$ and $v(q) = \\mathsf{T}$, while $v(p) = \\mathsf{F}$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) No, (c) Yes, (d) No}}$.",
+    "quiz_prompt": "Which option correctly states whether each entailment (a)–(d) holds?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) Yes, (d) No",
+      "(a) Yes, (b) No, (c) Yes, (d) No",
+      "(a) Yes, (b) No, (c) Yes, (d) Yes",
+      "(a) No, (b) No, (c) Yes, (d) No"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-vt-evaluate-implication-under-valuation"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-empty-premise-entailment",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Entailment",
+    "title": "Zero-Premise Entailment ∅ ⊨ φ",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Setting the premise set to empty ($\\Gamma = \\emptyset$) in $\\Gamma \\models \\varphi$ gives $\\emptyset \\models \\varphi$ (written simply $\\models \\varphi$): since there are no premises to violate, every valuation vacuously satisfies all premises in $\\emptyset$, so $\\emptyset \\models \\varphi$ holds iff $v(\\varphi) = \\mathsf{T}$ for every valuation $v$.\n\nDetermine whether $\\emptyset \\models \\varphi$ holds (Yes or No) for each formula $\\varphi$. Whenever it fails, give a falsifying valuation.\n\n- **(a)** $p \\to (q \\to p)$\n- **(b)** $(p \\to q) \\to (q \\to p)$\n- **(c)** $(p \\wedge q) \\to (p \\vee q)$\n- **(d)** $(p \\vee q) \\to (p \\wedge q)$",
+    "hints": "For an implication $A \\to B$ to fail under a valuation $v$, we need $v(A) = \\mathsf{T}$ and $v(B) = \\mathsf{F}$. Try to construct such a valuation for each formula.",
+    "solution": "- **(a) Yes.** To falsify $p \\to (q \\to p)$ we would need $v(p) = \\mathsf{T}$ and $v(q \\to p) = \\mathsf{F}$, which requires $v(p) = \\mathsf{F}$—impossible. Hence $v(p \\to (q \\to p)) = \\mathsf{T}$ for every valuation $v$.\n- **(b) No.** Take $v(p) = \\mathsf{F}$ and $v(q) = \\mathsf{T}$. Then $v(p \\to q) = \\mathsf{T}$ and $v(q \\to p) = \\mathsf{F}$, so the whole formula evaluates to $\\mathsf{F}$.\n- **(c) Yes.** If $v(p \\wedge q) = \\mathsf{T}$, then $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{T}$, so $v(p \\vee q) = \\mathsf{T}$. Thus the implication is never $\\mathsf{F}$.\n- **(d) No.** Take $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$. Then $v(p \\vee q) = \\mathsf{T}$ and $v(p \\wedge q) = \\mathsf{F}$, so the formula evaluates to $\\mathsf{F}$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) No, (c) Yes, (d) No}}$.",
+    "quiz_prompt": "For which formulas (a)–(d) does $\\emptyset \\models \\varphi$ hold?",
+    "quiz_options": [
+      "(a) Yes, (b) No, (c) Yes, (d) No",
+      "(a) Yes, (b) Yes, (c) Yes, (d) No",
+      "(a) No, (b) No, (c) Yes, (d) No",
+      "(a) Yes, (b) No, (c) Yes, (d) Yes"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-semantic-entailment-check"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-zero-premise-iff-tautology",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Entailment",
+    "title": "Tautology as a Zero-Premise Valid Argument",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $\\varphi$ be a propositional formula. Recall that for any set of formulas $\\Gamma$, the semantic entailment $\\Gamma \\models \\varphi$ means: for every valuation $v$, if $v(\\gamma) = \\mathsf{T}$ for every $\\gamma \\in \\Gamma$, then $v(\\varphi) = \\mathsf{T}$.\n\nProve that $\\emptyset \\models \\varphi$ holds if and only if $v(\\varphi) = \\mathsf{T}$ for every valuation $v$.",
+    "hints": "Unpack the condition \"$v(\\gamma) = \\mathsf{T}$ for every $\\gamma \\in \\emptyset$\" for an arbitrary valuation $v$: can there exist an element $\\gamma \\in \\emptyset$ with $v(\\gamma) = \\mathsf{F}$?",
+    "solution": "Fix an arbitrary valuation $v$. Consider the universal condition\n\n$$(\\star)\\qquad \\text{for every } \\gamma \\in \\emptyset,\\; v(\\gamma) = \\mathsf{T}.$$\n\nBecause $\\emptyset$ has no elements, there is no $\\gamma \\in \\emptyset$ for which $v(\\gamma) = \\mathsf{F}$. Hence $(\\star)$ is **vacuously true** for every valuation $v$.\n\n- **($\\Rightarrow$)** Suppose $\\emptyset \\models \\varphi$, and let $v$ be any valuation. Since $(\\star)$ holds for $v$, the definition of $\\emptyset \\models \\varphi$ yields $v(\\varphi) = \\mathsf{T}$. As $v$ was arbitrary, $v(\\varphi) = \\mathsf{T}$ for every valuation $v$.\n- **($\\Leftarrow$)** Suppose $v(\\varphi) = \\mathsf{T}$ for every valuation $v$. Then for every valuation $v$, the implication \"if $(\\star)$, then $v(\\varphi) = \\mathsf{T}$\" has a true consequent, hence is true. Therefore $\\emptyset \\models \\varphi$. $\\square$",
+    "quiz_prompt": "Why does the antecedent condition \"for every $\\gamma \\in \\emptyset$, $v(\\gamma) = \\mathsf{T}$\" hold for every valuation $v$?",
+    "quiz_options": [
+      "Because every valuation assigns $\\mathsf{T}$ to every formula in the language",
+      "Because $\\emptyset$ has no elements, so there is no premise $\\gamma \\in \\emptyset$ that $v$ can falsify (vacuous truth)",
+      "Because $\\varphi$ is assumed to be an atomic variable",
+      "Because $\\emptyset$ contains only tautologies"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-empty-premise-entailment"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-classify-taut-sat-contra",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Entailment",
+    "title": "Classifying Formulas: Tautology, Satisfiable, or Contradiction",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "A formula $\\varphi$ is a **tautology** (or **valid**, written $\\models \\varphi$) if $v(\\varphi) = \\mathsf{T}$ for every valuation $v$; it is **satisfiable** if $v(\\varphi) = \\mathsf{T}$ for at least one valuation $v$; and it is a **contradiction** if it is not satisfiable (i.e. $v(\\varphi) = \\mathsf{F}$ for every $v$).\n\nClassify each formula as a **tautology**, **satisfiable (not a tautology)**, or a **contradiction**.\n\n- **(a)** $(p \\to q) \\vee (q \\to p)$\n- **(b)** $(p \\wedge q) \\wedge \\neg p$\n- **(c)** $(p \\vee q) \\wedge \\neg p$\n- **(d)** $p \\leftrightarrow \\neg p$",
+    "hints": "Check whether the formula is true on all rows, some rows (at least one $\\mathsf{T}$ and at least one $\\mathsf{F}$), or no rows of its truth table.",
+    "solution": "- **(a) Tautology.** If $v(p) = \\mathsf{F}$, then $v(p \\to q) = \\mathsf{T}$; if $v(p) = \\mathsf{T}$, then $v(q \\to p) = \\mathsf{T}$. In every valuation at least one disjunct is $\\mathsf{T}$.\n- **(b) Contradiction.** If $v(p) = \\mathsf{F}$, then $p \\wedge q$ is $\\mathsf{F}$; if $v(p) = \\mathsf{T}$, then $\\neg p$ is $\\mathsf{F}$. Hence $(p \\wedge q) \\wedge \\neg p$ is $\\mathsf{F}$ under every valuation.\n- **(c) Satisfiable (not a tautology).** Under $v(p) = \\mathsf{F}, v(q) = \\mathsf{T}$, the formula evaluates to $\\mathsf{T}$; under $v(p) = \\mathsf{T}, v(q) = \\mathsf{T}$, it evaluates to $\\mathsf{F}$.\n- **(d) Contradiction.** Under every valuation, $p$ and $\\neg p$ have opposite truth values, so $v(p \\leftrightarrow \\neg p) = \\mathsf{F}$ always.\n\nSummary: $\\boxed{\\text{(a) tautology, (b) contradiction, (c) satisfiable (not a tautology), (d) contradiction}}$.",
+    "quiz_prompt": "Which option gives the correct classification for (a)–(d)?",
+    "quiz_options": [
+      "(a) tautology, (b) contradiction, (c) satisfiable (not a tautology), (d) contradiction",
+      "(a) satisfiable (not a tautology), (b) contradiction, (c) satisfiable (not a tautology), (d) contradiction",
+      "(a) tautology, (b) contradiction, (c) contradiction, (d) contradiction",
+      "(a) tautology, (b) satisfiable (not a tautology), (c) satisfiable (not a tautology), (d) contradiction"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-empty-premise-entailment"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-decide-satisfiability",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Entailment",
+    "title": "Deciding Satisfiability of Propositional Formulas",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is **satisfiable** (Yes or No). If it is satisfiable, exhibit a valuation $v$ with $v(\\varphi) = \\mathsf{T}$.\n\n- **(a)** $(p \\to q) \\wedge (p \\wedge \\neg q)$\n- **(b)** $(p \\to q) \\wedge (\\neg p \\to q)$\n- **(c)** $(p \\vee q) \\wedge (\\neg p \\vee \\neg q) \\wedge (p \\leftrightarrow q)$\n- **(d)** $\\neg\\bigl(p \\to (q \\to p)\\bigr)$",
+    "hints": "For a conjunction to be true, every conjunct must be true simultaneously. For (d), first check the truth values of $p \\to (q \\to p)$.",
+    "solution": "- **(a) No.** For $p \\wedge \\neg q$ to be true we must have $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$, which forces $v(p \\to q) = \\mathsf{F}$. No valuation satisfies the conjunction.\n- **(b) Yes.** Take $v(q) = \\mathsf{T}$ (with either value for $p$, e.g. $v(p) = \\mathsf{T}, v(q) = \\mathsf{T}$). Both implications have true consequents, so both are $\\mathsf{T}$.\n- **(c) No.** The conjunct $p \\leftrightarrow q$ forces $v(p) = v(q)$. If both are $\\mathsf{T}$, then $\\neg p \\vee \\neg q$ is $\\mathsf{F}$; if both are $\\mathsf{F}$, then $p \\vee q$ is $\\mathsf{F}$.\n- **(d) No.** Since $p \\to (q \\to p)$ is a tautology (it is $\\mathsf{T}$ under every valuation), its negation $\\neg(p \\to (q \\to p))$ is $\\mathsf{F}$ under every valuation.\n\nSummary: $\\boxed{\\text{(a) No, (b) Yes, (c) No, (d) No}}$.",
+    "quiz_prompt": "Which of the formulas (a)–(d) are satisfiable?",
+    "quiz_options": [
+      "(a) No, (b) Yes, (c) Yes, (d) No",
+      "(a) No, (b) Yes, (c) No, (d) No",
+      "(a) Yes, (b) Yes, (c) No, (d) No",
+      "(a) No, (b) Yes, (c) No, (d) Yes"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-negation-duality-taut-contra",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Entailment",
+    "title": "Negation Duality of Tautologies, Satisfiability, and Contradictions",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $\\varphi$ be a propositional formula. Prove that:\n\n1. $\\varphi$ is a tautology if and only if $\\neg\\varphi$ is a contradiction;\n2. $\\varphi$ is satisfiable if and only if $\\neg\\varphi$ is not a tautology.",
+    "hints": "Use the truth table of negation: for any valuation $v$, $v(\\varphi) = \\mathsf{T} \\iff v(\\neg\\varphi) = \\mathsf{F}$.",
+    "solution": "For every valuation $v$, the definition of negation gives $v(\\varphi) = \\mathsf{T} \\iff v(\\neg\\varphi) = \\mathsf{F}$.\n\n**1.** We have the chain of equivalences:\n\n$$\\begin{aligned}\n\\varphi \\text{ is a tautology} &\\iff \\text{for every valuation } v,\\; v(\\varphi) = \\mathsf{T} \\\\\n&\\iff \\text{for every valuation } v,\\; v(\\neg\\varphi) = \\mathsf{F} \\\\\n&\\iff \\text{there is no valuation } v \\text{ with } v(\\neg\\varphi) = \\mathsf{T} \\\\\n&\\iff \\neg\\varphi \\text{ is a contradiction.}\n\\end{aligned}$$\n\n**2.** Similarly:\n\n$$\\begin{aligned}\n\\varphi \\text{ is satisfiable} &\\iff \\text{there exists a valuation } v \\text{ with } v(\\varphi) = \\mathsf{T} \\\\\n&\\iff \\text{there exists a valuation } v \\text{ with } v(\\neg\\varphi) = \\mathsf{F} \\\\\n&\\iff \\neg\\varphi \\text{ is not a tautology.} \\qquad \\square\n\\end{aligned}$$",
+    "quiz_prompt": "Suppose both $\\varphi$ and $\\neg\\varphi$ are satisfiable. What follows from the duality above?",
+    "quiz_options": [
+      "$\\varphi$ is a tautology",
+      "$\\varphi$ is a contradiction",
+      "$\\varphi$ is neither a tautology nor a contradiction",
+      "No such formula $\\varphi$ can exist"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-substitution-theorem",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Tautologies, Satisfiability & Entailment",
+    "title": "Substitution Theorem for Tautologies",
+    "difficulty": "Intermediate",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Let $\\varphi[p_1, \\dots, p_n]$ be a propositional formula whose propositional variables are among $p_1, \\dots, p_n$, and let $\\psi_1, \\dots, \\psi_n$ be arbitrary propositional formulas. Denote by $\\varphi[\\psi_1, \\dots, \\psi_n]$ the formula obtained from $\\varphi[p_1, \\dots, p_n]$ by simultaneously replacing every occurrence of $p_i$ with $\\psi_i$ (for each $i = 1, \\dots, n$).\n\nProve that if $\\varphi[p_1, \\dots, p_n]$ is a tautology ($\\models \\varphi[p_1, \\dots, p_n]$), then $\\varphi[\\psi_1, \\dots, \\psi_n]$ is also a tautology ($\\models \\varphi[\\psi_1, \\dots, \\psi_n]$).",
+    "hints": "Fix an arbitrary valuation $v$ and define an auxiliary valuation $v'$ on variables by $v'(p_i) := v(\\psi_i)$ for $i = 1, \\dots, n$ (and $v'(q) := v(q)$ for every other variable $q$). Prove by structural induction on every formula $\\chi[p_1, \\dots, p_n]$ built from $p_1, \\dots, p_n$ that $v(\\chi[\\psi_1, \\dots, \\psi_n]) = v'(\\chi[p_1, \\dots, p_n])$, then specialize to $\\chi = \\varphi$.",
+    "solution": "Let $v$ be an arbitrary valuation. Define a new valuation $v'$ on all propositional variables by\n\n$$v'(p_i) := v(\\psi_i) \\quad (i = 1, \\dots, n), \\qquad v'(q) := v(q) \\quad \\text{for every other variable } q.$$\n\n### 1. Claim\n\nFor every propositional formula $\\chi[p_1, \\dots, p_n]$ whose variables are among $p_1, \\dots, p_n$,\n\n$$v\\bigl(\\chi[\\psi_1, \\dots, \\psi_n]\\bigr) = v'\\bigl(\\chi[p_1, \\dots, p_n]\\bigr).$$\n\nWe prove this claim by **structural induction** on $\\chi[p_1, \\dots, p_n]$.\n\n- **Base case ($\\chi[p_1, \\dots, p_n] = p_i$):** Substituting $\\psi_1, \\dots, \\psi_n$ for $p_1, \\dots, p_n$ turns $p_i$ into $\\psi_i$, so\n\n$$v\\bigl(p_i[\\psi_1, \\dots, \\psi_n]\\bigr) = v(\\psi_i) = v'(p_i).$$\n\n- **Inductive step 1 ($\\chi[p_1, \\dots, p_n] = \\neg\\theta[p_1, \\dots, p_n]$):** Suppose the claim holds for $\\theta[p_1, \\dots, p_n]$. Since $(\\neg\\theta)[\\psi_1, \\dots, \\psi_n] = \\neg\\bigl(\\theta[\\psi_1, \\dots, \\psi_n]\\bigr)$,\n\n$$\\begin{aligned} v\\bigl((\\neg\\theta)[\\psi_1, \\dots, \\psi_n]\\bigr) &= v\\bigl(\\neg(\\theta[\\psi_1, \\dots, \\psi_n])\\bigr) \\\\ &= \\neg\\, v\\bigl(\\theta[\\psi_1, \\dots, \\psi_n]\\bigr) \\\\ &= \\neg\\, v'\\bigl(\\theta[p_1, \\dots, p_n]\\bigr) &&\\text{(inductive hypothesis)} \\\\ &= v'\\bigl(\\neg\\theta[p_1, \\dots, p_n]\\bigr). \\end{aligned}$$\n\n- **Inductive step 2 ($\\chi[p_1, \\dots, p_n] = (\\theta[p_1, \\dots, p_n] * \\theta'[p_1, \\dots, p_n])$ for any binary connective $*$):** Suppose the claim holds for both $\\theta[p_1, \\dots, p_n]$ and $\\theta'[p_1, \\dots, p_n]$. Since $(\\theta * \\theta')[\\psi_1, \\dots, \\psi_n] = \\bigl(\\theta[\\psi_1, \\dots, \\psi_n] * \\theta'[\\psi_1, \\dots, \\psi_n]\\bigr)$,\n\n$$\\begin{aligned} v\\bigl((\\theta * \\theta')[\\psi_1, \\dots, \\psi_n]\\bigr) &= v\\bigl(\\theta[\\psi_1, \\dots, \\psi_n]\\bigr) * v\\bigl(\\theta'[\\psi_1, \\dots, \\psi_n]\\bigr) \\\\ &= v'\\bigl(\\theta[p_1, \\dots, p_n]\\bigr) * v'\\bigl(\\theta'[p_1, \\dots, p_n]\\bigr) &&\\text{(inductive hypothesis)} \\\\ &= v'\\bigl((\\theta * \\theta')[p_1, \\dots, p_n]\\bigr). \\end{aligned}$$\n\nBy structural induction, the claim holds for every formula $\\chi[p_1, \\dots, p_n]$.\n\n### 2. Conclusion\n\nApplying the claim to $\\chi[p_1, \\dots, p_n] = \\varphi[p_1, \\dots, p_n]$ and using that $\\varphi[p_1, \\dots, p_n]$ is a tautology (so every valuation, including $v'$, evaluates it to $\\mathsf{T}$):\n\n$$v\\bigl(\\varphi[\\psi_1, \\dots, \\psi_n]\\bigr) = v'\\bigl(\\varphi[p_1, \\dots, p_n]\\bigr) = \\mathsf{T}.$$\n\nSince $v$ was arbitrary, $\\models \\varphi[\\psi_1, \\dots, \\psi_n]$. $\\square$\n\n### Illustration\n\nFor a concrete formula such as $\\chi[p_1, p_2] = p_1 \\wedge \\neg p_2$, the definition $v'(p_i) := v(\\psi_i)$ only fixes equality on the individual variables $p_1$ and $p_2$. The induction extends it step by step to the whole formula:\n\n$$\\begin{aligned} v'\\bigl(\\chi[p_1, p_2]\\bigr) = v'(p_1 \\wedge \\neg p_2) &= v'(p_1) \\wedge \\neg v'(p_2) \\\\ &= v(\\psi_1) \\wedge \\neg v(\\psi_2) \\\\ &= v(\\psi_1 \\wedge \\neg\\psi_2) = v\\bigl(\\chi[\\psi_1, \\psi_2]\\bigr). \\end{aligned}$$",
+    "quiz_prompt": "Given an arbitrary valuation $v$, how is the auxiliary valuation $v'$ defined so that structural induction yields $v(\\chi[\\psi_1, \\dots, \\psi_n]) = v'(\\chi[p_1, \\dots, p_n])$?",
+    "quiz_options": [
+      "Set $v'(p_i) := v(\\psi_i)$ for each $i = 1, \\dots, n$ (and $v'(q) := v(q)$ for other variables $q$), so $v'$ evaluates $\\varphi[p_1, \\dots, p_n]$ using the truth values $v$ gives to $\\psi_1, \\dots, \\psi_n$",
+      "Set $v'(p_i) := \\mathsf{T}$ for every $i = 1, \\dots, n$, because $\\varphi[p_1, \\dots, p_n]$ is a tautology",
+      "Set $v'(\\psi_i) := v(p_i)$ for each $i = 1, \\dots, n$, reversing the roles of $\\psi_i$ and $p_i$",
+      "Set $v'(p_i) := \\neg v(\\psi_i)$ for each $i = 1, \\dots, n$ to obtain a contradiction"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-vt-coincidence-lemma",
+      "lg-tl-zero-premise-iff-tautology"
+    ],
+    "archived": false
+  }
+]

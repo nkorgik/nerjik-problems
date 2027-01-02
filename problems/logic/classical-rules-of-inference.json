@@ -1,0 +1,230 @@
+[
+  {
+    "key": "lg-tl-modus-ponens-verify",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Modus Ponens: (p ∧ (p → q)) → q",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove that **modus ponens**, $(p \\wedge (p \\to q)) \\to q$, is a tautology.",
+    "hints": "Either build the four-row truth table for $(p, q)$, or show directly that no valuation can make the antecedent $p \\wedge (p \\to q)$ true while making the consequent $q$ false.",
+    "solution": "Suppose for contradiction that some valuation $v$ makes $(p \\wedge (p \\to q)) \\to q$ false. Then:\n\n1. The antecedent $p \\wedge (p \\to q)$ is $\\mathsf{T}$, so $v(p) = \\mathsf{T}$ and $v(p \\to q) = \\mathsf{T}$.\n2. The consequent $q$ is $\\mathsf{F}$, so $v(q) = \\mathsf{F}$.\n\nHowever, $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$ force $v(p \\to q) = \\mathsf{F}$, contradicting $v(p \\to q) = \\mathsf{T}$.\n\nEquivalently, in truth-table form:\n\n$$\\begin{array}{cc|ccc} p & q & p \\to q & p \\wedge (p \\to q) & (p \\wedge (p \\to q)) \\to q \\\\ \\hline \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nTherefore $\\models (p \\wedge (p \\to q)) \\to q$. $\\square$",
+    "quiz_prompt": "Suppose a valuation $v$ has $v(q) = \\mathsf{F}$. Why can $v$ never falsify $(p \\wedge (p \\to q)) \\to q$?",
+    "quiz_options": [
+      "Because $v(q) = \\mathsf{F}$ forces $v(p) = \\mathsf{F}$ automatically",
+      "Because if $v(p) = \\mathsf{F}$ then $p \\wedge (p \\to q)$ is $\\mathsf{F}$, and if $v(p) = \\mathsf{T}$ then $p \\to q$ is $\\mathsf{F}$ so $p \\wedge (p \\to q)$ is still $\\mathsf{F}$",
+      "Because an implication with a false consequent is always true",
+      "Because $p \\to q$ is always $\\mathsf{F}$ when $v(q) = \\mathsf{F}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-modus-ponens-vs-fallacies",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Modus Ponens vs. Implication Fallacies",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $(p \\wedge (p \\to q)) \\to q$\n- **(b)** $(q \\wedge (p \\to q)) \\to p$\n- **(c)** $(\\neg p \\wedge (p \\to q)) \\to \\neg q$\n- **(d)** $(\\neg q \\wedge (p \\to q)) \\to \\neg p$",
+    "hints": "For each formula, try to make the consequent $\\mathsf{F}$ and check whether the antecedent can still be $\\mathsf{T}$. Note that (b) is *affirming the consequent* and (c) is *denying the antecedent*.",
+    "solution": "- **(a) Yes.** This is modus ponens: $v(p) = \\mathsf{T}$ and $v(p \\to q) = \\mathsf{T}$ force $v(q) = \\mathsf{T}$.\n- **(b) No.** Take $v(p) = \\mathsf{F}$ and $v(q) = \\mathsf{T}$. Then $v(p \\to q) = \\mathsf{T}$ and $v(q) = \\mathsf{T}$, so the antecedent is $\\mathsf{T}$ while the consequent $p$ is $\\mathsf{F}$.\n- **(c) No.** Take $v(p) = \\mathsf{F}$ and $v(q) = \\mathsf{T}$. Then $v(\\neg p) = \\mathsf{T}$ and $v(p \\to q) = \\mathsf{T}$, while $v(\\neg q) = \\mathsf{F}$.\n- **(d) Yes.** If $v(\\neg p) = \\mathsf{F}$, then $v(p) = \\mathsf{T}$. For $\\neg q$ to be $\\mathsf{T}$ we need $v(q) = \\mathsf{F}$, which makes $p \\to q$ false. Hence no valuation falsifies the formula (this is *modus tollens*).\n\nSummary: $\\boxed{\\text{(a) Yes, (b) No, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) Yes, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) No"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-modus-ponens-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-modus-ponens-entailments",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Applying Modus Ponens to Compound Premises",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each semantic entailment holds (Yes or No). Whenever it fails, give a counterexample valuation.\n\n- **(a)** $\\{\\neg p,\\; \\neg p \\to q\\} \\models q$\n- **(b)** $\\{p \\vee q,\\; (p \\vee q) \\to r\\} \\models r$\n- **(c)** $\\{p,\\; (p \\wedge q) \\to r\\} \\models r$\n- **(d)** $\\{p \\to q,\\; (p \\to q) \\to (q \\to r),\\; q\\} \\models r$",
+    "hints": "Check whether the exact antecedent of the implication is guaranteed to be true by the other premises. In (d), apply modus ponens twice.",
+    "solution": "- **(a) Yes.** This is an instance of modus ponens with $\\neg p$ in place of $p$: if $v(\\neg p) = \\mathsf{T}$ and $v(\\neg p \\to q) = \\mathsf{T}$, then $v(q) = \\mathsf{T}$.\n- **(b) Yes.** Modus ponens with $p \\vee q$ and $r$: if $v(p \\vee q) = \\mathsf{T}$ and $v((p \\vee q) \\to r) = \\mathsf{T}$, then $v(r) = \\mathsf{T}$.\n- **(c) No.** Take $v(p) = \\mathsf{T}, v(q) = \\mathsf{F}, v(r) = \\mathsf{F}$. Then $v(p) = \\mathsf{T}$ and $v(p \\wedge q) = \\mathsf{F}$, so $v((p \\wedge q) \\to r) = \\mathsf{T}$, while $v(r) = \\mathsf{F}$.\n- **(d) Yes.** If all three premises are true under $v$, then from $p \\to q$ and $(p \\to q) \\to (q \\to r)$ we get $v(q \\to r) = \\mathsf{T}$; combining this with $v(q) = \\mathsf{T}$ gives $v(r) = \\mathsf{T}$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of the semantic entailments (a)–(d) hold?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) No",
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) No, (b) Yes, (c) No, (d) Yes"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-tl-modus-ponens-verify",
+      "lg-tl-semantic-entailment-check"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-hypothetical-syllogism-verify",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Hypothetical Syllogism: ((p → q) ∧ (q → r)) → (p → r)",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove that **hypothetical syllogism**, $((p \\to q) \\wedge (q \\to r)) \\to (p \\to r)$, is a tautology.",
+    "hints": "Suppose a valuation $v$ makes the consequent $p \\to r$ false (which fixes $v(p)$ and $v(r)$), and analyze the two cases $v(q) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$.",
+    "solution": "Let $v$ be any valuation. Suppose for contradiction that $v$ falsifies $((p \\to q) \\wedge (q \\to r)) \\to (p \\to r)$. Then:\n\n1. The consequent $p \\to r$ is $\\mathsf{F}$, which forces $v(p) = \\mathsf{T}$ and $v(r) = \\mathsf{F}$.\n2. The antecedent $(p \\to q) \\wedge (q \\to r)$ is $\\mathsf{T}$, so both $v(p \\to q) = \\mathsf{T}$ and $v(q \\to r) = \\mathsf{T}$.\n\nNow consider the two possible values of $v(q)$:\n\n- If $v(q) = \\mathsf{T}$, then $v(q) = \\mathsf{T}$ and $v(r) = \\mathsf{F}$ give $v(q \\to r) = \\mathsf{F}$, contradiction.\n- If $v(q) = \\mathsf{F}$, then $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$ give $v(p \\to q) = \\mathsf{F}$, contradiction.\n\nNo falsifying valuation exists, so $\\models ((p \\to q) \\wedge (q \\to r)) \\to (p \\to r)$. $\\square$",
+    "quiz_prompt": "In a direct falsification proof of $((p \\to q) \\wedge (q \\to r)) \\to (p \\to r)$, once we assume $v(p \\to r) = \\mathsf{F}$ (so $v(p) = \\mathsf{T}$ and $v(r) = \\mathsf{F}$), what fails in each case for $v(q)$?",
+    "quiz_options": [
+      "Both $p \\to q$ and $q \\to r$ are $\\mathsf{F}$ regardless of $v(q)$",
+      "If $v(q) = \\mathsf{T}$ then $q \\to r$ is $\\mathsf{F}$; if $v(q) = \\mathsf{F}$ then $p \\to q$ is $\\mathsf{F}$",
+      "If $v(q) = \\mathsf{T}$ then $p \\to q$ is $\\mathsf{F}$; if $v(q) = \\mathsf{F}$ then $q \\to r$ is $\\mathsf{F}$",
+      "Neither $p \\to q$ nor $q \\to r$ can be evaluated without knowing $v(r) = \\mathsf{T}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-hypothetical-syllogism-chains",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Valid vs. Broken Implication Chains",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $((p \\to q) \\wedge (q \\to r)) \\to (p \\to r)$\n- **(b)** $((p \\to q) \\wedge (r \\to q)) \\to (p \\to r)$\n- **(c)** $((p \\to q) \\wedge (p \\to r)) \\to (q \\to r)$\n- **(d)** $((p \\to \\neg q) \\wedge (\\neg q \\to r)) \\to (p \\to r)$",
+    "hints": "For a chain to connect $A$ to $C$ via $B$, the middle formula $B$ must appear as the consequent of the first implication and the antecedent of the second. When it doesn't, try setting the final consequent false and choosing the remaining variable to make both premises true.",
+    "solution": "- **(a) Yes.** This is hypothetical syllogism.\n- **(b) No.** Take $v(p) = \\mathsf{T}, v(q) = \\mathsf{T}, v(r) = \\mathsf{F}$. Then $v(p \\to q) = \\mathsf{T}$ and $v(r \\to q) = \\mathsf{T}$, while $v(p \\to r) = \\mathsf{F}$.\n- **(c) No.** Take $v(p) = \\mathsf{F}, v(q) = \\mathsf{T}, v(r) = \\mathsf{F}$. Then $v(p \\to q) = \\mathsf{T}$ and $v(p \\to r) = \\mathsf{T}$, while $v(q \\to r) = \\mathsf{F}$.\n- **(d) Yes.** This is an instance of hypothetical syllogism with $\\neg q$ as the middle formula.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) No, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) Yes, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) No"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-hypothetical-syllogism-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-hypothetical-syllogism-entailments",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Chaining Implications in Semantic Entailments",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each semantic entailment holds (Yes or No). Whenever it fails, give a counterexample valuation.\n\n- **(a)** $\\{p \\to q,\\; q \\to r,\\; r \\to s\\} \\models p \\to s$\n- **(b)** $\\{p \\to q,\\; q \\to r,\\; p\\} \\models r$\n- **(c)** $\\{p \\to q,\\; q \\to r,\\; r\\} \\models p$\n- **(d)** $\\{p \\to q,\\; q \\to r,\\; \\neg r\\} \\models \\neg p$",
+    "hints": "Chain the implications forward using hypothetical syllogism. Remember that knowing the end of a chain is true does not force the start to be true, whereas knowing the end is false does force the start to be false.",
+    "solution": "- **(a) Yes.** If $v$ satisfies all three premises, hypothetical syllogism gives $v(p \\to r) = \\mathsf{T}$, and a second application with $r \\to s$ gives $v(p \\to s) = \\mathsf{T}$.\n- **(b) Yes.** From $p \\to q$ and $q \\to r$ we get $v(p \\to r) = \\mathsf{T}$; together with $v(p) = \\mathsf{T}$, modus ponens gives $v(r) = \\mathsf{T}$.\n- **(c) No.** Take $v(p) = \\mathsf{F}, v(q) = \\mathsf{F}, v(r) = \\mathsf{T}$. All three premises evaluate to $\\mathsf{T}$, while $v(p) = \\mathsf{F}$.\n- **(d) Yes.** From $p \\to q$ and $q \\to r$ we get $v(p \\to r) = \\mathsf{T}$. Since $v(\\neg r) = \\mathsf{T}$, we have $v(r) = \\mathsf{F}$, which forces $v(p) = \\mathsf{F}$, i.e. $v(\\neg p) = \\mathsf{T}$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of the semantic entailments (a)–(d) hold?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) No"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-hypothetical-syllogism-verify",
+      "lg-tl-semantic-entailment-check"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-reductio-verify",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Principle of Reductio ad Absurdum: (¬p → (q ∧ ¬q)) → p",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove that the **principle of reductio ad absurdum**, $(\\neg p \\to (q \\wedge \\neg q)) \\to p$, is a tautology.",
+    "hints": "Notice that $v(q \\wedge \\neg q) = \\mathsf{F}$ for every valuation $v$. Check the two cases $v(p) = \\mathsf{T}$ and $v(p) = \\mathsf{F}$.",
+    "solution": "Let $v$ be any valuation. Observe first that $v(q \\wedge \\neg q) = \\mathsf{F}$ regardless of $v(q)$.\n\n- **Case 1: $v(p) = \\mathsf{T}$.** The consequent $p$ is $\\mathsf{T}$, so the whole implication $(\\neg p \\to (q \\wedge \\neg q)) \\to p$ is automatically $\\mathsf{T}$.\n- **Case 2: $v(p) = \\mathsf{F}$.** Then $v(\\neg p) = \\mathsf{T}$, while $v(q \\wedge \\neg q) = \\mathsf{F}$. Hence the antecedent evaluates to $v(\\neg p \\to (q \\wedge \\neg q)) = (\\mathsf{T} \\to \\mathsf{F}) = \\mathsf{F}$. An implication with a false antecedent is $\\mathsf{T}$, so the whole formula evaluates to $(\\mathsf{F} \\to \\mathsf{F}) = \\mathsf{T}$.\n\nSince every valuation makes the formula true, $\\models (\\neg p \\to (q \\wedge \\neg q)) \\to p$. $\\square$",
+    "quiz_prompt": "When $v(p) = \\mathsf{F}$, why does $(\\neg p \\to (q \\wedge \\neg q)) \\to p$ still evaluate to $\\mathsf{T}$?",
+    "quiz_options": [
+      "Because $v(q \\wedge \\neg q) = \\mathsf{T}$ when $v(p) = \\mathsf{F}$",
+      "Because $v(\\neg p) = \\mathsf{T}$ and $v(q \\wedge \\neg q) = \\mathsf{F}$, which makes the antecedent $\\neg p \\to (q \\wedge \\neg q)$ evaluate to $\\mathsf{F}$, and $\\mathsf{F} \\to \\mathsf{F}$ is $\\mathsf{T}$",
+      "Because $v(\\neg p) = \\mathsf{F}$ when $v(p) = \\mathsf{F}$",
+      "Because $p$ must be $\\mathsf{T}$ in every valuation"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-reductio-variants",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Valid vs. Invalid Reductio Forms",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $(\\neg p \\to (q \\wedge \\neg q)) \\to p$\n- **(b)** $(p \\to (q \\wedge \\neg q)) \\to \\neg p$\n- **(c)** $(\\neg p \\to (q \\vee \\neg q)) \\to p$\n- **(d)** $(\\neg p \\to p) \\to p$",
+    "hints": "Check what happens when the outer consequent is $\\mathsf{F}$. Remember that $q \\wedge \\neg q$ is always $\\mathsf{F}$, whereas $q \\vee \\neg q$ is always $\\mathsf{T}$.",
+    "solution": "- **(a) Yes.** This is the principle of reductio ad absurdum.\n- **(b) Yes.** If $v(\\neg p) = \\mathsf{F}$, then $v(p) = \\mathsf{T}$ and $v(q \\wedge \\neg q) = \\mathsf{F}$, so the antecedent $p \\to (q \\wedge \\neg q)$ is $\\mathsf{F}$, making the whole implication $\\mathsf{T}$.\n- **(c) No.** Take $v(p) = \\mathsf{F}$ (with either value for $q$, e.g. $v(q) = \\mathsf{T}$). Since $q \\vee \\neg q$ is always $\\mathsf{T}$, the antecedent $\\neg p \\to (q \\vee \\neg q)$ is $\\mathsf{T}$, while the consequent $p$ is $\\mathsf{F}$.\n- **(d) Yes.** If $v(p) = \\mathsf{F}$, then $v(\\neg p) = \\mathsf{T}$, so $\\neg p \\to p$ is $(\\mathsf{T} \\to \\mathsf{F}) = \\mathsf{F}$, making $(\\neg p \\to p) \\to p$ evaluate to $\\mathsf{T}$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) No",
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-tl-reductio-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-reductio-entailments",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Classical Rules of Inference",
+    "title": "Concluding by Contradiction in Semantic Entailments",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each semantic entailment holds (Yes or No). Whenever it fails, give a counterexample valuation.\n\n- **(a)** $\\{\\neg p \\to q,\\; \\neg p \\to \\neg q\\} \\models p$\n- **(b)** $\\{p \\to q,\\; p \\to \\neg q\\} \\models \\neg p$\n- **(c)** $\\{\\neg p \\to q,\\; \\neg p \\to r\\} \\models p$\n- **(d)** $\\{p \\to \\neg p\\} \\models \\neg p$",
+    "hints": "Assume the conclusion is $\\mathsf{F}$ and check whether all premises can still be $\\mathsf{T}$ simultaneously.",
+    "solution": "- **(a) Yes.** If $v(p) = \\mathsf{F}$, then $v(\\neg p) = \\mathsf{T}$. Then the two premises force both $v(q) = \\mathsf{T}$ and $v(\\neg q) = \\mathsf{T}$, which is impossible. Hence $v(p) = \\mathsf{T}$ whenever both premises hold.\n- **(b) Yes.** If $v(\\neg p) = \\mathsf{F}$, then $v(p) = \\mathsf{T}$, and the two premises force both $v(q) = \\mathsf{T}$ and $v(\\neg q) = \\mathsf{T}$, impossible.\n- **(c) No.** Take $v(p) = \\mathsf{F}, v(q) = \\mathsf{T}, v(r) = \\mathsf{T}$. Both $\\neg p \\to q$ and $\\neg p \\to r$ evaluate to $\\mathsf{T}$, while $v(p) = \\mathsf{F}$.\n- **(d) Yes.** If $v(\\neg p) = \\mathsf{F}$, then $v(p) = \\mathsf{T}$, which makes $p \\to \\neg p$ evaluate to $(\\mathsf{T} \\to \\mathsf{F}) = \\mathsf{F}$. Hence any valuation making $p \\to \\neg p$ true must have $v(\\neg p) = \\mathsf{T}$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of the semantic entailments (a)–(d) hold?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) No",
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-reductio-verify",
+      "lg-tl-semantic-entailment-check"
+    ],
+    "archived": false
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "key": "lg-tl-lem-verify",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Law of Excluded Middle: p ∨ ¬p",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove that the **law of excluded middle**, $p \\vee \\neg p$, is a tautology (i.e. $\\models p \\vee \\neg p$).",
+    "hints": "Consider the two possible truth values of $v(p)$ for an arbitrary valuation $v$, or write the two-row truth table.",
+    "solution": "Let $v$ be any valuation. There are two possible values for $v(p)$:\n\n- If $v(p) = \\mathsf{T}$, then $v(\\neg p) = \\mathsf{F}$, so $v(p \\vee \\neg p) = \\mathsf{T} \\vee \\mathsf{F} = \\mathsf{T}$.\n- If $v(p) = \\mathsf{F}$, then $v(\\neg p) = \\mathsf{T}$, so $v(p \\vee \\neg p) = \\mathsf{F} \\vee \\mathsf{T} = \\mathsf{T}$.\n\nEquivalently, in truth-table form:\n\n$$\\begin{array}{c|c|c} p & \\neg p & p \\vee \\neg p \\\\ \\hline \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\end{array}$$\n\nSince $v(p \\vee \\neg p) = \\mathsf{T}$ for every valuation $v$, we have $\\models p \\vee \\neg p$. $\\square$",
+    "quiz_prompt": "Why does $v(p \\vee \\neg p) = \\mathsf{T}$ hold for every valuation $v$?",
+    "quiz_options": [
+      "Because every valuation sets both $p$ and $\\neg p$ to $\\mathsf{T}$",
+      "Because every valuation assigns either $\\mathsf{T}$ or $\\mathsf{F}$ to $p$, making exactly one of $p$ or $\\neg p$ true, which makes their disjunction true",
+      "Because disjunction is true whenever both disjuncts are false",
+      "Because $p$ is a tautology"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-lem-instances",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Recognizing Instances of the Law of Excluded Middle",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is a tautology (Yes or No). Whenever a formula is not a tautology, give a falsifying valuation.\n\n- **(a)** $(p \\wedge q) \\vee \\neg(p \\wedge q)$\n- **(b)** $(p \\wedge q) \\vee (\\neg p \\wedge \\neg q)$\n- **(c)** $(p \\to q) \\vee \\neg(p \\to q)$\n- **(d)** $\\neg p \\vee \\neg\\neg p$",
+    "hints": "Look for formulas of the form $\\varphi \\vee \\neg\\varphi$. Be careful with (b): $\\neg p \\wedge \\neg q$ is not the negation of $p \\wedge q$.",
+    "solution": "- **(a) Yes.** This has the form $\\varphi \\vee \\neg\\varphi$ with $\\varphi = p \\wedge q$, so under every valuation one of the two disjuncts is $\\mathsf{T}$.\n- **(b) No.** Take $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$. Then $v(p \\wedge q) = \\mathsf{F}$ and $v(\\neg p \\wedge \\neg q) = \\mathsf{F}$, so the disjunction is $\\mathsf{F}$.\n- **(c) Yes.** This has the form $\\varphi \\vee \\neg\\varphi$ with $\\varphi = p \\to q$.\n- **(d) Yes.** This has the form $\\varphi \\vee \\neg\\varphi$ with $\\varphi = \\neg p$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) No, (c) Yes, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) No, (c) Yes, (d) Yes",
+      "(a) Yes, (b) No, (c) Yes, (d) No",
+      "(a) Yes, (b) No, (c) No, (d) Yes"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-lem-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-lem-case-split-disjunctions",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Exhaustive Case-Split Disjunctions",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each disjunction is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $(p \\wedge q) \\vee (p \\wedge \\neg q) \\vee \\neg p$\n- **(b)** $(p \\to q) \\vee (\\neg p \\to q)$\n- **(c)** $(p \\wedge q) \\vee (\\neg p \\wedge q)$\n- **(d)** $(p \\vee q) \\vee \\neg p$",
+    "hints": "Split into cases based on whether $v(p) = \\mathsf{T}$ or $v(p) = \\mathsf{F}$ (and $v(q) = \\mathsf{T}$ or $\\mathsf{F}$ when needed).",
+    "solution": "- **(a) Yes.** If $v(p) = \\mathsf{F}$, then $\\neg p$ is $\\mathsf{T}$. If $v(p) = \\mathsf{T}$, then either $v(q) = \\mathsf{T}$ (making $p \\wedge q$ true) or $v(q) = \\mathsf{F}$ (making $p \\wedge \\neg q$ true). Every valuation makes at least one disjunct true.\n- **(b) Yes.** If $v(p) = \\mathsf{F}$, then $p \\to q$ is $\\mathsf{T}$; if $v(p) = \\mathsf{T}$, then $v(\\neg p) = \\mathsf{F}$, so $\\neg p \\to q$ is $\\mathsf{T}$.\n- **(c) No.** Take $v(q) = \\mathsf{F}$ (with either value of $p$, e.g. $v(p) = \\mathsf{T}, v(q) = \\mathsf{F}$). Both $p \\wedge q$ and $\\neg p \\wedge q$ evaluate to $\\mathsf{F}$.\n- **(d) Yes.** Either $v(p) = \\mathsf{T}$ (making $p \\vee q$ true) or $v(p) = \\mathsf{F}$ (making $\\neg p$ true).\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) No, (b) Yes, (c) No, (d) Yes"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-lem-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-lnc-verify",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Law of Non-Contradiction: ¬(p ∧ ¬p)",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove that the **law of non-contradiction**, $\\neg(p \\wedge \\neg p)$, is a tautology (i.e. $\\models \\neg(p \\wedge \\neg p)$).",
+    "hints": "Evaluate $p \\wedge \\neg p$ in both cases $v(p) = \\mathsf{T}$ and $v(p) = \\mathsf{F}$, then apply negation.",
+    "solution": "Let $v$ be any valuation.\n\n- If $v(p) = \\mathsf{T}$, then $v(\\neg p) = \\mathsf{F}$, so $v(p \\wedge \\neg p) = \\mathsf{T} \\wedge \\mathsf{F} = \\mathsf{F}$, and therefore $v(\\neg(p \\wedge \\neg p)) = \\mathsf{T}$.\n- If $v(p) = \\mathsf{F}$, then $v(p \\wedge \\neg p) = \\mathsf{F} \\wedge \\mathsf{T} = \\mathsf{F}$, and therefore $v(\\neg(p \\wedge \\neg p)) = \\mathsf{T}$.\n\nIn truth-table form:\n\n$$\\begin{array}{c|ccc} p & \\neg p & p \\wedge \\neg p & \\neg(p \\wedge \\neg p) \\\\ \\hline \\mathsf{T} & \\mathsf{F} & \\mathsf{F} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nSince $v(\\neg(p \\wedge \\neg p)) = \\mathsf{T}$ for every valuation $v$, we have $\\models \\neg(p \\wedge \\neg p)$. $\\square$",
+    "quiz_prompt": "What is the truth value of $p \\wedge \\neg p$ under every valuation $v$, and what does that imply for $\\neg(p \\wedge \\neg p)$?",
+    "quiz_options": [
+      "$p \\wedge \\neg p$ is always $\\mathsf{T}$, so $\\neg(p \\wedge \\neg p)$ is a contradiction",
+      "$p \\wedge \\neg p$ is always $\\mathsf{F}$ (a contradiction), so $\\neg(p \\wedge \\neg p)$ is always $\\mathsf{T}$ (a tautology)",
+      "$p \\wedge \\neg p$ is $\\mathsf{T}$ when $v(p) = \\mathsf{T}$ and $\\mathsf{F}$ when $v(p) = \\mathsf{F}$",
+      "$p \\wedge \\neg p$ is satisfiable, so $\\neg(p \\wedge \\neg p)$ is not a tautology"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-lnc-spot-contradictions",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Spotting Contradictions Using Non-Contradiction",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is a **contradiction** (Yes or No). Whenever a formula is not a contradiction, give a satisfying valuation.\n\n- **(a)** $(p \\vee q) \\wedge \\neg(p \\vee q)$\n- **(b)** $(p \\to q) \\wedge (p \\wedge \\neg q)$\n- **(c)** $(p \\vee q) \\wedge \\neg p$\n- **(d)** $\\neg p \\wedge \\neg\\neg p$",
+    "hints": "Look for a formula and its negation conjoined together (or a pair of conjuncts that force opposite truth values on the same subformula).",
+    "solution": "- **(a) Yes.** This has the form $\\varphi \\wedge \\neg\\varphi$ with $\\varphi = p \\vee q$, so it is $\\mathsf{F}$ under every valuation.\n- **(b) Yes.** Making $p \\wedge \\neg q$ true forces $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$, which makes $p \\to q$ false. Thus no valuation satisfies both conjuncts.\n- **(c) No.** Take $v(p) = \\mathsf{F}$ and $v(q) = \\mathsf{T}$; then $v(p \\vee q) = \\mathsf{T}$ and $v(\\neg p) = \\mathsf{T}$, so the conjunction is $\\mathsf{T}$.\n- **(d) Yes.** This has the form $\\varphi \\wedge \\neg\\varphi$ with $\\varphi = \\neg p$, so it is $\\mathsf{F}$ under every valuation.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are contradictions?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) No"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-lnc-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-lnc-negated-conjunctions",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Checking Negated Conjunctions for Validity",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $\\neg\\bigl((p \\to q) \\wedge \\neg(p \\to q)\\bigr)$\n- **(b)** $\\neg(p \\wedge q \\wedge \\neg p)$\n- **(c)** $\\neg(p \\wedge \\neg q)$\n- **(d)** $\\neg\\bigl((p \\leftrightarrow q) \\wedge (p \\wedge \\neg q)\\bigr)$",
+    "hints": "A negated formula $\\neg\\psi$ is a tautology if and only if $\\psi$ is a contradiction. Check whether the conjunction inside each negation can ever be made true.",
+    "solution": "- **(a) Yes.** The inner conjunction $(p \\to q) \\wedge \\neg(p \\to q)$ has the form $\\varphi \\wedge \\neg\\varphi$, so it is always $\\mathsf{F}$; hence its negation is always $\\mathsf{T}$.\n- **(b) Yes.** No valuation can make both $p$ and $\\neg p$ true, so $p \\wedge q \\wedge \\neg p$ is always $\\mathsf{F}$, and its negation is always $\\mathsf{T}$.\n- **(c) No.** Take $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$. Then $v(p \\wedge \\neg q) = \\mathsf{T}$, so $v(\\neg(p \\wedge \\neg q)) = \\mathsf{F}$.\n- **(d) Yes.** For $p \\wedge \\neg q$ to be $\\mathsf{T}$ we need $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$, which makes $p \\leftrightarrow q$ false. Thus the inner conjunction is a contradiction, and its negation is a tautology.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) No",
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes"
+    ],
+    "quiz_correct_index": 2,
+    "prerequisites": [
+      "lg-tl-lnc-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-identity-verify",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Self-Implication: p → p",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove that $p \\to p$ is a tautology (i.e. $\\models p \\to p$).",
+    "hints": "Evaluate $v(p \\to p)$ in both cases $v(p) = \\mathsf{T}$ and $v(p) = \\mathsf{F}$.",
+    "solution": "Let $v$ be any valuation.\n\n- If $v(p) = \\mathsf{T}$, then $v(p \\to p) = (\\mathsf{T} \\to \\mathsf{T}) = \\mathsf{T}$.\n- If $v(p) = \\mathsf{F}$, then $v(p \\to p) = (\\mathsf{F} \\to \\mathsf{F}) = \\mathsf{T}$.\n\nIn truth-table form:\n\n$$\\begin{array}{c|c} p & p \\to p \\\\ \\hline \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nSince $v(p \\to p) = \\mathsf{T}$ for every valuation $v$, we have $\\models p \\to p$. $\\square$",
+    "quiz_prompt": "Why can $p \\to p$ never evaluate to $\\mathsf{F}$ under any valuation $v$?",
+    "quiz_options": [
+      "Because an implication is false only when its antecedent is $\\mathsf{T}$ and its consequent is $\\mathsf{F}$, which is impossible when both are the same formula $p$",
+      "Because $v(p)$ is always $\\mathsf{T}$",
+      "Because an implication is false only when both sides are $\\mathsf{F}$",
+      "Because $p \\to p$ has no propositional variables"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-identity-variants",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Self-Implication vs. Negated Self-Implication",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each formula is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $(p \\wedge q) \\to (p \\wedge q)$\n- **(b)** $p \\to \\neg p$\n- **(c)** $\\neg p \\to p$\n- **(d)** $\\neg(p \\vee q) \\to \\neg(p \\vee q)$",
+    "hints": "Any formula of the form $\\varphi \\to \\varphi$ is a tautology. For (b) and (c), test $v(p) = \\mathsf{T}$ and $v(p) = \\mathsf{F}$.",
+    "solution": "- **(a) Yes.** This has the form $\\varphi \\to \\varphi$ with $\\varphi = p \\wedge q$, so it is $\\mathsf{T}$ under every valuation.\n- **(b) No.** Take $v(p) = \\mathsf{T}$. Then $v(\\neg p) = \\mathsf{F}$, so $v(p \\to \\neg p) = (\\mathsf{T} \\to \\mathsf{F}) = \\mathsf{F}$.\n- **(c) No.** Take $v(p) = \\mathsf{F}$. Then $v(\\neg p) = \\mathsf{T}$, so $v(\\neg p \\to p) = (\\mathsf{T} \\to \\mathsf{F}) = \\mathsf{F}$.\n- **(d) Yes.** This has the form $\\varphi \\to \\varphi$ with $\\varphi = \\neg(p \\vee q)$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) No, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) Yes, (d) Yes",
+      "(a) No, (b) No, (c) No, (d) No"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-identity-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-identity-subformula-implications",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Basic Reflexive and Subformula Implications",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each implication is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $(p \\wedge q) \\to p$\n- **(b)** $p \\to (p \\vee q)$\n- **(c)** $(p \\vee q) \\to p$\n- **(d)** $(p \\to q) \\to (p \\to q)$",
+    "hints": "Try to make the antecedent $\\mathsf{T}$ and the consequent $\\mathsf{F}$ at the same time. If that is impossible, the implication is a tautology.",
+    "solution": "- **(a) Yes.** If $v(p \\wedge q) = \\mathsf{T}$, then $v(p) = \\mathsf{T}$, so the consequent cannot be $\\mathsf{F}$.\n- **(b) Yes.** If $v(p) = \\mathsf{T}$, then $v(p \\vee q) = \\mathsf{T}$, so the consequent cannot be $\\mathsf{F}$.\n- **(c) No.** Take $v(p) = \\mathsf{F}$ and $v(q) = \\mathsf{T}$. Then $v(p \\vee q) = \\mathsf{T}$ while $v(p) = \\mathsf{F}$, giving $\\mathsf{F}$.\n- **(d) Yes.** This has the form $\\varphi \\to \\varphi$ with $\\varphi = p \\to q$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) No, (b) Yes, (c) No, (d) Yes"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-identity-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-double-negation-verify",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Law of Double Negation: ¬¬p ↔ p",
+    "difficulty": "Easy",
+    "problem_type": "Proof",
+    "source": "",
+    "statement": "Prove that the **law of double negation**, $\\neg\\neg p \\leftrightarrow p$, is a tautology (i.e. $\\models \\neg\\neg p \\leftrightarrow p$).",
+    "hints": "Compute $v(\\neg p)$, $v(\\neg\\neg p)$, and $v(\\neg\\neg p \\leftrightarrow p)$ for both $v(p) = \\mathsf{T}$ and $v(p) = \\mathsf{F}$.",
+    "solution": "Let $v$ be any valuation.\n\n- If $v(p) = \\mathsf{T}$, then $v(\\neg p) = \\mathsf{F}$, so $v(\\neg\\neg p) = \\mathsf{T} = v(p)$, giving $v(\\neg\\neg p \\leftrightarrow p) = \\mathsf{T}$.\n- If $v(p) = \\mathsf{F}$, then $v(\\neg p) = \\mathsf{T}$, so $v(\\neg\\neg p) = \\mathsf{F} = v(p)$, giving $v(\\neg\\neg p \\leftrightarrow p) = \\mathsf{T}$.\n\nIn truth-table form:\n\n$$\\begin{array}{c|ccc} p & \\neg p & \\neg\\neg p & \\neg\\neg p \\leftrightarrow p \\\\ \\hline \\mathsf{T} & \\mathsf{F} & \\mathsf{T} & \\mathsf{T} \\\\ \\mathsf{F} & \\mathsf{T} & \\mathsf{F} & \\mathsf{T} \\end{array}$$\n\nSince $v(\\neg\\neg p \\leftrightarrow p) = \\mathsf{T}$ for every valuation $v$, we have $\\models \\neg\\neg p \\leftrightarrow p$. $\\square$",
+    "quiz_prompt": "What does the fact that $\\neg\\neg p \\leftrightarrow p$ is a tautology tell us about the truth values of $\\neg\\neg p$ and $p$?",
+    "quiz_options": [
+      "Under every valuation $v$, $\\neg\\neg p$ and $p$ have the exact same truth value",
+      "Under every valuation $v$, $\\neg\\neg p$ is $\\mathsf{T}$",
+      "Under every valuation $v$, $\\neg\\neg p$ and $p$ have opposite truth values",
+      "There exists at least one valuation $v$ with $v(\\neg\\neg p) = v(p)$, though not necessarily all"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-classify-taut-sat-contra"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-double-negation-iterated",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Evaluating Iterated Negations",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Let $v$ be a valuation with $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$. Compute the truth value of each formula under $v$.\n\n- **(a)** $\\neg\\neg p$\n- **(b)** $\\neg\\neg\\neg p$\n- **(c)** $\\neg\\neg\\neg\\neg q$\n- **(d)** $\\neg\\neg(\\neg q)$",
+    "hints": "Each pair of negations $\\neg\\neg$ leaves the truth value unchanged; an odd number of negations flips it.",
+    "solution": "Since $v(p) = \\mathsf{T}$ and $v(q) = \\mathsf{F}$:\n\n- **(a)** $v(\\neg\\neg p) = v(p) = \\mathsf{T}$.\n- **(b)** $v(\\neg\\neg\\neg p) = v(\\neg p) = \\mathsf{F}$.\n- **(c)** $v(\\neg\\neg\\neg\\neg q) = v(\\neg\\neg q) = v(q) = \\mathsf{F}$.\n- **(d)** $v(\\neg\\neg(\\neg q)) = v(\\neg q) = \\mathsf{T}$.\n\nSummary: $\\boxed{\\text{(a) } \\mathsf{T},\\ \\text{(b) } \\mathsf{F},\\ \\text{(c) } \\mathsf{F},\\ \\text{(d) } \\mathsf{T}}$.",
+    "quiz_prompt": "What are the truth values of (a)–(d) under $v(p) = \\mathsf{T}, v(q) = \\mathsf{F}$?",
+    "quiz_options": [
+      "(a) $\\mathsf{T}$, (b) $\\mathsf{F}$, (c) $\\mathsf{T}$, (d) $\\mathsf{T}$",
+      "(a) $\\mathsf{T}$, (b) $\\mathsf{F}$, (c) $\\mathsf{F}$, (d) $\\mathsf{T}$",
+      "(a) $\\mathsf{F}$, (b) $\\mathsf{T}$, (c) $\\mathsf{F}$, (d) $\\mathsf{T}$",
+      "(a) $\\mathsf{T}$, (b) $\\mathsf{F}$, (c) $\\mathsf{F}$, (d) $\\mathsf{F}$"
+    ],
+    "quiz_correct_index": 1,
+    "prerequisites": [
+      "lg-tl-double-negation-verify"
+    ],
+    "archived": false
+  },
+  {
+    "key": "lg-tl-double-negation-biconditionals",
+    "area": "logic",
+    "topic": "Formal Languages & Semantics",
+    "subtopic": "Fundamental Logical Laws",
+    "title": "Checking Double-Negation Biconditionals",
+    "difficulty": "Easy",
+    "problem_type": "Calculation",
+    "source": "",
+    "statement": "Determine whether each biconditional is a tautology (Yes or No). Whenever it is not, give a falsifying valuation.\n\n- **(a)** $\\neg\\neg(p \\wedge q) \\leftrightarrow (p \\wedge q)$\n- **(b)** $\\neg\\neg\\neg p \\leftrightarrow \\neg p$\n- **(c)** $\\neg\\neg p \\leftrightarrow \\neg p$\n- **(d)** $(\\neg\\neg p \\to q) \\leftrightarrow (p \\to q)$",
+    "hints": "For any formula $\\varphi$, $\\neg\\neg\\varphi$ has the same truth value as $\\varphi$ under every valuation.",
+    "solution": "- **(a) Yes.** This is $\\neg\\neg\\varphi \\leftrightarrow \\varphi$ with $\\varphi = p \\wedge q$.\n- **(b) Yes.** This is $\\neg\\neg\\varphi \\leftrightarrow \\varphi$ with $\\varphi = \\neg p$.\n- **(c) No.** For any valuation (e.g. $v(p) = \\mathsf{T}$), $v(\\neg\\neg p) = v(p) \\ne v(\\neg p)$, so the biconditional is always $\\mathsf{F}$ (it is a contradiction).\n- **(d) Yes.** Under every valuation $v$, $v(\\neg\\neg p) = v(p)$, so $v(\\neg\\neg p \\to q) = v(p \\to q)$, making the biconditional always $\\mathsf{T}$.\n\nSummary: $\\boxed{\\text{(a) Yes, (b) Yes, (c) No, (d) Yes}}$.",
+    "quiz_prompt": "Which of (a)–(d) are tautologies?",
+    "quiz_options": [
+      "(a) Yes, (b) Yes, (c) No, (d) Yes",
+      "(a) Yes, (b) No, (c) No, (d) Yes",
+      "(a) Yes, (b) Yes, (c) Yes, (d) Yes",
+      "(a) Yes, (b) Yes, (c) No, (d) No"
+    ],
+    "quiz_correct_index": 0,
+    "prerequisites": [
+      "lg-tl-double-negation-verify"
+    ],
+    "archived": false
+  }
+]
